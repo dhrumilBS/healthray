@@ -36,6 +36,9 @@ require_once get_stylesheet_directory() . '/lib/blog-rewrites.php';
 require_once get_stylesheet_directory() . '/lib/blog-redirects.php';
 require_once get_stylesheet_directory() . '/lib/virtual-urls.php';
 require_once get_stylesheet_directory() . '/lib/header.php';
+require_once get_stylesheet_directory() . '/lib/speciality-helpers.php';
+require_once get_stylesheet_directory() . '/lib/acf-speciality.php';
+require_once get_stylesheet_directory() . '/lib/speciality-migrate.php';
 
 if (!defined('HR_LANDING_PAGE_IDS')) {
 	define('HR_LANDING_PAGE_IDS', [167, 32399, 79691, 79713, 79754, 79865, 79924, 79928, 81124, 81468]);
@@ -291,7 +294,8 @@ add_filter('body_class', function ($classes) {
 		79928 => 'pharmacy-landing',
 		81775 => 'hims-landing',
 		81124 => 'hims-landing',
-		81468 => 'login-landing'
+		81468 => 'login-landing',
+		82202 => 'hr-partner-landing',
 	];
 	foreach ($landing_pages as $page_id => $class) {
 		if (is_page($page_id)) {
@@ -308,7 +312,6 @@ add_filter('body_class', function ($classes) {
 	// Login Portal by template too, so it works whatever its page ID is.
 	if (hr_is_login_portal_page()) {
 		$classes[] = 'landing-page';
-		$classes[] = 'login-landing';
 	}
 
 	return array_unique($classes);
@@ -373,6 +376,7 @@ function hr_get_inline_css($path)
 // =============================================================================
 
 add_action('wp_head', function () {
+	// Speciality pages skip this file: css/speciality-landing.css carries the container and section rules they share.
 	if (is_page(79713) || is_page(79691) || is_page(79754) || is_page(79865) || is_page(79924) || is_page(79928) || is_page(32399) || is_page(81124) || is_page(81468) || is_page(81773) || is_page(81775)) {
 		$common_css_path = get_stylesheet_directory() . '/css/common-landing.css';
 		if (file_exists($common_css_path)) {
@@ -825,6 +829,9 @@ function healthray_head()
 			array('q' => 'Where is the Healthray office, and can I visit?', 'a' => 'Healthray Technologies Pvt. Ltd. is at 1st Floor, A - Millenium Point, Opp. Gabani Kidney Hospital, Station Rd, Surat 395003, Gujarat, India. Visitors are welcome - call +91-971-487-4435 first so the right person is free when you arrive.',),
 		);
 	}
+
+	// Templates that keep their FAQ in fields (e.g. speciality pages) add it here.
+	$faqs = apply_filters('hr_head_faqs', $faqs);
 
 	$graph = array(
 		array(
@@ -1614,7 +1621,7 @@ add_action('wp_footer', function () {
  */
 function hr_is_login_portal_page()
 {
-	return is_page(82169) || is_page(81468) || is_page(82198) || is_page(82196) || is_page(82183) || is_page_template('temp-login-landing.php');
+	return is_page(82169) || is_page(81468) || is_page(82198) || is_page(82196) || is_page(82183) || is_page(82202) || is_page(82251) || is_page_template('temp-login-landing.php');
 }
 
 function hr_ppc_page_key()
