@@ -32,6 +32,7 @@ require_once get_stylesheet_directory() . '/lib/acf-reviewer.php';
 require_once get_stylesheet_directory() . '/lib/case-studies-helpers.php';
 require_once get_stylesheet_directory() . '/lib/acf-case-studies.php';
 require_once get_stylesheet_directory() . '/lib/events-helpers.php';
+require_once get_stylesheet_directory() . '/lib/events-schema.php';
 require_once get_stylesheet_directory() . '/lib/whitepaper-helpers.php';
 require_once get_stylesheet_directory() . '/lib/blog-rewrites.php';
 require_once get_stylesheet_directory() . '/lib/blog-redirects.php';
@@ -272,6 +273,11 @@ add_filter('wpseo_sitemap_entries_per_page', function ($entries) {
 	return 5000;
 });
 
+// Drop hentry microformat class.
+add_filter('post_class', function ($classes) {
+	return is_admin() ? $classes : array_values(array_diff($classes, array('hentry')));
+});
+
 add_filter('wpseo_canonical', function ($canonical) {
 	// Blog listing pagination (/blog/page/2/ and later) points to /blog/ itself.
 	if (is_home() && is_paged() && get_option('page_for_posts')) {
@@ -282,6 +288,13 @@ add_filter('wpseo_canonical', function ($canonical) {
 		$term_link = get_term_link(get_queried_object());
 		if (! is_wp_error($term_link)) {
 			return $term_link;
+		}
+	}
+	// Events listing pagination (/events/page/2/ and later) points to /events/ itself.
+	if (is_post_type_archive('events') && is_paged()) {
+		$events_link = get_post_type_archive_link('events');
+		if ($events_link) {
+			return $events_link;
 		}
 	}
 	if (is_paged() && get_query_var('paged') > 1) {
