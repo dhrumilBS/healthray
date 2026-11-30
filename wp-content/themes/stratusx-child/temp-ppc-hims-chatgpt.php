@@ -451,10 +451,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
 
 <?php get_template_part('templates/ppc/footer'); ?>
 
-<?php $ppc_wa_message = "Hi Healthray, I found you via ChatGPT and want to see a demo of your hospital software. Please share pricing."; ?>
-<?php include __DIR__ . '/templates/ppc-hims/whatsapp.php'; ?>
-
 <nav class="mbar" id="mbar" aria-label="Quick actions">
-  <a class="wa js-wa" href="<?php echo esc_url($ppc_wa); ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo $ppc_wa_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
   <a class="go hr-cta-btn" href="#demo">Get free demo and quotation</a>
 </nav>

@@ -272,7 +272,7 @@ $hr_lab_head = isset($hr_lab_heads[$hr_lab_k]) ? $hr_lab_heads[$hr_lab_k] : arra
     <div class="wrap">
       <div>
         <h2 class="big"><span class="hl">Questions</span> lab owners ask.</h2>
-        <p class="sh-sub faq-note">Did not find your question? <a href="#book">Ask us on WhatsApp</a></p>
+        <p class="sh-sub faq-note">Did not find your question? <a href="#demo" data-lab-pop>Ask us in a free demo</a></p>
       </div>
       <div>
         <details name="lab-faq" open>
@@ -311,16 +311,10 @@ $hr_lab_head = isset($hr_lab_heads[$hr_lab_k]) ? $hr_lab_heads[$hr_lab_k] : arra
     <div class="wrap">
       <div class="cta-logos" aria-hidden="true"><span><img src="<?php echo esc_url($hr_lab_up . '/2024/01/Pratham-lab-1.webp'); ?>" alt=""></span><span><img src="<?php echo esc_url($hr_lab_up . '/2024/01/Diabcare-lab-1.webp'); ?>" alt=""></span><span><img src="<?php echo esc_url($hr_lab_up . '/2024/06/Om-Pathology-Lab-Healthray.webp'); ?>" alt=""></span><span><img src="<?php echo esc_url($hr_lab_up . '/2024/06/Bansal-Diagnostics-Healthray.webp'); ?>" alt=""></span><span><img src="<?php echo esc_url($hr_lab_up . '/2024/06/Omed-Diagnostics-Healthray.webp'); ?>" alt=""></span><span><img src="<?php echo esc_url($hr_lab_up . '/2024/06/Chakraa-Medical-Center-Healthray.webp'); ?>" alt=""></span></div>
       <div>
-        <h2 class="big">Your reports go on WhatsApp. <span class="hl">Your demo can start there too.</span></h2>
-        <p class="sub">The message is already written. Tap the button, press send, and we fix a time for your free 30-minute demo.</p>
+        <h2 class="big">See your lab on Healthray. <span class="hl">Book a free 30-minute demo.</span></h2>
+        <p class="sub">Fill the short form and we call you to fix a demo time that suits you.</p>
       </div>
-      <div class="wa-box">
-        <p class="wa-msg">Hi, I run a lab. I want a free demo of Healthray Lab.<small>Your message, ready to send</small></p>
-        <a class="wa-bt" href="<?php echo esc_url(hr_ppc_wa_url('Hi, I run a lab. I want a free demo of Healthray Lab.')); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z" />
-          </svg>Send it on WhatsApp</a>
-        <p class="wa-alt"><a href="#demo" data-lab-pop>Or fill the short form</a></p>
-      </div>
+      <div class="last-cta"><a class="bt" href="#demo" data-lab-pop>Book a free demo</a></div>
     </div>
   </section>
 

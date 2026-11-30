@@ -200,15 +200,6 @@ function hr_is_login_portal_page()
 	return is_page(82169) || is_page(81468) || is_page(82198) || is_page(82196) || is_page(82183) || is_page(82202) || is_page(82251) || is_page_template('temp-login-landing.php');
 }
 
-// One sales WhatsApp number for every PPC page (country code + number, digits only)
-define('HR_PPC_WHATSAPP', '919687459826');
-
-// WhatsApp chat link to that number, with a ready message
-function hr_ppc_wa_url($text = '')
-{
-	return 'https://wa.me/' . HR_PPC_WHATSAPP . ('' !== $text ? '?text=' . rawurlencode($text) : '');
-}
-
 // PPC page key or empty
 function hr_ppc_page_key()
 {
@@ -322,6 +313,12 @@ add_action('wp_enqueue_scripts', function () {
 		wp_enqueue_style('hr-tpa', get_stylesheet_directory_uri() . '/css/tpa.css', array('main_style'), hr_asset_version('/css/tpa.css'));
 		wp_add_inline_style('hr-tpa', '.hr-tpa{--hr-sticky:127px}@media (max-width:1024px){.hr-tpa{--hr-sticky:104px}}');
 		wp_enqueue_script('hr-tpa', get_stylesheet_directory_uri() . '/js/tpa.js', array(), hr_asset_version('/js/tpa.js'), true);
+	}
+	// Medical college software (/solutions/medical-college/): css/medical-college.css + js/medical-college.js, see temp-medical-college.php
+	if (is_page(82836)) {
+		wp_enqueue_style('hr-mc', get_stylesheet_directory_uri() . '/css/medical-college.css', array('main_style'), hr_asset_version('/css/medical-college.css'));
+		wp_add_inline_style('hr-mc', '.hr-mc{--hr-sticky:127px}@media (max-width:1024px){.hr-mc{--hr-sticky:104px}}');
+		wp_enqueue_script('hr-mc', get_stylesheet_directory_uri() . '/js/medical-college.js', array(), hr_asset_version('/js/medical-college.js'), true);
 	}
 	if (hr_is_home_hms_page()) {
 		wp_enqueue_script('home-hms', get_stylesheet_directory_uri() . '/js/home-hms.js', array(), hr_asset_version('/js/home-hms.js'), true);
@@ -603,6 +600,46 @@ add_action('wp_head', function () {
 	if (is_page(82798)) {
 		$tpa_up = trailingslashit(wp_upload_dir()['baseurl']) . '2026/11/';   // hero images are in the Media Library
 		echo '<link rel="preload" as="image" href="' . esc_url($tpa_up . 'bg-rainbow.webp') . '" imagesrcset="' . esc_url($tpa_up . 'bg-rainbow-900.webp') . ' 900w, ' . esc_url($tpa_up . 'bg-rainbow.webp') . ' 1600w" imagesizes="100vw" fetchpriority="high">' . "\n";
+	}
+	// Medical college page (/solutions/medical-college/): hero preload + product and video schema, see temp-medical-college.php
+	if (is_page(82836)) {
+		$mc_up = trailingslashit(wp_upload_dir()['baseurl']) . '2026/11/';
+		$page_url = get_permalink(82836);
+		echo '<link rel="preload" as="image" href="' . esc_url($mc_up . 'hero-bg.webp') . '" fetchpriority="high">' . "\n";
+		$schema = array(
+			'@context' => 'https://schema.org',
+			'@graph' => array(
+				array(
+					'@type' => 'SoftwareApplication',
+					'@id' => $page_url . '#software',
+					'name' => 'Healthray Medical College Software',
+					'operatingSystem' => 'Web, Android, iOS',
+					'applicationCategory' => 'BusinessApplication',
+					'applicationSubCategory' => 'Medical College Hospital Software',
+					'description' => 'Medical college software for teaching hospitals: ABHA for every patient, NMC numbers ready for assessors, every department in one place.',
+					'url' => $page_url,
+					'publisher' => array('@id' => home_url('/') . '#organization'),
+					'offers' => array(
+						'@type' => 'Offer',
+						'price' => '0',
+						'priceCurrency' => 'INR',
+						'description' => 'Free demo available',
+					),
+				),
+				array(
+					'@type' => 'VideoObject',
+					'@id' => $page_url . '#video',
+					'name' => 'A day at a teaching hospital on Healthray',
+					'description' => 'ABHA registration, a busy OPD, the wards and the numbers the dean asks for, in Healthray medical college software. Sample patients.',
+					'thumbnailUrl' => $mc_up . 'mc-tour-poster.webp',
+					'contentUrl' => $mc_up . 'mc-tour.mp4',
+					'uploadDate' => '2026-11-27',
+					'duration' => 'PT0M41S',
+					'publisher' => array('@id' => home_url('/') . '#organization'),
+				),
+			),
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 	}
 
 	// Shared landing CSS (not speciality)
@@ -1699,6 +1736,20 @@ function healthray_medical_college_faq_items()
 	);
 }
 
+// Medical college solution page FAQs (/solutions/medical-college/, temp-medical-college.php): page accordion and FAQPage schema
+function healthray_mc_solution_faq_items()
+{
+	return array(
+		array('q' => 'Our hospital software does not work with ABDM. What should we do?', 'a' => 'NMC asks you to check with your software company first. If the company has a version that works with ABDM, it should switch it on and give you a Bridge ID (the code that links the software to your hospital\'s HFR ID). If it does not, NMC asks you to move to software from the ABDM partner list on abdm.gov.in. Healthray is on that list, and we link it to your HFR ID for you.', ),
+		array('q' => 'Does Healthray also run the college office?', 'a' => 'Yes. Admissions and fees, attendance and timetables, hostel, faculty and counselling work in the same software as your hospital, so college records and patient records are in one place.', ),
+		array('q' => 'Can our lab machines and X-ray and CT system (PACS) connect?', 'a' => 'Yes. Your lab machines and your X-ray and CT image system (PACS) connect to Healthray, so results reach the patient\'s file without typing.', ),
+		array('q' => 'Are Ayushman (PM-JAY) and TPA patients billed in the same software?', 'a' => 'Yes. Ayushman, TPA and insurance patients are billed in the same software. Claims go through NHCX, the government\'s online claims system, and each scheme or TPA has its own rate list.', ),
+		array('q' => 'Does it connect with Tally?', 'a' => 'Yes. Bills go into Tally, so your accounts team does not type them again.', ),
+		array('q' => 'Do we get our data back if we leave?', 'a' => 'Yes. Your college owns its data and can download all of it any time. If you leave, all your data is given back within 30 days. This is written in the data agreement we sign.', ),
+		array('q' => 'What is medical college software?', 'a' => 'It is software that runs the teaching hospital of a medical college: registration with ABHA, OPD, wards, lab, pharmacy and billing, and the numbers NMC checks. Some, like Healthray, also run the college office, such as admissions and fees.', ),
+	);
+}
+
 // Doctor App FAQs - page accordion (temp-doctor-app-landing.php) and FAQPage schema
 function healthray_doctor_app_faq_items()
 {
@@ -1795,6 +1846,9 @@ add_filter('hr_head_faqs', function ($faqs) {
 	}
 	if (is_page(59673)) {
 		return healthray_medical_college_faq_items();
+	}
+	if (is_page(82836)) {
+		return healthray_mc_solution_faq_items();
 	}
 	if (is_page(30317)) {
 		return healthray_doctor_app_faq_items();
@@ -2207,6 +2261,149 @@ add_action('wp_head', function () {
 
 	echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 });
+
+// /blog/ai-in-healthcare-statistics/ only (SEO request, 28 Nov 2026): Dataset schema printed as given,
+// the older Dataset from the post's _hr_schema_extra field removed from Yoast's graph (one Dataset only),
+// and the CSV download box placed before the "Top 10 AI in Healthcare Statistics in India (2026)" heading.
+function hr_is_ai_stats_post()
+{
+	return is_single('ai-in-healthcare-statistics');
+}
+
+add_action('wp_head', function () {
+	if (!hr_is_ai_stats_post()) {
+		return;
+	}
+	$dataset = <<<'JSON'
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "@id": "https://healthray.com/blog/ai-in-healthcare-statistics/#dataset",
+  "name": "AI in Healthcare Statistics 2026: India Market Size, Adoption & Impact",
+  "description": "A dataset of AI in healthcare statistics for India in 2026. It covers India AI in healthcare market size and growth (CAGR) from different research firms, AI adoption by clinicians and hospitals, hospital IT budgets and EMR adoption, patient views on AI, Ayushman Bharat Digital Mission (ABDM) numbers, government AI health programmes, measured results from AI use in radiology, TB screening, critical care and maternal care, AI healthcare startup funding, and the main challenges. Each number links to its original source.",
+  "url": "https://healthray.com/blog/ai-in-healthcare-statistics/",
+  "mainEntityOfPage": {
+    "@id": "https://healthray.com/blog/ai-in-healthcare-statistics/"
+  },
+  "isPartOf": {
+    "@id": "https://healthray.com/blog/ai-in-healthcare-statistics/#article"
+  },
+  "creator": {
+    "@type": "Organization",
+    "@id": "https://healthray.com/#organization",
+    "name": "Healthray Technologies",
+    "url": "https://healthray.com/",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+91-971-487-4435"
+    }
+  },
+  "publisher": {
+    "@id": "https://healthray.com/#organization"
+  },
+  "datePublished": "2026-11-19",
+  "dateModified": "2026-11-20",
+  "inLanguage": "en-US",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creditText": "Healthray Research (2026). AI in Healthcare Statistics 2026: India Market Size, Adoption & Impact. https://healthray.com/blog/ai-in-healthcare-statistics/",
+  "isBasedOn": [
+    "https://www.imarcgroup.com/india-artificial-intelligence-in-healthcare-market",
+    "https://www.grandviewresearch.com/horizon/outlook/ai-in-healthcare-market/india",
+    "https://www.grandviewresearch.com/horizon/outlook/generative-ai-in-healthcare-market/india",
+    "https://www.techsciresearch.com/report/india-ai-in-medical-diagnostics-market/27709.html",
+    "https://assets.ctfassets.net/o78em1y1w4i4/T7F5sDDiUC8KJzLQXfJoy/004be7f43562d318115a294cf626be7f/ClinicianOfTheFuture_2025.pdf",
+    "https://www.ey.com/en_in/newsroom/2025/09/indian-hospitals-to-hike-it-innovation",
+    "https://www.philips.co.in/about/news-and-insights/press-release/71-of-healthcare-professionals-in-india-say-ai-has-increased-their-capacity-to-see-more-patients-philips-future-health-index-2026-india-report",
+    "https://www.business-standard.com/health/hospitals-to-step-up-ai-spending-despite-deployment-hurdles-cii-pwc-126090801242_1.html",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288843&lang=1&reg=48",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197614&lang=2&reg=48",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296130&lang=2&reg=48",
+    "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU931_DhFQWt.pdf",
+    "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2313393&lang=2&reg=48",
+    "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=157923&lang=3&reg=3",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227410&lang=1&reg=1",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2199422&lang=2&reg=3",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2113683&lang=2&reg=48",
+    "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2291777&lang=2&reg=48",
+    "https://www.wadhwaniai.org/impact/healthcare/madhunetrai/",
+    "https://india.un.org/sites/default/files/2026-03/AI_Health_Compendium_2026_5604af298c.pdf",
+    "https://frontiertech.niti.gov.in/story/niramais-ai-is-redefining-breast-cancer-screening",
+    "https://frontiertech.niti.gov.in/story/using-tech-to-support-labor-and-birthing-rooms-the-ai-powered-devices-that-screened-1-million-pregnancies-across-india",
+    "https://frontiertech.niti.gov.in/story/wearable-cloud-connected-monitoring-system-saves-20000-high-risk-newborn-lives",
+    "https://tracxn.com/d/explore/native-ai-in-healthcare-startups-in-india/__KIHHuaBJBYBU6ve5YGXs1pco5pOrgob_2DWmjE7RKsw"
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "AI in Healthcare Statistics India 2026 (CSV)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://healthray.com/wp-content/uploads/2026/11/ai-in-healthcare-statistics-india-2026.csv"
+    }
+  ],
+  "image": "https://healthray.com/wp-content/uploads/2026/11/featured-ai-in-healthcare-statistics-2026-india-market-size-adoption-impact.webp",
+  "keywords": [
+    "AI in healthcare statistics",
+    "AI in healthcare statistics India",
+    "AI adoption in Indian healthcare",
+    "AI in healthcare market size India",
+    "healthcare AI market",
+    "AI adoption in hospitals",
+    "AI adoption among clinicians",
+    "ABDM statistics",
+    "AI in radiology India",
+    "AI healthcare startups India"
+  ],
+  "temporalCoverage": "2024/2034",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "India"
+  },
+  "variableMeasured": [
+    "India AI in healthcare market size (USD)",
+    "AI in healthcare market growth rate (CAGR)",
+    "Clinicians using AI for work (%)",
+    "Healthcare providers prioritising AI (%)",
+    "Hospital IT innovation budget growth (%)",
+    "Hospital EMR adoption",
+    "Patient views on AI in healthcare",
+    "ABDM health records and IDs",
+    "Government AI health programmes",
+    "AI results in radiology and TB screening",
+    "AI results in critical, maternal and newborn care",
+    "AI healthcare startup funding",
+    "Challenges to AI adoption"
+  ]
+}
+JSON;
+	echo '<script type="application/ld+json">' . "\n" . $dataset . "\n" . '</script>' . "\n";
+}, 60);
+
+add_filter('wpseo_schema_graph', function ($graph) {
+	if (!hr_is_ai_stats_post() || !is_array($graph)) {
+		return $graph;
+	}
+	return array_values(array_filter($graph, static function ($piece) {
+		return !(is_array($piece) && in_array('Dataset', (array) ($piece['@type'] ?? array()), true));
+	}));
+}, 30);
+
+add_filter('the_content', function ($content) {
+	if (!hr_is_ai_stats_post() || !in_the_loop() || false !== strpos($content, 'hr-data-download')) {
+		return $content;
+	}
+	$box = <<<'HTML'
+<p class="hr-data-download" style="margin:24px 0;padding:16px 20px;border:1px solid #d9e2ec;border-radius:8px;">
+  <strong>Download the data:</strong>
+  <a href="https://healthray.com/wp-content/uploads/2026/11/ai-in-healthcare-statistics-india-2026.csv" download>All 86 AI in healthcare statistics for India (CSV)</a><br>
+  Free to use. Please credit Healthray with a link to this page.
+  <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">License: CC BY 4.0</a>
+</p>
+HTML;
+	$out = preg_replace('~(<h[2-4][^>]*>(?:(?!</h[2-4]>).)*?Top 10 AI in Healthcare Statistics in India \(2026\))~is', $box . "\n" . '$1', $content, 1);
+	return null === $out ? $content : $out;
+}, 20);
 
 // Reading progress bar
 add_action('wp_body_open', function () {

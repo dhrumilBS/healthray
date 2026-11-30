@@ -120,7 +120,7 @@
       if (err && bad.length) { err.textContent = bad[0].message || 'Please check the details.'; err.hidden = false; }
     });
     ['wpcf7spam', 'wpcf7mailfailed'].forEach(function (n) {
-      box.addEventListener(n, function () { if (err) { err.textContent = 'Sorry, this did not go through. Please try again, or send us a WhatsApp message.'; err.hidden = false; } });
+      box.addEventListener(n, function () { if (err) { err.textContent = 'Sorry, this did not go through. Please try again.'; err.hidden = false; } });
     });
     /* clear the speciality on reset */
     f.addEventListener('reset', function () { setTimeout(function () { if (bed) bed.value = '';[].forEach.call(f.querySelectorAll('.field'), function (x) { x.classList.remove('ok', 'bad'); }); step(1, false); }, 0); });
@@ -181,7 +181,6 @@
     });
   })();
 
-  [].forEach.call(document.querySelectorAll('a.btn.wa'), function (a) { a.addEventListener('click', function () { pushEvent('clinic_whatsapp_click'); }); });
 
   /* 4. desks (pinned scroll, like the home page departments section) */
   /* ---- one software for your whole clinic: the same behaviour as the home page's departments section ----

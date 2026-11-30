@@ -52,7 +52,7 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
         <div class="lead-card" id="demo-form">
             <h2>Book a free EMR demo</h2>
             <p>See your speciality's workflows live. Our team replies within one business day.</p>
-            <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+            <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
         </div>
     </div>
 </section>
@@ -432,7 +432,7 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
                 <div class="lead-card">
                     <h2>Book a free EMR demo</h2>
                     <p>See your speciality's workflows live. Our team replies within one business day.</p>
-                    <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+                    <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
                 </div>
             </div>
             <svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

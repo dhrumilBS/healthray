@@ -92,22 +92,6 @@
 		sub.textContent = v.s;
 	}
 
-	if (!isKenya) {
-	// WhatsApp buttons: shown only when a Nigerian number is set.
-	var waNum = String(HR.waNumber || '').replace(/\D/g, '');
-	if (/^234\d{10}$/.test(waNum)) {
-		var waHref = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(HR.waText || '');
-		document.querySelectorAll('.ppc-ng .js-wa').forEach(function (a) {
-			a.href = waHref;
-			a.hidden = false;
-			a.addEventListener('click', function () {
-				track('hr_whatsapp_click', HR.adsConversionWa);
-			});
-		});
-	}
-
-	}
-
 	// Lead conversion when CF7 sends (hero card or popup).
 	document.addEventListener('wpcf7mailsent', function () {
 		track('hr_lead_submit', HR.adsConversion, { kw_variant: kw });

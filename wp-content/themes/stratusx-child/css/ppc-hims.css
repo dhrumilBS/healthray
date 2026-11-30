@@ -3366,84 +3366,12 @@ body.ppc-hims {
 	margin-top: 0;
 }
 
-/* 32. WhatsApp: button in the mobile bar, floating button bottom-left on desktop (templates/ppc-hims/whatsapp.php) */
-.ppc-hims .wa-ico {
-	width: 20px;
-	height: 20px;
-	flex: none;
-}
-
-/* Mobile bar: WhatsApp logo 30%, demo button 70% */
-.ppc-hims .mbar {
-	grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-}
-
+/* 32. Mobile bar */
 .ppc-hims .mbar a {
 	gap: 8px;
 	padding: 8px 14px;
 	line-height: 1.2;
 	text-align: center;
-}
-
-.ppc-hims .mbar .wa {
-	padding: 6px;
-	background: var(--white);
-	border: 1.5px solid var(--line);
-}
-
-.ppc-hims .mbar .wa:hover,
-.ppc-hims .mbar .wa:focus-visible {
-	border-color: #25D366;
-}
-
-/* Official logo: the drop shadow shows its white outline on a white button */
-.ppc-hims .wa-logo {
-	width: 34px;
-	height: 34px;
-	flex: none;
-	filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .3));
-}
-
-.ppc-hims .wa-float {
-	position: fixed;
-	left: 24px;
-	bottom: 24px;
-	z-index: 50;
-	display: none;
-	align-items: center;
-	gap: 10px;
-	padding: 13px 22px 13px 18px;
-	border-radius: 999px;
-	background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-	color: var(--white);
-	font: 700 15px/1 var(--font);
-	text-decoration: none;
-	box-shadow: 0 8px 24px rgba(18, 140, 126, .35);
-	transition: transform .2s, box-shadow .2s, opacity .2s, visibility .2s;
-}
-
-.ppc-hims .wa-float .wa-ico {
-	width: 22px;
-	height: 22px;
-}
-
-.ppc-hims .wa-float:hover,
-.ppc-hims .wa-float:focus-visible {
-	color: var(--white);
-	transform: translateY(-2px);
-	box-shadow: 0 12px 28px rgba(18, 140, 126, .45);
-}
-
-.ppc-hims .wa-float.away {
-	opacity: 0;
-	visibility: hidden;
-	transform: translateY(16px);
-}
-
-@media (min-width: 768px) {
-	.ppc-hims .wa-float {
-		display: inline-flex;
-	}
 }
 
 /* 33. Meta page (temp-ppc-hims-meta.php): hero kicker and ticks, thank-you panel in the hero card, section CTA rows,
@@ -3543,17 +3471,6 @@ body.ppc-hims {
 	gap: 6px;
 }
 
-.ppc-hims .done .wa-done {
-	margin-top: 16px;
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	font-size: 15px;
-	font-weight: 800;
-	color: #128c4a;
-	text-decoration: none;
-}
-
 /* Button + one line under a section */
 .ppc-hims .sec-cta {
 	display: flex;
@@ -3576,18 +3493,6 @@ body.ppc-hims {
 	font-size: 13px;
 	font-weight: 600;
 	color: var(--muted);
-}
-
-.ppc-hims .sec-cta .or-wa {
-	font-size: 14px;
-	font-weight: 400;
-	color: var(--slate);
-}
-
-.ppc-hims .or-wa a {
-	font-weight: 800;
-	color: #128c4a;
-	text-decoration: none;
 }
 
 @media (max-width: 480px) {

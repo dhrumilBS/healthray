@@ -1,8 +1,9 @@
 <?php
+
 /**
  * Shared footer CTA with the demo form (Speciality Settings > Footer CTA / Forms).
  * The floating dark .cta card from css/common-landing.css (same block as the
- * home and clinic pages). The form brings its own .lead-card.
+ * home and clinic pages). The form sits in a white .lead-card, as in the hero.
  *
  * @package stratusx-child
  */
@@ -14,7 +15,7 @@
 				<div class="cta-copy">
 					<h2 id="cta-title"><?php echo hr_sp_inline(hr_sp_setting('cta_heading')); ?></h2>
 				</div>
-				<div class="sp-cta__form">
+				<div class="sp-cta__form lead-card">
 					<?php echo do_shortcode(hr_sp_setting('form_footer')); ?>
 				</div>
 			</div>

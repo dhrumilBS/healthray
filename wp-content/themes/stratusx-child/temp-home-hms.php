@@ -44,7 +44,7 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
           <p class="hr-cta-title">Book a free demo</p>
           <p class="fc-sub">See Healthray set up for your hospital's size and departments. Free, 30 minutes, and you do not have to buy.</p>
 
-          <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+          <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
         </div>
 
         <div class="hero-proof">

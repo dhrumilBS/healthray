@@ -392,8 +392,6 @@ button,input,select{font-family:inherit}
 .last .sh-sub{margin-inline:auto}
 .last-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 .last-btns .btn{padding:19px 34px;font-size:18px}
-.btn.wa{background:var(--white);color:#128c4a;border:1.5px solid #128c4a}
-.btn.wa:hover{background:#eaf7ef}
 .foot{border-top:1px solid var(--line)}
 .foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-block:24px;font-size:13px;color:#56697c}
 .foot a{color:#56697c;display:inline-block;padding-block:10px}

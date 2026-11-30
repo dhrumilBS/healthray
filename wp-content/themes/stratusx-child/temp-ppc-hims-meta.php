@@ -27,7 +27,6 @@ $ppc_no         = '<span class="pi" aria-hidden="true"><svg width="12" height="1
 $ppc_yes        = '<span class="pi" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 $ppc_cost_dot   = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#0F68EA" stroke-width="2"/></svg>';
 $ppc_cost_tick  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$ppc_wa_price   = hr_ppc_wa_url('Hi Healthray, I want to know the price for my hospital. Beds: ___ City: ___');
 
 $ppc_problems = array(
 	array( 'IPD patient details are on paper and files go missing', "Admission, bed, nursing notes and charges are saved in the software. Open any patient's file from any computer." ),
@@ -74,7 +73,6 @@ $ppc_problems = array(
               <li>We fix a demo time that suits you.</li>
               <li>You see the software working for a hospital like yours, in about 30 minutes.</li>
             </ol>
-            <a class="wa-done js-wa" href="<?php echo esc_url(hr_ppc_wa_url('Hi Healthray, I just booked a demo on your website.')); ?>" target="_blank" rel="noopener">Want to talk sooner? WhatsApp us →</a>
           </div>
         </div>
       </div>
@@ -310,7 +308,6 @@ $ppc_problems = array(
       </div>
       <div class="sec-cta">
         <a class="btn btn-primary hr-cta-btn" data-from="cost" href="#demo">Book free demo and get price</a>
-        <p class="or-wa">Or <a class="js-wa" href="<?php echo esc_url($ppc_wa_price); ?>" target="_blank" rel="noopener">ask the price on WhatsApp</a></p>
       </div>
     </div>
   </section>
@@ -490,7 +487,7 @@ $ppc_problems = array(
         </details>
         <details name="ppc-faq">
           <summary>How much will it cost?</summary>
-          <p>It depends on your number of beds, the modules you need, and cloud or a server in your hospital. Setup, shifting your old data and staff training are included. After the demo we send you a written quote. A free trial is also available. You can also <a class="js-wa" href="<?php echo esc_url($ppc_wa_price); ?>" target="_blank" rel="noopener">ask the price on WhatsApp</a>.</p>
+          <p>It depends on your number of beds, the modules you need, and cloud or a server in your hospital. Setup, shifting your old data and staff training are included. After the demo we send you a written quote. A free trial is also available.</p>
         </details>
         <details name="ppc-faq">
           <summary>How long is the demo?</summary>
@@ -553,10 +550,6 @@ $ppc_problems = array(
 
 <?php get_template_part('templates/ppc/footer'); ?>
 
-<?php $ppc_wa_message = "Hi Healthray, I saw your ad on Facebook / Instagram and want to see a demo of your hospital software. Please share pricing."; ?>
-<?php include __DIR__ . '/templates/ppc-hims/whatsapp.php'; ?>
-
 <nav class="mbar" id="mbar" aria-label="Quick actions">
-  <a class="wa js-wa" href="<?php echo esc_url($ppc_wa); ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo $ppc_wa_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
   <a class="go hr-cta-btn" data-from="sticky" href="#demo">Book free demo</a>
 </nav>

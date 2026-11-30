@@ -199,9 +199,7 @@
   (function () {
     var bar = document.querySelector('.bar'), form = document.querySelector('#demo .fm') || document.getElementById('demo'), last = document.getElementById('book');
     if (!bar || !form) return;
-    var wa = document.querySelector('.wa-bt');
-    if (wa) wa.addEventListener('click', function () { pushEvent('lab_whatsapp_click'); });
-    var btns = [].slice.call(document.querySelectorAll('main .bt, main .wa-bt'));
+    var btns = [].slice.call(document.querySelectorAll('main .bt'));
     function seen(el) { var r = el.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight; return (r.width > 0 || r.height > 0) && r.bottom > 70 && r.top < vh - 70; }
     function upd() {
       var hide = seen(form) || (!!last && seen(last));

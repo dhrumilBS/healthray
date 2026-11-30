@@ -17,8 +17,6 @@ $hr_cl_up   = 'https://healthray.com/wp-content/uploads';
 // (replace /2026/11/doctor-screen-desk.webp and /2026/11/doctor-screen-phone.webp), then keep this true.
 $hr_cl_rx_media = true;
 $hr_cl_n        = 0;
-
-$hr_cl_wa = hr_ppc_wa_url('Hi, I want a free demo of Healthray clinic software.');
 ?>
 <div class="hr-page" id="hr-page">
 
@@ -477,7 +475,7 @@ $hr_cl_wa = hr_ppc_wa_url('Hi, I want a free demo of Healthray clinic software.'
       <div class="faces" aria-hidden="true"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2024/04/Dr.-Milan-Modi.webp'); ?>" alt=""><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/10/Dr.-kaivan-shah.webp'); ?>" alt=""><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/10/Dr.-Gautam-Beladiya.webp'); ?>" alt=""><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/10/Dr.-Purav-Kansara.webp'); ?>" alt=""><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2026/10/Dr.-Hinal-Parmar-Rainbow-Hospital.webp'); ?>" alt=""></div>
       <h2 class="sh">See Healthray set up for <em>a clinic like yours.</em></h2>
       <p class="sh-sub">A free video call. We register a patient, write a prescription and make a bill, the way your clinic works. No charge, and no need to decide on the call.</p>
-      <div class="last-btns"><a class="btn" href="#demo" data-hr-pop>Book a free demo</a><a class="btn wa" href="<?php echo esc_url($hr_cl_wa); ?>" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+      <div class="last-btns"><a class="btn" href="#demo" data-hr-pop>Book a free demo</a></div>
     </div>
   </section>
 

@@ -125,7 +125,7 @@ only if the user's mockup is in that style. Ask if unclear.
 
   | Use | Shortcode |
   |---|---|
-  | Hero + final CTA on every landing page | `[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]` |
+  | Hero + final CTA on every landing page | `[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]` |
   | Speciality footer CTA | `[contact-form-7 id="3de5d32" title="CTA Form - CTA section"]` |
   | Solutions hub, hospital chains, multispeciality, PPC HIMS | `[contact-form-7 id="11eec7d" title="PPC Form"]` |
   | PPC pages | the page's own CF7 form (ask the user for the ID) |

@@ -13,8 +13,6 @@ body.ppc-ke {
 	--amber-pale: #FEF3C7;
 	--red-ink: #B42318;
 	--red-pale: #FEE4E2;
-	--wa: #1FA855;
-	--wa-dark: #178A45;
 	--ink: #0F172A;
 	--ink-2: #1E293B;
 	--slate: #475569;
@@ -79,11 +77,8 @@ body:is(.ppc-ng, .ppc-ke) { margin: 0; background: var(--white); color: var(--sl
 :is(.ppc-ng, .ppc-ke) .btn-sm { padding: 11px 18px; font-size: 14px; min-height: 42px; box-shadow: none; }
 :is(.ppc-ng, .ppc-ke) .btn-white { background: var(--white); color: var(--navy); }
 :is(.ppc-ng, .ppc-ke) .btn-white:hover { background: var(--tint); }
-.ppc-ng .btn-wa { background: var(--wa); color: var(--white); }
-.ppc-ng .btn-wa:hover { background: var(--wa-dark); }
 :is(.ppc-ng, .ppc-ke) .btn-ghost { background: transparent; color: var(--white); border: 1.5px solid rgba(255, 255, 255, .5); }
 :is(.ppc-ng, .ppc-ke) .btn-ghost:hover { background: rgba(255, 255, 255, .08); }
-.ppc-ng .wa-ico { width: 18px; height: 18px; flex: none; }
 :is(.ppc-ng, .ppc-ke) .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--line); transition: transform .25s ease; }
 :is(.ppc-ng, .ppc-ke) .top.is-hidden { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); }
 :is(.ppc-ng, .ppc-ke) .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }

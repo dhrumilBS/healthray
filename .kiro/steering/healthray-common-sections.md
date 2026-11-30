@@ -60,7 +60,7 @@ $hr_check = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-line
 		<div class="lead-card" id="demo-form"> <!-- id only on the hero instance -->
 			<h2>Book a free {x} demo</h2>
 			<p>... Our team replies within one business day.</p>
-			<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+			<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
 		</div>
 	</div>
 </section>
@@ -115,7 +115,7 @@ filter; the template loops the same array into `<details>` inside
 			<div class="lead-card">
 				<h2>Book a free {x} demo</h2>
 				<p>...</p>
-				<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+				<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
 			</div>
 		</div>
 		<svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35 H200 l15-18 20 36 15-30 12 12 H480 l14-22 18 40 14-26 10 8 H800 l15-18 20 36 15-30 12 12 H1200"/></svg>
