@@ -1,299 +1,387 @@
-<?php
-/**
- * Single whitepaper.
- *
- * Rebuilt on the .wpaper-page design system shared with archive-whitepaper.php
- * and template-parts/whitepaper-card.php (css/whitepaper.css), so the library
- * and each whitepaper read as one set. The shared card partial powers the
- * "More whitepapers" grid, and the hero/sections/CTA reuse the same eyebrow,
- * buttons, section heads and navy CTA band as the archive.
- *
- * Content is read from the "WhitePaper Meta" ACF fields exactly as before,
- * through lib/whitepaper-helpers.php:
- *   hero_title, post content / hero_text, hero_btn_text, why_choose*,
- *   text_image*, text_image_note, whitepaper_pdf and the featured image.
- *
- * The gated download is unchanged. The Contact Form 7 form (hash e99fa6d,
- * numeric 61816) is rendered inside the loop so CF7 submits this whitepaper as
- * the container post; hr_whitepaper_feedback_response() returns the PDF with
- * the submit response and js/script.js (WHITEPAPER_FORM_ID + the
- * .whitepaper-form-wrapper data-* attributes) opens it. Those hooks are kept
- * verbatim; only the surrounding layout changed.
- *
- * @package stratusx-child
- */
+    <main class="min-h-screen bg-background">
+        <section class="sec-padded hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text heading">
+                        <h1><?= get_field('hero_title'); ?></h1>
+                        <p><?= get_the_content(); ?></p>
+                        <a href="#downloadForm" class="btn btn-primary"><?= get_field('hero_btn_text') ? get_field('hero_btn_text') : 'Get Free Whitepaper'; ?> </a>
 
-while ( have_posts() ) :
-	the_post();
+                    </div>
+                    <div class="hero-image text-center">
+                        <div class="image-wrapper">
+                            <?= get_the_post_thumbnail(get_the_ID(), 'full'); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-	$wp_id       = get_the_ID();
-	$data        = hr_whitepaper_data( $wp_id );
-	$pdf         = isset( $data['pdf'] ) ? $data['pdf'] : array();
-	$cover_id    = isset( $data['image_id'] ) ? (int) $data['image_id'] : 0;
-	$topic       = isset( $data['topic'] ) ? $data['topic'] : '';
-	$title_text  = isset( $data['title_text'] ) ? $data['title_text'] : get_the_title();
 
-	$hero_title  = get_field( 'hero_title' );
-	$hero_title  = ( '' !== trim( (string) wp_strip_all_tags( $hero_title ) ) ) ? $hero_title : get_the_title();
-	$hero_btn    = get_field( 'hero_btn_text' );
-	$hero_btn    = $hero_btn ? $hero_btn : 'Get the Free Whitepaper';
 
-	$hero_lead   = get_the_content();
-	if ( '' === trim( wp_strip_all_tags( $hero_lead ) ) ) {
-		$hero_lead = (string) get_field( 'hero_text' );
-	}
-	// render blocks (strips the wp: delimiter comments) before paragraphing.
-	$hero_lead   = wpautop( do_blocks( $hero_lead ) );
+        <section class="sec-padded features">
+            <div class="container">
+                <div class="section-header heading">
+                    <h2><?= get_field('why_choose_title'); ?></h2>
+                    <p><?= get_field('why_choose_text'); ?></p>
+                </div>
 
-	$why_title   = get_field( 'why_choose_title' );
-	$why_text    = get_field( 'why_choose_text' );
-	$why_rows    = hr_whitepaper_rows( $wp_id, 'why_choose' );
+                <?php if (have_rows('why_choose')) { ?>
+                    <div class="features-grid">
+                        <?php while (have_rows('why_choose')) {
+                            the_row(); ?>
+                            <div class="card-professional">
+                                <div class="icon-circle">
+                                    <!-- Icon -->
+                                    <?= get_sub_field('icon'); ?>
+                                </div>
+                                <h3><?= get_sub_field('title'); ?></h3>
+                                <p> <?= get_sub_field('text'); ?></p>
+                            </div>
+                        <?php } ?>
+                    </div>
+                <?php } ?>
+            </div>
+        </section>
 
-	$ti_title    = get_field( 'text_image_title' );
-	$ti_text     = get_field( 'text_image_text' );
-	$ti_note     = get_field( 'text_image_note' );
-	$ti_rows     = hr_whitepaper_rows( $wp_id, 'text_image' );
 
-	$archive_url = get_post_type_archive_link( 'whitepaper' );
-	$contact_url = hr_whitepapers_contact_url();
-	?>
-<main class="wpaper-page wpaper-single">
+        <section class="sec-padded download-form" id="downloadForm">
+            <div class="container">
+                <div class="section-header heading">
+                    <h2>Get Your Free Healthcare Analytics Report</h2>
+                    <p>Join thousands of healthcare professionals who trust our insights</p>
+                </div>
+                <div class="whitepaper-form-wrapper form-wrapper" data-form-id="61816" data-post-id="<?php the_ID(); ?>" data-nonce="<?= esc_attr(wp_create_nonce('whitepaper_pdf_nonce')); ?>">
+                    <?php
+                    // Rendered inside the loop so Contact Form 7 submits this whitepaper as the
+                    // form's container post, which hr_whitepaper_feedback_response() uses to
+                    // return the right PDF.
+                    while (have_posts()) {
+                        the_post();
+                        echo do_shortcode('[contact-form-7 id="e99fa6d" title="Whitepaper Form"]');
+                    }
+                    ?>
+                </div>
+            </div>
+        </section>
 
-	<section class="wpaper-single-hero" aria-labelledby="wpaper-single-title">
-		<div class="container">
-			<nav class="wpaper-crumbs" aria-label="Breadcrumb">
-				<ol>
-					<li><a href="<?= esc_url( home_url( '/' ) ); ?>">Home</a></li>
-					<li><a href="<?= esc_url( $archive_url ); ?>">Whitepapers</a></li>
-					<li><span aria-current="page"><?= esc_html( $title_text ); ?></span></li>
-				</ol>
-			</nav>
 
-			<div class="wpaper-single-hero__grid">
-				<div class="wpaper-single-hero__copy">
-					<span class="wpaper-eyebrow"><?= hr_whitepaper_icon( 'file-text', 15 ); ?> <?= $topic ? esc_html( $topic ) : 'Whitepaper'; ?></span>
-					<h1 class="wpaper-single-hero__title" id="wpaper-single-title"><?= wp_kses_post( $hero_title ); ?></h1>
+        <section class="sec-padded why-research">
+            <div class="container">
+                <div class="grid">
+                    <!-- Left Content -->
+                    <div class="content heading">
+                        <h2><?= get_field('text_image_title'); ?></h2>
+                        <p class="intro"><?= get_field('text_image_text'); ?></p>
 
-					<?php if ( '' !== trim( wp_strip_all_tags( (string) $hero_lead ) ) ) : ?>
-						<div class="wpaper-single-hero__lead"><?= wp_kses_post( $hero_lead ); ?></div>
-					<?php endif; ?>
+                        <?php if (have_rows('text_image')) { ?>
+                            <div class="features-list">
+                                <?php while (have_rows('text_image')) {
+                                    the_row(); ?>
+                                    <div class="feature">
+                                        <div class="icon-box">
+                                            <!-- Chart Column Icon -->
+                                            <?= get_sub_field('icon'); ?>
+                                        </div>
+                                        <div>
+                                            <h3> <?= get_sub_field('title'); ?> </h3>
+                                            <p> <?= get_sub_field('text'); ?> </p>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+                            </div>
+                        <?php } ?>
 
-					<ul class="wpaper-single-hero__meta" aria-label="Whitepaper details">
-						<li><?= hr_whitepaper_icon( 'calendar', 16 ); ?> <time datetime="<?= esc_attr( $data['date_iso'] ); ?>"><?= esc_html( $data['date_label'] ); ?></time></li>
-						<?php if ( $pdf ) : ?>
-							<li><?= hr_whitepaper_icon( 'file-text', 16 ); ?> PDF<?php if ( ! empty( $pdf['size_label'] ) ) : ?> <span aria-hidden="true">&middot;</span> <?= esc_html( $pdf['size_label'] ); ?><?php endif; ?></li>
-						<?php endif; ?>
-						<li><?= hr_whitepaper_icon( 'download', 16 ); ?> Instant download</li>
-					</ul>
+                        <div class="trusted">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">                             <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>                             <path d="m9 11 3 3L22 4"></path>                         </svg>
+                            <span><?= get_field('text_image_note'); ?></span>
+                        </div>
+                    </div>
 
-					<div class="wpaper-single-hero__actions">
-						<a class="wpaper-btn wpaper-btn--primary" href="#downloadForm"><?= esc_html( $hero_btn ); ?> <?= hr_whitepaper_icon( 'arrow-down', 16 ); ?></a>
-						<a class="wpaper-btn wpaper-btn--ghost" href="<?= esc_url( $archive_url ); ?>">Browse the library</a>
-					</div>
-				</div>
+                    <!-- Right Card -->
+                    <div class="card-wrapper">
+                        <div class="card-box">
+                            <div class="stats-card">
+                                <div class="skeleton"></div>
+                                <div class="skeleton full"></div>
+                                <div class="skeleton medium"></div>
 
-				<div class="wpaper-single-hero__visual">
-					<div class="wpaper-single-hero__cover">
-						<?php if ( $cover_id ) : ?>
-							<?= wp_get_attachment_image(
-								$cover_id,
-								'medium_large',
-								false,
-								array(
-									'class'    => 'wpaper-single-hero__img',
-									'alt'      => esc_attr( $title_text ),
-									'loading'  => 'eager',
-									'decoding' => 'async',
-									'sizes'    => '(max-width: 991px) 80vw, 440px',
-								)
-							); ?>
-						<?php else : ?>
-							<span class="wpaper-single-hero__placeholder"><?= hr_whitepaper_icon( 'file-text', 64 ); ?></span>
-						<?php endif; ?>
+                                <div class="stats-wrap">
+                                    <div class="stats">
+                                        <div class="stat">
+                                            <div class="value">95%</div>
+                                            <div class="label">Accuracy</div>
+                                        </div>
+                                        <div class="stat">
+                                            <div class="value">24/7</div>
+                                            <div class="label">Support</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="stats">
+                                    <div class="stat">
+                                        <div class="value">99.9%</div>
+                                        <div class="label">Uptime</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="value">>2 Min</div>
+                                        <div class="label">Response</div>
+                                    </div>
+                                </div>
 
-						<?php if ( $pdf ) : ?>
-							<span class="wpaper-single-hero__badge"><?= hr_whitepaper_icon( 'file-text', 14 ); ?> PDF<?php if ( ! empty( $pdf['size_label'] ) ) : ?> <span aria-hidden="true">&middot;</span> <?= esc_html( $pdf['size_label'] ); ?><?php endif; ?></span>
-						<?php endif; ?>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+                                <div class="chart-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                        <path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+                                        <path d="M18 17V9"></path>
+                                        <path d="M13 17V5"></path>
+                                        <path d="M8 17v-3"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-	<?php if ( $why_rows || $why_title || $why_text ) : ?>
-		<section class="wpaper-section wpaper-highlights" aria-labelledby="wpaper-why-title">
-			<div class="container">
-				<div class="wpaper-section-head wpaper-section-head--center">
-					<div class="wpaper-section-head__text">
-						<span class="wpaper-eyebrow"><?= hr_whitepaper_icon( 'layers', 15 ); ?> Inside this whitepaper</span>
-						<?php if ( $why_title ) : ?><h2 class="wpaper-section-title" id="wpaper-why-title"><?= esc_html( $why_title ); ?></h2><?php endif; ?>
-						<?php if ( $why_text ) : ?><p class="wpaper-section-lead"><?= esc_html( $why_text ); ?></p><?php endif; ?>
-					</div>
-				</div>
 
-				<?php if ( $why_rows ) : ?>
-					<ul class="wpaper-feature-grid">
-						<?php foreach ( $why_rows as $row ) : ?>
-							<li class="wpaper-feature">
-								<?php $svg = hr_whitepaper_svg( $row['icon'] ); ?>
-								<?php if ( $svg ) : ?><span class="wpaper-feature__icon"><?= $svg; ?></span><?php endif; ?>
-								<?php if ( $row['title'] ) : ?><h3 class="wpaper-feature__title"><?= esc_html( $row['title'] ); ?></h3><?php endif; ?>
-								<?php if ( $row['text'] ) : ?><p class="wpaper-feature__text"><?= esc_html( $row['text'] ); ?></p><?php endif; ?>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				<?php endif; ?>
-			</div>
-		</section>
-	<?php endif; ?>
+        <div class="elementor-shortcode">
+            <?php echo do_shortcode('[elementor-template id="25539"]'); ?>
+        </div>
 
-	<section class="wpaper-section wpaper-download" id="downloadForm" aria-labelledby="wpaper-download-title">
-		<div class="container">
-			<div class="wpaper-form">
-				<div class="wpaper-form__aside">
-					<span class="wpaper-eyebrow"><?= hr_whitepaper_icon( 'unlock', 15 ); ?> Free download</span>
-					<h2 class="wpaper-form__title" id="wpaper-download-title">Get your free copy</h2>
-					<p class="wpaper-form__text">Fill in the form and we&rsquo;ll open <strong><?= esc_html( $title_text ); ?></strong> for you straight away &mdash; no waiting on email.</p>
 
-					<ul class="wpaper-form__points">
-						<li><?= hr_whitepaper_icon( 'check-circle', 18 ); ?> <span>Instant PDF &mdash; opens in your browser</span></li>
-						<li><?= hr_whitepaper_icon( 'check-circle', 18 ); ?> <span>Written by the Healthray research team</span></li>
-						<li><?= hr_whitepaper_icon( 'check-circle', 18 ); ?> <span>No spam &mdash; we only send what you ask for</span></li>
-					</ul>
+        <section class="sec-padded industry-leadership">
+            <div class="container">
+                <div class="text-center heading section-header">
+                    <h2>Recognized Industry Leader</h2>
+                    <p>Our commitment to excellence in healthcare analytics has earned recognition from leading
+                        industry organizations</p>
+                </div>
+                <div class="awards-grid">
+                    <div class="award-card">
+                        <div class="award-icon trophy">
+                            <!-- SVG here -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24"
+                                fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-trophy w-10 h-10 text-white">
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                <path d="M4 22h16"></path>
+                                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                            </svg>
+                        </div>
+                        <h3>Healthcare Innovation Award 2024</h3>
+                        <p class="award-org">Healthcare Technology Association</p>
+                        <p class="award-desc">Best Analytics Platform for Patient Outcomes</p>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-icon award">
+                            <!-- SVG here -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24"
+                                fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-award w-10 h-10 text-white">
+                                <path
+                                    d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526">
+                                </path>
+                                <circle cx="12" cy="8" r="6"></circle>
+                            </svg>
+                        </div>
+                        <h3>Digital Health Excellence</h3>
+                        <p class="award-org">Modern Healthcare Magazine</p>
+                        <p class="award-desc">Top 10 Healthcare Analytics Solutions</p>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-icon star">
+                            <!-- SVG here -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24"
+                                fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-star w-10 h-10 text-white">
+                                <path
+                                    d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3>Customer Choice Award</h3>
+                        <p class="award-org">G2 Healthcare Software</p>
+                        <p class="award-desc">Highest Rated Analytics Platform</p>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-icon medal">
+                            <!-- SVG here -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24"
+                                fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-medal w-10 h-10 text-white">
+                                <path
+                                    d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15">
+                                </path>
+                                <path d="M11 12 5.12 2.2"></path>
+                                <path d="m13 12 5.88-9.8"></path>
+                                <path d="M8 7h8"></path>
+                                <circle cx="12" cy="17" r="5"></circle>
+                                <path d="M12 18v-2h-.5"></path>
+                            </svg>
+                        </div>
+                        <h3>Industry Leader Recognition</h3>
+                        <p class="award-org">HIMSS Analytics</p>
+                        <p class="award-desc">Most Innovative Data Solutions Provider</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-					<?php if ( $pdf && ! empty( $pdf['size_label'] ) ) : ?>
-						<p class="wpaper-form__filemeta"><?= hr_whitepaper_icon( 'file-text', 15 ); ?> <span>PDF <span aria-hidden="true">&middot;</span> <?= esc_html( $pdf['size_label'] ); ?></span></p>
-					<?php endif; ?>
-				</div>
+        <?php echo do_shortcode('[elementor-template id="62278"]'); ?>
 
-				<div class="wpaper-form__card">
-					<?php
-					// Rendered inside the loop so Contact Form 7 submits this whitepaper as the
-					// form's container post, which hr_whitepaper_feedback_response() uses to
-					// return the right PDF. The data-* attributes and classes are the contract
-					// js/script.js relies on - do not rename them.
-					?>
-					<div class="whitepaper-form-wrapper form-wrapper wpaper-form__cf7" data-form-id="61816" data-post-id="<?= esc_attr( $wp_id ); ?>" data-nonce="<?= esc_attr( wp_create_nonce( 'whitepaper_pdf_nonce' ) ); ?>">
-						<?= do_shortcode( '[contact-form-7 id="e99fa6d" title="Whitepaper Form"]' ); ?>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<?php if ( $ti_rows || $ti_title || $ti_text ) : ?>
-		<section class="wpaper-section wpaper-why" aria-labelledby="wpaper-ti-title">
-			<div class="container">
-				<div class="wpaper-why__grid">
-					<div class="wpaper-why__copy">
-						<?php if ( $ti_title ) : ?><h2 class="wpaper-section-title" id="wpaper-ti-title"><?= esc_html( $ti_title ); ?></h2><?php endif; ?>
-						<?php if ( $ti_text ) : ?><p class="wpaper-why__lead"><?= esc_html( $ti_text ); ?></p><?php endif; ?>
-
-						<?php if ( $ti_rows ) : ?>
-							<ul class="wpaper-why__list">
-								<?php foreach ( $ti_rows as $row ) : ?>
-									<li class="wpaper-why__item">
-										<?php $svg = hr_whitepaper_svg( $row['icon'] ); ?>
-										<?php if ( $svg ) : ?><span class="wpaper-why__icon"><?= $svg; ?></span><?php endif; ?>
-										<div class="wpaper-why__item-body">
-											<?php if ( $row['title'] ) : ?><h3 class="wpaper-why__item-title"><?= esc_html( $row['title'] ); ?></h3><?php endif; ?>
-											<?php if ( $row['text'] ) : ?><p class="wpaper-why__item-text"><?= esc_html( $row['text'] ); ?></p><?php endif; ?>
-										</div>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						<?php endif; ?>
-
-						<?php if ( $ti_note ) : ?>
-							<p class="wpaper-why__note"><?= hr_whitepaper_icon( 'check-circle', 20 ); ?> <span><?= esc_html( $ti_note ); ?></span></p>
-						<?php endif; ?>
-					</div>
-
-					<div class="wpaper-why__visual">
-						<div class="wpaper-why__card">
-							<?php if ( $cover_id ) : ?>
-								<?= wp_get_attachment_image(
-									$cover_id,
-									'medium_large',
-									false,
-									array(
-										'class'    => 'wpaper-why__img',
-										'alt'      => '',
-										'loading'  => 'lazy',
-										'decoding' => 'async',
-										'sizes'    => '(max-width: 991px) 90vw, 420px',
-									)
-								); ?>
-							<?php else : ?>
-								<span class="wpaper-why__placeholder"><?= hr_whitepaper_icon( 'file-text', 56 ); ?></span>
-							<?php endif; ?>
-							<a class="wpaper-btn wpaper-btn--primary wpaper-btn--block wpaper-why__download" href="#downloadForm"><?= hr_whitepaper_icon( 'download', 16 ); ?> <?= esc_html( $hero_btn ); ?></a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php
-	// Awards / recognition and the "How we protect your data" security & compliance
-	// section are shared brand blocks (Elementor templates) shown on every whitepaper,
-	// so the trust signals stay identical across the site and are maintained in one place.
-	?>
-	<div class="wpaper-embed wpaper-embed--awards"><?php echo do_shortcode( '[elementor-template id="62278"]' ); ?></div>
-	<!-- Security & compliance: native rebuild of the former "How we protect your data" block.
-	     Content only (the page's final CTA is the single call to action); no Elementor, no shortcodes. -->
-	<section class="wpaper-section wpaper-security" aria-labelledby="wpaper-security-title">
-		<div class="container">
-			<div class="wpaper-security__grid">
-				<div class="wpaper-security__intro">
-					<span class="wpaper-eyebrow"><?= hr_whitepaper_icon( 'lock', 15 ); ?> Security &amp; compliance</span>
-					<h2 class="wpaper-section-title" id="wpaper-security-title">How we protect your data</h2>
-					<p class="wpaper-security__lead">Patient data security is built into every layer of Healthray. We follow India&rsquo;s Digital Personal Data Protection (DPDP) Act, 2023 and ABDM&rsquo;s data-sharing rules, and align with international frameworks such as HIPAA and GDPR &mdash; so your teams can share records safely across departments and locations.</p>
-					<ul class="wpaper-security__points">
-						<li><?= hr_whitepaper_icon( 'check-circle', 18 ); ?> <span>Encrypted in transit and at rest</span></li>
-						<li><?= hr_whitepaper_icon( 'check-circle', 18 ); ?> <span>Secure cloud storage with regular backups</span></li>
-						<li><?= hr_whitepaper_icon( 'check-circle', 18 ); ?> <span>Multi-factor authentication on every login</span></li>
-						<li><?= hr_whitepaper_icon( 'check-circle', 18 ); ?> <span>Role-based access &mdash; never shared without consent</span></li>
-					</ul>
-				</div>
-				<div class="wpaper-security__standards">
-					<h3 class="wpaper-security__sub">Standards &amp; frameworks</h3>
-					<ul class="wpaper-compliance-grid">
-						<li class="wpaper-compliance"><span class="wpaper-compliance__icon"><?= hr_whitepaper_icon( 'shield-check', 20 ); ?></span><span class="wpaper-compliance__text"><b>DPDP Act 2023</b><small>India&rsquo;s data-protection law</small></span></li>
-						<li class="wpaper-compliance"><span class="wpaper-compliance__icon"><?= hr_whitepaper_icon( 'shield-check', 20 ); ?></span><span class="wpaper-compliance__text"><b>ABDM</b><small>National health-data rules</small></span></li>
-						<li class="wpaper-compliance"><span class="wpaper-compliance__icon"><?= hr_whitepaper_icon( 'shield-check', 20 ); ?></span><span class="wpaper-compliance__text"><b>HIPAA</b><small>Healthcare data privacy</small></span></li>
-						<li class="wpaper-compliance"><span class="wpaper-compliance__icon"><?= hr_whitepaper_icon( 'shield-check', 20 ); ?></span><span class="wpaper-compliance__text"><b>GDPR</b><small>EU data protection</small></span></li>
-						<li class="wpaper-compliance"><span class="wpaper-compliance__icon"><?= hr_whitepaper_icon( 'shield-check', 20 ); ?></span><span class="wpaper-compliance__text"><b>SOC 2</b><small>AICPA security controls</small></span></li>
-						<li class="wpaper-compliance"><span class="wpaper-compliance__icon"><?= hr_whitepaper_icon( 'shield-check', 20 ); ?></span><span class="wpaper-compliance__text"><b>ISO/IEC 27001</b><small>Information security</small></span></li>
-						<li class="wpaper-compliance"><span class="wpaper-compliance__icon"><?= hr_whitepaper_icon( 'shield-check', 20 ); ?></span><span class="wpaper-compliance__text"><b>ISO 22301</b><small>Business continuity</small></span></li>
-						<li class="wpaper-compliance"><span class="wpaper-compliance__icon"><?= hr_whitepaper_icon( 'server', 20 ); ?></span><span class="wpaper-compliance__text"><b>ISO/IEC 20000-1</b><small>IT service management</small></span></li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="wpaper-section wpaper-section--cta" aria-labelledby="wpaper-cta-title">
-		<div class="container">
-			<div class="wpaper-cta">
-				<div class="wpaper-cta__content">
-					<span class="wpaper-eyebrow wpaper-eyebrow--on-dark">From insight to action</span>
-					<h2 class="wpaper-cta__title" id="wpaper-cta-title">See Healthray working in your hospital</h2>
-					<p class="wpaper-cta__text">Book a free, personalised walkthrough of Healthray&rsquo;s AI-powered, ABDM-compliant hospital management system for hospitals, clinics, labs and pharmacies.</p>
-					<ul class="wpaper-cta__points">
-						<li>ABDM Compliant</li>
-						<li>Fast Go-Live</li>
-						<li>Dedicated Support</li>
-					</ul>
-				</div>
-				<div class="wpaper-cta__actions">
-					<a class="wpaper-btn wpaper-btn--light hr-cta-btn" href="<?= esc_url( $contact_url ); ?>">Book a Free Demo <?= hr_whitepaper_icon( 'arrow-right', 16 ); ?></a>
-					<a class="wpaper-btn wpaper-btn--outline-light" href="<?= esc_url( $archive_url ); ?>">Explore Whitepapers</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-</main>
-<?php endwhile; ?>
+        <section class="sec-padded events-news d-none">
+            <div class="container">
+                <div class="text-center section-header heading">
+                    <h2>Latest Events & News</h2>
+                    <p>Stay updated with our latest announcements, events, and industry insights</p>
+                </div>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-labels">
+                            <span class="label upcoming">Upcoming</span>
+                            <span class="type">Webinar</span>
+                        </div>
+                        <h3>Healthcare Analytics: 2024 Trends & Predictions</h3>
+                        <div class="event-meta">
+                            <div class="meta-item">
+                                <span class="icon calendar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewbox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-calendar w-4 h-4">
+                                        <path d="M8 2v4"></path>
+                                        <path d="M16 2v4"></path>
+                                        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                                        <path d="M3 10h18"></path>
+                                    </svg>
+                                </span>March 15, 2024 • 2:00 PM EST
+                            </div>
+                            <div class="meta-item">
+                                <span class="icon location">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewbox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-map-pin w-4 h-4">
+                                        <path
+                                            d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                                        </path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </span>Virtual Event
+                            </div>
+                            <div class="meta-item">
+                                <span class="icon users"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                        height="24" viewbox="0 0 24 24" fill="none" stroke="currentcolor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-users w-8 h-8 text-white">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg></span>2,500+
+                                attendees
+                            </div>
+                        </div>
+                        <p>Join our experts as they discuss the latest trends in healthcare analytics and what to
+                            expect in 2024.</p>
+                        <button class="btn btn-primary">Register Now</button>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-labels">
+                            <span class="label completed">Completed</span>
+                            <span class="type">Conference</span>
+                        </div>
+                        <h3>HIMSS24 Conference Presentation</h3>
+                        <div class="event-meta">
+                            <div class="meta-item">
+                                <span class="icon calendar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewbox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-calendar w-4 h-4">
+                                        <path d="M8 2v4"></path>
+                                        <path d="M16 2v4"></path>
+                                        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                                        <path d="M3 10h18"></path>
+                                    </svg>
+                                </span>March 8, 2024 • 10:30 AM CST
+                            </div>
+                            <div class="meta-item">
+                                <span class="icon location">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewbox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-map-pin w-4 h-4">
+                                        <path
+                                            d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                                        </path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </span>Orlando, FL
+                            </div>
+                            <div class="meta-item">
+                                <span class="icon users"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                        height="24" viewbox="0 0 24 24" fill="none" stroke="currentcolor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-users w-8 h-8 text-white">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg></span>500+
+                                attendees
+                            </div>
+                        </div>
+                        <p>Our CEO presented groundbreaking research on AI-driven patient outcome improvements.</p>
+                        <button class="btn btn-primary">View Recording</button>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-labels">
+                            <span class="label news">News</span>
+                            <span class="type">Announcement</span>
+                        </div>
+                        <h3>New Partnership with Mayo Clinic</h3>
+                        <div class="event-meta">
+                            <div class="meta-item">
+                                <span class="icon calendar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewbox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-calendar w-4 h-4">
+                                        <path d="M8 2v4"></path>
+                                        <path d="M16 2v4"></path>
+                                        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                                        <path d="M3 10h18"></path>
+                                    </svg>
+                                </span>February 28, 2024
+                            </div>
+                            <div class="meta-item">
+                                <span class="icon location">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewbox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-map-pin w-4 h-4">
+                                        <path
+                                            d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                                        </path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </span>Rochester, MN
+                            </div>
+                        </div>
+                        <p>Excited to announce our strategic partnership to advance precision medicine through
+                            analytics.</p>
+                        <button class="btn btn-primary">Read More</button>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button class="btn-secondary">View All Events & News</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <?php echo do_shortcode('[elementor-template id="26869"]'); ?>

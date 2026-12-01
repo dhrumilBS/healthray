@@ -94,20 +94,20 @@ $trust_items = array(
 .hr-blog-cta::after { content: ''; position: absolute; right: -25px; top: -25px; width: 140px; height: 140px; border-radius: 50%; border: 1.5px solid rgba(30,111,255,0.08); pointer-events: none; }
 .hr-cta-badge { display: inline-flex; align-items: center; gap: 6px; background: #dceaff; color: #1e50b3; font-size: 11px; font-weight: 600; padding: 3px 11px; border-radius: 20px; letter-spacing: 0.4px; }
 .hr-cta-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #1e6fff; flex-shrink: 0; }
-.hr-cta-title { color: #0b2545; font-size: 21px; font-weight: 700; margin: 0; line-height: 1.35; max-width: 650px; }
+.hr-blog-cta .hr-cta-title { color: #0b2545; font-size: 21px; font-weight: 700; margin: 0; letter-spacing: normal; text-transform: none; line-height: 1.35; max-width: 650px; }
 .hr-cta-highlight { color: #1e6fff; }
-.hr-cta-desc { color: #3a5070; font-size: 15px; line-height: 1.72; margin: 0; max-width: 650px; }
+.hr-blog-cta .hr-cta-desc { color: #3a5070; font-size: 15px; line-height: 1.72; margin: 0; max-width: 650px; }
 .hr-cta-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0; }
 .hr-trust-item { display: flex; align-items: center; gap: 5px; color: #4a6080; font-size: 12px; font-weight: 500; }
-.post-content a.hr-cta-btn { display: inline-flex; align-items: center; gap: 8px; background: #1e6fff; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 8px; text-decoration: none; position: relative; z-index: 1; transition: background 0.15s ease, transform 0.12s ease; }
-.post-content a.hr-cta-btn:hover { background: #1558e0; color: #fff; transform: translateY(-1px); }
-.post-content a.hr-cta-btn:focus-visible { outline: 3px solid #93b8ff; outline-offset: 3px; }
-.hr-cta-subtext { font-size: 11px; color: #7a95b0; margin: -4px 0 0; }
+.hr-blog-cta a.hr-cta-btn { display: inline-flex; width: auto !important; max-width: 100%; align-self: flex-start; text-decoration: none !important; align-items: center; gap: 8px; background: #1e6fff; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 8px; text-decoration: none; position: relative; z-index: 1; transition: background 0.15s ease, transform 0.12s ease; }
+.hr-blog-cta a.hr-cta-btn:hover { background: #1558e0; color: #fff; transform: translateY(-1px); }
+.hr-blog-cta a.hr-cta-btn:focus-visible { outline: 3px solid #93b8ff; outline-offset: 3px; }
+.hr-blog-cta .hr-cta-subtext { font-size: 11px; color: #7a95b0; margin: -4px 0 0; }
 
 @media (max-width: 600px) {
 	.hr-blog-cta { padding: 1.75rem 1.25rem; }
-	.hr-cta-title { font-size: 18px; }
-	.hr-cta-btn { width: 100%; justify-content: center; }
+	.hr-blog-cta .hr-cta-title { font-size: 18px; }
+	.hr-blog-cta a.hr-cta-btn { width: 100% !important; align-self: stretch; justify-content: center; }
 }
 </style>
 

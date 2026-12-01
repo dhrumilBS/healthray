@@ -556,9 +556,6 @@
 .hr-tpa :is(#a-form,.hr-pop) .wpcf7-response-output{margin:10px 0 0;padding:10px 14px;border-radius:10px;font-size:14.5px;font-weight:700}
 .hr-tpa :is(#a-form,.hr-pop) .wpcf7 form.sent .wpcf7-response-output{border:0;background:#eaf7ef;color:#14532d}
 .hr-tpa :is(#a-form,.hr-pop) .wpcf7 form.invalid .wpcf7-response-output,.hr-tpa :is(#a-form,.hr-pop) .wpcf7 form.failed .wpcf7-response-output,.hr-tpa :is(#a-form,.hr-pop) .wpcf7 form.spam .wpcf7-response-output{border:0;background:#fdecec;color:#9b1c1c}
-@container (max-width: 400px){
-.hr-tpa .hr-bed-options{grid-template-columns:1fr}
-}
 
 html.hr-pop-open{overflow:hidden}
 .hr-tpa .hr-pop{border:0;padding:0;margin:auto;background:transparent;width:min(520px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:visible;color:var(--slate);font-family:var(--font);font-size:16px;line-height:1.5}

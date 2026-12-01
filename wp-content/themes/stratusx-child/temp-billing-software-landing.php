@@ -56,7 +56,7 @@ $hr_icon = static function ($paths) {
 		<div class="lead-card" id="demo-form">
 			<h2>Book a free demo</h2>
 			<p>See every bill - OPD, IPD, cashless TPA and package - built on your own rate lists. Our team replies within one business day.</p>
-			<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
+			<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
 		</div>
 	</div>
 </section>
@@ -89,7 +89,7 @@ $hr_icon = static function ($paths) {
 			<h2 id="define-title">What is medical billing software?</h2>
 		</div>
 		<p>Medical billing software is the system a hospital or clinic uses to make its bills - the OPD bill, the IPD bill for an admitted patient, the cashless TPA bill and the Ayushman bill - with GST applied only where it is due.</p>
-		<p>In India, "medical billing software" and <a href="<?php echo esc_url(home_url('/modules/hospital-billing-software/')); ?>">hospital billing software</a> mean the same thing. It is not US-style insurance-claim submission, and it is not only pharmacy or chemist billing - it is the software that prepares the hospital's own bills.</p>
+		<p>In India, "medical billing software" and <a href="<?php echo esc_url(home_url('/modules/hospital-billing/')); ?>">hospital billing software</a> mean the same thing. It is not US-style insurance-claim submission, and it is not only pharmacy or chemist billing - it is the software that prepares the hospital's own bills.</p>
 		<p>Because it runs on the same platform as the rest of your <a href="<?php echo esc_url(home_url('/hospital-information-management-system/')); ?>">hospital management system</a>, lab, pharmacy and room charges flow onto the bill on their own, so the amount a patient pays matches the care they received.</p>
 	</div>
 </section>
@@ -241,7 +241,7 @@ $hr_icon = static function ($paths) {
 				<div class="lead-card">
 					<h2>Book a free demo</h2>
 					<p>See every bill built on your own rate lists. Our team replies within one business day.</p>
-					<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
+					<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
 				</div>
 			</div>
 			<svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

@@ -57,7 +57,7 @@ $hr_icon = static function ($paths) {
 		<div class="lead-card" id="demo-form">
 			<h2>Book a free demo</h2>
 			<p>See billing, claims and collection reports on your own workflow. Our team replies within one business day.</p>
-			<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
+			<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
 		</div>
 	</div>
 </section>
@@ -180,7 +180,7 @@ $hr_icon = static function ($paths) {
 				<p>The billing engine on its own: charges, claims, payments and reports for your OPD and IPD.</p>
 				<span class="more">Explore billing software</span>
 			</a>
-			<a class="card reveal" href="<?php echo esc_url(home_url('/modules/hospital-billing-software/')); ?>">
+			<a class="card reveal" href="<?php echo esc_url(home_url('/modules/hospital-billing/')); ?>">
 				<h3>Hospital billing module</h3>
 				<p>The same billing built into the wider hospital platform, sharing one record with every department.</p>
 				<span class="more">See the billing module</span>
@@ -242,7 +242,7 @@ $hr_icon = static function ($paths) {
 				<div class="lead-card">
 					<h2>Book a free demo</h2>
 					<p>See billing, claims and collection reports on your own workflow. Our team replies within one business day.</p>
-					<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
+					<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
 				</div>
 			</div>
 			<svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

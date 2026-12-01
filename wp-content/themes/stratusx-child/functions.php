@@ -46,7 +46,7 @@ require_once get_stylesheet_directory() . '/lib/acf-speciality.php';
 
 // Landing page IDs
 if (!defined('HR_LANDING_PAGE_IDS')) {
-	define('HR_LANDING_PAGE_IDS', [167, 26475, 26834, 26844, 27377, 28345, 28423, 28530, 30286, 30317, 30956, 30243, 31051, 31079, 31213, 32399, 57646, 57873, 59673, 62094, 79691, 79713, 79754, 79865, 79924, 79928, 81124, 81468, 82361, 82363, 82472, 82361, 82363, 82372]);
+	define('HR_LANDING_PAGE_IDS', [167, 26475, 26834, 26844, 27377, 28345, 28423, 28530, 30286, 30317, 30956, 30243, 31051, 31079, 31213, 32399, 57646, 57873, 59673, 62094, 67557, 79691, 79713, 79754, 79865, 79924, 79928, 81124, 81468, 82361, 82363, 82472, 82361, 82363, 82372]);
 }
 
 
@@ -371,7 +371,7 @@ function remove_from_homepage()
 	);
 
 	// Remove only on landing pages
-	if (is_page(79691) || is_page(79713) || is_page(79754) || is_page(79865) || is_page(79924) || is_page(79928) || is_page(32399) || is_page(81124) || is_page(81834) || is_page(167) || is_page(27377) || is_page(26834) || is_page(26844) || is_page(26475) || is_page(31213) || is_page(62094) || is_page(30243) || is_page(31051) || is_page(31079) || is_single() || is_page(28110) || is_page(82361) || is_page(82363) || hr_is_modules_hub() || hr_is_login_portal_page() || is_page(82472) || hr_is_home_hms_page() || is_page(28423) || is_page(30286) || is_page(57646) || is_page(57873) || is_page(59673) || is_page(30317) || is_page(30956) || is_page(28345) || is_page(28530) || is_page(82742)) {
+	if (is_page(79691) || is_page(79713) || is_page(79754) || is_page(79865) || is_page(79924) || is_page(79928) || is_page(32399) || is_page(81124) || is_page(81834) || is_page(167) || is_page(27377) || is_page(26834) || is_page(26844) || is_page(26475) || is_page(31213) || is_page(62094) || is_page(30243) || is_page(31051) || is_page(31079) || is_single() || is_page(28110) || is_page(82361) || is_page(82363) || hr_is_modules_hub() || hr_is_login_portal_page() || is_page(82472) || hr_is_home_hms_page() || is_page(28423) || is_page(30286) || is_page(57646) || is_page(57873) || is_page(59673) || is_page(30317) || is_page(30956) || is_page(28345) || is_page(28530) || is_page(67557) || is_page(82742)) {
 		$styles = array_merge($styles, array('abha-card', 'common-theme', 'owl.carousal', 'my-elements'));
 		$scripts = array_merge($scripts, array('abha-card', 'common-theme', 'owl.carousal', 'toggle-tabs', 'my-element'));
 	}
@@ -509,6 +509,7 @@ add_filter('body_class', function ($classes) {
 		30956 => 'patient-app-landing',
 		28345 => 'billing-software-landing',
 		28530 => 'billing-services-landing',
+		67557 => 'doctor-appointment-landing',
 		32399 => '',
 		79691 => '',
 		79713 => 'emr-landing',
@@ -643,7 +644,7 @@ add_action('wp_head', function () {
 	}
 
 	// Shared landing CSS (not speciality)
-	if (is_page(79713) || is_page(79691) || is_page(79754) || is_page(79865) || is_page(79924) || is_page(79928) || is_page(32399) || is_page(81124) || is_page(81468) || is_page(81773) || is_page(81775) || is_page(27377) || is_page(26834) || is_page(26844) || is_page(26475) || is_page(31213) || is_page(62094) || is_page(30243) || is_page(31051) || is_page(31079) || is_page(28423) || is_page(30286) || is_page(57646) || is_page(57873) || is_page(59673) || is_page(30317) || is_page(30956) || is_page(28345) || is_page(28530)) {
+	if (is_page(79713) || is_page(79691) || is_page(79754) || is_page(79865) || is_page(79924) || is_page(79928) || is_page(32399) || is_page(81124) || is_page(81468) || is_page(81773) || is_page(81775) || is_page(27377) || is_page(26834) || is_page(26844) || is_page(26475) || is_page(31213) || is_page(62094) || is_page(30243) || is_page(31051) || is_page(31079) || is_page(28423) || is_page(30286) || is_page(57646) || is_page(57873) || is_page(59673) || is_page(30317) || is_page(30956) || is_page(28345) || is_page(28530) || is_page(67557)) {
 		$common_css_path = get_stylesheet_directory() . '/css/common-landing.css';
 		if (file_exists($common_css_path)) {
 			echo '<style id="common-landing-css-inline">' . file_get_contents($common_css_path) . '</style>' . "\n";
@@ -1310,6 +1311,44 @@ add_action('wp_head', function () {
 		echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 	}
 
+	// Doctor Appointment System page (page CSS + product schema)
+	if (is_page(67557)) {
+		$appt_css_path = get_stylesheet_directory() . '/css/doctor-appointment.css';
+		if (file_exists($appt_css_path)) {
+			echo '<style id="doctor-appointment-css-inline">' . file_get_contents($appt_css_path) . '</style>' . "\n";
+		}
+		$page_url = 'https://healthray.com/doctor-appointment-system/';
+		$schema = array(
+			'@context' => 'https://schema.org',
+			'@graph' => array(
+				array(
+					'@type' => 'SoftwareApplication',
+					'@id' => $page_url . '#software',
+					'name' => 'Healthray Doctor Appointment System',
+					'operatingSystem' => 'Web, Android, iOS',
+					'applicationCategory' => 'BusinessApplication',
+					'applicationSubCategory' => 'Appointment Scheduling Software',
+					'description' => 'Doctor appointment system for Indian hospitals and clinics: 24/7 online booking across every doctor, department and branch on one live calendar, a front-desk workflow hub with a live patient queue, multi-resource booking for rooms, OTs and equipment, automated WhatsApp, SMS and email reminders that cut no-shows, calendar sync with Google, Outlook and iCal, and role-based logins for doctors, staff and patients. Connected to patient records and billing, ABDM compliant and ISO 27001 secure.',
+					'url' => $page_url,
+					'publisher' => array('@id' => home_url('/') . '#organization'),
+					'offers' => array(
+						'@type' => 'Offer',
+						'price' => '0',
+						'priceCurrency' => 'INR',
+						'description' => 'Free demo and free trial available',
+					),
+					'aggregateRating' => array(
+						'@type' => 'AggregateRating',
+						'ratingValue' => '4.8',
+						'bestRating' => '5',
+						'ratingCount' => '180',
+					),
+				),
+			),
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+	}
+
 	// Modules hub CSS and ItemList
 	if (hr_is_modules_hub()) {
 		hr_print_module_css('modules-hub.css', 'modules-hub-css-inline');
@@ -1537,6 +1576,20 @@ function healthray_billing_faq_items()
 		array('q' => 'Can bills print in our hospital\'s format?', 'a' => 'Yes. The IPD bill has 13 print formats, such as the cashless bill, summary bill, package detail and date-wise bill. The bill can also be sent on WhatsApp or email.', ),
 		array('q' => 'Is there a free download of hospital billing software?', 'a' => 'You do not need to download anything. Healthray opens in Chrome or any internet browser on the computers you already have. The demo is free.', ),
 		array('q' => 'If we stop using Healthray, do we get our data?', 'a' => 'Yes. We give you all your data within 30 days. We give this promise in writing, as per India\'s data law (DPDP Act, 2023). Your data is kept in India, or on your own computer inside the hospital.', ),
+	);
+}
+
+// Security FAQs - one list for the page accordion (temp-security.php) and the FAQPage schema
+function healthray_security_faq_items()
+{
+	return array(
+		array('q' => 'Online or on our own server: which one is safer?', 'a' => 'Both can be safe. What matters is backups, updates and who can log in. Online, our team does this work. On your own server, your IT person does it.', ),
+		array('q' => 'Can doctors use Healthray on their phone or at home?', 'a' => 'Yes, on the Healthray app or on any computer, always with their own login.', ),
+		array('q' => 'Do WhatsApp and SMS messages share patient details?', 'a' => 'Only what you choose to send, like a bill or a report, and only to that patient\'s own number.', ),
+		array('q' => 'What happens to our data if Healthray closes one day?', 'a' => 'Your data stays yours. We would give all of it back to you, the same way we do when a hospital leaves us.', ),
+		array('q' => 'Has Healthray ever had a data leak?', 'a' => 'No. Healthray has never had a data leak.', ),
+		array('q' => 'Does Healthray follow HIPAA?', 'a' => 'HIPAA is an American law, for hospitals in America. In India the law is the DPDP Act, and we follow it.', ),
+		array('q' => 'Who do I tell if I see a security problem?', 'a' => 'Call or WhatsApp our support team, day and night, or email support@healthray.com.', ),
 	);
 }
 
@@ -1806,7 +1859,20 @@ function healthray_billing_services_faq_items()
 	);
 }
 
-// IPD/OPD/Modules/Hospital billing/ABDM/ABHA/DHIS/PM-JAY/Awards/Why Healthray/Telehealth/Patient Flow/Patient Engagement/Medical IoT/Inventory/EPR/Medical College/Doctor App/Patient App/Billing Software/Billing Services FAQ schema
+// Doctor Appointment System FAQs
+function healthray_doctor_appointment_faq_items()
+{
+	return array(
+		array('q' => 'What is a doctor appointment system?', 'a' => 'It is software that lets patients book online or at your reception and keeps every doctor\'s schedule in one place. The system confirms each booking, sends appointment reminders automatically, and updates your billing and patient records without re-entry.', ),
+		array('q' => 'Can patients book without logging in?', 'a' => 'Yes. The online booking system allows guest bookings with instant confirmation, and patients can create a profile later if they want to.', ),
+		array('q' => 'How do automated reminders work?', 'a' => 'The system sends preset reminders over WhatsApp, SMS and email before each appointment. Patients can confirm, reschedule or cancel straight from the message, and every action updates your calendar in real time.', ),
+		array('q' => 'Does it support multiple branches?', 'a' => 'Yes. Healthray manages multiple locations, doctors and departments under a single account, with one shared view of your data across every branch.', ),
+		array('q' => 'Is my data secure?', 'a' => 'Yes. The scheduling software uses encryption, role-based access and secure cloud backups, and is ISO 27001 certified and ABDM compliant for strong healthcare data protection.', ),
+		array('q' => 'How long does setup take?', 'a' => 'Most clinics are up and running in under a week, with guided onboarding, data migration and staff training included.', ),
+	);
+}
+
+// IPD/OPD/Modules/Hospital billing/ABDM/ABHA/DHIS/PM-JAY/Awards/Why Healthray/Telehealth/Patient Flow/Patient Engagement/Medical IoT/Inventory/EPR/Medical College/Doctor App/Patient App/Billing Software/Billing Services/Doctor Appointment FAQ schema
 add_filter('hr_head_faqs', function ($faqs) {
 	if (is_page(27377)) {
 		return healthray_abdm_faq_items();
@@ -1862,6 +1928,9 @@ add_filter('hr_head_faqs', function ($faqs) {
 	if (is_page(28530)) {
 		return healthray_billing_services_faq_items();
 	}
+	if (is_page(67557)) {
+		return healthray_doctor_appointment_faq_items();
+	}
 	if (is_page(82361)) {
 		return healthray_ipd_faq_items();
 	}
@@ -1873,6 +1942,9 @@ add_filter('hr_head_faqs', function ($faqs) {
 	}
 	if (is_page(82741)) {
 		return healthray_billing_faq_items();
+	}
+	if (is_page_template('temp-security.php')) {
+		return healthray_security_faq_items();
 	}
 	return $faqs;
 });

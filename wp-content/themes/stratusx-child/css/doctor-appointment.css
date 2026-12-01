@@ -1,0 +1,26 @@
+/* Doctor Appointment System landing - page-only rules, scoped .doctor-appointment-landing.
+   Base type, hero, lead-card, .grid-3/.card, clients, testimonials, FAQ and CTA all come
+   from common-landing.css; only the genuine gaps live here. */
+
+/* Tinted section band (end-to-end flow + FAQ) */
+.doctor-appointment-landing .soft { background: var(--brand-tint); }
+
+/* Booking engine: four cards read better 2x2 than 3 + 1 */
+.doctor-appointment-landing .appt-engine { grid-template-columns: repeat(2, 1fr); }
+
+/* End-to-end flow: card with a cover image bleeding to its top and side edges */
+.doctor-appointment-landing .appt-flow .card { overflow: hidden; display: flex; flex-direction: column; }
+.doctor-appointment-landing .appt-flow__media { margin: -26px -26px 20px; aspect-ratio: 3 / 2; background: var(--brand-tint); }
+.doctor-appointment-landing .appt-flow__media img { width: 100%; height: 100%; object-fit: cover; }
+
+/* What it means for your clinic: five outcome groups, three cards each */
+.doctor-appointment-landing .appt-ben { margin-top: 44px; }
+.doctor-appointment-landing .appt-ben:first-of-type { margin-top: 0; }
+.doctor-appointment-landing .appt-ben__title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.doctor-appointment-landing .appt-ben__title::before { content: ""; width: 26px; height: 3px; background: var(--brand); border-radius: 2px; flex: none; }
+.doctor-appointment-landing .appt-ben .card h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.doctor-appointment-landing .appt-ben .card p { font-size: 0.92rem; }
+
+@media (max-width: 720px) {
+    .doctor-appointment-landing .appt-engine { grid-template-columns: 1fr; }
+}

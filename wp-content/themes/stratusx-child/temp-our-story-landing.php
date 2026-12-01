@@ -60,7 +60,7 @@ $hr_icon  = static function ( $paths ) {
 		<div class="lead-card" id="demo-form">
 			<h2>Book a free demo</h2>
 			<p>See how Healthray runs a hospital, from registration to billing. Our team replies within one business day.</p>
-			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
+			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
 		</div>
 	</div>
 </section>
@@ -295,7 +295,7 @@ $hr_icon  = static function ( $paths ) {
 				<div class="lead-card">
 					<h2>Book a free demo</h2>
 					<p>Tell us about your hospital. Our team replies within one business day.</p>
-					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
+					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
 				</div>
 			</div>
 			<svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
