@@ -1579,6 +1579,20 @@ function healthray_billing_faq_items()
 	);
 }
 
+// Implementation FAQs - FAQPage schema for temp-implementation.php (same questions as the page accordion)
+function healthray_implementation_faq_items()
+{
+	return array(
+		array('q' => 'What if there is no internet?', 'a' => 'Use the internet from your mobile phone and keep working. Nothing you type is lost.'),
+		array('q' => 'How many days will it take to start?', 'a' => 'It depends on the size of your hospital, what you need, and how many old records you have.'),
+		array('q' => 'Can a clinic or a lab start in one day?', 'a' => 'Yes, in one day.'),
+		array('q' => 'Do we pay for updates?', 'a' => 'No, updates are free.'),
+		array('q' => 'If we stop using Healthray, do we get our records back?', 'a' => 'Yes. We give you your records.'),
+		array('q' => 'Will it work with our lab machines?', 'a' => 'See the full list: https://healthray.com/integrations/'),
+		array('q' => "Are our patients' records safe?", 'a' => 'See how we keep them safe: https://healthray.com/security/'),
+	);
+}
+
 // Security FAQs - one list for the page accordion (temp-security.php) and the FAQPage schema
 function healthray_security_faq_items()
 {
@@ -1945,6 +1959,9 @@ add_filter('hr_head_faqs', function ($faqs) {
 	}
 	if (is_page_template('temp-security.php')) {
 		return healthray_security_faq_items();
+	}
+	if (is_page_template('temp-implementation.php')) {
+		return healthray_implementation_faq_items();
 	}
 	return $faqs;
 });
