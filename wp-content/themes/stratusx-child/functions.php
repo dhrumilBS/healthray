@@ -1579,6 +1579,18 @@ function healthray_billing_faq_items()
 	);
 }
 
+// Support FAQs - FAQPage schema for temp-support.php (same questions as the page accordion)
+function healthray_support_faq_items()
+{
+	return array(
+		array('q' => 'How will I know about a new update?', 'a' => 'We tell you by message or with a direct call.'),
+		array('q' => 'Will you call us after the software starts?', 'a' => 'Yes. After the software is set up, our team calls you to ask if everything is working well.'),
+		array('q' => 'Where can my staff find the help guide?', 'a' => 'Inside your Healthray software, on the home screen.'),
+		array('q' => "How do you keep our patients' data safe?", 'a' => 'Read how on our Security page: https://healthray.com/security/'),
+		array('q' => 'How do you set up the software at our hospital?', 'a' => 'See each step on our page about setting up Healthray: https://healthray.com/implementation/'),
+	);
+}
+
 // Implementation FAQs - FAQPage schema for temp-implementation.php (same questions as the page accordion)
 function healthray_implementation_faq_items()
 {
@@ -1962,6 +1974,9 @@ add_filter('hr_head_faqs', function ($faqs) {
 	}
 	if (is_page_template('temp-implementation.php')) {
 		return healthray_implementation_faq_items();
+	}
+	if (is_page_template('temp-support.php')) {
+		return healthray_support_faq_items();
 	}
 	return $faqs;
 });
