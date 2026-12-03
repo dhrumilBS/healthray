@@ -1151,13 +1151,13 @@ if (shortcode_exists('contact-form-7')) {
         });
 
         function validMobile() {
-          var valid = !!mobileField && /^\d{10}$/.test(mobileField.value);
+          var valid = !!mobileField && /^[6-9]\d{9}$/.test(mobileField.value) && !/^(\d)\1{9}$/.test(mobileField.value) && mobileField.value !== '9876543210';
           if (mobileError) {
             mobileError.hidden = valid;
-            mobileError.textContent = 'Please enter a 10-digit WhatsApp number.';
+            mobileError.textContent = 'Please enter a valid 10-digit WhatsApp number.';
           }
           if (mobileField) {
-            mobileField.setCustomValidity(valid ? '' : 'Please enter a 10-digit WhatsApp number.');
+            mobileField.setCustomValidity(valid ? '' : 'Please enter a valid 10-digit WhatsApp number.');
             mobileField.setAttribute('aria-invalid', valid ? 'false' : 'true');
           }
           return valid;
@@ -1196,7 +1196,7 @@ if (shortcode_exists('contact-form-7')) {
           field.addEventListener('input', function() {
             var okay = field.value.trim() !== '';
             if (field === emailField) okay = field.validity.valid;
-            if (field === mobileField) okay = /^\d{10}$/.test(field.value);
+            if (field === mobileField) okay = /^[6-9]\d{9}$/.test(field.value);
             if (!okay) return;
             field.classList.remove('wpcf7-not-valid');
             field.removeAttribute('aria-invalid');

@@ -228,13 +228,13 @@
         });
 
         function validMobile() {
-          var valid = !!mobileField && /^\d{10}$/.test(mobileField.value);
+          var valid = !!mobileField && /^[6-9]\d{9}$/.test(mobileField.value) && !/^(\d)\1{9}$/.test(mobileField.value) && mobileField.value !== '9876543210';
           if (mobileError) {
             mobileError.hidden = valid;
-            mobileError.textContent = 'Please enter a 10-digit mobile number.';
+            mobileError.textContent = 'Please enter a valid 10-digit mobile number.';
           }
           if (mobileField) {
-            mobileField.setCustomValidity(valid ? '' : 'Please enter a 10-digit mobile number.');
+            mobileField.setCustomValidity(valid ? '' : 'Please enter a valid 10-digit mobile number.');
             mobileField.setAttribute('aria-invalid', valid ? 'false' : 'true');
           }
           return valid;
@@ -250,7 +250,7 @@
           mobileField.value = normalizeMobile(mobileField.value);
           if (mobileError) {
             mobileError.id = 'hr-pharmacy-mobile-error';
-            mobileError.textContent = 'Please enter a 10-digit mobile number.';
+            mobileError.textContent = 'Please enter a valid 10-digit mobile number.';
             var describedBy = (mobileField.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
             if (describedBy.indexOf(mobileError.id) === -1) describedBy.push(mobileError.id);
             mobileField.setAttribute('aria-describedby', describedBy.join(' '));

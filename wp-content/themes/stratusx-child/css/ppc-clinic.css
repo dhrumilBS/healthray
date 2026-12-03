@@ -61,6 +61,7 @@ button,input,select{font-family:inherit}
 .a-l{display:flex;flex-direction:column;gap:26px;min-width:0}
 .a-copy{display:flex;flex-direction:column;gap:14px}
 .a-hero .kw{color:var(--sky)}
+.a-hero .ai-tag{align-self:flex-start;margin:0 0 -4px;padding:5px 11px;border:1px solid rgba(142,192,255,.45);border-radius:999px;background:rgba(142,192,255,.12);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.09em;line-height:1.2;text-transform:uppercase}
 .a-hero .big{font-size:48px;color:var(--white)}
 .a-after{display:flex;flex-direction:column;gap:22px}
 .ticks{display:flex;flex-direction:column;gap:10px}

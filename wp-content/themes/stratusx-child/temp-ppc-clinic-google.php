@@ -27,9 +27,10 @@ $hr_cl_n        = 0;
     <div class="in">
       <div class="a-l">
         <div class="a-copy">
+          <p class="ai-tag">AI-powered clinic software</p>
           <h1 class="kw">Clinic management software &amp; EMR for doctors</h1>
           <p class="big">Easy clinic software and EMR, made for <span class="spw" id="sp-word">your speciality</span>.</p>
-          <p class="lead">EMR, e-prescriptions, appointment booking and bills in one place, with ready templates for 28+ specialities. Talk to your patient and AI Scribe writes the notes. You check and save.</p>
+          <p class="lead">EMR, e-prescriptions, appointment booking and bills in one place, with ready templates for 40+ specialities. Talk to your patient and AI Scribe writes the notes. You check and save.</p>
         </div>
         <div class="a-after">
           <ul class="ticks">
@@ -71,67 +72,67 @@ $hr_cl_n        = 0;
     <div class="cr-rail">
       <div class="cr-track">
         <div class="bdg">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Dr.-Dave-Eye-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Dr.-Dave-Eye-Hospital.webp'); ?>" alt=""></div>
           <div><b>Dave Eye Hospital</b><span>Surat, Gujarat</span></div>
         </div>
         <div class="bdg">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Modi-Children-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Modi-Children-Hospital.webp'); ?>" alt=""></div>
           <div><b>Modi Children Hospital</b><span>Vyara, Gujarat</span></div>
         </div>
         <div class="bdg">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Zenith-Doctor-House.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Zenith-Doctor-House.webp'); ?>" alt=""></div>
           <div><b>Zenith Doctor House</b><span>Valsad, Gujarat</span></div>
         </div>
         <div class="bdg">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/04/Kanha-Medical-Centre.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/04/Kanha-Medical-Centre.webp'); ?>" alt=""></div>
           <div><b>Kanha Medical Centre</b><span>Chegur, Telangana</span></div>
         </div>
         <div class="bdg">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2024/09/Chakraa-Medical-Center.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2024/09/Chakraa-Medical-Center.webp'); ?>" alt=""></div>
           <div><b>Chakraa Medical Center</b><span>Tiruppur, Tamil Nadu</span></div>
         </div>
         <div class="bdg">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Mehta-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Mehta-Hospital.webp'); ?>" alt=""></div>
           <div><b>Mehta Hospital</b><span>Valsad, Gujarat</span></div>
         </div>
         <div class="bdg">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Pardi-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Pardi-Hospital.webp'); ?>" alt=""></div>
           <div><b>Pardi Hospital</b><span>Vapi, Gujarat</span></div>
         </div>
         <div class="bdg">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/04/Kishori-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/04/Kishori-Hospital.webp'); ?>" alt=""></div>
           <div><b>Kishori Hospital</b><span>Bargarh, Odisha</span></div>
         </div>
         <div class="bdg" aria-hidden="true">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Dr.-Dave-Eye-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Dr.-Dave-Eye-Hospital.webp'); ?>" alt=""></div>
           <div><b>Dave Eye Hospital</b><span>Surat, Gujarat</span></div>
         </div>
         <div class="bdg" aria-hidden="true">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Modi-Children-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Modi-Children-Hospital.webp'); ?>" alt=""></div>
           <div><b>Modi Children Hospital</b><span>Vyara, Gujarat</span></div>
         </div>
         <div class="bdg" aria-hidden="true">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Zenith-Doctor-House.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Zenith-Doctor-House.webp'); ?>" alt=""></div>
           <div><b>Zenith Doctor House</b><span>Valsad, Gujarat</span></div>
         </div>
         <div class="bdg" aria-hidden="true">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/04/Kanha-Medical-Centre.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/04/Kanha-Medical-Centre.webp'); ?>" alt=""></div>
           <div><b>Kanha Medical Centre</b><span>Chegur, Telangana</span></div>
         </div>
         <div class="bdg" aria-hidden="true">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2024/09/Chakraa-Medical-Center.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2024/09/Chakraa-Medical-Center.webp'); ?>" alt=""></div>
           <div><b>Chakraa Medical Center</b><span>Tiruppur, Tamil Nadu</span></div>
         </div>
         <div class="bdg" aria-hidden="true">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Mehta-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Mehta-Hospital.webp'); ?>" alt=""></div>
           <div><b>Mehta Hospital</b><span>Valsad, Gujarat</span></div>
         </div>
         <div class="bdg" aria-hidden="true">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/08/Pardi-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/08/Pardi-Hospital.webp'); ?>" alt=""></div>
           <div><b>Pardi Hospital</b><span>Vapi, Gujarat</span></div>
         </div>
         <div class="bdg" aria-hidden="true">
-          <div class="lg"><img src="<?php echo esc_url($hr_cl_up . '/2025/04/Kishori-Hospital.webp'); ?>" alt=""></div>
+          <div class="lg"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2025/04/Kishori-Hospital.webp'); ?>" alt=""></div>
           <div><b>Kishori Hospital</b><span>Bargarh, Odisha</span></div>
         </div>
       </div>
@@ -430,6 +431,10 @@ $hr_cl_n        = 0;
           <p>Software that runs your clinic: patient registration, appointment booking, EMR, e-prescription, billing and reports, all in one place. Healthray does all of this in Chrome or on the mobile app.</p>
         </details>
         <details name="clinic-faq">
+          <summary>What is a clinic management system?</summary>
+          <p>A clinic management system puts appointments, EMR, e-prescription, billing and reports in one place, so your front desk and doctors work from the same patient file. Healthray is a clinic management system for single-doctor and multi-doctor clinics.</p>
+        </details>
+        <details name="clinic-faq">
           <summary>Is Healthray an EMR or an EHR?</summary>
           <p>Both. Each patient's records (visits, vitals, reports, prescriptions, notes) are kept as an EMR in your clinic, and can be shared as an ABDM-linked health record (EHR) with the patient's ABHA ID.</p>
         </details>
@@ -443,7 +448,7 @@ $hr_cl_n        = 0;
         </details>
         <details name="clinic-faq">
           <summary>Is it made for my speciality?</summary>
-          <p>Yes. Healthray has ready templates for 28+ specialities, like general physician, gynaec, child, bone, eye, ENT, skin and heart. Every doctor also makes their own prescription templates, so the medicines you write most are one click away.</p>
+          <p>Yes. Healthray has ready templates for 40+ specialities, like general physician, gynaec, child, bone, eye, ENT, skin and heart. Every doctor also makes their own prescription templates, so the medicines you write most are one click away.</p>
         </details>
         <details name="clinic-faq">
           <summary>My receptionist is not good with computers. Can they use it?</summary>
@@ -490,7 +495,7 @@ $hr_cl_n        = 0;
 
 <div class="ai-sheet" id="ai-sheet" hidden role="dialog" aria-modal="true" aria-label="AI Scribe, 10-second demo">
   <div class="ais-win">
-    <div class="ais-top"><img src="<?php echo esc_url($hr_cl_up . '/2024/02/Healthray-Logo.svg'); ?>" alt=""><b>Arogya Clinic</b><span class="ais-tab">Calendar</span><span class="ais-tab on">OPD</span><span class="ais-tab">Billing</span><button type="button" class="ais-x" id="ais-x" aria-label="Close">×</button></div>
+    <div class="ais-top"><img loading="lazy" decoding="async" src="<?php echo esc_url($hr_cl_up . '/2024/02/Healthray-Logo.svg'); ?>" alt=""><b>Arogya Clinic</b><span class="ais-tab">Calendar</span><span class="ais-tab on">OPD</span><span class="ais-tab">Billing</span><button type="button" class="ais-x" id="ais-x" aria-label="Close">×</button></div>
     <div class="ais-pt"><span class="ais-av" id="ais-av">R</span>
       <div class="ais-who"><b id="ais-name">Mr. Ramesh Patel</b><small id="ais-meta">58 Y · M · 4th visit</small></div><span class="ais-tpl" id="ais-tpl">General physician template</span>
     </div>
