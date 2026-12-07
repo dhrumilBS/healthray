@@ -155,11 +155,8 @@ function initPopup() {
 		btn.addEventListener('click', function (e) {
 			e.preventDefault();
 
-			var menuToggle = document.querySelector('.mega-menu-toggle');
-			if (menuToggle && menuToggle.classList.contains('mega-menu-open')) {
-				var megaClose = document.querySelector('.mega-close');
-				if (megaClose) megaClose.click();
-			}
+			// Close the mobile menu drawer first (js/header.js listens for this)
+			document.dispatchEvent(new CustomEvent('hr:nav-close'));
 
 			openPopup();
 		});
@@ -469,6 +466,24 @@ function initExclusiveDetails() {
 	}, true); // toggle does not bubble: listen in the capture phase
 }
 
+/* **** 6c. Shared FAQ lists (.hr-fq-list, css/faq.css, lib/faq.php) **** */
+// Same behaviour on every page: the first answer starts open and only one answer is open at a time,
+// also for lists whose <details> have no name attribute.
+
+function initFaqLists() {
+	document.querySelectorAll('.hr-fq-list').forEach(function (list) {
+		var items = Array.prototype.filter.call(list.children, function (el) { return el.tagName === 'DETAILS'; });
+		if (!items.length) return;
+		if (!items.some(function (d) { return d.open; })) items[0].open = true;
+		items.forEach(function (d) {
+			d.addEventListener('toggle', function () {
+				if (!d.open) return;
+				items.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+			});
+		});
+	});
+}
+
 /* **** 7. Preserve UTM / click-ID parameters on internal links
    Example: /page/?utm_source=FacebookAds  ->  /contact/?utm_source=FacebookAds **** */
 
@@ -765,4 +780,5 @@ document.addEventListener('DOMContentLoaded', function () {
 	initFormSubmitGuards();
 	initPopup();
 	initReveal();
+	initFaqLists();
 });

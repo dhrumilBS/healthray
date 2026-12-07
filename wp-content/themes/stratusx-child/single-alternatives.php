@@ -509,7 +509,7 @@ if ($toc_heading_levels !== 'both') {
 						<div class="heading">
 							<h3>Frequently Asked Questions</h3>
 						</div>
-						<div class="faq-list">
+						<div class="faq-list hr-fq-list">
 							<?php foreach ($faqs as $faq): ?>
 								<details name="alt-faq-group">
 									<summary><?= esc_html($faq['question']); ?></summary>

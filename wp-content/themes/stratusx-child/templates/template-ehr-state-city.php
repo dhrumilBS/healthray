@@ -468,98 +468,18 @@ if (has_post_thumbnail($post->ID) && get_post_thumbnail_id() != $state_img) {
 				</div>
 			</div>
 
-			<div class="elementor-toggle accordion-list">
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-1" class="elementor-tab-title" data-tab="1" role="button" aria-controls="elementor-tab-content-1" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What is the significance of EHR software?</a>
-					</div>
-					<div id="elementor-tab-content-1" class="elementor-tab-content elementor-clearfix answer" data-tab="1" role="region" aria-labelledby="elementor-tab-title-1">
-						<p>The electronic health record software has included numerous systems and functionalities that refurbish medical processes. Formerly, the control and management of healthcare organizations was confined to several peoples.With Healthray’s EHR software, it is distributed among innumerable people.Furthermore, it reduces patient expenses and saves their huge time. Also, it enhances positivity among medical employees.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-2" class="elementor-tab-title" data-tab="2" role="button" aria-controls="elementor-tab-content-2" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the advantages of the digital appointment system?</a>
-					</div>
-					<div id="elementor-tab-content-2" class="elementor-tab-content elementor-clearfix answer" data-tab="2" role="region" aria-labelledby="elementor-tab-title-2">
-						<p>Digital appointment system refers to scheduling provider time through any remote devices based on their availability and convenience. Moreover, it provides notification to the patients and healthcare providers in case of cancellation and rescheduling appointments. Consequently, It aids to cut down the waiting times and provides a great facility to patients.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-3" class="elementor-tab-title" data-tab="3" role="button" aria-controls="elementor-tab-content-3" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the EHR software improve clinical workflows?</a>
-					</div>
-					<div id="elementor-tab-content-3" class="elementor-tab-content elementor-clearfix answer" data-tab="3" role="region" aria-labelledby="elementor-tab-title-3">
-						<p>Indeed, the electronic health record software improves clinical workflows. Moreover, it comprises numerous functions such as an online scheduling system, prompt alerts, administering medical stocks, creating financial statements, and effectively conveying medical information to any interlinked segment. Therefore, it increases clinical efficiency and productivity.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-4" class="elementor-tab-title" data-tab="4" role="button" aria-controls="elementor-tab-content-4" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the Key benefits of innovative EHR software?</a>
-					</div>
-					<div id="elementor-tab-content-4" class="elementor-tab-content elementor-clearfix answer" data-tab="4" role="region" aria-labelledby="elementor-tab-title-4">
-						<p>The unique benefit of an electronic health record software is to digitize the medical process. Moreover, it can effortlessly record and update healthcare data. This software increases patient contentment because of the dynamic tools such as e-scheduling system, tele-monitoring, analytics tools, and finance tools. Additionally, it minimizes the workload on medical workers and boosts experience.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-5" class="elementor-tab-title" data-tab="5" role="button" aria-controls="elementor-tab-content-5" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the EHR software intertwine with medical systems?</a>
-					</div>
-					<div id="elementor-tab-content-5" class="elementor-tab-content elementor-clearfix answer" data-tab="5" role="region" aria-labelledby="elementor-tab-title-5">
-						<p>Indeed, the electronic health record software intertwined with medical systems. Moreover, the systems comprises health information system, patient relationship management system, CRM system, IPD department, and finance management. Therefore, it improves relationships among systems and aids to extend medical services.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-6" class="elementor-tab-title" data-tab="6" role="button" aria-controls="elementor-tab-content-6" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the key ways to improve acute care?</a>
-					</div>
-					<div id="elementor-tab-content-6" class="elementor-tab-content elementor-clearfix answer" data-tab="6" role="region" aria-labelledby="elementor-tab-title-6">
-						<p>Enhancing acute care involves various strategies and decision making. Also, it requires accommodating resources timely, making accurate decisions on time, and improved turnaround time. Moreover, this makes it easy with the electronic health record software. This software has tools, which enhances information quality and minimizes errors due to the integrated automation.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-7" class="elementor-tab-title" data-tab="7" role="button" aria-controls="elementor-tab-content-7" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Which is the best EHR software in <?= $state_name; ?>?</a>
-					</div>
-					<div id="elementor-tab-content-7" class="elementor-tab-content elementor-clearfix answer" data-tab="7" role="region" aria-labelledby="elementor-tab-title-7">
-						<p>Healthy is the best electronic health record software in <?= $state_name; ?>. This software maximizes efficiency, reduces mistakes, managing healthcare revenue, efficient collaboration with medical teams, and improves workflows. Furthermore, this software helps to control and manage the patient crowd. It comprises numerous elements such as finance tool, customer relationship tool, patient management tool, and automation tool. </p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-8" class="elementor-tab-title" data-tab="8" role="button" aria-controls="elementor-tab-content-8" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the critical elements of electronic health record software?</a>
-					</div>
-					<div id="elementor-tab-content-8" class="elementor-tab-content elementor-clearfix answer" data-tab="8" role="region" aria-labelledby="elementor-tab-title-8">
-						<p>The EHR software stores medical details in digital format. Moreover, this software comprises various critical elements such as database management system, documentation management, electronic medical records, friendly dashboard, laboratory results, and patient health dashboard. Therefore, it heightens efficiency and improves clinical operations.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-9" class="elementor-tab-title" data-tab="9" role="button" aria-controls="elementor-tab-content-9" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the EHR software enhance clinical practices?</a>
-					</div>
-					<div id="elementor-tab-content-9" class="elementor-tab-content elementor-clearfix answer" data-tab="9" role="region" aria-labelledby="elementor-tab-title-9">
-						<p>Indeed, the electronic health record software enhances clinical practices. Moreover, this software increases clinical effectiveness due to the leading and advanced integrated functionalities. Furthermore, it improves acute care, reducing clinical errors, reminders on time, streamlined clinical workflows, and enhances performance quality.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-10" class="elementor-tab-title" data-tab="10" role="button" aria-controls="elementor-tab-content-10" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">How to manage resources with the electronic health record software?</a>
-					</div>
-					<div id="elementor-tab-content-10" class="elementor-tab-content elementor-clearfix answer" data-tab="10" role="region" aria-labelledby="elementor-tab-title-10">
-						<p>Electronic health records help to attain the healthcare objective faster. Furthermore, it can happen because of the software functions, which includes revenue management system, stock control system, and human resource management system. Consequently, it helps to accurately manage finances, managing the ideal level of medical stock, and aids to improving performance of medical workforce. 
-						</p>
-					</div>
-				</div>
+			<div class="hr-fq-list">
+				<details name="hr-faq-ehr-state-city" open><summary>What is the significance of EHR software?</summary><div class="hr-fq-a"><p>The electronic health record software has included numerous systems and functionalities that refurbish medical processes. Formerly, the control and management of healthcare organizations was confined to several peoples.With Healthray’s EHR software, it is distributed among innumerable people.Furthermore, it reduces patient expenses and saves their huge time. Also, it enhances positivity among medical employees.</p></div></details>
+				<details name="hr-faq-ehr-state-city"><summary>What are the advantages of the digital appointment system?</summary><div class="hr-fq-a"><p>Digital appointment system refers to scheduling provider time through any remote devices based on their availability and convenience. Moreover, it provides notification to the patients and healthcare providers in case of cancellation and rescheduling appointments. Consequently, It aids to cut down the waiting times and provides a great facility to patients.</p></div></details>
+				<details name="hr-faq-ehr-state-city"><summary>Does the EHR software improve clinical workflows?</summary><div class="hr-fq-a"><p>Indeed, the electronic health record software improves clinical workflows. Moreover, it comprises numerous functions such as an online scheduling system, prompt alerts, administering medical stocks, creating financial statements, and effectively conveying medical information to any interlinked segment. Therefore, it increases clinical efficiency and productivity.</p></div></details>
+				<details name="hr-faq-ehr-state-city"><summary>What are the Key benefits of innovative EHR software?</summary><div class="hr-fq-a"><p>The unique benefit of an electronic health record software is to digitize the medical process. Moreover, it can effortlessly record and update healthcare data. This software increases patient contentment because of the dynamic tools such as e-scheduling system, tele-monitoring, analytics tools, and finance tools. Additionally, it minimizes the workload on medical workers and boosts experience.</p></div></details>
+				<details name="hr-faq-ehr-state-city"><summary>Does the EHR software intertwine with medical systems?</summary><div class="hr-fq-a"><p>Indeed, the electronic health record software intertwined with medical systems. Moreover, the systems comprises health information system, patient relationship management system, CRM system, IPD department, and finance management. Therefore, it improves relationships among systems and aids to extend medical services.</p></div></details>
+				<details name="hr-faq-ehr-state-city"><summary>What are the key ways to improve acute care?</summary><div class="hr-fq-a"><p>Enhancing acute care involves various strategies and decision making. Also, it requires accommodating resources timely, making accurate decisions on time, and improved turnaround time. Moreover, this makes it easy with the electronic health record software. This software has tools, which enhances information quality and minimizes errors due to the integrated automation.</p></div></details>
+				<details name="hr-faq-ehr-state-city"><summary>Which is the best EHR software in <?= $state_name; ?>?</summary><div class="hr-fq-a"><p>Healthy is the best electronic health record software in <?= $state_name; ?>. This software maximizes efficiency, reduces mistakes, managing healthcare revenue, efficient collaboration with medical teams, and improves workflows. Furthermore, this software helps to control and manage the patient crowd. It comprises numerous elements such as finance tool, customer relationship tool, patient management tool, and automation tool. </p></div></details>
+				<details name="hr-faq-ehr-state-city"><summary>What are the critical elements of electronic health record software?</summary><div class="hr-fq-a"><p>The EHR software stores medical details in digital format. Moreover, this software comprises various critical elements such as database management system, documentation management, electronic medical records, friendly dashboard, laboratory results, and patient health dashboard. Therefore, it heightens efficiency and improves clinical operations.</p></div></details>
+				<details name="hr-faq-ehr-state-city"><summary>Does the EHR software enhance clinical practices?</summary><div class="hr-fq-a"><p>Indeed, the electronic health record software enhances clinical practices. Moreover, this software increases clinical effectiveness due to the leading and advanced integrated functionalities. Furthermore, it improves acute care, reducing clinical errors, reminders on time, streamlined clinical workflows, and enhances performance quality.</p></div></details>
+				<details name="hr-faq-ehr-state-city"><summary>How to manage resources with the electronic health record software?</summary><div class="hr-fq-a"><p>Electronic health records help to attain the healthcare objective faster. Furthermore, it can happen because of the software functions, which includes revenue management system, stock control system, and human resource management system. Consequently, it helps to accurately manage finances, managing the ideal level of medical stock, and aids to improving performance of medical workforce. 
+						</p></div></details>
 			</div>
 			<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the significance of EHR software?","acceptedAnswer": {"@type":"Answer", "text":"The electronic health record software has included numerous systems and functionalities that refurbish medical processes. Formerly, the control and management of healthcare organizations were confined to several people. With Healthray’s EHR software, it is distributed among innumerable people. Furthermore, it reduces patient expenses and saves their huge time. Also, it enhances positivity among medical employees."}},{"@type":"Question","name":"What are the advantages of the digital appointment system?","acceptedAnswer": {"@type":"Answer","text":"The digital appointment system refers to scheduling provider time through any remote devices based on their availability and convenience. Moreover, it provides notification to the patients and healthcare providers in case of cancellation and rescheduling appointments. Consequently, it aids in cutting down the waiting times and provides a great facility to patients."}},{"@type":"Question","name":"Does the EHR software improve clinical workflows?","acceptedAnswer": {"@type":"Answer","text":"Indeed, the electronic health record software improves clinical workflows. Moreover, it comprises numerous functions such as an online scheduling system, prompt alerts, administering medical stocks, creating financial statements, and effectively conveying medical information to any interlinked segment. Therefore, it increases clinical efficiency and productivity."}},{"@type":"Question","name":"What are the key benefits of innovative EHR software?","acceptedAnswer": {"@type":"Answer","text":"The unique benefit of electronic health record software is to digitize the medical process. Moreover, it can effortlessly record and update healthcare data. This software increases patient contentment because of the dynamic tools such as e-scheduling system, tele-monitoring, analytics tools, and finance tools. Additionally, it minimizes the workload on medical workers and boosts experience."}},{"@type":"Question","name":"Does the EHR software intertwine with medical systems?","acceptedAnswer": {"@type":"Answer","text":"Indeed, the electronic health record software intertwines with medical systems. Moreover, the systems comprise a health information system, patient relationship management system, CRM system, IPD department, and finance management. Therefore, it improves relationships among systems and aids in extending medical services."}},{"@type":"Question","name":"What are the key ways to improve acute care?","acceptedAnswer": {"@type":"Answer","text":"Enhancing acute care involves various strategies and decision-making. Also, it requires accommodating resources timely, making accurate decisions on time, and improved turnaround time. Moreover, this makes it easy with the electronic health record software. This software has tools, which enhances information quality and minimizes errors due to integrated automation."}},{"@type":"Question","name":"Which is the best EHR software in <?= $state_name; ?>?","acceptedAnswer": {"@type":"Answer","text":"Healthy is the best electronic health record software in <?= $state_name; ?>. This software maximizes efficiency, reduces mistakes, manages healthcare revenue, efficiently collaborates with medical teams, and improves workflows. Furthermore, this software helps to control and manage the patient crowd. It comprises numerous elements such as a finance tool, customer relationship tool, patient management tool, and automation tool."}},{"@type":"Question","name":"What are the critical elements of electronic health record software?","acceptedAnswer": {"@type":"Answer","text":"The EHR software stores medical details in digital format. Moreover, this software comprises various critical elements such as a database management system, documentation management, electronic medical records, friendly dashboard, laboratory results, and patient health dashboard. Therefore, it heightens efficiency and improves clinical operations."}}, {"@type":"Question","name":"Does the EHR software enhance clinical practices?","acceptedAnswer": {"@type":"Answer","text":"Indeed, the electronic health record software enhances clinical practices. Moreover, this software increases clinical effectiveness due to the leading and advanced integrated functionalities. Furthermore, it improves acute care, reducing clinical errors, reminders on time, streamlined clinical workflows, and enhances performance quality."}},{"@type":"Question","name":"How to manage resources with the electronic health record software?","acceptedAnswer": {"@type":"Answer","text":"Electronic health records help to attain the healthcare objective faster. Furthermore, it can happen because of the software functions, which includes a revenue management system, stock control system, and human resource management system. Consequently, it helps to accurately manage finances, managing the ideal level of medical stock, and aids in improving the performance of the medical workforce."}}]}</script>
 		</div>

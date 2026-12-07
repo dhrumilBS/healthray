@@ -63,6 +63,7 @@
       <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
       <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2026/03/hl7-healthray-150x150.webp" alt="HL7 interoperable HIMS software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
       <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2025/07/FHIR.webp" alt="FHIR compliant hospital data interoperability" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
+      <?php hr_compliance_extra_badges(); ?>
     </div>
   </div>
 </section>
@@ -438,7 +439,7 @@
       <p class="eyebrow">Common questions</p>
       <h2 id="faq-title">HIMS software FAQs</h2>
     </div>
-    <div class="faq-list">
+    <div class="faq-list hr-fq-list">
       <details>
         <summary>What does Healthray HIMS software include?</summary>
         <div class="answer">Healthray HIMS covers the whole hospital on one system: registration with ABHA, OPD and queues, IPD with ward and bed management, operation theatre scheduling, emergency and casualty, billing with TPA and insurance claims, central stores and procurement, biomedical asset tracking, HR and payroll, MIS dashboards and multi-facility control. Clinical records, laboratory, radiology and pharmacy run as integrated modules on the same platform rather than as separate software.</div>

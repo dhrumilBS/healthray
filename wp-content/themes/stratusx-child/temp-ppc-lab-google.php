@@ -274,7 +274,7 @@ $hr_lab_head = isset($hr_lab_heads[$hr_lab_k]) ? $hr_lab_heads[$hr_lab_k] : arra
         <h2 class="big"><span class="hl">Questions</span> lab owners ask.</h2>
         <p class="sh-sub faq-note">Did not find your question? <a href="#demo" data-lab-pop>Ask us in a free demo</a></p>
       </div>
-      <div>
+      <div class="hr-fq-list">
         <details name="lab-faq" open>
           <summary>What is the price of this lab software?</summary>
           <p>The price depends on three things: how big your lab is, how many branches you have, and what you do. One small lab pays much less than a lab with many branches. You can start with a free trial. After the demo we send your price.</p>

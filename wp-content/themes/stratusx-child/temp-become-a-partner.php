@@ -806,7 +806,7 @@ if (shortcode_exists('contact-form-7')) {
     <section class="<?php echo $hr_show_testimonials ? 'tint ' : ''; ?>center" id="faq">
       <div class="wrap">
         <h2 class="h2">Questions people ask us</h2>
-        <div class="faq">
+        <div class="faq hr-fq-list">
           <details name="hr-partner-faq" open>
             <summary>Is this a job or MLM?</summary>
             <p>Neither. It’s a business partnership. You earn only when a hospital you introduce pays for Healthray. There’s no salary, no joining fee, and no adding other people under you.</p>

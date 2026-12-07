@@ -451,97 +451,17 @@ if (has_post_thumbnail($post->ID) && get_post_thumbnail_id() != $state_img  ) {
 				</div>
 			</div>
 
-			<div class="elementor-toggle accordion-list">
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-1" class="elementor-tab-title" data-tab="1" role="button" aria-controls="elementor-tab-content-1" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What is the role of EHR software in the medical industry?</a>
-					</div>
-					<div id="elementor-tab-content-1" class="elementor-tab-content elementor-clearfix answer" data-tab="1" role="region" aria-labelledby="elementor-tab-title-1">
-						<p>The electronic health record software encompasses a variety of unique features that significantly improve patient outcomes and their medical experiences by connecting with diverse medical professionals. Moreover, it stores healthcare information in the best fitted format and creates advanced statements. Ultimately, it escalates efficiency.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-2" class="elementor-tab-title" data-tab="2" role="button" aria-controls="elementor-tab-content-2" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What is the key importance of electronic health record system software?</a>
-					</div>
-					<div id="elementor-tab-content-2" class="elementor-tab-content elementor-clearfix answer" data-tab="2" role="region" aria-labelledby="elementor-tab-title-2">
-						<p>The electronic health record system is the digitization healthcare system, which has the function to improve healthcare delivery, extensifying patient experience, and hospital ecosystem. Furthermore, it has the unique properties like slot booking of any specified doctor without standing hours in line queue. Additionally, the EHR software helps to lock all your records at a safe place.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-3" class="elementor-tab-title" data-tab="3" role="button" aria-controls="elementor-tab-content-3" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the additional benefits of the EHR software?</a>
-					</div>
-					<div id="elementor-tab-content-3" class="elementor-tab-content elementor-clearfix answer" data-tab="3" role="region" aria-labelledby="elementor-tab-title-3">
-						<p>The electronic health record software improves the lifestyles of healthcare practitioners and patients. Moreover, it improves clinical productivity, patient safety, and enhances care. The electronic health record software reduces legal actions, saves miscellaneous expenses, personalized template, and helps in accurate documentation.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-4" class="elementor-tab-title" data-tab="4" role="button" aria-controls="elementor-tab-content-4" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the best EHR software in <?= $state_name; ?> improve financial performance?</a>
-					</div>
-					<div id="elementor-tab-content-4" class="elementor-tab-content elementor-clearfix answer" data-tab="4" role="region" aria-labelledby="elementor-tab-title-4">
-						<p>Indeed, The best EHR software in <?= $state_name; ?> improves financial performance. Moreover, it can accurately manage clinical finances such as calculating the salaries of an employee, automatically adding any type of expenditure, inventory cost, and other costs.Therefore, the recorded finance helps to make sound decisions and examine the situation accurately.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-5" class="elementor-tab-title" data-tab="5" role="button" aria-controls="elementor-tab-content-5" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the EHR software support tracking medical data?</a>
-					</div>
-					<div id="elementor-tab-content-5" class="elementor-tab-content elementor-clearfix answer" data-tab="5" role="region" aria-labelledby="elementor-tab-title-5">
-						<p>Indeed, the electronic health record software supports tracking medical data. Moreover, it has the potential to keep big data healthcare information and categorize information into accurate data. Therefore,  the information is converted into the best formatted reports, which aids in swift quality planning and execution of an activity.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-6" class="elementor-tab-title" data-tab="6" role="button" aria-controls="elementor-tab-content-6" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Which is the best EHR software in <?= $state_name; ?>?</a>
-					</div>
-					<div id="elementor-tab-content-6" class="elementor-tab-content elementor-clearfix answer" data-tab="6" role="region" aria-labelledby="elementor-tab-title-6">
-						<p>Healthray is the best EHR software in <?= $state_name; ?>. Moreover, this software makes it easy to prepare documents, generate any type of medical form, secure information, fabricate financial statements, simplify to create workflows, and facilitate an electronic platform for writing medication. Overall, it improves healthcare efficiency.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-7" class="elementor-tab-title" data-tab="7" role="button" aria-controls="elementor-tab-content-7" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the EHR software predict a patient's health outcomes?</a>
-					</div>
-					<div id="elementor-tab-content-7" class="elementor-tab-content elementor-clearfix answer" data-tab="7" role="region" aria-labelledby="elementor-tab-title-7">
-						<p>Indeed, the electronic health record software predicts a patient’s health outcomes. Moreover, this system software included some of the attributes, which are specially for patients. The attributes are patient recording system, gentle reminder for appointments, digital prescribing, and arranging tasks as per priority of urgency. </p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-8" class="elementor-tab-title" data-tab="8" role="button" aria-controls="elementor-tab-content-8" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the vital benefits of monitoring patient condition?</a>
-					</div>
-					<div id="elementor-tab-content-8" class="elementor-tab-content elementor-clearfix answer" data-tab="8" role="region" aria-labelledby="elementor-tab-title-8">
-						<p>The main records in healthcare organization, which is hard keeping and utmost priority. Moreover, it can easily consolidate a patient’s medical data and edit information as required. The vital benefits of monitoring patient conditions are analyzing medical situations, predicted outcomes, simplifying to plan treatment steps, and improving health outcomes.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-9" class="elementor-tab-title" data-tab="9" role="button" aria-controls="elementor-tab-content-9" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the electronic health record software have greater coordination across segments?</a>
-					</div>
-					<div id="elementor-tab-content-9" class="elementor-tab-content elementor-clearfix answer" data-tab="9" role="region" aria-labelledby="elementor-tab-title-9">
-						<p>Indeed, electronic health record software has greater coordination among segments. Furthermore, it includes various segments of hospital organization such as billing management, research departments, drug development department, care support department, and administrative department. Moreover, all departmental data entered in the platform and can communicate well across teams.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-10" class="elementor-tab-title" data-tab="10" role="button" aria-controls="elementor-tab-content-10" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the EHR software facilitate precise results?</a>
-					</div>
-					<div id="elementor-tab-content-10" class="elementor-tab-content elementor-clearfix answer" data-tab="10" role="region" aria-labelledby="elementor-tab-title-10">
-						<p>Indeed, electronic health record software facilitates precise results. Moreover, this software brings transformative change in the medical industry. It keeps information in the digitized version that has less chances of medical error, minimizing repetitive tasks, accurately entering data, and implementing regulations. Overall, it enhances medical proficiency.</p>
-					</div>
-				</div>
+			<div class="hr-fq-list">
+				<details name="hr-faq-ehr-state" open><summary>What is the role of EHR software in the medical industry?</summary><div class="hr-fq-a"><p>The electronic health record software encompasses a variety of unique features that significantly improve patient outcomes and their medical experiences by connecting with diverse medical professionals. Moreover, it stores healthcare information in the best fitted format and creates advanced statements. Ultimately, it escalates efficiency.</p></div></details>
+				<details name="hr-faq-ehr-state"><summary>What is the key importance of electronic health record system software?</summary><div class="hr-fq-a"><p>The electronic health record system is the digitization healthcare system, which has the function to improve healthcare delivery, extensifying patient experience, and hospital ecosystem. Furthermore, it has the unique properties like slot booking of any specified doctor without standing hours in line queue. Additionally, the EHR software helps to lock all your records at a safe place.</p></div></details>
+				<details name="hr-faq-ehr-state"><summary>What are the additional benefits of the EHR software?</summary><div class="hr-fq-a"><p>The electronic health record software improves the lifestyles of healthcare practitioners and patients. Moreover, it improves clinical productivity, patient safety, and enhances care. The electronic health record software reduces legal actions, saves miscellaneous expenses, personalized template, and helps in accurate documentation.</p></div></details>
+				<details name="hr-faq-ehr-state"><summary>Does the best EHR software in <?= $state_name; ?> improve financial performance?</summary><div class="hr-fq-a"><p>Indeed, The best EHR software in <?= $state_name; ?> improves financial performance. Moreover, it can accurately manage clinical finances such as calculating the salaries of an employee, automatically adding any type of expenditure, inventory cost, and other costs.Therefore, the recorded finance helps to make sound decisions and examine the situation accurately.</p></div></details>
+				<details name="hr-faq-ehr-state"><summary>Does the EHR software support tracking medical data?</summary><div class="hr-fq-a"><p>Indeed, the electronic health record software supports tracking medical data. Moreover, it has the potential to keep big data healthcare information and categorize information into accurate data. Therefore,  the information is converted into the best formatted reports, which aids in swift quality planning and execution of an activity.</p></div></details>
+				<details name="hr-faq-ehr-state"><summary>Which is the best EHR software in <?= $state_name; ?>?</summary><div class="hr-fq-a"><p>Healthray is the best EHR software in <?= $state_name; ?>. Moreover, this software makes it easy to prepare documents, generate any type of medical form, secure information, fabricate financial statements, simplify to create workflows, and facilitate an electronic platform for writing medication. Overall, it improves healthcare efficiency.</p></div></details>
+				<details name="hr-faq-ehr-state"><summary>Does the EHR software predict a patient's health outcomes?</summary><div class="hr-fq-a"><p>Indeed, the electronic health record software predicts a patient’s health outcomes. Moreover, this system software included some of the attributes, which are specially for patients. The attributes are patient recording system, gentle reminder for appointments, digital prescribing, and arranging tasks as per priority of urgency. </p></div></details>
+				<details name="hr-faq-ehr-state"><summary>What are the vital benefits of monitoring patient condition?</summary><div class="hr-fq-a"><p>The main records in healthcare organization, which is hard keeping and utmost priority. Moreover, it can easily consolidate a patient’s medical data and edit information as required. The vital benefits of monitoring patient conditions are analyzing medical situations, predicted outcomes, simplifying to plan treatment steps, and improving health outcomes.</p></div></details>
+				<details name="hr-faq-ehr-state"><summary>Does the electronic health record software have greater coordination across segments?</summary><div class="hr-fq-a"><p>Indeed, electronic health record software has greater coordination among segments. Furthermore, it includes various segments of hospital organization such as billing management, research departments, drug development department, care support department, and administrative department. Moreover, all departmental data entered in the platform and can communicate well across teams.</p></div></details>
+				<details name="hr-faq-ehr-state"><summary>Does the EHR software facilitate precise results?</summary><div class="hr-fq-a"><p>Indeed, electronic health record software facilitates precise results. Moreover, this software brings transformative change in the medical industry. It keeps information in the digitized version that has less chances of medical error, minimizing repetitive tasks, accurately entering data, and implementing regulations. Overall, it enhances medical proficiency.</p></div></details>
 			</div>
 			<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the role of EHR software in the medical industry?","acceptedAnswer":{"@type":"Answer","text":"The electronic health record software encompasses a variety of unique features that significantly improve patient outcomes and their medical experiences by connecting with diverse medical professionals. Moreover, it stores healthcare information in the best fitted format and creates advanced statements. Ultimately, it escalates efficiency."}},{"@type":"Question","name":"What is the key importance of electronic health record system software?","acceptedAnswer":{"@type":"Answer","text":"The electronic health record system is the digitization healthcare system, which has the function to improve healthcare delivery, extensifying patient experience, and hospital ecosystem. Furthermore, it has the unique properties like slot booking of any specified doctor without standing hours in line queue. Additionally, the EHR software helps to lock all your records at a safe place."}},{"@type":"Question","name":"What are the additional benefits of the EHR software?","acceptedAnswer":{"@type":"Answer","text":"The electronic health record software improves the lifestyles of healthcare practitioners and patients. Moreover, it improves clinical productivity, patient safety, and enhances care. The electronic health record software reduces legal actions, saves miscellaneous expenses, personalized template, and helps in accurate documentation."}},{"@type":"Question","name":"Does the best EHR software in <?= $state_name; ?> improve financial performance?","acceptedAnswer":{"@type":"Answer","text":"Indeed, The best EHR software in <?= $state_name; ?> improves financial performance. Moreover, it can accurately manage clinical finances such as calculating the salaries of an employee, automatically adding any type of expenditure, inventory cost, and other costs.Therefore, the recorded finance helps to make sound decisions and examine the situation accurately."}},{"@type":"Question","name":"Does the EHR software support tracking medical data?","acceptedAnswer":{"@type":"Answer","text":"Indeed, the electronic health record software supports tracking medical data. Moreover, it has the potential to keep big data healthcare information and categorize information into accurate data. Therefore, the information is converted into the best formatted reports, which aids in swift quality planning and execution of an activity."}},{"@type":"Question","name":"Which is the best EHR software in <?= $state_name; ?>?","acceptedAnswer":{"@type":"Answer","text":"Healthray is the best EHR software in <?= $state_name; ?>. Moreover, this software makes it easy to prepare documents, generate any type of medical form, secure information, fabricate financial statements, simplify to create workflows, and facilitate an electronic platform for writing medication. Overall, it improves healthcare efficiency."}},{"@type":"Question","name":"Does the EHR software predict a patient's health outcomes?","acceptedAnswer":{"@type":"Answer","text":"Indeed, the electronic health record software predicts a patient’s health outcomes. Moreover, this system software included some of the attributes, which are specially for patients. The attributes are patient recording system, gentle reminder for appointments, digital prescribing, and arranging tasks as per priority of urgency."}},{"@type":"Question","name":"What are the vital benefits of monitoring patient condition?","acceptedAnswer":{"@type":"Answer","text":"The main records in healthcare organization, which is hard keeping and utmost priority. Moreover, it can easily consolidate a patient’s medical data and edit information as required. The vital benefits of monitoring patient conditions are analyzing medical situations, predicted outcomes, simplifying to plan treatment steps, and improving health outcomes."}},{"@type":"Question","name":"Does the electronic health record software have greater coordination across segments?","acceptedAnswer":{"@type":"Answer","text":"Indeed, electronic health record software has greater coordination among segments. Furthermore, it includes various segments of hospital organization such as billing management, research departments, drug development department, care support department, and administrative department. Moreover, all departmental data entered in the platform and can communicate well across teams."}},{"@type":"Question","name":"Does the EHR software facilitate precise results?","acceptedAnswer":{"@type":"Answer","text":"Indeed, electronic health record software facilitates precise results. Moreover, this software brings transformative change in the medical industry. It keeps information in the digitized version that has less chances of medical error, minimizing repetitive tasks, accurately entering data, and implementing regulations. Overall, it enhances medical proficiency."}}]}</script>
 		</div>

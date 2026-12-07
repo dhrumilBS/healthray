@@ -85,6 +85,7 @@ $hr_clinic_compliance = array(
         <img src="<?php echo esc_url( $hr_comp['img'] ); ?>" alt="<?php echo esc_attr( $hr_comp['alt'] ); ?>" loading="lazy" decoding="async" width="56" height="56"><span><?php echo esc_html( $hr_comp['label'] ); ?></span>
       </<?php echo $hr_tag; ?>>
       <?php endforeach; ?>
+      <?php hr_compliance_extra_badges(); ?>
     </div>
   </div>
 </section>
@@ -373,7 +374,7 @@ $hr_clinic_clients = array(
       <p class="eyebrow">Common questions</p>
       <h2 id="faq-title">Clinic management software FAQs</h2>
     </div>
-    <div class="faq-list">
+    <div class="faq-list hr-fq-list">
       <?php
       $faqs = array(
         array(

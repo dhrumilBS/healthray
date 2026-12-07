@@ -481,7 +481,8 @@ $ppc_problems = array(
           <p class="eyebrow">Questions</p>
           <h2 class="h2">Questions hospital owners ask us</h2>
         </div>
-        <details name="ppc-faq" open>
+        <div class="hr-fq-list">
+<details name="ppc-faq" open>
           <summary>Will you keep calling me after I fill the form?</summary>
           <p>No. We call you once to fix a demo time that suits you. Your number is not shared with anyone.</p>
         </details>
@@ -525,6 +526,7 @@ $ppc_problems = array(
           <summary>I sell software, or I am a student.</summary>
           <p>If you sell software, see the <a href="https://healthray.com/become-a-partner/" rel="nofollow" target="_blank">Healthray partner programme</a>. This page is for hospitals, and we do not share source code or project files.</p>
         </details>
+</div>
       </div>
       <aside class="ask">
         <h3>Still have a question?</h3>

@@ -92,6 +92,7 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/iso-27001-healthray-150x150.webp' ); ?>" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/hl7-healthray-150x150.webp' ); ?>" alt="HL7 interoperable pharmacy software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/FHIR.webp' ); ?>" alt="FHIR compliant pharmacy data interoperability" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
+			<?php hr_compliance_extra_badges(); ?>
 		</div>
 	</div>
 </section>
@@ -409,7 +410,7 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			<p class="eyebrow">Common questions</p>
 			<h2 id="faq-title">Pharmacy software FAQs</h2>
 		</div>
-		<div class="faq-list">
+		<div class="faq-list hr-fq-list">
 			<?php
 			$hr_faqs = array(
 				array(

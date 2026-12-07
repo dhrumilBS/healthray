@@ -1,173 +1,157 @@
+/**
+ * Site header (template-parts/site-header.php, css/header.css). No dependencies.
+ *
+ * - Menus: hover on desktop, tap on phones, keyboard support (Arrow Down opens, Up/Down move, Escape closes).
+ * - Phones (980px and below): the menu button opens one scrolling sheet over a dim layer; tap the layer to close.
+ * - Tour card: plays the home page video in a pop-up (without JS the link opens the video file).
+ * - The link to the page being viewed turns blue.
+ * - The header height is published as --hr-header-h for sticky offsets elsewhere.
+ * - js/script.js dispatches "hr:nav-close" before it opens the demo popup.
+ */
 (function () {
 	'use strict';
-	var wrap = document.getElementById('mega-menu-wrap-primary_navigation');
-	if (!wrap) {
+
+	var nav = document.getElementById('hr-header');
+	if (!nav) {
 		return;
 	}
-
-	var header = wrap.closest('header.elementor-location-header');
-	var menu = document.getElementById('mega-menu-primary_navigation');
-	var toggle = wrap.querySelector('.mega-menu-toggle');
 	var root = document.documentElement;
-	var breakpoint = parseInt((menu && menu.getAttribute('data-breakpoint')) || '992', 10);
-	var escapeClosesDrawer = null;
-	var drawerIsOpen = null;
-	if (header) {
-		var stuck = false;
-		var queued = false;
 
-		var syncStuck = function () {
-			queued = false;
-			var next = (window.pageYOffset || root.scrollTop || 0) > 4;
-			if (next === stuck) {
-				return;
-			}
-
-			stuck = next;
-			header.classList.toggle('hr-header-stuck', stuck);
-		};
-
-		var onScroll = function () {
-			if (queued) {
-				return;
-			}
-			queued = true;
-			window.requestAnimationFrame(syncStuck);
-		};
-
-		window.addEventListener('scroll', onScroll, { passive: true });
-		syncStuck();
-	}
-
-	if (header) {
-		var publishHeaderHeight = function () {
-			var height = Math.round(header.getBoundingClientRect().height);
-			if (height > 0) {
-				root.style.setProperty('--hr-header-h', height + 'px');
-			}
-		};
-
-		publishHeaderHeight();
-		window.addEventListener('resize', publishHeaderHeight);
-		window.addEventListener('load', publishHeaderHeight);
-		if ('ResizeObserver' in window) {
-			new ResizeObserver(publishHeaderHeight).observe(header);
+	// Header height for sticky offsets elsewhere (alternatives, case studies, blog TOC, home page)
+	var publishHeight = function () {
+		var height = Math.round(nav.getBoundingClientRect().height);
+		if (height > 0) {
+			root.style.setProperty('--hr-header-h', height + 'px');
 		}
-	}
+	};
+	publishHeight();
+	window.addEventListener('resize', publishHeight);
+	window.addEventListener('load', publishHeight);
 
-	if (toggle) {
-		var pluginLockClass = 'mega-menu-primary_navigation-off-canvas-open';
-		var isOpen = function () {
-			return toggle.classList.contains('mega-menu-open');
-		};
-
-		var syncLock = function () {
-			var open = isOpen();
-			if (open && !root.classList.contains(pluginLockClass)) {
-				root.classList.add('hr-nav-locked');
-			} else if (!open) {
-				root.classList.remove('hr-nav-locked');
-			}
-
-			document.body.classList.toggle('hr-nav-open', open);
-		};
-
-		var observer = new MutationObserver(syncLock);
-		observer.observe(toggle, { attributes: true, attributeFilter: ['class'] });
-		syncLock();
-		var closeDrawer = function () {
-			if (!isOpen()) {
-				return;
-			}
-
-			var closeBtn = wrap.querySelector('button.mega-close');
-			if (closeBtn) {
-				closeBtn.click();
-				return;
-			}
-
-			var toggleBtn = toggle.querySelector('button.mega-toggle-animated, .mega-toggle-label');
-			if (toggleBtn) {
-				toggleBtn.click();
-			}
-		};
-
-		var resizeTimer = null;
-
-		window.addEventListener('resize', function () {
-			if (resizeTimer) {
-				window.clearTimeout(resizeTimer);
-			}
-
-			resizeTimer = window.setTimeout(function () {
-				if (window.innerWidth > breakpoint) {
-					closeDrawer();
-					root.classList.remove('hr-nav-locked');
-					document.body.classList.remove('hr-nav-open');
-				}
-			}, 150);
-		});
-
-		escapeClosesDrawer = closeDrawer;
-		drawerIsOpen = isOpen;
-	}
-	document.addEventListener('keydown', function (event) {
-		if ('Escape' !== event.key && 'Esc' !== event.key) {
-			return;
-		}
-
-		if (drawerIsOpen && drawerIsOpen()) {
-			escapeClosesDrawer();
-			return;
-		}
-
-		if (!menu) {
-			return;
-		}
-
-		var open = menu.querySelectorAll('li.mega-toggle-on');
-		if (!open.length) {
-			return;
-		}
-
-		var outermost = open[0];
-		var trigger = outermost.querySelector('a.mega-menu-link');
-		Array.prototype.forEach.call(open, function (li) {
-			li.classList.remove('mega-toggle-on');
-			var link = li.querySelector('a.mega-menu-link');
-			if (link && link.hasAttribute('aria-expanded')) {
-				link.setAttribute('aria-expanded', 'false');
-			}
-		});
-		if (trigger && document.activeElement !== trigger) {
-			trigger.focus();
-		}
-	});
-	if (header && !document.querySelector('.hr-skip-link')) {
+	// Skip link: the page wrapper from base.php has no id, so give it one
+	var skip = document.querySelector('.hr-skip-link');
+	if (skip) {
 		var target = document.querySelector('.content') || document.querySelector('main');
 		if (target) {
 			if (!target.id) {
 				target.id = 'hr-content';
 			}
-
-			var skip = document.createElement('a');
-			skip.className = 'hr-skip-link';
-			skip.href = '#' + target.id;
-			skip.textContent = 'Skip to content';
-			skip.addEventListener('click', function () {
-				target.setAttribute('tabindex', '-1');
-				target.focus({ preventScroll: true });
-			});
-			header.parentNode.insertBefore(skip, header);
+			skip.setAttribute('href', '#' + target.id);
 		}
 	}
-	if (menu) {
-		var current = menu.querySelector(
-			'li.mega-current-menu-item > a.mega-menu-link[href], li.current-menu-item > a.mega-menu-link[href]'
-		);
 
-		if (current) {
-			current.setAttribute('aria-current', 'page');
-		}
+	var isPhone = function () { return window.matchMedia('(max-width:980px)').matches; };
+	var items = [].slice.call(nav.querySelectorAll('li')).filter(function (li) {
+		var first = li.firstElementChild;
+		return first && first.matches('button.hrn-tl');
+	});
+	function setOpen(li, o) {
+		li.classList.toggle('hrn-open', o);
+		li.firstElementChild.setAttribute('aria-expanded', String(o));
 	}
+	function closeAll(except) {
+		items.forEach(function (x) { if (x !== except) { setOpen(x, false); } });
+	}
+	items.forEach(function (li) {
+		var btn = li.firstElementChild, t;
+		btn.addEventListener('click', function (e) {
+			e.stopPropagation();
+			var o = !li.classList.contains('hrn-open');
+			closeAll(li);
+			setOpen(li, o);
+		});
+		li.addEventListener('mouseenter', function () {
+			if (isPhone()) { return; }
+			clearTimeout(t);
+			var any = items.some(function (x) { return x.classList.contains('hrn-open'); });
+			t = setTimeout(function () { closeAll(li); setOpen(li, true); }, any ? 0 : 80);
+		});
+		li.addEventListener('mouseleave', function () {
+			if (isPhone()) { return; }
+			clearTimeout(t);
+			t = setTimeout(function () { setOpen(li, false); }, 170);
+		});
+		btn.addEventListener('keydown', function (e) {
+			if (e.key === 'ArrowDown') {
+				e.preventDefault();
+				closeAll(li);
+				setOpen(li, true);
+				var f = li.querySelector('.hrn-pnl a, .hrn-lpnl a');
+				if (f) { f.focus(); }
+			}
+		});
+		li.addEventListener('keydown', function (e) {
+			var links = [].slice.call(li.querySelectorAll('.hrn-pnl a, .hrn-lpnl a')), i = links.indexOf(document.activeElement);
+			if (e.key === 'Escape') {
+				setOpen(li, false);
+				btn.focus();
+			} else if (i > -1 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+				e.preventDefault();
+				links[(i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
+			}
+		});
+	});
+
+	var burger = nav.querySelector('.hrn-burger');
+	var modal = nav.querySelector('.hr-video'), vid = modal ? modal.querySelector('video') : null;
+	function setMenu(o) {
+		if (!burger) { return; }
+		nav.classList.toggle('hrn-open', o);
+		burger.setAttribute('aria-expanded', String(o));
+		burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+		root.classList.toggle('hr-lock', o && isPhone());
+		if (!o) { closeAll(); }
+	}
+	if (burger) {
+		burger.addEventListener('click', function () { setMenu(!nav.classList.contains('hrn-open')); });
+	}
+	var scrim = nav.querySelector('.hr-scrim');
+	if (scrim) { scrim.addEventListener('click', function () { setMenu(false); }); }
+	window.addEventListener('resize', function () { if (!isPhone() && nav.classList.contains('hrn-open')) { setMenu(false); } });
+	document.addEventListener('click', function (e) { if (!nav.contains(e.target)) { closeAll(); } });
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape') { return; }
+		if (modal && !modal.hidden) { return; }
+		if (nav.classList.contains('hrn-open')) { setMenu(false); burger.focus(); } else { closeAll(); }
+	});
+	// js/script.js: close the menu before the demo popup opens
+	document.addEventListener('hr:nav-close', function () {
+		if (nav.classList.contains('hrn-open')) { setMenu(false); } else { closeAll(); }
+	});
+
+	// Tour card: play the home page video in a pop-up
+	function closeVideo() {
+		if (!modal || modal.hidden) { return; }
+		vid.pause();
+		vid.removeAttribute('src');
+		vid.load();
+		modal.hidden = true;
+		root.classList.toggle('hr-lock', nav.classList.contains('hrn-open') && isPhone());
+	}
+	[].slice.call(nav.querySelectorAll('.hrn-js-video')).forEach(function (a) {
+		a.addEventListener('click', function (e) {
+			if (!modal) { return; }
+			e.preventDefault();
+			closeAll();
+			vid.src = a.getAttribute('data-video');
+			modal.hidden = false;
+			root.classList.add('hr-lock');
+			var pr = vid.play();
+			if (pr && pr.catch) { pr.catch(function () {}); }
+			modal.querySelector('.hr-video-x').focus();
+		});
+	});
+	if (modal) {
+		modal.querySelector('.hr-video-x').addEventListener('click', closeVideo);
+		modal.addEventListener('click', function (e) { if (e.target === modal) { closeVideo(); } });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeVideo(); } });
+	}
+
+	// Mark the current page: the link whose address matches this page turns blue
+	var here = location.pathname.replace(/\/?$/, '/');
+	[].slice.call(nav.querySelectorAll('.hrn-pnl a.hrn-lk')).forEach(function (a) {
+		try {
+			if (new URL(a.href).pathname === here) { a.setAttribute('aria-current', 'page'); }
+		} catch (err) {}
+	});
 })();

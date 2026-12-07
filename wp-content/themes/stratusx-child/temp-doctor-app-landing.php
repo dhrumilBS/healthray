@@ -76,6 +76,7 @@ $hr_icon = static function ($paths) {
 			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/iso-27001-healthray-150x150.webp'); ?>" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/hl7-healthray-150x150.webp'); ?>" alt="HL7 interoperable hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2025/07/FHIR.webp'); ?>" alt="FHIR compliant health record exchange" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
+			<?php hr_compliance_extra_badges(); ?>
 		</div>
 	</div>
 </section>
@@ -271,7 +272,7 @@ $hr_icon = static function ($paths) {
 			<p class="eyebrow">Common questions</p>
 			<h2 id="faq-title">Doctor mobile app FAQs</h2>
 		</div>
-		<div class="faq-list">
+		<div class="faq-list hr-fq-list">
 			<?php // Shared name = one open at a time (native + script.js fallback); first item starts open. ?>
 			<?php foreach ($hr_da_faq as $hr_i => $hr_faq) : ?>
 				<details name="doctor-app-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>>

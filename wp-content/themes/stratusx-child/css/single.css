@@ -178,16 +178,10 @@
 .custom-blog-cta-end .cta-btn .btn-icon { display: inline-flex; flex-shrink: 0; }
 .custom-blog-cta-end .cta-right { flex-shrink: 0; }
 .custom-blog-cta-end .cta-right img { display: block; max-width: 340px; height: auto; }
-.hr-post-faqs { margin: 40px 0; padding-top: 32px; border-top: 1px solid var(--hr-line); }
+.hr-post-faqs { margin: 48px 0 40px; }
 .hr-faqs-heading { font-size: 1.45rem; font-weight: 700; color: var(--hr-ink); margin: 0 0 24px; letter-spacing: -0.01em; }
-.hr-post-faqs .faq-list { color: var(--ink); }
-.hr-post-faqs .faq-list details { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; background: #fff; overflow: hidden; }
-.hr-post-faqs .faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; font-weight: 600; font-size: 1rem; }
-.hr-post-faqs .faq-list summary::-webkit-details-marker { display: none; }
-.hr-post-faqs .faq-list summary::after { content: "+"; font-size: 1.4rem; color: var(--brand); transition: transform 0.2s; flex: none; }
-.hr-post-faqs .faq-list details[open] summary::after { transform: rotate(45deg); }
-.hr-post-faqs .faq-list .answer { padding: 0 24px 22px; font-size: 0.95rem; color: var(--ink-soft); }
-.hr-post-faqs .faq-list .answer a { color: var(--brand); font-weight: 600; }
+/* FAQ list: shared design (css/faq.css); here it lines up with the heading and fills the article column */
+.hr-post-faqs .hr-fq-list.hr-fq-list.hr-fq-list { max-width: none; margin: 0; border-top: 0; }
 .hr-author-bio-box { display: flex; flex-direction: column; gap: 16px; margin: 32px 0 0; padding: 28px; border: 1px solid var(--hr-line); border-radius: var(--hr-radius-soft); background: var(--hr-tint); }
 .hr-bio-top { display: flex; align-items: center; gap: 18px; }
 .hr-bio-avatar { flex-shrink: 0; }
@@ -225,8 +219,6 @@
 .hr-cta-list { list-style: none; margin: 0 0 18px; padding: 0; }
 .hr-cta-list li { font-size: 0.85rem; color: var(--hr-ink-soft); padding: 4px 0 4px 18px; position: relative; }
 .hr-cta-list li::before { content: '✓'; position: absolute; left: 0; color: var(--hr-blue); font-weight: 700; }
-.hr-cta-btn { display: block; width: 100%; padding: 11px 16px; background: linear-gradient(135deg); color: #fff; font-size: 0.9rem; font-weight: 700; text-align: center; text-decoration: none; border-radius: var(--hrs-radius-sm); transition: opacity var(--hrs-transition), transform var(--hrs-transition); }
-.hr-cta-btn:hover { opacity: 0.9; color: #fff; transform: translateY(-1px); }
 @media (max-width: 768px) {
     .hr-single-wrapper .container { padding-left: 16px; padding-right: 16px; }
     .hr-blog-row { padding: 24px 0 40px; }
@@ -267,8 +259,6 @@
     .custom-blog-cta-end .cta-right { width: 100%; }
     .custom-blog-cta-end .cta-right img { max-width: 100%; margin: 0 auto; }
     .hr-post-faqs { margin: 32px 0; }
-    .hr-post-faqs .faq-list summary { padding: 16px 18px; font-size: 0.95rem; }
-    .hr-post-faqs .faq-list .answer { padding: 0 18px 18px; }
 }
 
 @media (max-width: 480px) {

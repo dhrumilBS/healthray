@@ -82,6 +82,7 @@ $hr_icon  = static function ( $paths ) {
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/iso-27001-healthray-150x150.webp' ); ?>" alt="ISO 27001 certified hospital software" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/hl7-healthray-150x150.webp' ); ?>" alt="HL7-compatible hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/FHIR.webp' ); ?>" alt="FHIR-compliant health data interoperability" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
+			<?php hr_compliance_extra_badges(); ?>
 		</div>
 	</div>
 </section>

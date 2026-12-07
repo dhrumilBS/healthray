@@ -495,97 +495,17 @@ if (has_post_thumbnail($post->ID) && get_post_thumbnail_id() != $state_img) {
 				</div>
 			</div>
 
-			<div class="elementor-toggle accordion-list">
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-1" class="elementor-tab-title" data-tab="1" role="button" aria-controls="elementor-tab-content-1" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the Key Features of Pharmacy Management software?</a>
-					</div>
-					<div id="elementor-tab-content-1" class="elementor-tab-content elementor-clearfix answer" data-tab="1" role="region" aria-labelledby="elementor-tab-title-1">
-						<p>The pharmacy management software is the computerized software for administering pharmacy operations. Furthermore, the operations include registering client details with their prescription data, amassing numerous data, tasks delegation, space optimization, and re-order management. Therefore, it increases efficiency.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-2" class="elementor-tab-title" data-tab="2" role="button" aria-controls="elementor-tab-content-2" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the core advantages of a pharmacy management system?</a>
-					</div>
-					<div id="elementor-tab-content-2" class="elementor-tab-content elementor-clearfix answer" data-tab="2" role="region" aria-labelledby="elementor-tab-title-2">
-						<p>The pharmacy management system is the modern software, which is particularly for pharma software. Furthermore, this software includes advanced characteristics such as inventory control, dashboard reporting, mobile accessibility, and cash flow management. Therefore, it maximizes productivity and increases patient safety.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-3" class="elementor-tab-title" data-tab="3" role="button" aria-controls="elementor-tab-content-3" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does Pharmacy Management software improve financial sustainability?</a>
-					</div>
-					<div id="elementor-tab-content-3" class="elementor-tab-content elementor-clearfix answer" data-tab="3" role="region" aria-labelledby="elementor-tab-title-3">
-						<p>Indeed, pharmacy management software improves financial sustainability. Moreover, this software includes advanced functionalities and those elements which are the root cause of improving efficiency. It stores information, systemizes it, and develops reports. Consequently, the Pharmacy Management software makes great decisions and improves patient engagement.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-4" class="elementor-tab-title" data-tab="4" role="button" aria-controls="elementor-tab-content-4" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the Pharmacy Management software support cost reduction strategies?</a>
-					</div>
-					<div id="elementor-tab-content-4" class="elementor-tab-content elementor-clearfix answer" data-tab="4" role="region" aria-labelledby="elementor-tab-title-4">
-						<p>Indeed, the pharmacy management software is the leading system for cutting expenses and enhancing income. The cost reduction strategies related to proper planning and execution of pharmacy resources, precise budgeting, and reducing investment expenses. Furthermore, it includes tools to improve patient care, increasing patient safety, and enhancing performance.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-5" class="elementor-tab-title" data-tab="5" role="button" aria-controls="elementor-tab-content-5" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What is the objective of financial management?</a>
-					</div>
-					<div id="elementor-tab-content-5" class="elementor-tab-content elementor-clearfix answer" data-tab="5" role="region" aria-labelledby="elementor-tab-title-5">
-						<p>Financial management is the prominent objective of all pharmacies. Furthermore, the system aids in precisely distributing funds, accurate forecasting, intelligent decisions for managing finances, accurately entering cash transactions, and simplifies follow-up with non-payers.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-6" class="elementor-tab-title" data-tab="6" role="button" aria-controls="elementor-tab-content-6" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Which is the best Pharmacy Management software in <?= $state_name; ?>?</a>
-					</div>
-					<div id="elementor-tab-content-6" class="elementor-tab-content elementor-clearfix answer" data-tab="6" role="region" aria-labelledby="elementor-tab-title-6">
-						<p>Healthray is the pharmacy management software in <?= $state_name; ?>. This software comprises an intelligent tool that revolutionizes the pharmacy workflow with minimizing expenses. Furthermore, it practices pharmacy protocols accurately to save invaluable time and lower legitimate costs.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-7" class="elementor-tab-title" data-tab="7" role="button" aria-controls="elementor-tab-content-7" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the pharmacy software increase revenue?</a>
-					</div>
-					<div id="elementor-tab-content-7" class="elementor-tab-content elementor-clearfix answer" data-tab="7" role="region" aria-labelledby="elementor-tab-title-7">
-						<p>InIndeed, the pharmacy software increases revenue. This software has exceptional functionalities that amaze you and win your heart to adopt this instantly. Furthermore, it includes a revenue management tool, stock controlling tool, patient engagement tool, and resource management tool. Ultimately, it overall increases pharmacy income. </p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-8" class="elementor-tab-title" data-tab="8" role="button" aria-controls="elementor-tab-content-8" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What is the objective of Pharmacy Management software?</a>
-					</div>
-					<div id="elementor-tab-content-8" class="elementor-tab-content elementor-clearfix answer" data-tab="8" role="region" aria-labelledby="elementor-tab-title-8">
-						<p>The pharmacy management software facilitates sophisticated solutions of pharmaceutical works and makes it easier. Furthermore, this software turns complicated procedures to simple procedures and well-dispensed each resource across pharma segments. It includes marvelous functions, which streamlined pharma workflow. Simultaneously, heightens the enthusiasm among workers.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-9" class="elementor-tab-title" data-tab="9" role="button" aria-controls="elementor-tab-content-9" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the pharmacy management software boost output?</a>
-					</div>
-					<div id="elementor-tab-content-9" class="elementor-tab-content elementor-clearfix answer" data-tab="9" role="region" aria-labelledby="elementor-tab-title-9">
-						<p>Indeed, the pharmacy management software boosts output. This software well-organized pharma resources, precisely maintain data, provide accurate reporting, improve billing workflow, and create invoices in no time. Consequently, it administers stock, aids to find items instantly, promptly boosts output, and enhances efficiency..</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-10" class="elementor-tab-title" data-tab="10" role="button" aria-controls="elementor-tab-content-10" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What is the scope of pharmacy management software?</a>
-					</div>
-					<div id="elementor-tab-content-10" class="elementor-tab-content elementor-clearfix answer" data-tab="10" role="region" aria-labelledby="elementor-tab-title-10">
-						<p>The pharmacy management software maintains inventory in a way that it reduces the overstock situation and minimizes wastage. Moreover, this software helps to manage pharma accounts and monitor each payment. Furthermore, this maintains information of pharma workers in the precise ledger format Therefore, the Pharmacy Management software improves patient care.</p>
-					</div>
-				</div>
+			<div class="hr-fq-list">
+				<details name="hr-faq-pms-state" open><summary>What are the Key Features of Pharmacy Management software?</summary><div class="hr-fq-a"><p>The pharmacy management software is the computerized software for administering pharmacy operations. Furthermore, the operations include registering client details with their prescription data, amassing numerous data, tasks delegation, space optimization, and re-order management. Therefore, it increases efficiency.</p></div></details>
+				<details name="hr-faq-pms-state"><summary>What are the core advantages of a pharmacy management system?</summary><div class="hr-fq-a"><p>The pharmacy management system is the modern software, which is particularly for pharma software. Furthermore, this software includes advanced characteristics such as inventory control, dashboard reporting, mobile accessibility, and cash flow management. Therefore, it maximizes productivity and increases patient safety.</p></div></details>
+				<details name="hr-faq-pms-state"><summary>Does Pharmacy Management software improve financial sustainability?</summary><div class="hr-fq-a"><p>Indeed, pharmacy management software improves financial sustainability. Moreover, this software includes advanced functionalities and those elements which are the root cause of improving efficiency. It stores information, systemizes it, and develops reports. Consequently, the Pharmacy Management software makes great decisions and improves patient engagement.</p></div></details>
+				<details name="hr-faq-pms-state"><summary>Does the Pharmacy Management software support cost reduction strategies?</summary><div class="hr-fq-a"><p>Indeed, the pharmacy management software is the leading system for cutting expenses and enhancing income. The cost reduction strategies related to proper planning and execution of pharmacy resources, precise budgeting, and reducing investment expenses. Furthermore, it includes tools to improve patient care, increasing patient safety, and enhancing performance.</p></div></details>
+				<details name="hr-faq-pms-state"><summary>What is the objective of financial management?</summary><div class="hr-fq-a"><p>Financial management is the prominent objective of all pharmacies. Furthermore, the system aids in precisely distributing funds, accurate forecasting, intelligent decisions for managing finances, accurately entering cash transactions, and simplifies follow-up with non-payers.</p></div></details>
+				<details name="hr-faq-pms-state"><summary>Which is the best Pharmacy Management software in <?= $state_name; ?>?</summary><div class="hr-fq-a"><p>Healthray is the pharmacy management software in <?= $state_name; ?>. This software comprises an intelligent tool that revolutionizes the pharmacy workflow with minimizing expenses. Furthermore, it practices pharmacy protocols accurately to save invaluable time and lower legitimate costs.</p></div></details>
+				<details name="hr-faq-pms-state"><summary>Does the pharmacy software increase revenue?</summary><div class="hr-fq-a"><p>InIndeed, the pharmacy software increases revenue. This software has exceptional functionalities that amaze you and win your heart to adopt this instantly. Furthermore, it includes a revenue management tool, stock controlling tool, patient engagement tool, and resource management tool. Ultimately, it overall increases pharmacy income. </p></div></details>
+				<details name="hr-faq-pms-state"><summary>What is the objective of Pharmacy Management software?</summary><div class="hr-fq-a"><p>The pharmacy management software facilitates sophisticated solutions of pharmaceutical works and makes it easier. Furthermore, this software turns complicated procedures to simple procedures and well-dispensed each resource across pharma segments. It includes marvelous functions, which streamlined pharma workflow. Simultaneously, heightens the enthusiasm among workers.</p></div></details>
+				<details name="hr-faq-pms-state"><summary>Does the pharmacy management software boost output?</summary><div class="hr-fq-a"><p>Indeed, the pharmacy management software boosts output. This software well-organized pharma resources, precisely maintain data, provide accurate reporting, improve billing workflow, and create invoices in no time. Consequently, it administers stock, aids to find items instantly, promptly boosts output, and enhances efficiency..</p></div></details>
+				<details name="hr-faq-pms-state"><summary>What is the scope of pharmacy management software?</summary><div class="hr-fq-a"><p>The pharmacy management software maintains inventory in a way that it reduces the overstock situation and minimizes wastage. Moreover, this software helps to manage pharma accounts and monitor each payment. Furthermore, this maintains information of pharma workers in the precise ledger format Therefore, the Pharmacy Management software improves patient care.</p></div></details>
 			</div>
 			<script type="application/ld+json">
 			{

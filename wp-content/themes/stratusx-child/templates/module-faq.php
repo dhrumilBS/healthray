@@ -32,7 +32,7 @@ if (empty($hr_faq['items'])) {
 <section class="<?php echo esc_attr($hr_faq['section_class']); ?>" id="faq">
   <div class="<?php echo esc_attr($hr_faq['wrap_class']); ?> hr-faq">
     <div class="<?php echo esc_attr($hr_faq['head_class']); ?> hr-faq-head"><h2><?php echo wp_kses_post($hr_faq['title']); ?></h2><?php if ('' !== $hr_faq['lead']) : ?><p class="<?php echo esc_attr($hr_faq['lead_class']); ?>"><?php echo wp_kses_post($hr_faq['lead']); ?></p><?php endif; ?></div>
-    <div class="hr-faq-list">
+    <div class="hr-faq-list hr-fq-list">
       <?php foreach (array_values($hr_faq['items']) as $hr_i => $hr_item) : ?>
       <details name="hr-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>><summary><?php echo esc_html($hr_item['q']); ?></summary><p><?php
         if (!empty($hr_item['html'])) {

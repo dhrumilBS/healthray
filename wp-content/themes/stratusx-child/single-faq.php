@@ -16,90 +16,16 @@
 		<?php
 		$faq_json = get_field('faqs_object');
 		$faqs = json_decode($faq_json, true);
-		$faq_columns = array_chunk($faqs, ceil(count($faqs) / 2));
-		$faq_uid = get_the_ID() ? get_the_ID() : uniqid();
 		?>
 		<div class="faq-intro text-center mb-5">
 			<h2 class="section-title text-primary"> <?= get_field('faq_title'); ?> </h2>
 			<p class="faq-description"> <?= get_field('faq_text'); ?> </p>
 		</div>
 
-		<div class="accordion-faq-wrapper active faq-wrapper">
-			<?php
-			foreach ($faq_columns as $col_index => $column) {
-				?>
-				<div class="elementor-toggle accordion-list" style="flex: 1; min-width: 320px;">
-						<?php
-						foreach ($column as $item_index => $faq) {
-							$question   = esc_html($faq['question']);
-							$answer     = wp_kses_post($faq['answer']);
-							$item_num   = $item_index + 1; // 1-based, computed before use
-							$is_first   = ($item_num === 1);
-							$tab_id     = $faq_uid . '-' . $col_index . '-' . $item_num;
-							?>
-						<div class="elementor-toggle-item<?= $is_first ? ' active' : ''; ?>">
-							<div id="elementor-tab-title-<?= $tab_id; ?>" class="elementor-tab-title" data-tab="1" role="button" tabindex="0" aria-controls="elementor-tab-content-<?= $tab_id; ?>" aria-expanded="<?= $is_first ? 'true' : 'false'; ?>">
-								<span class="elementor-toggle-icon elementor-toggle-icon-left" aria-hidden="true">
-									<span class="elementor-toggle-icon-closed">
-										<svg class="e-font-icon-svg e-fas-caret-down" width="14" height="14" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
-											<path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"></path>
-										</svg>
-									</span>
-									<span class="elementor-toggle-icon-opened">
-										<svg class="elementor-toggle-icon-opened e-font-icon-svg e-fas-caret-up" width="14" height="14" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
-											<path d="M288.662 352H31.338c-17.818 0-26.741-21.543-14.142-34.142l128.662-128.662c7.81-7.81 20.474-7.81 28.284 0l128.662 128.662c12.6 12.599 3.676 34.142-14.142 34.142z"></path>
-										</svg>
-									</span>
-								</span>
-								<div class="elementor-toggle-title" tabindex="0"><?= $question; ?></div>
-							</div>
-
-							<div id="elementor-tab-content-<?= $tab_id; ?>" class="elementor-tab-content" data-tab="1" role="region" aria-labelledby="elementor-tab-title-<?= $tab_id; ?>" style="<?= $is_first ? '' : 'display:none;'; ?>">
-										<?= $answer; ?>
-							</div>
-						</div>
-						<?php } ?>
-				</div>
-			<?php } ?>
-		</div>
+		<?php hr_faq_list(array_map(function ($f) { return array('q' => $f['question'], 'html' => $f['answer']); }, is_array($faqs) ? $faqs : array()), 'hr-faq-post'); ?>
 	</div>
 </section>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-	var wrapper = document.querySelector('.accordion-faq-wrapper');
-	if (!wrapper) return;
-
-	wrapper.addEventListener('click', function (e) {
-		var title = e.target.closest('.elementor-tab-title');
-		if (!title || !wrapper.contains(title)) return;
-		var item = title.closest('.elementor-toggle-item');
-		var content = document.getElementById(title.getAttribute('aria-controls'));
-		var isOpen = title.getAttribute('aria-expanded') === 'true';
-		var list = title.closest('.elementor-toggle');
-		list.querySelectorAll('.elementor-tab-title').forEach(function (t) {
-			if (t !== title) {
-				t.setAttribute('aria-expanded', 'false');
-				t.closest('.elementor-toggle-item').classList.remove('active');
-				var c = document.getElementById(t.getAttribute('aria-controls'));
-				if (c) c.style.display = 'none';
-			}
-		});
-
-		title.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-		item.classList.toggle('active', !isOpen);
-		if (content) content.style.display = isOpen ? 'none' : 'block';
-	});
-
-	wrapper.addEventListener('keydown', function (e) {
-		if (e.key !== 'Enter' && e.key !== ' ') return;
-		var title = e.target.closest('.elementor-tab-title');
-		if (!title) return;
-		e.preventDefault();
-		title.click();
-	});
-});
-</script>
 
 <?php
 $current_id = get_the_ID();

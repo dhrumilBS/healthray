@@ -76,6 +76,7 @@
       <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
       <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2026/03/hl7-healthray-150x150.webp" alt="HL7 interoperable lab software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
       <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2025/07/FHIR.webp" alt="FHIR compliant laboratory data interoperability" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
+      <?php hr_compliance_extra_badges(); ?>
     </div>
   </div>
 </section>
@@ -424,7 +425,7 @@ $hr_lims_faq = array(
       <p class="eyebrow">Common questions</p>
       <h2 id="faq-title">LIMS software FAQs</h2>
     </div>
-    <div class="faq-list">
+    <div class="faq-list hr-fq-list">
       <?php foreach ( $hr_lims_faq as $hr_faq ) : ?>
         <details>
           <summary><?php echo esc_html( $hr_faq['q'] ); ?></summary>

@@ -431,7 +431,7 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
 <section style="background:var(--sky-2)" id="faq">
   <div class="wrap">
     <div class="sec-head"><h2>Questions chemists ask us</h2></div>
-    <div class="faq">
+    <div class="faq hr-fq-list">
       <!-- Order follows the doubts of someone who came from an ad: "Is free really free?" first, then "Who will call me?". -->
       <details name="hr-pharmacy-faq" open><summary>Is the free plan really free?</summary><p>Yes. 10 bills a month and 1 user, with no time limit. No card needed, no auto payment. Upgrade only if you want to.</p></details>
       <details name="hr-pharmacy-faq"><summary>What happens after I fill the form?</summary><p>Someone from our team calls you to set up your account, printer and bill format, and to move your old data free. There is nothing to pay to start.</p></details>

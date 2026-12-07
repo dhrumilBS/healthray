@@ -78,7 +78,6 @@
 .speciality-landing .sp-hero__copy { grid-area: copy; }
 .speciality-landing .sp-hero__grid > .lead-card { grid-area: form; align-self: center; text-align: left; }
 .speciality-landing .sp-hero__media { grid-area: media; }
-.speciality-landing .sp-hero h1 { max-width: 17ch; }
 .speciality-landing .sp-hero .hero-sub { max-width: 58ch; margin: 20px 0 0; }
 .speciality-landing .hero-sub p + p { margin-top: 10px; }
 /* The lead form has a stray <br> after one label; it pushes that field out of line. */

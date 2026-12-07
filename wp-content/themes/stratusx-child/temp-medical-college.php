@@ -145,7 +145,7 @@ $hr_mc_faqs = function_exists( 'healthray_mc_solution_faq_items' ) ? healthray_m
   <section class="sec m9" id="faq">
     <div class="in c9">
       <div class="c9h"><h2 class="m9h">Questions <span class="hl">medical colleges ask us</span></h2><p class="m9ask">Did not find yours? <a class="hr-cta-btn" href="#a-form">Ask it in the free demo</a>.</p></div>
-      <div class="c9list"><?php foreach ( array_values( $hr_mc_faqs ) as $hr_i => $hr_q ) : ?><details class="q9" name="mc-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>><summary><?php echo esc_html( $hr_q['q'] ); ?></summary><div class="q9a"><p><?php echo esc_html( $hr_q['a'] ); ?></p></div></details><?php endforeach; ?></div></div>
+      <div class="c9list hr-fq-list"><?php foreach ( array_values( $hr_mc_faqs ) as $hr_i => $hr_q ) : ?><details class="q9" name="mc-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>><summary><?php echo esc_html( $hr_q['q'] ); ?></summary><div class="q9a"><p><?php echo esc_html( $hr_q['a'] ); ?></p></div></details><?php endforeach; ?></div></div>
     </div>
   </section>
   <section class="sec tint z10" id="book">

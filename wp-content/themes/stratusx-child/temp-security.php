@@ -628,7 +628,7 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
   <!-- ===== Section 9 · Questions hospital owners ask us (same list as the FAQPage schema) ===== -->
   <section class="sec tint q9 a9" id="faq"><div class="in">
     <div class="sh c"><h2>Questions <span class="hl">hospital owners ask us</span></h2><p class="lead">Short answers. Ask anything else in your free demo.</p></div>
-    <div class="acc9 one"><?php foreach ( $hr_faq as $i => $item ) : ?><details name="hr-sec-faq"<?php echo 0 === $i ? ' open' : ''; ?>><summary><?php echo esc_html( $item['q'] ); ?></summary><p><?php echo esc_html( $item['a'] ); ?></p></details><?php endforeach; ?></div>
+    <div class="acc9 one hr-fq-list"><?php foreach ( $hr_faq as $i => $item ) : ?><details name="hr-sec-faq"<?php echo 0 === $i ? ' open' : ''; ?>><summary><?php echo esc_html( $item['q'] ); ?></summary><p><?php echo esc_html( $item['a'] ); ?></p></details><?php endforeach; ?></div>
   </div></section>
 
   <!-- ===== Section 10 · Last call ===== -->

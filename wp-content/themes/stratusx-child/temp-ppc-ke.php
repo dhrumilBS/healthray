@@ -413,7 +413,8 @@ $ke_logo = array(
       <div class="sec-head">
         <h2 class="h2" id="faqTitle">Questions facility owners ask us</h2>
       </div>
-      <details name="ppc-faq" open><summary>Is Healthray DHA certified?</summary><p>Yes, Healthray is DHA certified and committed to meeting healthcare quality, security, and regulatory standards.</p></details>
+      <div class="hr-fq-list">
+<details name="ppc-faq" open><summary>Is Healthray DHA certified?</summary><p>Yes, Healthray is DHA certified and committed to meeting healthcare quality, security, and regulatory standards.</p></details>
       <details name="ppc-faq"><summary>Can we submit SHA claims from Healthray?</summary><p>Yes. You check the patient's cover at registration, request pre-authorisation where it's needed, and send the claim from the patient's bill. You can see every claim: pending, paid or rejected.</p></details>
       <details name="ppc-faq"><summary>We use the SHA Provider Portal now. How do we move?</summary><p>We set Healthray up for your facility, add your SHA rates and train your staff. Your team then does the same work in Healthray, with the bill and patient records in one place.</p></details>
       <details name="ppc-faq"><summary>How much does it cost?</summary><p>It depends on your facility type, the departments you need and how many staff use it. After the demo, we send you a clear written quote in KES.</p></details>
@@ -424,6 +425,7 @@ $ke_logo = array(
       <details name="ppc-faq" class="more"><summary>We have more than one branch. Can all of them use it?</summary><p>Yes. Each branch runs its own reception, pharmacy and cash office, and you see every branch on one screen.</p></details>
       <details name="ppc-faq" class="more"><summary>Who helps us after we start?</summary><p>Our team sets everything up, trains your staff and stays with you afterwards. You can reach us by phone or email, and we train new staff when they join.</p></details>
       <details name="ppc-faq" class="more"><summary>What happens in the demo?</summary><p>It's a free online call of about 30 minutes. We show you registration to discharge, M‑Pesa payments, SHA claims and owner reports, set up for a facility like yours. It helps to bring your administrator or the person who handles claims.</p></details>
+</div>
       <button type="button" class="btn btn-line faq-more" id="faqMore">More questions</button>
     </div>
     <aside class="ask">

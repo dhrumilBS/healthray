@@ -554,7 +554,8 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
         <div class="sec-head">
           <h2 class="h2" id="faqTitle">Questions hospital owners ask us</h2>
         </div>
-        <details name="ppc-faq" open>
+        <div class="hr-fq-list">
+<details name="ppc-faq" open>
           <summary>How much does it cost?</summary>
           <p>We have plans for every size, from small clinics to large hospitals and groups. The price depends on your size and the departments you need. After the demo, we send you a clear written quote for your hospital.</p>
         </details>
@@ -602,6 +603,7 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
           <summary>What happens in the demo?</summary>
           <p>It's a free online call. We show you registration to discharge, billing, HMO claims and owner reports, set up for a hospital your size, and answer your questions. It helps to bring your administrator or accountant.</p>
         </details>
+</div>
       </div>
       <aside class="ask">
         <h3>Have another question?</h3>

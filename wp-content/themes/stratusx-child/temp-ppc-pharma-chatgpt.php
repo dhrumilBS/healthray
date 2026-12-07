@@ -460,7 +460,7 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
 <section style="background:var(--sky-2)" id="faq">
   <div class="wrap">
     <div class="sec-head"><h2>Questions chemists ask us</h2></div>
-    <div class="faq">
+    <div class="faq hr-fq-list">
       <!-- Order follows someone comparing options: is free real, the honest limit, why this one, then switching. -->
       <details name="hr-pharmacy-faq" open><summary>Is the free plan really free?</summary><p>Yes. 10 bills a month and 1 user, with no time limit. It is not a trial. No card needed, no auto payment. Upgrade only if you want to.</p></details>
       <details name="hr-pharmacy-faq"><summary>Does it work without internet?</summary><p>No. Healthray Pharmacy works online, so you need internet. It works on any computer, laptop or mobile, so if Wi-Fi stops you can use your phone's hotspot. Your data stays safe online even if a computer breaks, and our team is available 24×7.</p></details>

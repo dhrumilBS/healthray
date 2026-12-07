@@ -25,6 +25,8 @@
 
 // Theme libraries
 require_once get_stylesheet_directory() . '/lib/widgets.php';
+require_once get_stylesheet_directory() . '/lib/compliance-badges.php';
+require_once get_stylesheet_directory() . '/lib/faq.php';
 require_once get_stylesheet_directory() . '/lib/customField.php';
 require_once get_stylesheet_directory() . '/lib/cpt.php';
 require_once get_stylesheet_directory() . '/lib/fn-admin.php';
@@ -42,6 +44,7 @@ require_once get_stylesheet_directory() . '/lib/hide-default-category.php';
 require_once get_stylesheet_directory() . '/lib/virtual-urls.php';
 require_once get_stylesheet_directory() . '/lib/header.php';
 require_once get_stylesheet_directory() . '/lib/speciality-helpers.php';
+require_once get_stylesheet_directory() . '/lib/specialities.php';
 require_once get_stylesheet_directory() . '/lib/acf-speciality.php';
 
 // Landing page IDs
@@ -1568,7 +1571,7 @@ function healthray_modules_faq_items()
 function healthray_billing_faq_items()
 {
 	return array(
-		array('q' => 'Does it work for TPA, cashless and Ayushman (PM-JAY) patients?', 'a' => 'Yes. The insurance company and policy number are noted at admission. All cashless patients come in one list with their claim status. Ayushman patients are billed in the same software.',),
+		array('q' => 'Does it work for TPA, cashless and Ayushman (PM-JAY) patients?', 'a' => 'Yes. The insurance company and policy number are noted at admission. All cashless patients come in one list with their claim status. Ayushman patients are billed in the same software. Healthray is integrated with NHCX, the government\'s online claims system, so claims are sent from the bill.',),
 		array('q' => 'Does it make GST bills?', 'a' => 'Yes. You can add GST to the services that need it. The bill shows GST on each line, and the Item Wise Tax report gives the month\'s total for your accountant.',),
 		array('q' => 'How much does hospital billing software cost in India?', 'a' => 'There is no fixed price. It depends on your number of beds, the departments you use, and whether you use it online or on your own computer (server). After the free demo, you get your price in writing within 24 hours.',),
 		array('q' => 'Does it connect with Tally?', 'a' => 'Yes. Healthray connects with Tally. In the demo, ask us to show how your bills go into Tally.',),
@@ -1588,6 +1591,18 @@ function healthray_support_faq_items()
 		array('q' => 'Where can my staff find the help guide?', 'a' => 'Inside your Healthray software, on the home screen.'),
 		array('q' => "How do you keep our patients' data safe?", 'a' => 'Read how on our Security page: https://healthray.com/security/'),
 		array('q' => 'How do you set up the software at our hospital?', 'a' => 'See each step on our page about setting up Healthray: https://healthray.com/implementation/'),
+	);
+}
+
+// Customers FAQs - FAQPage schema for page 83103 /customers/ (temp-customers.php, same questions as the page accordion)
+function healthray_customers_faq_items()
+{
+	return array(
+		array('q' => 'Do customers still get help after they pay?', 'a' => 'Yes. Customers can call, WhatsApp, chat or email our help team, day or night. Help, training and new options in the software have no extra charge.'),
+		array('q' => 'Was it hard for the staff in the first weeks?', 'a' => 'For some staff, yes. Dr. Gunjan Desai of Lilavati Clinic & Wellness says some of the staff needed training two times, and our team stayed with them until they learned it.'),
+		array('q' => 'What did these customers use before Healthray?', 'a' => 'Some used paper. Some used other software. Shraddha Aarogya Mandir Hospital and Rainbow Super Speciality Hospital kept patient files on paper. At Universal Hospital and Vibrant Multi-Speciality Hospital, each department had its own software. Budha Baba Multispeciality Hospital used paper files and different software together.'),
+		array('q' => 'Were their old patient records added to Healthray?', 'a' => 'Yes. At Lilavati Clinic & Wellness, 10,400 old patient records were added to Healthray. At Vibrant Multi-Speciality Hospital and Budha Baba Multispeciality Hospital, the old records were added in 1 day.'),
+		array('q' => 'How can I check that these customers are real?', 'a' => "Each customer story on our website has that customer's own website address. You can open it and check the hospital yourself."),
 	);
 }
 
@@ -1681,6 +1696,7 @@ function healthray_pmjay_faq_items()
 		array('q' => 'Are senior citizens aged 70 and above covered under PMJAY?', 'a' => 'Yes. Since October 2024, every citizen aged 70 or above can get cover of up to ₹5 lakh a year through the Ayushman Vay Vandana card, whatever their income. Those whose families are already covered get a separate top-up of up to ₹5 lakh a year for themselves.',),
 		array('q' => 'Can I use PMJAY in another state or at a private hospital?', 'a' => 'Yes. Covered treatment is cashless at any empanelled hospital in India, government or private, including hospitals in other states.',),
 		array('q' => 'Is the Ayushman card the same as the ABHA card?', 'a' => 'No. The Ayushman card shows that you are covered under PM-JAY. The ABHA card is a free health ID that any resident can create to link their medical records. An ABHA does not give you PM-JAY cover.',),
+		array('q' => 'How do hospitals send PM-JAY claims through NHCX?', 'a' => 'NHCX (National Health Claims Exchange) is the ABDM system for sending health claims online. Hospitals send PM-JAY claims through NHCX from their hospital software. Healthray is integrated with NHCX, so an empanelled hospital sends the claim from the patient\'s bill.',),
 	);
 }
 
@@ -1865,6 +1881,7 @@ function healthray_billing_software_faq_items()
 		array('q' => 'Is medical billing software the same as hospital billing software?', 'a' => 'Yes. In India both terms mean the software that prepares a hospital\'s own bills - OPD, IPD, cashless TPA and Ayushman bills with GST. Healthray runs all of them in one system linked to the patient record.',),
 		array('q' => 'How does Healthray stop missed charges?', 'a' => 'Lab, pharmacy and room charges are added to the bill automatically, and a Revenue Leakage report lists medicines and tests that were given but not billed, so your staff can recover them before the patient is discharged.',),
 		array('q' => 'Can it keep different rates for TPAs, companies and wards?', 'a' => 'Yes. You can keep separate rate lists per payer - cash, each TPA and each company - and per ward such as General, Private and ICU, and import them from Excel, so the right rate is applied on every bill.',),
+		array('q' => 'Is Healthray integrated with NHCX?', 'a' => 'Yes. NHCX (National Health Claims Exchange) is the government\'s online system, under ABDM, for sending health claims to insurance companies, TPAs and PM-JAY. Healthray is integrated with NHCX, so cashless TPA, insurance and Ayushman claims are sent from the patient\'s bill.',),
 		array('q' => 'Does it handle GST and doctor shares?', 'a' => 'Yes. GST is applied only on the services that need it and comes with tax reports, and each doctor\'s share is calculated automatically from the services billed.',),
 		array('q' => 'What billing reports do I get?', 'a' => 'You get a collection report by mode - cash, UPI and card - a discount report that records the reason and the staff name, and the Revenue Leakage report, so you can see every amount collected and every charge missed.',),
 		array('q' => 'How long does it take to start, and what support is included?', 'a' => 'Most hospitals start in 1 to 3 weeks, with data migration and staff training included. You get 24x7 support in English, Hindi and Gujarati.',),
@@ -1879,7 +1896,7 @@ function healthray_billing_services_faq_items()
 		array('q' => 'Does Healthray do our billing for us?', 'a' => 'No. Healthray is software your own team runs. It builds bills from the patient record, files claims and produces reports, but your staff stays in control of every charge, discount and payment.',),
 		array('q' => 'What billing can our team handle in Healthray?', 'a' => 'Your team can raise OPD, IPD, cashless TPA and Ayushman bills, apply rate lists and GST, record payments, manage discounts and refunds, and run collection, discount and revenue-leakage reports.',),
 		array('q' => 'How does Healthray help improve collections?', 'a' => 'Charges from every department are added to the bill as care happens, so fewer are missed. Claims are tracked to payment and the revenue-leakage report flags money that slipped through, so your finance team can act on it.',),
-		array('q' => 'Can we file insurance and government scheme claims?', 'a' => 'Yes. Your team can file cashless TPA, insurance and Ayushman Bharat claims from the bill and track each one to payment. Healthray is ABDM compliant and NHA approved.',),
+		array('q' => 'Can we file insurance and government scheme claims?', 'a' => 'Yes. Your team can file cashless TPA, insurance and Ayushman Bharat claims from the bill and track each one to payment. Healthray is integrated with NHCX, the government\'s online claims system, and is ABDM compliant and NHA approved.',),
 		array('q' => 'Is our financial data secure and compliant?', 'a' => 'Yes. Healthray is ISO 27001 certified, HIPAA compliant and NABH certified, and it uses the HL7 and FHIR standards. Bills follow the required format with GST applied correctly.',),
 		array('q' => 'How long does it take to start, and what support do we get?', 'a' => 'Most hospitals start in 1 to 3 weeks, with data migration and staff training included. You get 24x7 support in English, Hindi and Gujarati, plus a free demo before you decide.',),
 	);
@@ -1977,6 +1994,9 @@ add_filter('hr_head_faqs', function ($faqs) {
 	}
 	if (is_page_template('temp-support.php')) {
 		return healthray_support_faq_items();
+	}
+	if (is_page(83103)) { // /customers/ (temp-customers.php)
+		return healthray_customers_faq_items();
 	}
 	return $faqs;
 });

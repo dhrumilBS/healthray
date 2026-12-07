@@ -362,7 +362,8 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
           <p class="eyebrow">Before you book</p>
           <h2 class="h2">Questions hospital owners ask us</h2>
         </div>
-        <details name="ppc-faq" open>
+        <div class="hr-fq-list">
+<details name="ppc-faq" open>
           <summary>How is Healthray different from other hospital software?</summary>
           <p>Most hospitals start using Healthray in 1 to 3 weeks. We move your old data and train your staff as part of
             setup, and our support team is there 24×7 in Hindi, Gujarati and English. Healthray is ABDM compliant, NHA
@@ -425,6 +426,7 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
             You'll see registration to discharge, billing, TPA claims and reports, set up for a hospital of your size, and
             we'll send you a quotation after. It helps to bring your administrator or billing head.</p>
         </details>
+</div>
       </div>
       <aside class="ask">
         <h3>Still have questions?</h3>

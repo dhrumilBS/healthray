@@ -687,7 +687,7 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
 <section class="sec">
   <div class="in">
     <div class="head"><h2>Questions Hospital Groups Ask Us</h2></div>
-    <div class="faq">
+    <div class="faq hr-fq-list">
       <?php foreach ( $hr_chn_faq as $hr_chn_i => $hr_chn_f ) : ?>
       <details<?php echo 0 === $hr_chn_i ? ' open' : ''; ?>><summary><?php echo esc_html( $hr_chn_f['q'] ); ?></summary><p><?php echo esc_html( $hr_chn_f['a'] ); ?></p></details>
       <?php endforeach; ?>

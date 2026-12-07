@@ -185,7 +185,7 @@ $hr_benefits = array(
 				<p class="eyebrow">FAQ</p>
 				<h2 id="faq-title">Frequently Asked Questions</h2>
 			</div>
-			<div class="faq-list">
+			<div class="faq-list hr-fq-list">
 				<?php foreach ($hr_appt_faq as $hr_idx => $hr_faq) : ?>
 					<details name="appt-faq"<?php echo 0 === $hr_idx ? ' open' : ''; ?>>
 						<summary><?php echo esc_html($hr_faq['q']); ?></summary>

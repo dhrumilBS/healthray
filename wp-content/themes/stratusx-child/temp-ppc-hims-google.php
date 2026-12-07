@@ -709,7 +709,8 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
           <p class="eyebrow">Before you book</p>
           <h2 class="h2">Questions hospital owners ask us</h2>
         </div>
-        <details name="ppc-faq" open>
+        <div class="hr-fq-list">
+<details name="ppc-faq" open>
           <summary>How much does Healthray cost?</summary>
           <p>The price depends on three things: how many beds you have, which departments you want to use (OPD, IPD,
             pharmacy, lab and so on), and whether you want it on the cloud or on your own server. So a 40-bed hospital
@@ -785,6 +786,7 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
             see registration to discharge, billing, TPA claims and reports, set up for a hospital of your size. It helps
             to bring your administrator or billing head.</p>
         </details>
+</div>
       </div>
       <aside class="ask">
         <h3>Still have questions?</h3>

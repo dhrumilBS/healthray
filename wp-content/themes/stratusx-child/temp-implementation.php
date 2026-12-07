@@ -17,6 +17,15 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+// "Book my free demo" buttons (.hr-cta-btn) open the site popup (templates/lead-popup.php, js/script.js) with the hero's form.
+add_filter( 'hr_ppc_popup_args', static function () {
+	return array(
+		'form'  => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]',
+		'title' => 'Book a free demo',
+		'text'  => 'In a 30-minute video call, we show you the software for your hospital, clinic, lab or pharmacy. The demo is free.',
+	);
+} );
+
 $hr_up    = 'https://healthray.com/wp-content/uploads/2026/12/';            // photos and step pictures made for this page
 $hr_media = 'https://healthray.com/wp-content/uploads/';                    // existing faces, badges, logos
 $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // hospital logos used across the site
@@ -506,7 +515,7 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
   <section class="sec tint s7a">
     <div class="in">
       <div class="sh c"><h2>Questions owners ask us</h2></div>
-      <div class="fq-l"><details class="fq" name="hr-impl-faq" open><summary>What if there is no internet?<i aria-hidden="true"></i></summary><p>Use the internet from your mobile phone and keep working. Nothing you type is lost.</p></details><details class="fq" name="hr-impl-faq"><summary>How many days will it take to start?<i aria-hidden="true"></i></summary><p>It depends on the size of your hospital, what you need, and how many old records you have.</p></details><details class="fq" name="hr-impl-faq"><summary>Can a clinic or a lab start in one day?<i aria-hidden="true"></i></summary><p>Yes, in one day.</p></details><details class="fq" name="hr-impl-faq"><summary>Do we pay for updates?<i aria-hidden="true"></i></summary><p>No, updates are free.</p></details><details class="fq" name="hr-impl-faq"><summary>If we stop using Healthray, do we get our records back?<i aria-hidden="true"></i></summary><p>Yes. We give you your records.</p></details><details class="fq" name="hr-impl-faq"><summary>Will it work with our lab machines?<i aria-hidden="true"></i></summary><p><a class="qa-ln" href="/integrations/">See the full list <span aria-hidden="true">→</span></a></p></details><details class="fq" name="hr-impl-faq"><summary>Are our patients' records safe?<i aria-hidden="true"></i></summary><p><a class="qa-ln" href="/security/">See how we keep them safe <span aria-hidden="true">→</span></a></p></details></div>
+      <div class="fq-l hr-fq-list"><details class="fq" name="hr-impl-faq" open><summary>What if there is no internet?</summary><p>Use the internet from your mobile phone and keep working. Nothing you type is lost.</p></details><details class="fq" name="hr-impl-faq"><summary>How many days will it take to start?</summary><p>It depends on the size of your hospital, what you need, and how many old records you have.</p></details><details class="fq" name="hr-impl-faq"><summary>Can a clinic or a lab start in one day?</summary><p>Yes, in one day.</p></details><details class="fq" name="hr-impl-faq"><summary>Do we pay for updates?</summary><p>No, updates are free.</p></details><details class="fq" name="hr-impl-faq"><summary>If we stop using Healthray, do we get our records back?</summary><p>Yes. We give you your records.</p></details><details class="fq" name="hr-impl-faq"><summary>Will it work with our lab machines?</summary><p><a class="qa-ln" href="/integrations/">See the full list <span aria-hidden="true">→</span></a></p></details><details class="fq" name="hr-impl-faq"><summary>Are our patients' records safe?</summary><p><a class="qa-ln" href="/security/">See how we keep them safe <span aria-hidden="true">→</span></a></p></details></div>
     </div>
   </section>
 
@@ -514,7 +523,7 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
   <section class="sec s8g" id="book"><div class="in">
     <div class="pb">
       <img src="<?php echo esc_url( $hr_media ); ?>2025/11/Lilavati-Clinic-Wellness.webp" alt="" loading="lazy" width="1472" height="704">
-      <div class="pb-tx"><h2>Let's plan your hospital's first days on Healthray</h2><p class="lead">In a free video call, tell us how many beds and departments you have. We make the plan with you.</p><a class="btn big " href="#a-form">Book my free demo</a></div>
+      <div class="pb-tx"><h2>Let's plan your hospital's first days on Healthray</h2><p class="lead">In a free video call, tell us how many beds and departments you have. We make the plan with you.</p><a class="btn big hr-cta-btn" href="#a-form">Book my free demo</a></div>
     </div>
   </div></section>
 

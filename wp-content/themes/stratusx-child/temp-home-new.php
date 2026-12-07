@@ -312,7 +312,7 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 					<p class="eyebrow">Common questions</p>
 					<h2 id="faq-title">Hospital management system FAQs</h2>
 				</div>
-				<div class="faq-list">
+				<div class="faq-list hr-fq-list">
 					<?php
 					$hr_faqs = array(
 						array(

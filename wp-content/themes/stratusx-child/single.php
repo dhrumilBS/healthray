@@ -269,7 +269,7 @@ function healthray_reading_time($content)
 						<?php if (have_rows('blog_faqs')): ?>
 							<div class="hr-post-faqs">
 								<h2 class="hr-faqs-heading">Frequently Asked Questions</h2>
-								<div class="faq-list">
+								<div class="faq-list hr-fq-list">
 									<?php while (have_rows('blog_faqs')):
 										the_row(); ?>
 										<details name="hr-blog-faq" <?= get_row_index() === 1 ? ' open' : ''; ?>>
@@ -433,7 +433,7 @@ function healthray_reading_time($content)
 			}
 
 			function scrollOffset() {
-				const siteHeader = document.querySelector('header.elementor-location-header');
+				const siteHeader = document.getElementById('hr-header');
 				let offset = (siteHeader ? siteHeader.getBoundingClientRect().height : 80) + 12;
 				const barHeight = mobileToggle ? mobileToggle.getBoundingClientRect().height : 0;
 

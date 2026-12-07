@@ -671,7 +671,7 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
 <section class="sec">
   <div class="in">
     <div class="head"><h2>Questions Owners Ask Us</h2></div>
-    <div class="faq">
+    <div class="faq hr-fq-list">
       <details><summary>We have only 15 beds. Is this too big for us?</summary><p>No. Start with OPD, admission and billing. Pharmacy, lab and OT can be switched on later in the same software.</p></details>
       <details><summary>How long does it take to start?</summary><p>Most hospitals go live in 1 to 3 weeks. Your old records are moved and your staff is trained before you start.</p></details>
       <details><summary>Do we need to buy new computers?</summary><p>No. Healthray runs in the web browser on the computers you already have.</p></details>

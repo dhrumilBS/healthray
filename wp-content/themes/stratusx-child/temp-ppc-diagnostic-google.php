@@ -316,7 +316,7 @@ $hr_dg_logos = array(
 				<h2 class="big" id="q10-h">Still have a question? <span class="hl">Most owners ask these.</span></h2>
 				<p class="sh-sub faq-note">Did not find yours? <a href="#demo" data-dg-pop>Ask it in the free demo</a></p>
 			</div>
-			<div>
+			<div class="hr-fq-list">
 				<details name="dg-faq" open><summary>Can I start with the lab and add scans later?</summary><p>Yes. Every plan has the pathology lab. When you start USG, X&#8209;ray, CT, MRI or ECG, you add that one to your plan.</p></details>
 				<details name="dg-faq"><summary>Is Healthray also radiology reporting software?</summary><p>Yes. Write USG (ultrasound), X&#8209;ray, CT, MRI and ECG reports in your own Word formats. Add the radiologist's signature and send them on WhatsApp. Your lab works in the same software.</p></details>
 				<details name="dg-faq"><summary>Will it work with my lab machines?</summary><p>Healthray connects with your lab machines, so results come into the report by themselves. Tell us your machine names in the demo and we will check each one.</p></details>

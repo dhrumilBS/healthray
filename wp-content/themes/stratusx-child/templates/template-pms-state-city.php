@@ -471,97 +471,17 @@ if (has_post_thumbnail($post->ID) && get_post_thumbnail_id() != $state_img) {
 				</div>
 			</div>
 
-			<div class="elementor-toggle accordion-list">
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-1" class="elementor-tab-title" data-tab="1" role="button" aria-controls="elementor-tab-content-1" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What is the purpose of Pharmacy Management software?</a>
-					</div>
-					<div id="elementor-tab-content-1" class="elementor-tab-content elementor-clearfix answer" data-tab="1" role="region" aria-labelledby="elementor-tab-title-1">
-						<p>The pharmacy management software includes extraordinary functionalities that include several AI tools. Therefore, it makes an instant decision and addresses any pharmacy challenges such as long queues, difficult to identify precise medicine, administering stock, and measuring worker performance, and securing documents. Therefore, it increases patient safety..</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-2" class="elementor-tab-title" data-tab="2" role="button" aria-controls="elementor-tab-content-2" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Which is the best Pharmacy Management software in <?= $state_name ?>?</a>
-					</div>
-					<div id="elementor-tab-content-2" class="elementor-tab-content elementor-clearfix answer" data-tab="2" role="region" aria-labelledby="elementor-tab-title-2">
-						<p>Healthray is the best Pharmacy Management software in <?= $state_name ?>. Moreover, this software advances patient centered-care and enhances pharmacy efficiency. It comprises AI tools such as natural language processing for quickly responding to the customer queries and machine learning for advancing the system. Therefore, it improves client experience.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-3" class="elementor-tab-title" data-tab="3" role="button" aria-controls="elementor-tab-content-3" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the Pharmacy Management software improve client retention?</a>
-					</div>
-					<div id="elementor-tab-content-3" class="elementor-tab-content elementor-clearfix answer" data-tab="3" role="region" aria-labelledby="elementor-tab-title-3">
-						<p>Indeed, the pharmacy management software improves client retention. Moreover, this software includes maintaining pharmacy documents, implementing guidelines, administering histories, monitoring employee tasks, precisely measuring performance, and facilitating personalization answers. Therefore, it improves client retention.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-4" class="elementor-tab-title" data-tab="4" role="button" aria-controls="elementor-tab-content-4" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the key attributes of hospital pharmacy management?</a>
-					</div>
-					<div id="elementor-tab-content-4" class="elementor-tab-content elementor-clearfix answer" data-tab="4" role="region" aria-labelledby="elementor-tab-title-4">
-						<p>The hospital pharmacy management improves patient retention rate and enhances their pharmacy experience. Furthermore, the key attributes of hospital pharmacy management are maintaining history, medication research data, tracking of pharmacy stock, and monitoring of billing information. Consequently, it advances patient centered-care.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-5" class="elementor-tab-title" data-tab="5" role="button" aria-controls="elementor-tab-content-5" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the unique advantages of pharmacy software?</a>
-					</div>
-					<div id="elementor-tab-content-5" class="elementor-tab-content elementor-clearfix answer" data-tab="5" role="region" aria-labelledby="elementor-tab-title-5">
-						<p>The pharmacy software is the electronic platform for pharmaceutical, research organization, and medication development. The unique advantages of pharmacy software are advancing patient centered-care, enhancing efficiency, effectively administrating inventory, generating any document in no time, and improving insurance processing.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-6" class="elementor-tab-title" data-tab="6" role="button" aria-controls="elementor-tab-content-6" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the pharmacy software comply with pharmacy guidelines?</a>
-					</div>
-					<div id="elementor-tab-content-6" class="elementor-tab-content elementor-clearfix answer" data-tab="6" role="region" aria-labelledby="elementor-tab-title-6">
-						<p>Indeed, the pharmacy software complies with pharmacy guidelines. Protocols are made for each step of pharmacies whether it is mentioning medication details, recording or disposing them. Furthermore, there are several medications which are critical and important to convey rules clearly to patients. Therefore, it reduces pharmacy costs.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-7" class="elementor-tab-title" data-tab="7" role="button" aria-controls="elementor-tab-content-7" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">How does Pharmacy Management software improve patient safety?</a>
-					</div>
-					<div id="elementor-tab-content-7" class="elementor-tab-content elementor-clearfix answer" data-tab="7" role="region" aria-labelledby="elementor-tab-title-7">
-						<p>The pharmacy management software improves patient safety through implementing best practice and pharmacy protocol. Additionally, It monitors each item very precisely with clear documentation and using data encryption techniques. The credentials of Pharmacy Management software provided to authenticate persons. Therefore it heightens safety and minimizes costs. </p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-8" class="elementor-tab-title" data-tab="8" role="button" aria-controls="elementor-tab-content-8" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does pharmacy management software contribute to medication development?</a>
-					</div>
-					<div id="elementor-tab-content-8" class="elementor-tab-content elementor-clearfix answer" data-tab="8" role="region" aria-labelledby="elementor-tab-title-8">
-						<p>Indeed, the pharmacy management software contributes to medication development. It records various protocols which are necessary to follow while preparing medication in pharmacy. Additionally, this software instructs rules which are needed to mention on the labeling part to eliminate risks on patient health.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-9" class="elementor-tab-title" data-tab="9" role="button" aria-controls="elementor-tab-content-9" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What is the major necessity of adopting Pharmacy Management software?</a>
-					</div>
-					<div id="elementor-tab-content-9" class="elementor-tab-content elementor-clearfix answer" data-tab="9" role="region" aria-labelledby="elementor-tab-title-9">
-						<p>The Pharmacy Management software provides a complete pharmacy solution whether it is inventory management, attending clients, handling complaints, applying pharmacy regulations, and tracking personnel data with their monthly performances. Consequently, the Pharmacy Management software improves customer retention rate and intensifies safety..</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-10" class="elementor-tab-title" data-tab="10" role="button" aria-controls="elementor-tab-content-10" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does the Pharmacy Management software improve patient facilities?</a>
-					</div>
-					<div id="elementor-tab-content-10" class="elementor-tab-content elementor-clearfix answer" data-tab="10" role="region" aria-labelledby="elementor-tab-title-10">
-						<p>The pharmacy management software maintains inventory in a way that it reduces the overstock situation and minimizes wastage. Moreover, this software helps to manage pharma accounts and monitor each payment. Furthermore, this maintains information of pharma workers in the precise ledger format Therefore, the Pharmacy Management software improves patient care.</p>
-					</div>
-				</div>
+			<div class="hr-fq-list">
+				<details name="hr-faq-pms-state-city" open><summary>What is the purpose of Pharmacy Management software?</summary><div class="hr-fq-a"><p>The pharmacy management software includes extraordinary functionalities that include several AI tools. Therefore, it makes an instant decision and addresses any pharmacy challenges such as long queues, difficult to identify precise medicine, administering stock, and measuring worker performance, and securing documents. Therefore, it increases patient safety..</p></div></details>
+				<details name="hr-faq-pms-state-city"><summary>Which is the best Pharmacy Management software in <?= $state_name ?>?</summary><div class="hr-fq-a"><p>Healthray is the best Pharmacy Management software in <?= $state_name ?>. Moreover, this software advances patient centered-care and enhances pharmacy efficiency. It comprises AI tools such as natural language processing for quickly responding to the customer queries and machine learning for advancing the system. Therefore, it improves client experience.</p></div></details>
+				<details name="hr-faq-pms-state-city"><summary>Does the Pharmacy Management software improve client retention?</summary><div class="hr-fq-a"><p>Indeed, the pharmacy management software improves client retention. Moreover, this software includes maintaining pharmacy documents, implementing guidelines, administering histories, monitoring employee tasks, precisely measuring performance, and facilitating personalization answers. Therefore, it improves client retention.</p></div></details>
+				<details name="hr-faq-pms-state-city"><summary>What are the key attributes of hospital pharmacy management?</summary><div class="hr-fq-a"><p>The hospital pharmacy management improves patient retention rate and enhances their pharmacy experience. Furthermore, the key attributes of hospital pharmacy management are maintaining history, medication research data, tracking of pharmacy stock, and monitoring of billing information. Consequently, it advances patient centered-care.</p></div></details>
+				<details name="hr-faq-pms-state-city"><summary>What are the unique advantages of pharmacy software?</summary><div class="hr-fq-a"><p>The pharmacy software is the electronic platform for pharmaceutical, research organization, and medication development. The unique advantages of pharmacy software are advancing patient centered-care, enhancing efficiency, effectively administrating inventory, generating any document in no time, and improving insurance processing.</p></div></details>
+				<details name="hr-faq-pms-state-city"><summary>Does the pharmacy software comply with pharmacy guidelines?</summary><div class="hr-fq-a"><p>Indeed, the pharmacy software complies with pharmacy guidelines. Protocols are made for each step of pharmacies whether it is mentioning medication details, recording or disposing them. Furthermore, there are several medications which are critical and important to convey rules clearly to patients. Therefore, it reduces pharmacy costs.</p></div></details>
+				<details name="hr-faq-pms-state-city"><summary>How does Pharmacy Management software improve patient safety?</summary><div class="hr-fq-a"><p>The pharmacy management software improves patient safety through implementing best practice and pharmacy protocol. Additionally, It monitors each item very precisely with clear documentation and using data encryption techniques. The credentials of Pharmacy Management software provided to authenticate persons. Therefore it heightens safety and minimizes costs. </p></div></details>
+				<details name="hr-faq-pms-state-city"><summary>Does pharmacy management software contribute to medication development?</summary><div class="hr-fq-a"><p>Indeed, the pharmacy management software contributes to medication development. It records various protocols which are necessary to follow while preparing medication in pharmacy. Additionally, this software instructs rules which are needed to mention on the labeling part to eliminate risks on patient health.</p></div></details>
+				<details name="hr-faq-pms-state-city"><summary>What is the major necessity of adopting Pharmacy Management software?</summary><div class="hr-fq-a"><p>The Pharmacy Management software provides a complete pharmacy solution whether it is inventory management, attending clients, handling complaints, applying pharmacy regulations, and tracking personnel data with their monthly performances. Consequently, the Pharmacy Management software improves customer retention rate and intensifies safety..</p></div></details>
+				<details name="hr-faq-pms-state-city"><summary>Does the Pharmacy Management software improve patient facilities?</summary><div class="hr-fq-a"><p>The pharmacy management software maintains inventory in a way that it reduces the overstock situation and minimizes wastage. Moreover, this software helps to manage pharma accounts and monitor each payment. Furthermore, this maintains information of pharma workers in the precise ledger format Therefore, the Pharmacy Management software improves patient care.</p></div></details>
 			</div>
 			<script type="application/ld+json">
 				{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the purpose of Pharmacy Management software?","acceptedAnswer":{"@type":"Answer","text":"The pharmacy management software includes extraordinary functionalities that include several AI tools. Therefore, it makes an instant decision and addresses any pharmacy challenges such as long queues, difficult to identify precise medicine, administering stock, and measuring worker performance, and securing documents. Therefore, it increases patient safety.."}},{"@type":"Question","name":"Which is the best Pharmacy Management software in <?= $state_name ?>?","acceptedAnswer":{"@type":"Answer","text":"Healthray is the best Pharmacy Management software in <?= $state_name ?>. Moreover, this software advances patient centered-care and enhances pharmacy efficiency. It comprises AI tools such as natural language processing for quickly responding to the customer queries and machine learning for advancing the system. Therefore, it improves client experience."}},{"@type":"Question","name":"Does the Pharmacy Management software improve client retention?","acceptedAnswer":{"@type":"Answer","text":"Indeed, the pharmacy management software improves client retention. Moreover, this software includes maintaining pharmacy documents, implementing guidelines, administering histories, monitoring employee tasks, precisely measuring performance, and facilitating personalization answers. Therefore, it improves client retention."}},{"@type":"Question","name":"What are the key attributes of hospital pharmacy management?","acceptedAnswer":{"@type":"Answer","text":"The hospital pharmacy management improves patient retention rate and enhances their pharmacy experience. Furthermore, the key attributes of hospital pharmacy management are maintaining history, medication research data,  tracking of pharmacy stock, and monitoring of billing information. Consequently, it advances patient centered-care."}},{"@type":"Question","name":"What are the unique advantages of pharmacy software?","acceptedAnswer":{"@type":"Answer","text":"The pharmacy software is the electronic platform for pharmaceutical, research organization, and medication development. The unique advantages of pharmacy software are advancing patient centered-care, enhancing efficiency, effectively administrating inventory, generating any document in no time, and improving insurance processing."}},{"@type":"Question","name":"Does the pharmacy software comply with pharmacy guidelines?","acceptedAnswer":{"@type":"Answer","text":"Indeed, the pharmacy software complies with pharmacy guidelines. Protocols are made for each step of pharmacies whether it is mentioning medication details, recording or disposing them. Furthermore, there are several medications which are critical and important to convey rules clearly to patients. Therefore, it reduces pharmacy costs."}},{"@type":"Question","name":"How does Pharmacy Management software improve patient safety?","acceptedAnswer":{"@type":"Answer","text":"The pharmacy management software improves patient safety through implementing best practice and pharmacy protocol. Additionally, It monitors each item very precisely with clear documentation and using data encryption techniques. The credentials of Pharmacy Management software provided to authenticate persons. Therefore it heightens safety and minimizes costs."}},{"@type":"Question","name":"Does pharmacy management software contribute to medication development?","acceptedAnswer":{"@type":"Answer","text":"Indeed, the pharmacy management software contributes to medication development. It records various protocols which are necessary to follow while preparing medication in pharmacy. Additionally, this software instructs rules which are needed to mention on the labeling part to eliminate risks on patient health."}},{"@type":"Question","name":"What is the major necessity of adopting Pharmacy Management software?","acceptedAnswer":{"@type":"Answer","text":"The Pharmacy Management software provides a complete pharmacy solution whether it is inventory management, attending clients, handling complaints, applying pharmacy regulations, and tracking personnel data with their monthly performances. Consequently,  the Pharmacy Management software improves customer retention rate and intensifies safety."}},{"@type":"Question","name":"Does the Pharmacy Management software improve patient facilities?","acceptedAnswer":{"@type":"Answer","text":"Indeed, the pharmacy management software improves patient facilities. It simplifies customer procedure while he enters pharmaceuticals and can be consulted through the Pharmacy Management  software. Additionally, it improves workflow by facilitating extraordinary features such as e-communication systems, administering history,  supply chain management, data analysis, and integrated qr code for tracking inventory."}}]}

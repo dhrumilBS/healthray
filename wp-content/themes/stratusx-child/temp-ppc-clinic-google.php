@@ -425,7 +425,7 @@ $hr_cl_n        = 0;
       <div class="sh-wrap">
         <h2 class="sh">Questions doctors <em>ask us.</em></h2>
       </div>
-      <div class="faq">
+      <div class="faq hr-fq-list">
         <details name="clinic-faq" open>
           <summary>What is clinic management software?</summary>
           <p>Software that runs your clinic: patient registration, appointment booking, EMR, e-prescription, billing and reports, all in one place. Healthray does all of this in Chrome or on the mobile app.</p>

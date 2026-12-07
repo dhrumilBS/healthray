@@ -265,7 +265,7 @@ $hr_icon      = static function ( $paths ) {
 				<p>PM-JAY claims linked to ABHA and filed through NHCX earn a <a href="<?php echo esc_url( home_url( '/dhis/' ) ); ?>">DHIS incentive</a> of ₹200 or 10% of the claim, whichever is lower (April-September 2026 rates).</p>
 			</div>
 		</div>
-		<p class="versus-cta">Healthray's hospital software supports PM-JAY and government scheme workflows inside billing and claims, with ABHA created and verified at registration. See our <a href="<?php echo esc_url( home_url( '/hospital-information-management-system/' ) ); ?>">HIMS software</a>.</p>
+		<p class="versus-cta">Healthray's hospital software supports PM-JAY and government scheme workflows inside billing and claims, with ABHA created and verified at registration. Healthray is integrated with NHCX, so PM-JAY claims are sent from the patient's bill. See our <a href="<?php echo esc_url( home_url( '/hospital-information-management-system/' ) ); ?>">HIMS software</a>.</p>
 	</div>
 </section>
 
@@ -310,7 +310,7 @@ $hr_icon      = static function ( $paths ) {
 			<p class="eyebrow">Common questions</p>
 			<h2 id="faq-title">PMJAY FAQs</h2>
 		</div>
-		<div class="faq-list">
+		<div class="faq-list hr-fq-list">
 			<?php // Shared name = one open at a time (native + script.js fallback); first item starts open. ?>
 			<?php foreach ( $hr_pmjay_faq as $hr_i => $hr_faq ) : ?>
 				<details name="pmjay-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>>

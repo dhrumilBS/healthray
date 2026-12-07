@@ -320,97 +320,17 @@ if (has_post_thumbnail($post->ID) && get_post_thumbnail_id() != $state_img  ) {
 				</div>
 			</div>
 
-			<div class="elementor-toggle accordion-list">
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-1" class="elementor-tab-title" data-tab="1" role="button" aria-controls="elementor-tab-content-1" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What is the importance of EMR Software?</a>
-					</div>
-					<div id="elementor-tab-content-1" class="elementor-tab-content elementor-clearfix answer" data-tab="1" role="region" aria-labelledby="elementor-tab-title-1">
-						<p>Electronic medical record software has vast importance in transforming medical facilities. Moreover, it centralizes the medical data information for finding critical patient medical data and making decisions related to medical inventory and medical finance. Furthermore, it continuously updates patient data and maintains hospital workflow. Consequently, streamlines operational tasks and lowers medical personnel efforts.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-2" class="elementor-tab-title" data-tab="2" role="button" aria-controls="elementor-tab-content-2" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Why to use the best EMR software for small practices?</a>
-					</div>
-					<div id="elementor-tab-content-2" class="elementor-tab-content elementor-clearfix answer" data-tab="2" role="region" aria-labelledby="elementor-tab-title-2">
-						<p>Small clinics have less resources and space. Moreover, the electronic medical record software comprises many attributes, which eases the medical work and incurs minimal investment. Moreover, the best attributes are stock management, custom templates, data integrity, consistently follows healthcare regulation, and interlaced to advanced patient tools.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-3" class="elementor-tab-title" data-tab="3" role="button" aria-controls="elementor-tab-content-3" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">How does EMR Software improve operational workflow?</a>
-					</div>
-					<div id="elementor-tab-content-3" class="elementor-tab-content elementor-clearfix answer" data-tab="3" role="region" aria-labelledby="elementor-tab-title-3">
-						<p>The electronic medical record software is eradicating the traditional healthcare system and bringing an advanced system that totally reshapes the healthcare services whether it is related to managing patients, tracking employee activity, minimizing expenses, efficiently administering financial accounts, and generating healthcare invoices. Therefore, it improves all operational workflow.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-4" class="elementor-tab-title" data-tab="4" role="button" aria-controls="elementor-tab-content-4" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does EMR software eliminate medication errors?</a>
-					</div>
-					<div id="elementor-tab-content-4" class="elementor-tab-content elementor-clearfix answer" data-tab="4" role="region" aria-labelledby="elementor-tab-title-4">
-						<p>Indeed, the EMR Software eliminates medication errors. This software automates the clinical workflow, digitizes the healthcare system, and facilitates remote device integrity. Moreover, it aids to reduce healthcare errors whether it is related to writing prescriptions or billing.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-5" class="elementor-tab-title" data-tab="5" role="button" aria-controls="elementor-tab-content-5" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">How to maintain administrative records by EMR Software?</a>
-					</div>
-					<div id="elementor-tab-content-5" class="elementor-tab-content elementor-clearfix answer" data-tab="5" role="region" aria-labelledby="elementor-tab-title-5">
-						<p>The EMR Software assists to store innumerable documents whether it is related to insurance or staff experience certificates. Moreover, it sorts all data and makes data more organized. After that, data is created in the visualization format . Consequently, it is a cinch to make the correct decision and share medical records to anyone.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-6" class="elementor-tab-title" data-tab="6" role="button" aria-controls="elementor-tab-content-6" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the advantages of custom templates?</a>
-					</div>
-					<div id="elementor-tab-content-6" class="elementor-tab-content elementor-clearfix answer" data-tab="6" role="region" aria-labelledby="elementor-tab-title-6">
-						<p>The custom templates can create any type of medical form whether it is consent form or discharge template. Moreover, it has a drag and drop attribute which provides convenience to patients and clinical staff. It has other features such as a sharing option and editing tool. Consequently, it makes diagnostic procedures fast, saves physicians and clinical staff’s time.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-7" class="elementor-tab-title" data-tab="7" role="button" aria-controls="elementor-tab-content-7" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Which is the leading EMR software in India?</a>
-					</div>
-					<div id="elementor-tab-content-7" class="elementor-tab-content elementor-clearfix answer" data-tab="7" role="region" aria-labelledby="elementor-tab-title-7">
-						<p>Without any confusion, Healthray is the leading EMR Software in India. Moreover, it makes a cinch to administering physicians appointments, manages several customers at one time, minimizes errors, getting alerts promptly, and effortlessly associates with other experienced physicians. Therefore, it improves your healthcare procedure, simplifies the patient medical system and enhances organization revenue.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-8" class="elementor-tab-title" data-tab="8" role="button" aria-controls="elementor-tab-content-8" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does EMR Software eradicate the patient waiting system?</a>
-					</div>
-					<div id="elementor-tab-content-8" class="elementor-tab-content elementor-clearfix answer" data-tab="8" role="region" aria-labelledby="elementor-tab-title-8">
-						<p>Indeed, EMR Software eradicates the patient waiting system. It is the online healthcare platform that has the immense ability to perform all medical work with ease. Furthermore, the work may allocate tasks among employees, managing appointments, create an invoice bill, handling patient queries, virtual consultation, and arranging data properly. Moreover, these tasks basically don’t need in-person visits with physicians.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-9" class="elementor-tab-title" data-tab="9" role="button" aria-controls="elementor-tab-content-9" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">Does EMR Software improve clinical efficiency?</a>
-					</div>
-					<div id="elementor-tab-content-9" class="elementor-tab-content elementor-clearfix answer" data-tab="9" role="region" aria-labelledby="elementor-tab-title-9">
-						<p>Indeed, EMR Software improves clinical efficiency. Moreover, It includes innumerable tasks such as scheduling management, effortless creation of e-invoices, managing medical inventory, and efficiently records whole data. Additionally , it improves managerial level performance and clinical efficiency.</p>
-					</div>
-				</div>
-				<div class="elementor-toggle-item">
-					<div id="elementor-tab-title-10" class="elementor-tab-title" data-tab="10" role="button" aria-controls="elementor-tab-content-10" aria-expanded="false">
-						<?= $arrow; ?>
-						<a class="elementor-toggle-title" tabindex="0">What are the advantages of eliminating the paper records system?</a>
-					</div>
-					<div id="elementor-tab-content-10" class="elementor-tab-content elementor-clearfix answer" data-tab="10" role="region" aria-labelledby="elementor-tab-title-10">
-						<p>The primary benefit of eliminating the paper record system is to create a sustainable environment. Moreover, it minimizes numerous expenses that are incurred on procuring paper, printing, stamps and managing them. This is possible by applying modern healthcare technology like Healthray’s EMR Software.</p>
-					</div>
-				</div>
+			<div class="hr-fq-list">
+				<details name="hr-faq-emr-state" open><summary>What is the importance of EMR Software?</summary><div class="hr-fq-a"><p>Electronic medical record software has vast importance in transforming medical facilities. Moreover, it centralizes the medical data information for finding critical patient medical data and making decisions related to medical inventory and medical finance. Furthermore, it continuously updates patient data and maintains hospital workflow. Consequently, streamlines operational tasks and lowers medical personnel efforts.</p></div></details>
+				<details name="hr-faq-emr-state"><summary>Why to use the best EMR software for small practices?</summary><div class="hr-fq-a"><p>Small clinics have less resources and space. Moreover, the electronic medical record software comprises many attributes, which eases the medical work and incurs minimal investment. Moreover, the best attributes are stock management, custom templates, data integrity, consistently follows healthcare regulation, and interlaced to advanced patient tools.</p></div></details>
+				<details name="hr-faq-emr-state"><summary>How does EMR Software improve operational workflow?</summary><div class="hr-fq-a"><p>The electronic medical record software is eradicating the traditional healthcare system and bringing an advanced system that totally reshapes the healthcare services whether it is related to managing patients, tracking employee activity, minimizing expenses, efficiently administering financial accounts, and generating healthcare invoices. Therefore, it improves all operational workflow.</p></div></details>
+				<details name="hr-faq-emr-state"><summary>Does EMR software eliminate medication errors?</summary><div class="hr-fq-a"><p>Indeed, the EMR Software eliminates medication errors. This software automates the clinical workflow, digitizes the healthcare system, and facilitates remote device integrity. Moreover, it aids to reduce healthcare errors whether it is related to writing prescriptions or billing.</p></div></details>
+				<details name="hr-faq-emr-state"><summary>How to maintain administrative records by EMR Software?</summary><div class="hr-fq-a"><p>The EMR Software assists to store innumerable documents whether it is related to insurance or staff experience certificates. Moreover, it sorts all data and makes data more organized. After that, data is created in the visualization format . Consequently, it is a cinch to make the correct decision and share medical records to anyone.</p></div></details>
+				<details name="hr-faq-emr-state"><summary>What are the advantages of custom templates?</summary><div class="hr-fq-a"><p>The custom templates can create any type of medical form whether it is consent form or discharge template. Moreover, it has a drag and drop attribute which provides convenience to patients and clinical staff. It has other features such as a sharing option and editing tool. Consequently, it makes diagnostic procedures fast, saves physicians and clinical staff’s time.</p></div></details>
+				<details name="hr-faq-emr-state"><summary>Which is the leading EMR software in India?</summary><div class="hr-fq-a"><p>Without any confusion, Healthray is the leading EMR Software in India. Moreover, it makes a cinch to administering physicians appointments, manages several customers at one time, minimizes errors, getting alerts promptly, and effortlessly associates with other experienced physicians. Therefore, it improves your healthcare procedure, simplifies the patient medical system and enhances organization revenue.</p></div></details>
+				<details name="hr-faq-emr-state"><summary>Does EMR Software eradicate the patient waiting system?</summary><div class="hr-fq-a"><p>Indeed, EMR Software eradicates the patient waiting system. It is the online healthcare platform that has the immense ability to perform all medical work with ease. Furthermore, the work may allocate tasks among employees, managing appointments, create an invoice bill, handling patient queries, virtual consultation, and arranging data properly. Moreover, these tasks basically don’t need in-person visits with physicians.</p></div></details>
+				<details name="hr-faq-emr-state"><summary>Does EMR Software improve clinical efficiency?</summary><div class="hr-fq-a"><p>Indeed, EMR Software improves clinical efficiency. Moreover, It includes innumerable tasks such as scheduling management, effortless creation of e-invoices, managing medical inventory, and efficiently records whole data. Additionally , it improves managerial level performance and clinical efficiency.</p></div></details>
+				<details name="hr-faq-emr-state"><summary>What are the advantages of eliminating the paper records system?</summary><div class="hr-fq-a"><p>The primary benefit of eliminating the paper record system is to create a sustainable environment. Moreover, it minimizes numerous expenses that are incurred on procuring paper, printing, stamps and managing them. This is possible by applying modern healthcare technology like Healthray’s EMR Software.</p></div></details>
 			</div>
 			<script type="application/ld+json">
                         {"@context":"https:\/\/schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the importance of EMR Software?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;Electronic medical record software has vast importance in transforming medical facilities. Moreover, it centralizes the medical data information for finding critical patient medical data and making decisions related to medical inventory and medical finance. Furthermore, it continuously updates patient data and maintains hospital workflow. Consequently, streamlines operational tasks and lowers medical personnel efforts.&lt;\/p&gt;\n"}},{"@type":"Question","name":"Why to use the best EMR software for small practices?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;Small clinics have less resources and space. Moreover, the electronic medical record software comprises many attributes, which eases the medical work and incurs minimal investment. Moreover, the best attributes are stock management, custom templates, data integrity, consistently follows healthcare regulation, and interlaced to advanced patient tools.&lt;\/p&gt;\n"}},{"@type":"Question","name":"How does EMR Software improve operational workflow?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;The electronic medical record software is eradicating the traditional healthcare system and bringing an advanced system that totally reshapes the healthcare services whether it is related to managing patients, tracking employee activity, minimizing expenses, efficiently administering financial accounts, and generating healthcare invoices. Therefore, it improves all operational workflow.&lt;\/p&gt;\n"}},{"@type":"Question","name":"Does EMR software eliminate medication errors?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;Indeed, the EMR Software eliminates medication errors. This software automates the clinical workflow, digitizes the healthcare system, and facilitates remote device integrity. Moreover, it aids to reduce healthcare errors whether it is related to writing prescriptions or billing.&lt;\/p&gt;\n"}},{"@type":"Question","name":"How to maintain administrative records by EMR Software?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;The EMR Software assists to store innumerable documents whether it is related to insurance or staff experience certificates. Moreover, it sorts all data and makes data more organized. After that, data is created in the visualization format . Consequently, it is a cinch to make the correct decision and share medical records to anyone.&lt;\/p&gt;\n"}},{"@type":"Question","name":"What are the advantages of custom templates?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;The custom templates can create any type of medical form whether it is consent form or discharge template. Moreover, it has a drag and drop attribute which provides convenience to patients and clinical staff. It has other features such as a sharing option and editing tool. Consequently, it makes diagnostic procedures fast, saves physicians and clinical staff\u2019s time.&lt;\/p&gt;\n"}},{"@type":"Question","name":"Which is the leading EMR software in India?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;Without any confusion, Healthray is the leading EMR Software in India. Moreover, it makes a cinch to administering physicians appointments, manages several customers at one time, minimizes errors, getting alerts promptly, and effortlessly associates with other experienced physicians. Therefore, it improves your healthcare procedure, simplifies the patient medical system and enhances organization revenue.&lt;\/p&gt;\n"}},{"@type":"Question","name":"Does EMR Software eradicate the patient waiting system?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;Indeed, EMR Software eradicates the patient waiting system. It is the online healthcare platform that has the immense ability to perform all medical work with ease. Furthermore, the work may allocate tasks among employees, managing appointments, create an invoice bill, handling patient queries, virtual consultation, and arranging data properly. Moreover, these tasks basically don&#8217;t need in-person visits with physicians.&lt;\/p&gt;\n"}},{"@type":"Question","name":"Does EMR Software improve clinical efficiency?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;Indeed, EMR Software improves clinical efficiency. Moreover, It includes innumerable tasks such as scheduling management, effortless creation of e-invoices, managing medical inventory, and efficiently records whole data. Additionally , it improves managerial level performance and clinical efficiency.&lt;\/p&gt;\n"}},{"@type":"Question","name":"What are the advantages of eliminating the paper records system?","acceptedAnswer":{"@type":"Answer","text":"&lt;p&gt;The primary benefit of eliminating the paper record system is to create a sustainable environment. Moreover, it minimizes numerous expenses that are incurred on procuring paper, printing, stamps and managing them. This is possible by applying modern healthcare technology like Healthray\u2019s EMR Software.&lt;\/p&gt;\n"}}]}				</script>

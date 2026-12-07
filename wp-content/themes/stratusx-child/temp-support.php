@@ -18,6 +18,15 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+// "Book my free demo" buttons (.hr-cta-btn) open the site popup (templates/lead-popup.php, js/script.js) with the hero's form.
+add_filter( 'hr_ppc_popup_args', static function () {
+	return array(
+		'form'  => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]',
+		'title' => 'Book a free demo',
+		'text'  => 'In a 30-minute video call, we show you the software for your hospital, clinic, lab or pharmacy. The demo is free.',
+	);
+} );
+
 $hr_media = 'https://healthray.com/wp-content/uploads/';                    // existing photos, faces, badges, logos
 $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // hospital logos used across the site
 ?>
@@ -510,7 +519,7 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
   <section class="sec s6 q1" id="questions">
     <div class="in">
       <h2 class="q1-h">Common questions</h2>
-      <div class="q1-list"><details class="qd" name="hr-sup-faq" open><summary>How will I know about a new update?</summary><p>We tell you by message or with a direct call.</p></details><details class="qd" name="hr-sup-faq"><summary>Will you call us after the software starts?</summary><p>Yes. After the software is set up, our team calls you to ask if everything is working well.</p></details><details class="qd" name="hr-sup-faq"><summary>Where can my staff find the help guide?</summary><p>Inside your Healthray software, on the home screen.</p></details><details class="qd" name="hr-sup-faq"><summary>How do you keep our patients' data safe?</summary><p>Read how on our <a href="https://healthray.com/security/">Security page</a>.</p></details><details class="qd" name="hr-sup-faq"><summary>How do you set up the software at our hospital?</summary><p>See each step on our <a href="https://healthray.com/implementation/">page about setting up Healthray</a>.</p></details></div>
+      <div class="q1-list hr-fq-list"><details class="qd" name="hr-sup-faq" open><summary>How will I know about a new update?</summary><p>We tell you by message or with a direct call.</p></details><details class="qd" name="hr-sup-faq"><summary>Will you call us after the software starts?</summary><p>Yes. After the software is set up, our team calls you to ask if everything is working well.</p></details><details class="qd" name="hr-sup-faq"><summary>Where can my staff find the help guide?</summary><p>Inside your Healthray software, on the home screen.</p></details><details class="qd" name="hr-sup-faq"><summary>How do you keep our patients' data safe?</summary><p>Read how on our <a href="https://healthray.com/security/">Security page</a>.</p></details><details class="qd" name="hr-sup-faq"><summary>How do you set up the software at our hospital?</summary><p>See each step on our <a href="https://healthray.com/implementation/">page about setting up Healthray</a>.</p></details></div>
     </div>
   </section>
 
@@ -524,7 +533,7 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
         <div class="l2-tx">
           <h2>Talk to us before you choose your software</h2>
           <p class="lead">Book a free video call. Bring your questions about help, updates and training.</p>
-          <a class="btn lc-btn" href="#a-form">Book my free demo</a>
+          <a class="btn lc-btn hr-cta-btn" href="#a-form">Book my free demo</a>
           <p class="lc-user">Already use Healthray? Call <a class="lc-tel" href="tel:+918980880819">89808&nbsp;80819</a>.</p>
         </div>
         <p class="l2-cred">Vibrant Multi Speciality Hospital. This hospital uses Healthray.</p>

@@ -826,7 +826,7 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
 <section class="faq-sec" id="faq">
   <div class="wrap">
     <div class="sec-head"><h2>Questions chemists ask us</h2></div>
-    <div class="faq">
+    <div class="faq hr-fq-list">
       <?php foreach ($hr_faq as $i => $item) : ?>
       <details name="hr-pharmacy-faq"<?php echo 0 === $i ? ' open' : ''; ?>><summary><?php echo esc_html($item['q']); ?></summary><p><?php echo esc_html($item['a']); ?></p></details>
       <?php endforeach; ?>

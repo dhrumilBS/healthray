@@ -736,44 +736,9 @@ $healthray_faqs = [
         foreach ($healthray_faqs as $faq_name => $faqs) {
             $class = ($cat_i === 1) ? 'active' : '';
             $cat_i++;
-            $faq_columns = array_chunk($faqs, ceil(count($faqs) / 2));
             ?>
             <div class="accordion-faq-wrapper <?= $class; ?>" id="<?= esc_attr($faq_name); ?>">
-                <div class="faq-wrapper">
-                    <?php foreach ($faq_columns as $col_index => $column) { ?>
-                        <div class="elementor-toggle accordion-list" style="flex: 1; min-width: 320px;">
-                            <?php foreach ($column as $item_index => $faq) {
-                                $question = esc_html($faq['question']);
-                                $answer = wp_kses_post($faq['answer']);
-                                $item_num = $item_index + 1; // computed before use, no off-by-one
-                                $is_first = ($item_num === 1);
-                                $tab_id = esc_attr($faq_name) . '-' . $col_index . '-' . $item_num;
-                                ?>
-                                <div class="elementor-toggle-item<?= $is_first ? ' active' : ''; ?>">
-                                    <div id="elementor-tab-title-<?= $tab_id; ?>" class="elementor-tab-title" data-tab="1" role="button" tabindex="0" aria-controls="elementor-tab-content-<?= $tab_id; ?>" aria-expanded="<?= $is_first ? 'true' : 'false'; ?>">
-                                        <span class="elementor-toggle-icon elementor-toggle-icon-left" aria-hidden="true">
-                                            <span class="elementor-toggle-icon-closed">
-                                                <svg class="e-font-icon-svg e-fas-caret-down" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"></path>
-                                                </svg>
-                                            </span>
-                                            <span class="elementor-toggle-icon-opened">
-                                                <svg class="elementor-toggle-icon-opened e-font-icon-svg e-fas-caret-up" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M288.662 352H31.338c-17.818 0-26.741-21.543-14.142-34.142l128.662-128.662c7.81-7.81 20.474-7.81 28.284 0l128.662 128.662c12.6 12.599 3.676 34.142-14.142 34.142z"></path>
-                                                </svg>
-                                            </span>
-                                        </span>
-                                        <div class="elementor-toggle-title" tabindex="0"><?= $question; ?></div>
-                                    </div>
-
-                                    <div id="elementor-tab-content-<?= $tab_id; ?>" class="elementor-tab-content" data-tab="1" role="region" aria-labelledby="elementor-tab-title-<?= $tab_id; ?>" style="<?= $is_first ? '' : 'display:none;'; ?>">
-                                        <?= $answer; ?>
-                                    </div>
-                                </div>
-                            <?php } ?>
-                        </div>
-                    <?php } ?>
-                </div>
+                <?php hr_faq_list(array_map(function ($f) { return array('q' => $f['question'], 'html' => $f['answer']); }, $faqs), 'hr-faq-' . sanitize_title($faq_name)); ?>
             </div>
         <?php } ?>
     </div>

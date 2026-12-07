@@ -124,6 +124,7 @@ if (! function_exists('hr_contact_tick')) {
                 <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
                 <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2026/03/hl7-healthray-150x150.webp" alt="HL7 interoperable healthcare software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
                 <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2025/07/FHIR.webp" alt="FHIR compliant healthcare data interoperability" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
+                <?php hr_compliance_extra_badges(); ?>
             </div>
         </div>
     </section>
@@ -426,7 +427,7 @@ if (! function_exists('hr_contact_tick')) {
                 <p class="eyebrow">Before you write</p>
                 <h2 id="faq-title">Contact and support FAQs</h2>
             </div>
-            <div class="faq-list">
+            <div class="faq-list hr-fq-list">
                 <details>
                     <summary>How quickly will someone reply to my enquiry?</summary>
                     <div class="answer">97% of enquiries get a first response in under 30 minutes during working hours, and every enquiry is answered within one business day. Phone is fastest if you need an answer the same day; email suits detailed requirements, tender documents and anything with an attachment.</div>

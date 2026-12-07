@@ -342,7 +342,7 @@ if (has_post_thumbnail($post->ID) && get_post_thumbnail_id() != $state_img) {
 						'mainEntity' => [],
 					];
 				?>
-					<div class="elementor-toggle accordion-list">
+					<div class="hr-fq-list">
 						<?php while (have_rows('blog_faqs')) {
 							the_row();
 							$json['mainEntity'][] = [
@@ -354,27 +354,7 @@ if (has_post_thumbnail($post->ID) && get_post_thumbnail_id() != $state_img) {
 								],
 							];
 						?>
-							<div class="elementor-toggle-item">
-								<div id="elementor-tab-title-<?= get_row_index(); ?>" class="elementor-tab-title" data-tab="<?= get_row_index(); ?>" role="button" aria-controls="elementor-tab-content-<?= get_row_index(); ?>" aria-expanded="false">
-									<span class="elementor-toggle-icon elementor-toggle-icon-left" aria-hidden="true">
-										<span class="elementor-toggle-icon-closed">
-											<svg class="e-font-icon-svg e-fas-caret-right" viewBox="0 0 192 512" xmlns="http://www.w3.org/2000/svg">
-												<path d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z"></path>
-											</svg>
-										</span>
-										<span class="elementor-toggle-icon-opened">
-											<svg class="elementor-toggle-icon-opened e-font-icon-svg e-fas-caret-up" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg">
-												<path d="M288.662 352H31.338c-17.818 0-26.741-21.543-14.142-34.142l128.662-128.662c7.81-7.81 20.474-7.81 28.284 0l128.662 128.662c12.6 12.599 3.676 34.142-14.142 34.142z"></path>
-											</svg>
-										</span>
-									</span>
-									<a class="elementor-toggle-title" tabindex="0"><?= get_sub_field('question'); ?></a>
-								</div>
-
-								<div id="elementor-tab-content-<?= get_row_index(); ?>" class="elementor-tab-content elementor-clearfix answer" data-tab="<?= get_row_index(); ?>" role="region" aria-labelledby="elementor-tab-title-<?= get_row_index(); ?>">
-									<?= get_sub_field('answer'); ?>
-								</div>
-							</div>
+							<details name="hr-faq-emr-state-city"<?= 1 === get_row_index() ? ' open' : ''; ?>><summary><?= get_sub_field('question'); ?></summary><div class="hr-fq-a"><?= get_sub_field('answer'); ?></div></details>
 					<?php }
 					} ?>
 					</div>

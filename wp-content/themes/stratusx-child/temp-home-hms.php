@@ -1001,7 +1001,7 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
             <a class="btn btn-primary hr-cta-btn" href="#demo">Book a free demo</a>
           </div>
         </div>
-        <div class="fq-list">
+        <div class="fq-list hr-fq-list">
           <details class="fq-q">
             <summary>What is hospital management software?</summary>
             <p>One software that every part of a hospital works in: reception, doctors, wards, lab, pharmacy and billing. A patient is entered once, and every department sees the same record.</p>
