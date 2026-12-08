@@ -55,7 +55,7 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
             <span class="seal"><img loading="lazy"
                 src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp"
                 alt="NABH certified" width="42" height="42"><span class="fb">NABH</span></span>
-            <span class="seal"><img loading="lazy" src="https://healthray.com/wp-content/uploads/2026/09/ABDM-Logo-Healthray.webp"
+            <span class="seal"><img loading="lazy" src="https://healthray.com/wp-content/uploads/2026/12/ayushman-bharat-digital-mission-150x150.webp"
                 alt="ABDM compliant" width="42" height="42"><span class="fb">ABDM</span></span>
             <span class="seal"><img loading="lazy" src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt="NHA approved"
                 width="42" height="42"><span class="fb">NHA</span></span>

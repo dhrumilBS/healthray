@@ -70,7 +70,7 @@ $hr_dg_logos = array(
 				<div class="sealrow">
 					<div class="seals">
 						<span class="seal"><img src="<?php echo esc_url($hr_dg_up . '/2026/07/NABH-ehr-certified-150x150.webp'); ?>" alt="NABH"></span>
-						<span class="seal"><img src="<?php echo esc_url($hr_dg_up . '/2026/03/abdm-healthray-150x150.webp'); ?>" alt="ABDM"></span>
+						<span class="seal"><img src="<?php echo esc_url($hr_dg_up . '/2026/12/ayushman-bharat-digital-mission-150x150.webp'); ?>" alt="ABDM"></span>
 						<span class="seal"><img src="<?php echo esc_url($hr_dg_up . '/2025/07/NHA.webp'); ?>" alt="NHA"></span>
 						<span class="seal"><img src="<?php echo esc_url($hr_dg_up . '/2026/03/iso-27001-healthray-150x150.webp'); ?>" alt="ISO 27001"></span>
 					</div>

@@ -31,7 +31,7 @@ $hr_check    = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-l
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
-			<p class="eyebrow">NHA approved · ABDM compliant · ABHA ready</p>
+			<p class="eyebrow">ABDM certified · M1, M2, M3 &amp; NHCX integrated · NHA approved</p>
 			<h1 id="hero-title">ABDM integration for hospitals and clinics, built into
 				<span class="pulse-word">every visit
 					<svg viewBox="0 0 300 26" aria-hidden="true" preserveAspectRatio="none">
@@ -64,8 +64,8 @@ $hr_check    = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-l
 			<h2 id="compliance-title">Approved, certified and built on open health standards</h2>
 		</div>
 		<div class="comp-grid">
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/abdm-healthray-150x150.webp' ); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/abha-healthray-150x150.webp' ); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
+			<a class="comp-item comp-link reveal" href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener" title="Official ABDM listing for Healthray (opens a PDF on abdm.gov.in)"><img src="<?php echo esc_url( $hr_media . '/2026/12/ayushman-bharat-digital-mission-150x150.webp' ); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></a>
+			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/12/abha-healthray-emblem-150x150.webp' ); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/NHA.webp' ); ?>" alt="NHA approved software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>
 			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal"><img src="<?php echo esc_url( $hr_media . '/2026/07/NABH-ehr-certified-150x150.webp' ); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span></a>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/FHIR.webp' ); ?>" alt="FHIR compliant health record exchange" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
@@ -73,6 +73,7 @@ $hr_check    = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-l
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/iso-27001-healthray-150x150.webp' ); ?>" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
 			<?php hr_compliance_extra_badges(); ?>
 		</div>
+		<p class="abdm-proof reveal">Healthray Technologies Pvt. Ltd. is a listed <strong>ABDM HMIS partner</strong>, integrated for <strong>M1, M2, M3 and NHCX</strong> (integration completed 4 December 2026). Check it on the government site: <a href="<?php echo esc_url( HR_ABDM_PARTNERS_URL ); ?>" target="_blank" rel="noopener">ABDM partners list ↗</a> · <a href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener">ABDM certificate (PDF) ↗</a></p>
 	</div>
 </section>
 

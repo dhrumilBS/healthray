@@ -198,12 +198,6 @@
 .msh .incl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .msh .incl ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink);font-weight:700}
 .msh .faq{max-width:860px;border-top:2px solid var(--ink)}
-.msh .faq details{border-bottom:1px solid var(--line)}
-.msh .faq summary{cursor:pointer;padding:20px 0;font-weight:800;color:var(--ink);font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:14px}
-.msh .faq summary::-webkit-details-marker{display:none}
-.msh .faq summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}
-.msh .faq details[open] summary::after{content:"–"}
-.msh .faq details p{padding:0 0 20px;max-width:70ch}
 .msh .final{background:var(--tint);text-align:center;border-top:1px solid var(--line)}
 .msh .final .in{display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:84px}
 .msh .final h2{max-width:24ch}

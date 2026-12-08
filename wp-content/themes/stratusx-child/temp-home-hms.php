@@ -61,7 +61,7 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
           <div class="trust-row">
             <div class="seals">
               <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp" alt="NABH certified" width="42" height="42"><span class="fb">NABH</span></span>
-              <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/09/ABDM-Logo-Healthray.webp" alt="ABDM compliant" width="42" height="42"><span class="fb">ABDM</span></span>
+              <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/12/ayushman-bharat-digital-mission-150x150.webp" alt="ABDM compliant" width="42" height="42"><span class="fb">ABDM</span></span>
               <span class="seal"><img src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt="NHA approved" width="42" height="42"><span class="fb">NHA</span></span>
               <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001" width="42" height="42"><span class="fb">ISO 27001</span></span>
             </div>
@@ -963,13 +963,13 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
             <figure><img src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp" alt="" loading="lazy" width="66" height="66">
               <figcaption>NABH certified</figcaption>
             </figure>
-            <figure><img src="https://healthray.com/wp-content/uploads/2026/09/ABDM-Logo-Healthray.webp" alt="" loading="lazy" width="66" height="66">
+            <figure><img src="https://healthray.com/wp-content/uploads/2026/12/ayushman-bharat-digital-mission-150x150.webp" alt="" loading="lazy" width="66" height="66">
               <figcaption>ABDM compliant</figcaption>
             </figure>
             <figure><img src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt="" loading="lazy" width="66" height="66">
               <figcaption>NHA approved</figcaption>
             </figure>
-            <figure><img src="https://healthray.com/wp-content/uploads/2026/03/abha-healthray-150x150.webp" alt="" loading="lazy" width="66" height="66">
+            <figure><img src="https://healthray.com/wp-content/uploads/2026/12/abha-healthray-emblem-150x150.webp" alt="" loading="lazy" width="66" height="66">
               <figcaption>Makes ABHA numbers</figcaption>
             </figure>
             <figure><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="" loading="lazy" width="66" height="66">
@@ -980,9 +980,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
             </figure>
             <figure><img src="https://healthray.com/wp-content/uploads/2026/03/hl7-healthray-150x150.webp" alt="" loading="lazy" width="66" height="66">
               <figcaption>HL7, lab machines</figcaption>
-            </figure>
-            <figure><img src="https://healthray.com/wp-content/uploads/2026/10/NHCX-logo.webp" alt="" loading="lazy" width="66" height="66">
-              <figcaption>NHCX integrated</figcaption>
             </figure>
           </div>
         </div>

@@ -70,7 +70,7 @@ $hr_chev  = '<svg class="hrn-chev" viewBox="0 0 10 10" aria-hidden="true"><path 
 		<ul class="hrn-right">
 			<li><a class="hrn-tl hrn-login" href="<?php echo esc_url(hr_header_url($hr_right['login']['url'])); ?>"><?php echo esc_html($hr_right['login']['label']); ?></a></li>
 			<?php // js/script.js opens the lead popup from .hr-cta-btn (the Calendly address is the no-JS fallback). ?>
-			<li><a class="hrn-cta hr-cta-btn" href="<?php echo esc_url($hr_right['demo']['url']); ?>"><?php echo esc_html($hr_right['demo']['label']); ?></a></li>
+			<li><a class="hrn-cta hr-cta-btn" data-hr-popup="hrDemoPopup" href="<?php echo esc_url($hr_right['demo']['url']); ?>"><?php echo esc_html($hr_right['demo']['label']); ?></a></li>
 		</ul>
 	</nav>
 	<button class="hrn-burger" type="button" aria-label="Open menu" aria-expanded="false"><svg class="hrn-i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><svg class="hrn-i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>

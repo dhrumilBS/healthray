@@ -14,11 +14,11 @@ defined('ABSPATH') || exit;
           <li><span class="seal"><img
                 src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp" alt=""
                 loading="lazy"><span class="fb">NABH</span></span>NABH certified</li>
-          <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/09/ABDM-Logo-Healthray.webp"
+          <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/12/ayushman-bharat-digital-mission-150x150.webp"
                 alt="" loading="lazy"><span class="fb">ABDM</span></span>ABDM compliant</li>
           <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt=""
                 loading="lazy"><span class="fb">NHA</span></span>NHA approved</li>
-          <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/abha-healthray-150x150.webp"
+          <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/12/abha-healthray-emblem-150x150.webp"
                 alt="" loading="lazy"><span class="fb">ABHA</span></span>ABHA integrated</li>
           <li><span class="seal"><img
                 src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt=""

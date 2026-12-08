@@ -731,7 +731,7 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   });
 
   /* mobile: show the bottom demo button after the hero form scrolls away; hide it over the final CTA and the site footer */
-  var mb=document.getElementById('mbar'),form=document.getElementById('demo'),fin=root.querySelector('.final'),foot=document.querySelector('footer.hr-home-footer, footer.footer-section');
+  var mb=document.getElementById('mbar'),form=document.getElementById('demo'),fin=root.querySelector('.final'),foot=document.querySelector('footer.hr-home-footer');
   var formOut=false,finIn=false,footIn=false;
   function setBar(){mb.classList.toggle('on',formOut&&!finIn&&!footIn);}
   if(mb&&form&&fin&&'IntersectionObserver' in window){

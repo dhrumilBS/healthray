@@ -371,12 +371,6 @@ body:is(.ppc-ng, .ppc-ke) { margin: 0; background: var(--white); color: var(--sl
 
 :is(.ppc-ng, .ppc-ke) .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .42fr); gap: 48px; align-items: start; }
 :is(.ppc-ng, .ppc-ke) .faq .sec-head { margin-bottom: 28px; }
-:is(.ppc-ng, .ppc-ke) .faq details { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); margin-bottom: 10px; }
-:is(.ppc-ng, .ppc-ke) .faq summary { list-style: none; cursor: pointer; padding: 18px 52px 18px 20px; font-weight: 800; color: var(--navy); font-size: 17px; position: relative; line-height: 1.4; }
-:is(.ppc-ng, .ppc-ke) .faq summary::-webkit-details-marker { display: none; }
-:is(.ppc-ng, .ppc-ke) .faq summary::after { content: ""; position: absolute; right: 22px; top: 24px; width: 9px; height: 9px; border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(45deg); transition: transform .2s; }
-:is(.ppc-ng, .ppc-ke) .faq details[open] summary::after { transform: rotate(-135deg); top: 28px; }
-:is(.ppc-ng, .ppc-ke) .faq details p { padding: 0 20px 20px; font-size: 16px; max-width: 66ch; }
 :is(.ppc-ng, .ppc-ke) .ask { position: sticky; top: 90px; background: var(--white); border: 1px solid var(--line-blue); border-radius: var(--r-card); padding: 26px; box-shadow: var(--shadow-card); display: grid; gap: 12px; }
 :is(.ppc-ng, .ppc-ke) .ask h3 { font-size: 20px; font-weight: 800; }
 :is(.ppc-ng, .ppc-ke) .ask p { font-size: 15px; }

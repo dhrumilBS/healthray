@@ -44,7 +44,7 @@ $hr_cl_n        = 0;
               <p><b>5000+ hospitals and clinics</b> across India use Healthray</p>
             </div>
             <div class="hrow">
-              <div class="tiles"><span><img src="<?php echo esc_url($hr_cl_up . '/2026/07/NABH-ehr-certified-150x150.webp'); ?>" alt="NABH certified"></span><span><img src="<?php echo esc_url($hr_cl_up . '/2026/03/abdm-healthray-150x150.webp'); ?>" alt="ABDM compliant"></span><span><img src="<?php echo esc_url($hr_cl_up . '/2025/07/NHA.webp'); ?>" alt="NHA approved"></span><span><img src="<?php echo esc_url($hr_cl_up . '/2026/03/iso-27001-healthray-150x150.webp'); ?>" alt="ISO 27001"></span></div>
+              <div class="tiles"><span><img src="<?php echo esc_url($hr_cl_up . '/2026/07/NABH-ehr-certified-150x150.webp'); ?>" alt="NABH certified"></span><span><img src="<?php echo esc_url($hr_cl_up . '/2026/12/ayushman-bharat-digital-mission-150x150.webp'); ?>" alt="ABDM compliant"></span><span><img src="<?php echo esc_url($hr_cl_up . '/2025/07/NHA.webp'); ?>" alt="NHA approved"></span><span><img src="<?php echo esc_url($hr_cl_up . '/2026/03/iso-27001-healthray-150x150.webp'); ?>" alt="ISO 27001"></span></div>
               <p><b>NABH certified, ABDM compliant</b><br>NHA approved · ISO 27001 data security</p>
             </div>
             <div class="rates"><span><b>4.8</b> <i class="stars">★★★★★</i> Google</span><span><b>4.8</b> <i class="stars">★★★★★</i> Capterra</span><span><b>5.0</b> <i class="stars">★★★★★</i> G2</span></div>

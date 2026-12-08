@@ -11,7 +11,7 @@
  * Focus kw:   "Medical Billing Services" (Yoast). INFORMATION page - no SoftwareApplication schema (handled in functions.php).
  * Note:       Revenue-cycle/outcomes angle. Billing stays your own team's work inside Healthray's
  *             software (not outsourced); the product page is /medical-billing-software/ and the
- *             module is /modules/hospital-billing-software/. Only claims the site already makes.
+ *             module is /modules/hospital-billing/. Only claims the site already makes.
  */
 $hr_media = 'https://healthray.com/wp-content/uploads';
 $hr_bsv_faq = function_exists('healthray_billing_services_faq_items') ? healthray_billing_services_faq_items() : array();
@@ -70,8 +70,8 @@ $hr_icon = static function ($paths) {
 			<h2 id="compliance-title">Approved, certified and built on open health standards</h2>
 		</div>
 		<div class="comp-grid">
-			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/abdm-healthray-150x150.webp'); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/abha-healthray-150x150.webp'); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
+			<a class="comp-item comp-link reveal" href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener" title="Official ABDM listing for Healthray (opens a PDF on abdm.gov.in)"><img src="<?php echo esc_url($hr_media . '/2026/12/ayushman-bharat-digital-mission-150x150.webp'); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></a>
+			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/12/abha-healthray-emblem-150x150.webp'); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2025/07/NHA.webp'); ?>" alt="NHA approved software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>
 			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal"><img src="<?php echo esc_url($hr_media . '/2026/07/NABH-ehr-certified-150x150.webp'); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span></a>
 			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/Hipaa-healthray-150x150.webp'); ?>" alt="HIPAA compliant hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HIPAA</span></div>
@@ -91,7 +91,7 @@ $hr_icon = static function ($paths) {
 			<h2 id="define-title">What medical billing services means with Healthray</h2>
 		</div>
 		<p>Medical billing services often means handing your billing to an outside agency. With Healthray it means the opposite: your own billing team does the work inside one software platform, keeping full control and a clear view of every bill, claim and payment.</p>
-		<p>The billing engine is our <a href="<?php echo esc_url(home_url('/medical-billing-software/')); ?>">medical billing software</a>, available on its own or as the <a href="<?php echo esc_url(home_url('/modules/hospital-billing-software/')); ?>">hospital billing module</a> inside the wider platform. Charges flow in from OPD, IPD, pharmacy and lab as care happens, so bills are built from the real record instead of being keyed in twice.</p>
+		<p>The billing engine is our <a href="<?php echo esc_url(home_url('/medical-billing-software/')); ?>">medical billing software</a>, available on its own or as the <a href="<?php echo esc_url(home_url('/modules/hospital-billing/')); ?>">hospital billing module</a> inside the wider platform. Charges flow in from OPD, IPD, pharmacy and lab as care happens, so bills are built from the real record instead of being keyed in twice.</p>
 		<p>Because billing sits on the same record as your clinical and front-desk work, your team applies rate lists and GST, files cashless TPA and Ayushman claims, and tracks collections, discounts and revenue leakage in real time. Nothing is entered twice, and nothing is left out.</p>
 	</div>
 </section>

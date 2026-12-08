@@ -47,7 +47,7 @@ $hr_icon    = static function ( $paths ) {
 			<p class="hero-sub">Healthray runs your whole hospital on one platform - OPD, IPD, records, laboratory, pharmacy, billing and HR - so every department works from the same real-time patient data instead of separate tools that do not talk to each other.</p>
 			<ul class="hero-points">
 				<li><?php echo $hr_check; ?> One patient record across OPD, IPD, lab, pharmacy and billing</li>
-				<li><?php echo $hr_check; ?> NHA approved, ABDM compliant and NABH certified</li>
+				<li><?php echo $hr_check; ?> ABDM certified (M1, M2, M3, NHCX), NHA approved and NABH certified</li>
 				<li><?php echo $hr_check; ?> Used by 2,500+ hospitals, clinics and labs across India</li>
 			</ul>
 			<p class="hero-proof"><strong>2,500+ hospitals</strong> <span class="dot"></span> <strong>5M+ patient records</strong> <span class="dot"></span> Rated <strong>4.8/5</strong> on Capterra &amp; SoftwareSuggest</p>
@@ -69,8 +69,8 @@ $hr_icon    = static function ( $paths ) {
 			<h2 id="compliance-title">Approved, certified and built on open health standards</h2>
 		</div>
 		<div class="comp-grid">
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/abdm-healthray-150x150.webp' ); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/abha-healthray-150x150.webp' ); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
+			<a class="comp-item comp-link reveal" href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener" title="Official ABDM listing for Healthray (opens a PDF on abdm.gov.in)"><img src="<?php echo esc_url( $hr_media . '/2026/12/ayushman-bharat-digital-mission-150x150.webp' ); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></a>
+			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/12/abha-healthray-emblem-150x150.webp' ); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/NHA.webp' ); ?>" alt="NHA approved software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>
 			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal"><img src="<?php echo esc_url( $hr_media . '/2026/07/NABH-ehr-certified-150x150.webp' ); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span></a>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/Hipaa-healthray-150x150.webp' ); ?>" alt="HIPAA compliant hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HIPAA</span></div>
@@ -90,7 +90,7 @@ $hr_icon    = static function ( $paths ) {
 			<h2 id="define-title">Healthray is one connected hospital management system</h2>
 			<p style="margin-top:14px">Healthray replaces registers, spreadsheets and disconnected software with a single platform for the whole hospital. Registration, OPD and IPD, electronic records, laboratory, pharmacy, billing, insurance and HR all work from the same real-time patient data.</p>
 			<p>Because every department shares one record, information is entered once and flows everywhere it is needed. Doctors across specialities - from primary care to cardiology, dermatology and physiotherapy - see the same complete history, and the platform is built on ABDM, HL7 and FHIR standards so records stay portable.</p>
-			<p>It is NHA approved, ABDM compliant and NABH certified, and it is used by 2,500+ hospitals, clinics and laboratories across India and by providers in the USA.</p>
+			<p>It is ABDM certified (M1, M2, M3 and NHCX), NHA approved and NABH certified, and it is used by 2,500+ hospitals, clinics and laboratories across India and by providers in the USA.</p>
 		</div>
 		<img src="<?php echo esc_url( $hr_media . '/2024/03/Healthray-is-the-Next-Frontier-In-Healthcare.webp' ); ?>" alt="Healthray hospital management software on desktop and mobile" width="573" height="574" loading="lazy" decoding="async">
 	</div>

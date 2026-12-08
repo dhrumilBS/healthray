@@ -61,8 +61,8 @@ JS file:      js/clinic-landing.js (EMPTY placeholder - this
 $hr_clinic_compliance = array(
     array( 'href' => 'https://nabh.co/software/healthray/', 'target' => true, 'img' => 'https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp', 'alt' => "NABH certified healthcare software - Healthray listed on the official NABH portal", 'label' => 'NABH Certified' ),
     array( 'href' => '', 'img' => 'https://healthray.com/wp-content/uploads/2026/03/Hipaa-healthray-150x150.webp', 'alt' => 'HIPAA compliant clinic management software', 'label' => 'HIPAA' ),
-    array( 'href' => '', 'img' => 'https://healthray.com/wp-content/uploads/2026/03/abdm-healthray-150x150.webp', 'alt' => 'ABDM compliant clinic software - Ayushman Bharat Digital Mission', 'label' => 'ABDM' ),
-    array( 'href' => '', 'img' => 'https://healthray.com/wp-content/uploads/2026/03/abha-healthray-150x150.webp', 'alt' => 'ABHA integrated clinic management system', 'label' => 'ABHA' ),
+    array( 'href' => '', 'img' => 'https://healthray.com/wp-content/uploads/2026/12/ayushman-bharat-digital-mission-150x150.webp', 'alt' => 'ABDM compliant clinic software - Ayushman Bharat Digital Mission', 'label' => 'ABDM' ),
+    array( 'href' => '', 'img' => 'https://healthray.com/wp-content/uploads/2026/12/abha-healthray-emblem-150x150.webp', 'alt' => 'ABHA integrated clinic management system', 'label' => 'ABHA' ),
     array( 'href' => '', 'img' => 'https://healthray.com/wp-content/uploads/2025/07/NHA.webp', 'alt' => 'NHA approved clinic management software', 'label' => 'NHA Approved' ),
     array( 'href' => '', 'img' => 'https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp', 'alt' => 'ISO 27001 certified information security', 'label' => 'ISO 27001' ),
     array( 'href' => '', 'img' => 'https://healthray.com/wp-content/uploads/2026/03/hl7-healthray-150x150.webp', 'alt' => 'HL7 interoperable clinic software', 'label' => 'HL7' ),

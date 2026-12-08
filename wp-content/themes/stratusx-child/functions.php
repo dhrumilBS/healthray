@@ -538,6 +538,7 @@ add_filter('body_class', function ($classes) {
 		30243 => 'why-healthray-landing',
 		31051 => 'telehealth-landing',
 		31079 => 'patient-flow-landing',
+		167 => 'contact-page',
 
 	];
 	foreach ($landing_pages as $page_id => $class) {
@@ -647,10 +648,19 @@ add_action('wp_head', function () {
 	}
 
 	// Shared landing CSS (not speciality)
-	if (is_page(79713) || is_page(79691) || is_page(79754) || is_page(79865) || is_page(79924) || is_page(79928) || is_page(32399) || is_page(81124) || is_page(81468) || is_page(81773) || is_page(81775) || is_page(27377) || is_page(26834) || is_page(26844) || is_page(26475) || is_page(31213) || is_page(62094) || is_page(30243) || is_page(31051) || is_page(31079) || is_page(28423) || is_page(30286) || is_page(57646) || is_page(57873) || is_page(59673) || is_page(30317) || is_page(30956) || is_page(28345) || is_page(28530) || is_page(67557)) {
+	if (is_page(167) || is_page(79713) || is_page(79691) || is_page(79754) || is_page(79865) || is_page(79924) || is_page(79928) || is_page(32399) || is_page(81124) || is_page(81468) || is_page(81773) || is_page(81775) || is_page(27377) || is_page(26834) || is_page(26844) || is_page(26475) || is_page(31213) || is_page(62094) || is_page(30243) || is_page(31051) || is_page(31079) || is_page(28423) || is_page(30286) || is_page(57646) || is_page(57873) || is_page(59673) || is_page(30317) || is_page(30956) || is_page(28345) || is_page(28530) || is_page(67557)) {
 		$common_css_path = get_stylesheet_directory() . '/css/common-landing.css';
 		if (file_exists($common_css_path)) {
 			echo '<style id="common-landing-css-inline">' . file_get_contents($common_css_path) . '</style>' . "\n";
+		}
+	}
+
+	// Contact page (temp-contact.php): its own sections, scoped to .contact-page
+	if (is_page(167)) {
+		$contact_css_path = get_stylesheet_directory() . '/css/contact.css';
+		if (file_exists($contact_css_path)) {
+			echo '<style id="contact-css-inline">' . file_get_contents($contact_css_path) . '</style>' . "
+";
 		}
 	}
 
@@ -1645,7 +1655,7 @@ function healthray_abdm_faq_items()
 		array('q' => "Does ABDM store patients' medical records centrally?", 'a' => 'No. ABDM uses a federated design: records stay with the hospital, clinic or lab that created them. ABDM only routes a record from one provider to another when the patient approves the request through the consent manager.',),
 		array('q' => 'Can patient records be shared through ABDM without consent?', 'a' => 'No. Every request to see a patient\'s records needs the patient\'s consent, given in the ABHA app or another approved app. The patient can choose which records to share, set how long access lasts and withdraw consent at any time.',),
 		array('q' => 'Do hospitals get incentives for using ABDM?', 'a' => 'Yes. Under the Digital Health Incentive Scheme (DHIS), eligible hospitals, clinics, labs and digital solution companies earn incentives for health records linked to ABHA numbers, above a baseline set by the scheme. See our DHIS page for how the scheme works.',),
-		array('q' => 'Is Healthray ABDM compliant?', 'a' => 'Yes. Healthray is NHA approved and ABDM compliant. ABHA creation and verification, and linking records to the patient\'s ABHA, are part of the normal OPD and IPD workflow, so your staff do not need a separate portal or a second login.',),
+		array('q' => 'Is Healthray ABDM compliant?', 'a' => 'Yes. Healthray is an ABDM certified HMIS partner, integrated for milestones M1, M2 and M3 and for NHCX, the National Health Claims Exchange (integration completed 4 December 2026). It is listed on the partners page of abdm.gov.in and is NHA approved. ABHA creation and verification, and linking records to the patient\'s ABHA, are part of the normal OPD and IPD workflow, so your staff do not need a separate portal or a second login.',),
 	);
 }
 
@@ -2133,6 +2143,19 @@ function healthray_head()
 				'https://www.techjockey.com/detail/healthray-hmis',
 				'https://technologycounter.com/products/healthray-hmis',
 			),
+			// Official ABDM certificate (lib/compliance-badges.php): integrated for M1, M2, M3 and NHCX, listed as an HMIS partner.
+			'hasCredential' => array(
+				'@type'              => 'EducationalOccupationalCredential',
+				'name'               => 'ABDM integration certificate: M1, M2, M3 and NHCX (HMIS partner)',
+				'credentialCategory' => 'certification',
+				'url'                => defined('HR_ABDM_CERT_URL') ? HR_ABDM_CERT_URL : 'https://abdm.gov.in/strapicms/uploads/Healthray_Technologies_Pvt_Ltd_5522fc4084.pdf',
+				'dateCreated'        => '2026-12-04',
+				'recognizedBy'       => array(
+					'@type' => 'GovernmentOrganization',
+					'name'  => 'National Health Authority - Ayushman Bharat Digital Mission',
+					'url'   => 'https://abdm.gov.in/',
+				),
+			),
 		),
 	);
 
@@ -2602,6 +2625,20 @@ function load_custom_410_template($template)
 }
 
 add_filter('template_include', 'load_custom_410_template');
+
+// 410 page: its own tab title (Yoast would show the 404 one) and noindex in <head>.
+function hr_410_title($title)
+{
+	return http_response_code() === 410 ? 'Page removed - Healthray' : $title;
+}
+add_filter('pre_get_document_title', 'hr_410_title', 99);
+add_filter('wpseo_title', 'hr_410_title', 99);
+add_filter('wpseo_opengraph_title', 'hr_410_title', 99);
+add_action('wp_head', function () {
+	if (http_response_code() === 410) {
+		echo '<meta name="robots" content="noindex, nofollow">' . "\n";
+	}
+}, 1);
 
 
 // =============================================================================

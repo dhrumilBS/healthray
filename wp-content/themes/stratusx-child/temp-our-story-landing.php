@@ -52,7 +52,7 @@ $hr_icon  = static function ( $paths ) {
 			<ul class="hero-points">
 				<li><?php echo $hr_check; ?> Founded in 2019 in Surat, India</li>
 				<li><?php echo $hr_check; ?> Serving hospitals in India and the USA</li>
-				<li><?php echo $hr_check; ?> ABDM compliant · NHA approved</li>
+				<li><?php echo $hr_check; ?> ABDM certified (M1, M2, M3, NHCX) · NHA approved</li>
 			</ul>
 			<p class="hero-proof"><strong>2,500+ hospitals</strong> <span class="dot"></span> <strong>5M+ patient records</strong> <span class="dot"></span> Rated <strong>4.8/5</strong> on Capterra &amp; SoftwareSuggest</p>
 		</div>
@@ -74,8 +74,8 @@ $hr_icon  = static function ( $paths ) {
 			<p>In 2019, we saw hospitals drowning in paperwork, patients waiting far too long, and doctors carrying burdens no one should carry alone. We created a hospital management system to change that, and we have not taken a break since.</p>
 		</div>
 		<div class="comp-grid">
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/abdm-healthray-150x150.webp' ); ?>" alt="ABDM-compliant HMS - NHA approved" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/abha-healthray-150x150.webp' ); ?>" alt="ABHA integrated hospital management system" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
+			<a class="comp-item comp-link reveal" href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener" title="Official ABDM listing for Healthray (opens a PDF on abdm.gov.in)"><img src="<?php echo esc_url( $hr_media . '/2026/12/ayushman-bharat-digital-mission-150x150.webp' ); ?>" alt="ABDM-compliant HMS - NHA approved" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></a>
+			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/12/abha-healthray-emblem-150x150.webp' ); ?>" alt="ABHA integrated hospital management system" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/NHA.webp' ); ?>" alt="NHA approved hospital software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>
 			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal"><img src="<?php echo esc_url( $hr_media . '/2026/07/NABH-ehr-certified-150x150.webp' ); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span></a>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/Hipaa-healthray-150x150.webp' ); ?>" alt="HIPAA-compliant hospital management software" loading="lazy" decoding="async" width="56" height="56"><span>HIPAA</span></div>
@@ -149,7 +149,7 @@ $hr_icon  = static function ( $paths ) {
 				</blockquote>
 				<p>In 2019, I made the decision. I had built Bigscal Technologies into a strong software company, but healthcare was asking for something more focused and more purposeful. I wanted to build an AI-powered hospital information management system that would do more than bring money to hospitals: it would save the time that saves lives.</p>
 				<p>We started in Surat, a city that taught me ambition does not need a particular zip code. From day one, we chose to build for real hospitals: institutions that could not afford to wait for enterprise software, and growing healthcare providers across geographies who needed a partner, not just a vendor.</p>
-				<p>Today, Healthray's cloud-based hospital management software runs in hospitals in India and the USA. We are ABDM compliant, NHA approved, HIPAA compliant and AI-powered. But what I am most proud of is simpler than any of those credentials: somewhere tonight, a doctor is spending more time with a patient because Healthray is handling the rest.</p>
+				<p>Today, Healthray's cloud-based hospital management software runs in hospitals in India and the USA. We are ABDM certified (M1, M2, M3 and NHCX), NHA approved, HIPAA compliant and AI-powered. But what I am most proud of is simpler than any of those credentials: somewhere tonight, a doctor is spending more time with a patient because Healthray is handling the rest.</p>
 				<p>That is why we exist. That is why we keep building. And in 2026, the mission is exactly where it began: unfinished, urgent, and ours.</p>
 			</div>
 		</div>

@@ -26,7 +26,7 @@ $hr_chn_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
 // Images and videos (media library + theme logos)
 $hr_chn_img = array(
 	'badges/nabh'             => $hr_chn_up . '2026/07/NABH-ehr-certified-150x150.webp',
-	'badges/abdm'             => $hr_chn_up . '2026/03/abdm-healthray-150x150.webp',
+	'badges/abdm'             => $hr_chn_up . '2026/12/ayushman-bharat-digital-mission-150x150.webp',
 	'badges/nha'              => $hr_chn_up . '2025/07/NHA.webp',
 	'badges/iso-27001'        => $hr_chn_up . '2026/03/iso-27001-healthray-150x150.webp',
 	'logos/jupiter'           => $hr_chn_logo . 'jupiter-hospital-group.webp',

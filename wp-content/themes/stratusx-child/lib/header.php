@@ -100,6 +100,8 @@ add_action('wp_enqueue_scripts', function () {
 	}
 	wp_enqueue_style('hr-header', get_stylesheet_directory_uri() . '/css/header.css', array('main_style'), hr_asset_version('/css/header.css'));
 	wp_enqueue_script('hr-header', get_stylesheet_directory_uri() . '/js/header.js', array(), hr_asset_version('/js/header.js'), true);
+	// Lead popup (#myPopup): one size and look on every page, PPC pages included (they do not dequeue this handle).
+	wp_enqueue_style('hr-popup', get_stylesheet_directory_uri() . '/css/popup.css', array(), hr_asset_version('/css/popup.css'));
 }, 20);
 
 /**
@@ -186,4 +188,3 @@ function hr_header_logo_img($main_site = false)
 		esc_attr('' !== $alt ? $alt : get_bloginfo('name'))
 	);
 }
-

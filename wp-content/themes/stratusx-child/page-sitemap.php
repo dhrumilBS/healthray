@@ -212,7 +212,6 @@ $speciality_pages = new WP_Query($speciality_args);
 				<li><a href="https://healthray.com/free-pathology-lab-software/">Free Pathology Lab Software</a></li>
 				<li><a href="https://healthray.com/free-pharmacy-software/">Free Pharmacy Software</a></li>
 				<li><a href="https://healthray.com/inventory-management-software/">Inventory Management Software</a></li>
-				<li><a href="https://healthray.com/electronic-patient-records/">Electronic Patient Records</a></li>
 				<li><a href="https://healthray.com/medical-college-software/">Medical College Software</a></li>
 				<li><a href="https://healthray.com/doctor-appointment-system/">Doctor Appointment System</a></li>
 			</ul>

@@ -1,5 +1,4 @@
 <?php
-add_filter('hr_footer_type', fn() => 'landing');
 $total_published = wp_count_posts('alternatives')->publish;
 $has_results = have_posts();
 ?>

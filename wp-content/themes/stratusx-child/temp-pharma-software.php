@@ -732,6 +732,7 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
       <p>Healthray does all 6. Check it yourself on the free plan.</p>
       <a class="btn btn-cta js-start" href="#hr-pmo-start" data-cta="choose_start">Start free</a>
     </div>
+    <p class="choose-alt" style="margin:20px auto 0;text-align:center">Running a chain of stores or a hospital pharmacy with ward supply? See our <a href="<?php echo esc_url( home_url( '/pharmacy-management-system/' ) ); ?>" style="color:var(--navy);font-weight:700">pharmacy management system for chains and hospital pharmacies</a>.</p>
   </div>
 </section>
 

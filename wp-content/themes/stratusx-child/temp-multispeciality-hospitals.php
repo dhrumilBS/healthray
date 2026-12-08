@@ -28,7 +28,7 @@ add_filter('hr_ppc_popup_args', static function () use ($msh_form) {
 // Images (media library + theme logos)
 $msh_img = array(
 	'badges/nabh'             => $msh_up . '2026/07/NABH-ehr-certified-150x150.webp',
-	'badges/abdm'             => $msh_up . '2026/03/abdm-healthray-150x150.webp',
+	'badges/abdm'             => $msh_up . '2026/12/ayushman-bharat-digital-mission-150x150.webp',
 	'badges/nha'              => $msh_up . '2025/07/NHA.webp',
 	'badges/iso-27001'        => $msh_up . '2026/03/iso-27001-healthray-150x150.webp',
 	'logos/universal'         => $msh_logo . 'universal-hospital.webp',

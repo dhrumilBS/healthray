@@ -489,7 +489,7 @@ function hr_cus_entry($c)
           <p><b>2,500+ hospitals and clinics</b> across India use Healthray</p>
         </div>
         <div class="hrow">
-          <div class="tiles"><span><img src="<?php echo esc_url( $hr_media ); ?>2026/07/NABH-ehr-certified-150x150.webp" alt="NABH certified" width="92" height="92" decoding="async"></span><span><img src="<?php echo esc_url( $hr_media ); ?>2026/09/ABDM-Logo-Healthray.webp" alt="ABDM" width="92" height="79" decoding="async"></span></div>
+          <div class="tiles"><span><img src="<?php echo esc_url( $hr_media ); ?>2026/07/NABH-ehr-certified-150x150.webp" alt="NABH certified" width="92" height="92" decoding="async"></span><span><img src="<?php echo esc_url( $hr_media ); ?>2026/12/ayushman-bharat-digital-mission-150x150.webp" alt="ABDM" width="92" height="79" decoding="async"></span></div>
           <p><b>NABH certified, follows ABDM rules</b><br>NHA approved</p>
         </div>
       </div>

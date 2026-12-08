@@ -19,7 +19,7 @@ $hr_mod_faqs  = function_exists('healthray_modules_faq_items') ? healthray_modul
     <div class="wrap hero-grid">
       <div>
         <h1>Healthray Modules for Hospitals and Clinics</h1>
-        <p class="sub">Each module runs one part of your hospital, like the OPD, the wards or the billing counter. They all work on the same patient file, so a patient's visits, reports and bills stay together.</p>
+        <p class="sub">Each module runs one part of your hospital, like the OPD, the wards, the billing counter or the TPA desk. They all work on the same patient file, so a patient's visits, reports and bills stay together.</p>
         <p class="offer"><svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z" />
           </svg><span>Free demo on a video call. We move your old data and train your staff for free.</span></p>
@@ -38,7 +38,7 @@ $hr_mod_faqs  = function_exists('healthray_modules_faq_items') ? healthray_modul
           <div class="trust-row">
             <div class="seals">
               <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp" alt="NABH certified" loading="lazy" width="42" height="42"></span>
-              <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/09/ABDM-Logo-Healthray.webp" alt="ABDM compliant" loading="lazy" width="42" height="42"></span>
+              <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/12/ayushman-bharat-digital-mission-150x150.webp" alt="ABDM compliant" loading="lazy" width="42" height="42"></span>
               <span class="seal"><img src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt="NHA approved" loading="lazy" width="42" height="42"></span>
               <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001" loading="lazy" width="42" height="42"></span>
             </div>
@@ -133,13 +133,13 @@ $hr_mod_faqs  = function_exists('healthray_modules_faq_items') ? healthray_modul
           <figure><img src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp" alt="" loading="lazy" width="56" height="56">
             <figcaption>NABH certified</figcaption>
           </figure>
-          <figure><img src="https://healthray.com/wp-content/uploads/2026/03/abdm-healthray-150x150.webp" alt="" loading="lazy" width="56" height="56">
+          <figure><img src="https://healthray.com/wp-content/uploads/2026/12/ayushman-bharat-digital-mission-150x150.webp" alt="" loading="lazy" width="56" height="56">
             <figcaption>ABDM compliant</figcaption>
           </figure>
           <figure><img src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt="" loading="lazy" width="56" height="56">
             <figcaption>NHA approved</figcaption>
           </figure>
-          <figure><img src="https://healthray.com/wp-content/uploads/2026/03/abha-healthray-150x150.webp" alt="" loading="lazy" width="56" height="56">
+          <figure><img src="https://healthray.com/wp-content/uploads/2026/12/abha-healthray-emblem-150x150.webp" alt="" loading="lazy" width="56" height="56">
             <figcaption>Makes ABHA IDs</figcaption>
           </figure>
           <figure><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="" loading="lazy" width="56" height="56">
@@ -194,10 +194,10 @@ $hr_mod_faqs  = function_exists('healthray_modules_faq_items') ? healthray_modul
 
   <?php
   // FAQ: shared section (templates/module-faq.php); the same items feed the FAQPage schema
-  get_template_part( 'templates/module-faq', null, array(
+  get_template_part('templates/module-faq', null, array(
     'section_class' => 'sec',
     'items'         => $hr_mod_faqs,
-  ) );
+  ));
   ?>
 
   <section class="final">

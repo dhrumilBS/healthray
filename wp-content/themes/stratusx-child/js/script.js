@@ -193,6 +193,61 @@ function initPopup() {
 	});
 }
 
+/* **** 2b. Header "Book a Demo" popup (#hrDemoPopup, templates/demo-popup.php) **** */
+// Printed only where #myPopup holds another form; then [data-hr-popup] buttons open this one instead.
+function initDemoPopup() {
+	var pop = document.getElementById('hrDemoPopup');
+	var bg = document.getElementById('hrDemoPopupBg');
+	if (!pop) return;
+	var closeBtn = pop.querySelector('.hr-demo-close');
+	var lastFocused = null;
+	var prevOverflow = '';
+
+	function focusables() {
+		return Array.prototype.slice.call(pop.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled])'))
+			.filter(function (el) { return el.offsetParent !== null; });
+	}
+	function open() {
+		if (!pop.hidden) return;
+		lastFocused = document.activeElement;
+		pop.hidden = false;
+		if (bg) bg.hidden = false;
+		prevOverflow = document.body.style.overflow;
+		document.body.style.overflow = 'hidden';
+		var f = focusables();
+		(f[1] || f[0] || pop).focus();
+	}
+	function close() {
+		if (pop.hidden) return;
+		pop.hidden = true;
+		if (bg) bg.hidden = true;
+		document.body.style.overflow = prevOverflow;
+		if (lastFocused && lastFocused.focus) lastFocused.focus();
+		lastFocused = null;
+	}
+
+	// Capture phase, so the click never reaches the #myPopup handler bound to .hr-cta-btn.
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest ? e.target.closest('[data-hr-popup="hrDemoPopup"]') : null;
+		if (!btn) return;
+		e.preventDefault();
+		e.stopPropagation();
+		document.dispatchEvent(new CustomEvent('hr:nav-close'));
+		open();
+	}, true);
+	if (closeBtn) closeBtn.addEventListener('click', close);
+	if (bg) bg.addEventListener('click', close);
+	document.addEventListener('keydown', function (e) {
+		if (pop.hidden) return;
+		if (e.key === 'Escape') { close(); return; }
+		if (e.key !== 'Tab') return;
+		var f = focusables();
+		if (!f.length) return;
+		if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+		else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+	});
+}
+
 /* **** 3. Contact Form 7: button lock / reset / sent state **** */
 
 function getBtn(formEl) {
@@ -779,6 +834,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	initCategoryMoreDropdown();
 	initFormSubmitGuards();
 	initPopup();
+	initDemoPopup();
 	initReveal();
 	initFaqLists();
 });

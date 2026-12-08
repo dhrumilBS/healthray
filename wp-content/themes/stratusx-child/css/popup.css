@@ -1,0 +1,73 @@
+/* ===== Lead popup (#myPopup, templates/lead-popup.php) and the header demo popup (#hrDemoPopup, templates/demo-popup.php) with the NEW LEAD FORM: one size and look on every page =====
+   Loaded on every page (lib/header.php, handle hr-popup). Every rule applies only when the popup holds the
+   NEW LEAD FORM (CF7 9a13f7a, rendered as data-wpcf7-id 79693): popups with other forms (the step-by-step demo
+   form on the billing and solutions pages, the PPC forms) keep their own look.
+   The doubled id (:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup)) wins over the older per-page popup rules in style.css, ppc-popup.css,
+   ppc-shared.css, ppc-hims.css, hospital-billing.css, medical-college.css and the inline styles of the solutions pages. */
+
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]){--pp-ink:#0d1b3e;--pp-navy:#1b3c74;--pp-blue:#0f68ea;--pp-blue-d:#0b57c7;--pp-slate:#475569;--pp-line:#d8e2f2;--pp-tint:#eff4ff;
+  box-sizing:border-box;width:calc(100% - 32px);max-width:560px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);
+  margin:0;padding:28px;border:0;border-radius:20px;background:#fff;box-shadow:0 30px 70px rgba(13,27,62,.28);
+  overflow-y:auto;overscroll-behavior:contain;color:var(--pp-slate);font-family:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;text-align:left}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) *,:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) *::before,:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) *::after{box-sizing:border-box}
+
+/* close button */
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) :is(#closePopup,.hr-demo-close){position:absolute;top:14px;right:14px;z-index:5;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0;padding:8px;border:0;border-radius:50%;background:var(--pp-tint);box-shadow:none;cursor:pointer}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) :is(#closePopup,.hr-demo-close) svg{width:16px;height:16px}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) :is(#closePopup,.hr-demo-close) svg path{fill:var(--pp-navy)}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) :is(#closePopup,.hr-demo-close):hover{background:#dfe8fb}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) :is(#closePopup,.hr-demo-close):focus-visible{outline:3px solid #8ec0ff;outline-offset:2px}
+
+/* heading */
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) .widget-heading{margin:0 0 18px;padding:0 40px 0 0;text-align:left}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) .widget-heading .heading-title{margin:0;color:var(--pp-ink);font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.01em;text-transform:none}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) .widget-heading .heading-title span{display:block;margin-top:4px;font-size:16px;font-weight:600;color:var(--pp-navy)}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) .widget-heading .description-text{display:block;margin:8px 0 0;color:var(--pp-slate);font-size:15px;line-height:1.55}
+
+/* NEW LEAD FORM fields */
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] form{margin:0}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form{display:grid;gap:14px;margin:0}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form .row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form .field{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form label{position:static;display:block;margin:0;padding:0;color:var(--pp-ink);font-size:13.5px;font-weight:700;line-height:1.3}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .wpcf7-form-control-wrap{display:block;width:100%}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form :is(input[type="text"],input[type="tel"],input[type="email"],select,textarea){
+  display:block;width:100%;height:46px;min-height:46px;margin:0;padding:0 14px;border:1.5px solid var(--pp-line);border-radius:10px;background-color:#fff;box-shadow:none;
+  color:var(--pp-ink);font-family:inherit;font-size:15px;line-height:1.3}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form select{padding-right:34px}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form textarea{height:auto;min-height:90px;padding:12px 14px}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form :is(input,select,textarea):focus{border-color:var(--pp-blue);outline:0;box-shadow:0 0 0 3px rgba(15,104,234,.15)}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form ::placeholder{color:#8a99ad;opacity:1}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .other-field-wrap .wpcf7-form-control-wrap{margin-top:8px}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .wpcf7-not-valid-tip{margin-top:4px;color:#b42318;font-size:12.5px;font-weight:700;line-height:1.35}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] :is(input,select).wpcf7-not-valid{border-color:#dc3232}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] :is(.wpcf7-submit,input[type="submit"],button[type="submit"]){
+  display:block;width:100%;height:50px;min-height:50px;margin:4px 0 0;padding:0 20px;border:0;border-radius:999px;background:var(--pp-blue);box-shadow:0 10px 24px rgba(15,104,234,.25);
+  color:#fff;font-family:inherit;font-size:16.5px;font-weight:800;line-height:1;text-transform:none;letter-spacing:0;cursor:pointer}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] :is(.wpcf7-submit,input[type="submit"],button[type="submit"]):hover{background:var(--pp-blue-d)}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .consent{margin:0;color:var(--pp-slate);font-size:14px;line-height:1.45}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .consent .wpcf7-list-item{margin:0}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .consent label{display:flex;align-items:flex-start;gap:10px;margin:0;color:var(--pp-slate);font-size:14px;font-weight:600;line-height:1.45;cursor:pointer}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .consent input[type="checkbox"]{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--pp-blue)}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .consent a{color:var(--pp-blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .form-submit-btn{position:relative;margin:0}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .form-note{margin:2px 0 0;color:#6c7a8c;font-size:13px;line-height:1.45;text-align:center}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .wpcf7-spinner{position:absolute;margin:0}
+:is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .wpcf7-response-output{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-size:14px}
+
+@media (max-width:560px){
+  :is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]){width:calc(100% - 24px);padding:22px 18px;border-radius:18px}
+  :is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) :is(#closePopup,.hr-demo-close){top:10px;right:10px}
+  :is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) .widget-heading{margin-bottom:14px}
+  :is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) .widget-heading .heading-title{font-size:21px}
+  :is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup):has([data-wpcf7-id="79693"]) .widget-heading .description-text{font-size:14px}
+  :is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form{gap:12px}
+  :is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form .row-2{grid-template-columns:1fr;gap:12px}
+  :is(#myPopup,#hrDemoPopup):is(#myPopup,#hrDemoPopup) [data-wpcf7-id="79693"] .lead-form :is(input[type="text"],input[type="tel"],input[type="email"],select){height:44px;min-height:44px}
+}
+
+/* header demo popup (#hrDemoPopup): placed like #myPopup (style.css) */
+#hrDemoPopup{position:fixed;top:50%;left:50%;z-index:9999;transform:translate(-50%,-50%)}
+#hrDemoPopup:focus{outline:0}
+#hrDemoPopup[hidden],#hrDemoPopupBg[hidden]{display:none!important}
+#hrDemoPopupBg{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.5)}

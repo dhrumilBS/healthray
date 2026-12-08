@@ -48,10 +48,10 @@ function hr_header_menu()
 				array(
 					'lab'   => 'Products',
 					'links' => array(
-						array('label' => 'Hospital Management Software', 'url' => '/hospital-information-management-system/'),
+						array('label' => 'Hospital Information Management System', 'url' => '/hospital-information-management-system/'),
 						array('label' => 'Clinic Management Software', 'url' => '/clinic-management-software/'),
 						array('label' => 'Laboratory Management Software', 'url' => '/laboratory-information-management-system/'),
-						array('label' => 'Pharmacy Management Software', 'url' => '/pharmacy-management-system/'),
+						array('label' => 'Pharmacy Management Software', 'url' => '/best-pharmacy-management-software-india/'),
 						array('label' => 'EMR Software', 'url' => '/emr-software/'),
 						array('label' => 'EHR Software', 'url' => '/ehr-software/'),
 					),
@@ -190,7 +190,7 @@ function hr_header_menu()
 				'sub'    => 'across India run on Healthray',
 				'badges' => array(
 					array('img' => '/2026/07/NABH-ehr-certified-150x150.webp', 'alt' => 'NABH certified', 'label' => 'NABH'),
-					array('img' => '/2026/03/abdm-healthray-150x150.webp', 'alt' => 'ABDM compliant', 'label' => 'ABDM'),
+					array('img' => '/2026/12/ayushman-bharat-digital-mission-150x150.webp', 'alt' => 'ABDM compliant', 'label' => 'ABDM'),
 					array('img' => '/2025/07/NHA.webp', 'alt' => 'NHA approved', 'label' => 'NHA'),
 					array('img' => '/2026/03/iso-27001-healthray-150x150.webp', 'alt' => 'ISO 27001 data security', 'label' => 'ISO 27001'),
 				),
