@@ -3,6 +3,17 @@
   window.dataLayer=window.dataLayer||[];
   function pushEvent(name,extra){var d={event:name,page_type:'abdm'};for(var k in (extra||{}))d[k]=extra[k];window.dataLayer.push(d);}
 
+  /* ---- certificate: bigger view */
+  var dlg=document.getElementById('cert-d');
+  if(dlg){
+    document.querySelectorAll('.hr-abdm .cert').forEach(function(b){ b.addEventListener('click',function(){
+      if(dlg.showModal){ dlg.showModal(); } else { window.open(dlg.querySelector('.dl a').href,'_blank','noopener'); }
+      pushEvent('abdm_certificate_open');
+    }); });
+    dlg.querySelector('.x').addEventListener('click',function(){ dlg.close(); });
+    dlg.addEventListener('click',function(e){ if(e.target===dlg){ dlg.close(); } });
+  }
+
   /* ---- "Book a free ABDM demo" links jump to the form */
   document.querySelectorAll('.hr-abdm .todemo').forEach(function(a){ a.addEventListener('click',function(e){
     e.preventDefault(); var t=document.getElementById('demo-form'); if(t){ t.scrollIntoView({behavior:'smooth',block:'center'}); }
