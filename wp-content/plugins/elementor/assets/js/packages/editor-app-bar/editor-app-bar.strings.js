@@ -1,13 +1,4 @@
 __( 'Integrations', 'elementor' );
-__( 'Submit Feedback', 'elementor' );
-__(
-											'E.g. Can you add ABC features? I want to do ABC and it’s important because …',
-											'elementor'
-										);
-__( 'Your Feedback', 'elementor' );
-__( 'Submit Another Feedback', 'elementor' );
-__( 'Submit', 'elementor' );
-__( 'Connect to Elementor', 'elementor' );
 __( 'Elementor Logo', 'elementor' );
 __( 'More', 'elementor' );
 __( 'Angie', 'elementor' );
@@ -41,7 +32,6 @@ __( 'Document Settings', 'elementor' );
 __( 'Add Element', 'elementor' );
 __( 'Elements', 'elementor' );
 __( 'Widgets', 'elementor' );
-__( 'Send Feedback', 'elementor' );
 __( 'Finder', 'elementor' );
 __( 'Help me with', 'elementor' );
 __( 'Help Center', 'elementor' );

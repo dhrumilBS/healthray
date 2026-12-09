@@ -1,4 +1,4 @@
-(function(_elementor_locations, _elementor_menus, react, _elementor_icons, _elementor_ui, _elementor_editor, _elementor_editor_documents, _elementor_editor_ui, _wordpress_i18n, _elementor_editor_current_user, _elementor_events, _elementor_editor_v1_adapters, _elementor_http_client, _elementor_editor_mcp, _elementor_editor_responsive) {
+(function(_elementor_locations, _elementor_menus, react, _elementor_icons, _elementor_ui, _elementor_editor, _elementor_editor_documents, _elementor_editor_ui, _wordpress_i18n, _elementor_editor_current_user, _elementor_events, _elementor_editor_mcp, _elementor_editor_v1_adapters, _elementor_editor_responsive) {
 
 //#region \0rolldown/runtime.js
 	var __create = Object.create;
@@ -574,130 +574,6 @@ react = __toESM(react);
 	}
 
 //#endregion
-//#region packages/packages/core/editor-app-bar/src/extensions/feedback/feedback-consts.ts
-	var EXPERIMENT_NAME = "in_editor_feedback";
-	var FEEDBACK_TOGGLE_EVENT = "elementor/open-feedback";
-
-//#endregion
-//#region packages/packages/core/editor-app-bar/src/components/locations/send-feedback-popup-location.tsx
-	var checkIfUserIsConnected = () => {
-		const extendedWindow = window;
-		return extendedWindow?.elementorCommon?.config.library_connect.is_connected || extendedWindow?.elementorPro?.config.isActive;
-	};
-	function SendFeedbackPopupLocation() {
-		const isActive = (0, _elementor_editor_v1_adapters.isExperimentActive)(EXPERIMENT_NAME);
-		const extendedWindow = window;
-		const [isUserConnected, setIsUserConnected] = (0, react.useState)(checkIfUserIsConnected());
-		const connectUrl = extendedWindow?.elementor?.config.user.top_bar.connect_url;
-		const [feedbackContent, setFeedbackContent] = (0, react.useState)("");
-		const [feedbackResult, setFeedbackResult] = (0, react.useState)(null);
-		const [submitDisabled, setSubmitDisabled] = (0, react.useState)(true);
-		const { dispatchEvent: trackEvent = (...args) => void 0 } = (0, _elementor_events.useMixpanel)();
-		const popupState = (0, _elementor_ui.usePopupState)({
-			variant: "dialog",
-			popupId: FEEDBACK_TOGGLE_EVENT
-		});
-		const [isFetching, setIsFetching] = (0, react.useState)(false);
-		(0, react.useEffect)(() => {
-			const handler = () => {
-				popupState.toggle();
-				setIsUserConnected(checkIfUserIsConnected());
-				setFeedbackResult(null);
-				trackEvent("feedback_modal_opened", {
-					source: "top_bar",
-					context: "v4_beta"
-				});
-			};
-			window.addEventListener(FEEDBACK_TOGGLE_EVENT, handler);
-			return () => {
-				window.removeEventListener(FEEDBACK_TOGGLE_EVENT, handler);
-			};
-		}, [popupState, trackEvent]);
-		(0, react.useEffect)(() => {
-			setSubmitDisabled(feedbackContent.trim().length < 10 || !isUserConnected || isFetching);
-		}, [
-			feedbackContent,
-			feedbackResult,
-			isUserConnected,
-			isFetching
-		]);
-		const handleClose = () => {
-			popupState.close();
-			trackEvent("feedback_modal_closed", { feedback_text: feedbackContent });
-		};
-		const handleStartAnother = () => {
-			setFeedbackContent("");
-			setFeedbackResult(null);
-		};
-		const submitFeedback = () => {
-			setIsFetching(true);
-			(0, _elementor_http_client.httpService)().post("elementor/v1/feedback/submit", { description: feedbackContent.trim() }).then((response) => {
-				setFeedbackResult({
-					message: response.data.message,
-					success: response.data.success
-				});
-				if (!response.data.success && response.data.code.toString() === "401" || response.data.code.toString() === "403") setIsUserConnected(false);
-				trackEvent(response.data.success ? "feedback_submitted" : "feedback_error", {
-					feedback_length: feedbackContent.length,
-					error_type: response.data.success ? void 0 : "server",
-					error_message: response.data.success ? void 0 : response.data.message
-				});
-			}).finally(() => setIsFetching(false));
-		};
-		if (!isActive) return null;
-		return /* @__PURE__ */ react.createElement(_elementor_editor_ui.ThemeProvider, null, /* @__PURE__ */ react.createElement(_elementor_ui.Popover, {
-			...(0, _elementor_ui.bindDialog)(popupState),
-			onClose: () => handleClose()
-		}, /* @__PURE__ */ react.createElement(_elementor_ui.Dialog, { open: popupState.isOpen }, /* @__PURE__ */ react.createElement(_elementor_ui.DialogHeader, { style: {
-			width: "100%",
-			minWidth: "35rem"
-		} }, /* @__PURE__ */ react.createElement(_elementor_ui.DialogTitle, { style: { width: "100%" } }, /* @__PURE__ */ react.createElement(_elementor_ui.Stack, {
-			display: "flex",
-			direction: "row",
-			alignItems: "center",
-			justifyContent: "space-between",
-			width: "100%"
-		}, (0, _wordpress_i18n.__)("Submit Feedback", "elementor"), /* @__PURE__ */ react.createElement(_elementor_ui.CloseButton, { onClick: popupState.close })))), /* @__PURE__ */ react.createElement(_elementor_ui.DialogContent, null, /* @__PURE__ */ react.createElement(_elementor_ui.Stack, {
-			direction: "column",
-			gap: 2
-		}, isUserConnected ? /* @__PURE__ */ react.createElement(react.Fragment, null, /* @__PURE__ */ react.createElement(_elementor_ui.TextField, {
-			autofocus: true,
-			placeholder: (0, _wordpress_i18n.__)("E.g. Can you add ABC features? I want to do ABC and it’s important because …", "elementor"),
-			fullwith: true,
-			label: (0, _wordpress_i18n.__)("Your Feedback", "elementor"),
-			multiline: true,
-			id: "elementor-feedback-usercontent",
-			rows: 6,
-			cols: 80,
-			disabled: isFetching || feedbackResult?.success,
-			onChange: (event) => setFeedbackContent(event.target.value),
-			value: feedbackContent
-		}), /* @__PURE__ */ react.createElement(_elementor_ui.Stack, {
-			direction: "row",
-			justifyContent: "flex-end",
-			alignItems: "center",
-			gap: 2
-		}, feedbackResult && /* @__PURE__ */ react.createElement(react.Fragment, null, feedbackResult.success ? /* @__PURE__ */ react.createElement(_elementor_icons.CheckIcon, { color: "success" }) : /* @__PURE__ */ react.createElement(_elementor_icons.AlertCircleIcon, { color: "error" }), feedbackResult.message), feedbackResult?.success ? /* @__PURE__ */ react.createElement(_elementor_ui.Button, {
-			variant: "text",
-			onClick: () => handleStartAnother()
-		}, (0, _wordpress_i18n.__)("Submit Another Feedback", "elementor")) : /* @__PURE__ */ react.createElement(_elementor_ui.Button, {
-			disabled: submitDisabled,
-			onClick: submitFeedback,
-			variant: "contained",
-			color: "primary",
-			size: "small"
-		}, (0, _wordpress_i18n.__)("Submit", "elementor")))) : /* @__PURE__ */ react.createElement(react.Fragment, null, /* @__PURE__ */ react.createElement(_elementor_ui.Button, {
-			variant: "contained",
-			color: "primary",
-			size: "large",
-			href: connectUrl,
-			target: "_blank",
-			rel: "noopener",
-			onClick: popupState.close
-		}, (0, _wordpress_i18n.__)("Connect to Elementor", "elementor"))))))));
-	}
-
-//#endregion
 //#region packages/packages/core/editor-app-bar/src/components/locations/tools-menu-location.tsx
 	var { useMenuItems: useMenuItems$2 } = toolsMenu;
 	function ToolsMenuLocation() {
@@ -705,7 +581,7 @@ react = __toESM(react);
 		const { tools: maxToolbarActions } = useMaxToolbarActions();
 		const toolbarMenuItems = menuItems.default.slice(0, maxToolbarActions);
 		const popoverMenuItems = menuItems.default.slice(maxToolbarActions);
-		return /* @__PURE__ */ react.createElement(ToolbarMenu, null, toolbarMenuItems.map(({ MenuItem, id }) => /* @__PURE__ */ react.createElement(MenuItem, { key: id })), /* @__PURE__ */ react.createElement(AngieGuideLocation, null), /* @__PURE__ */ react.createElement(SendFeedbackPopupLocation, null), /* @__PURE__ */ react.createElement(IntegrationsMenuLocation, null), popoverMenuItems.length > 0 && /* @__PURE__ */ react.createElement(ToolbarMenuMore, { id: "elementor-editor-app-bar-tools-more" }, popoverMenuItems.map(({ MenuItem, id }) => /* @__PURE__ */ react.createElement(MenuItem, { key: id }))));
+		return /* @__PURE__ */ react.createElement(ToolbarMenu, null, toolbarMenuItems.map(({ MenuItem, id }) => /* @__PURE__ */ react.createElement(MenuItem, { key: id })), /* @__PURE__ */ react.createElement(AngieGuideLocation, null), /* @__PURE__ */ react.createElement(IntegrationsMenuLocation, null), popoverMenuItems.length > 0 && /* @__PURE__ */ react.createElement(ToolbarMenuMore, { id: "elementor-editor-app-bar-tools-more" }, popoverMenuItems.map(({ MenuItem, id }) => /* @__PURE__ */ react.createElement(MenuItem, { key: id }))));
 	}
 
 //#endregion
@@ -808,14 +684,14 @@ react = __toESM(react);
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/angie/index.ts
-	function init$18() {
+	function init$17() {
 		toolsMenu.registerToggleAction({
 			id: "toggle-angie",
 			priority: 2,
 			useProps: useActionProps$11
 		});
 	}
-	__name(init$18, "init");
+	__name(init$17, "init");
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/connect/hooks/use-connect-link-config.tsx
@@ -878,7 +754,7 @@ react = __toESM(react);
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/connect/index.ts
-	function init$17() {
+	function init$16() {
 		mainMenu.registerLink({
 			id: "app-bar-connect",
 			group: "exits",
@@ -886,7 +762,7 @@ react = __toESM(react);
 			useProps: useConnectLinkConfig
 		});
 	}
-	__name(init$17, "init");
+	__name(init$16, "init");
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/documents-preview/hooks/use-action-props.ts
@@ -915,14 +791,14 @@ react = __toESM(react);
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/documents-preview/index.ts
-	function init$16() {
+	function init$15() {
 		utilitiesMenu.registerAction({
 			id: "document-preview-button",
 			priority: 30,
 			useProps: useActionProps$10
 		});
 	}
-	__name(init$16, "init");
+	__name(init$15, "init");
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/documents-save/components/primary-action-menu.tsx
@@ -1135,7 +1011,7 @@ react = __toESM(react);
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/documents-save/index.ts
-	function init$15() {
+	function init$14() {
 		injectIntoPrimaryAction({
 			id: "document-primary-action",
 			component: PrimaryAction$1
@@ -1163,7 +1039,7 @@ react = __toESM(react);
 			useProps: useDocumentViewPageProps
 		});
 	}
-	__name(init$15, "init");
+	__name(init$14, "init");
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/documents-settings/hooks/use-action-props.ts
@@ -1195,14 +1071,14 @@ react = __toESM(react);
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/documents-settings/index.ts
-	function init$14() {
+	function init$13() {
 		toolsMenu.registerToggleAction({
 			id: "document-settings-button",
 			priority: 5,
 			useProps: useActionProps$9
 		});
 	}
-	__name(init$14, "init");
+	__name(init$13, "init");
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/elements/hooks/use-action-props.ts
@@ -1255,33 +1131,12 @@ react = __toESM(react);
 
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/elements/index.ts
-	function init$13() {
+	function init$12() {
 		syncPanelTitle();
 		toolsMenu.registerToggleAction({
 			id: "open-elements-panel",
 			priority: 1,
 			useProps: useActionProps$8
-		});
-	}
-	__name(init$13, "init");
-
-//#endregion
-//#region packages/packages/core/editor-app-bar/src/extensions/feedback/index.ts
-	function init$12() {
-		if (!(0, _elementor_editor_v1_adapters.isExperimentActive)("in_editor_feedback")) return;
-		mainMenu.registerAction({
-			id: "open-send-feedback",
-			group: "help",
-			priority: 20,
-			useProps: () => {
-				return {
-					icon: _elementor_icons.MessageLinesIcon,
-					title: (0, _wordpress_i18n.__)("Send Feedback", "elementor"),
-					onClick: () => {
-						dispatchEvent(new CustomEvent(FEEDBACK_TOGGLE_EVENT));
-					}
-				};
-			}
 		});
 	}
 	__name(init$12, "init");
@@ -1721,23 +1576,22 @@ react = __toESM(react);
 //#endregion
 //#region packages/packages/core/editor-app-bar/src/extensions/index.ts
 	function init$1() {
-		init$18();
-		init$16();
+		init$17();
 		init$15();
 		init$14();
 		init$13();
+		init$12();
 		init$11();
 		init$10();
 		init$9();
 		init$8();
 		init$7();
 		init$6();
-		init$12();
 		init$5();
 		init$4();
 		init$3();
 		init$2();
-		init$17();
+		init$16();
 	}
 	__name(init$1, "init");
 
@@ -1779,6 +1633,6 @@ react = __toESM(react);
 	(window.elementorV2 = window.elementorV2 || {}).editorAppBar = src_exports;
 
 //#endregion
-})(elementorV2.locations, elementorV2.menus, React, elementorV2.icons, elementorV2.ui, elementorV2.editor, elementorV2.editorDocuments, elementorV2.editorUi, wp.i18n, elementorV2.editorCurrentUser, elementorV2.events, elementorV2.editorV1Adapters, elementorV2.httpClient, elementorV2.editorMcp, elementorV2.editorResponsive);
+})(elementorV2.locations, elementorV2.menus, React, elementorV2.icons, elementorV2.ui, elementorV2.editor, elementorV2.editorDocuments, elementorV2.editorUi, wp.i18n, elementorV2.editorCurrentUser, elementorV2.events, elementorV2.editorMcp, elementorV2.editorV1Adapters, elementorV2.editorResponsive);
 window.elementorV2.editorAppBar?.init?.();
 //# sourceMappingURL=editor-app-bar.js.map

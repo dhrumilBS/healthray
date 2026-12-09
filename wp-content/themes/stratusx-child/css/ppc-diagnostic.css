@@ -1,11 +1,10 @@
-/* PPC - Diagnostic Google (temp-ppc-diagnostic-google.php). One long page with one job, the demo form.
-   Same look as the Lab PPC page: dark hero with the form, then white, soft blue and navy bands. One light theme. */
+/* PPC - Diagnostic Google (temp-ppc-diagnostic-google.php). */
 :root{
-  --ink:#0d1b3e; --navy:#1b3c74; --blue:#0f68ea;
-  --slate:#475569; --muted:#6c7c92; --line:#dde3ec; --field:#e9eef7; --tint:#eff4ff; --pale:#b9c7e6; --heropale:#d3def3;
-  --white:#ffffff; --star:#f0a93b; --ok:#6ee7b7;
-  --font:"Mulish",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --gut:56px; --sky:#8fb2f5; --rule-light:#c7d3ea;
+  --ink:var(--hr-hero-bg); --navy:var(--hr-primary-color); --blue:var(--hr-blue);
+  --slate:var(--hr-ink-soft); --muted:#6c7c92; --line:#dde3ec; --field:#e9eef7; --tint:var(--brand-tint); --pale:#b9c7e6; --heropale:#d3def3;
+  --white:#ffffff; --star:var(--amber); --ok:#6ee7b7;
+  --font: var(--hr-font);
+  --gut:56px; --sky:var(--hr-hero-accent); --rule-light:#c7d3ea;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -19,27 +18,27 @@ a{color:inherit}
 button{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin-inline:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
 h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
-.bt{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;background:var(--blue);color:#fff;font:800 17px var(--font);padding:16px 28px;white-space:nowrap;text-decoration:none;cursor:pointer}
-.bt:hover{background:#0b57c9}
+.bt{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--hr-radius-md);background:var(--blue);color:#fff;font:800 17px var(--font);padding:16px 28px;white-space:nowrap;text-decoration:none;cursor:pointer}
+.bt:hover{background:var(--hr-blue-dark)}
 .bt:focus-visible,.opt:focus-visible,summary:focus-visible,.player:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
-.bt.sm{padding:10px 16px;font-size:14.5px;border-radius:10px}
+.bt.sm{padding:10px 16px;font-size:14.5px;border-radius:var(--hr-radius-sm)}
 .head2{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .head2 p{color:var(--slate);font-size:19px;max-width:17em;text-align:right;padding-bottom:6px}
 .hl{color:var(--blue)}
 .sh-sub{color:var(--slate);font-size:18px;margin-top:12px;max-width:34em}
 
-/* ---------- top bar ---------- */
+/* top bar */
 .top{border-bottom:1px solid #e6ebf2;background:#fff}
 .tb{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
 .tb img{height:40px;width:auto}
 .tb-r{display:flex;align-items:center;gap:20px;font-weight:700;font-size:15px;color:var(--slate)}
 .tb-r .bt{min-height:44px}
 
-/* ---------- 1. hero ---------- */
-.hero{background:linear-gradient(135deg,#0d1b3e 0%,#1b3c74 58%,#0f68ea 135%);color:var(--heropale)}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--hr-hero-bg) 0%,var(--hr-primary-color) 58%,var(--hr-blue) 135%);color:var(--heropale)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"copy form" "proof form";gap:0 56px;align-items:start;padding-block:48px}
 .h-copy{grid-area:copy}
-.eb{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8fb2f5}
+.eb{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hr-hero-accent)}
 .hero h1{color:#fff;font-size:50px;font-weight:900;letter-spacing:-.03em;line-height:1.06;margin:14px 0 18px}
 .hero h1 span{display:block;color:#9cc2ff}
 .hero .sub{font-size:19px;max-width:30em}
@@ -52,7 +51,7 @@ h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .count b{color:#fff}
 .sealrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(175,195,232,.22)}
 .seals{display:flex;gap:10px}
-.seal{width:54px;height:54px;border-radius:10px;background:#fff;display:grid;place-items:center;padding:6px;flex:none;overflow:hidden}
+.seal{width:54px;height:54px;border-radius:var(--hr-radius-sm);background:#fff;display:grid;place-items:center;padding:6px;flex:none;overflow:hidden}
 .seal img{max-width:100%;max-height:100%;object-fit:contain}
 .sealtext{font-size:14.5px;line-height:1.45}
 .sealtext b{display:block;color:#fff;font-size:15.5px}
@@ -63,7 +62,7 @@ h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 
 /* the demo form card (hero; moved into the popup by js/ppc-diagnostic.js) */
 .hero .fm,.hero .fm-hold{grid-area:form}
-.fm{background:#fff;color:var(--slate);border-radius:18px;padding:28px;box-shadow:0 24px 60px rgba(4,12,36,.35);font-size:16px}
+.fm{background:#fff;color:var(--slate);border-radius:var(--hr-radius-card);padding:28px;box-shadow:0 24px 60px rgba(4,12,36,.35);font-size:16px}
 .fm h2,.fm h3{font-size:26px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.15}
 .fm .fs{font-size:15.5px;margin:4px 0 18px}
 .prog{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
@@ -72,21 +71,21 @@ h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .fm.step2 .progbar i{width:100%}
 .q{font-weight:800;color:var(--ink);font-size:17px;margin-bottom:10px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{min-height:52px;padding:12px 14px;border:1px solid #cbdcff;border-radius:12px;background:#f9fbff;color:#2d4263;display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 15px var(--font);text-align:left;cursor:pointer}
-.opt:hover{border-color:var(--blue);background:#eef4ff}
+.opt{min-height:52px;padding:12px 14px;border:1px solid #cbdcff;border-radius:var(--hr-radius-md);background:#f9fbff;color:#2d4263;display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 15px var(--font);text-align:left;cursor:pointer}
+.opt:hover{border-color:var(--blue);background:var(--hr-sky)}
 .opt i{font-style:normal;color:var(--blue);font-size:18px}
 .opt.alt{grid-column:1/-1;border-style:dashed;font-weight:600}
 .picked{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:12px}
 .picked button{position:relative;border:0;background:none;color:var(--blue);font-weight:800;font-size:14px;cursor:pointer;padding:0 0 0 6px;text-decoration:underline}
 .picked button::after{content:"";position:absolute;inset:-12px -10px}
 .fm label{display:block;font-weight:800;font-size:14px;color:var(--ink);margin-bottom:12px}
-.fm input{display:block;width:100%;margin-top:5px;border:1px solid #c6d2e6;border-radius:10px;padding:13px 14px;font:600 16px var(--font);color:var(--ink);background:#fff}
+.fm input{display:block;width:100%;margin-top:5px;border:1px solid #c6d2e6;border-radius:var(--hr-radius-sm);padding:13px 14px;font:600 16px var(--font);color:var(--ink);background:#fff}
 .fm input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
 .mob b{display:flex;align-items:center;padding:0 12px;background:#f3f6fb;border-right:1px solid #c6d2e6;font-weight:800}
-.err{color:#b42318;font-weight:700;font-size:14px;margin-bottom:10px}
+.err{color:var(--hr-error);font-weight:600;font-size:14px;margin-bottom:10px}
 .safe{font-size:13.5px;color:var(--muted);margin-top:14px}
 
-/* ---------- 2. labs (one row that slides) ---------- */
+/* labs (one row that slides) */
 .labs{background:#fff;padding-block:40px;overflow:hidden}
 .labs-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
 .labs h2{font-size:27px;font-weight:900;letter-spacing:-.02em}
@@ -94,16 +93,16 @@ h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .track{display:flex;gap:12px;width:max-content;animation:slide 44s linear infinite}
 .rail:hover .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(calc(-50% - 6px))}}
-.lab{display:grid;justify-items:center;align-content:start;text-align:center;gap:2px;width:196px;flex:none;padding:20px 12px 18px;border:1px solid #dbe3ef;border-radius:14px;background:#fff}
+.lab{display:grid;justify-items:center;align-content:start;text-align:center;gap:2px;width:196px;flex:none;padding:20px 12px 18px;border:1px solid #dbe3ef;border-radius:var(--hr-radius-soft);background:#fff}
 .lab .lg{width:120px;height:54px;display:grid;place-items:center;margin-bottom:12px}
 .lab .lg img{width:120px;height:54px;object-fit:contain}
 .lab b{font-size:15.5px;font-weight:700;color:#22324f;line-height:1.3}
 .lab span{font-size:13px;font-weight:600;color:var(--muted)}
 
-/* ---------- 3. the video ---------- */
+/* the video */
 .see{background:var(--tint);padding-block:76px;overflow:hidden}
 .see .head2 h2{font-size:58px}
-.player{display:block;width:100%;border:0;padding:0;position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0d1b3e;margin-top:34px;box-shadow:0 44px 90px -40px rgba(13,27,62,.7);cursor:default}
+.player{display:block;width:100%;border:0;padding:0;position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--hr-hero-bg);margin-top:34px;box-shadow:0 44px 90px -40px rgba(13,27,62,.7);cursor:default}
 .player img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:108px;height:108px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 22px 50px rgba(4,12,36,.5)}
 .play::after{content:"";margin-left:9px;border-left:32px solid var(--ink);border-top:20px solid transparent;border-bottom:20px solid transparent}
@@ -116,7 +115,7 @@ h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .player video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;background:#f4f7fb}
 .player.on .pl-btn img,.player.on .dur,.player.on .pl-btn::after,.player.playing .play{display:none}
 /* play / pause and full screen, bottom right (the video's captions are bottom left) */
-.pl-pp,.pl-fs{position:absolute;bottom:14px;z-index:3;display:none;place-items:center;width:42px;height:42px;border:0;border-radius:10px;background:rgba(13,27,62,.78);cursor:pointer}
+.pl-pp,.pl-fs{position:absolute;bottom:14px;z-index:3;display:none;place-items:center;width:42px;height:42px;border:0;border-radius:var(--hr-radius-sm);background:rgba(13,27,62,.78);cursor:pointer}
 .pl-pp{right:64px}
 .pl-fs{right:14px}
 .pl-pp svg{width:20px;height:20px;fill:#fff}
@@ -130,7 +129,7 @@ h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .player.full{max-width:none;width:100%;height:100%;margin:0;border-radius:0;aspect-ratio:auto;box-shadow:none;background:#f4f7fb}
 @media (hover:hover){.pl-pp:hover,.pl-fs:hover{background:rgba(13,27,62,.92)}}
 
-/* ---------- 9. reviews: soft colour cards that slide ---------- */
+/* reviews: soft colour cards that slide */
 .say{--rv-a:#e7edff;--rv-b:#ffeedd;--rv-c:#ede8ff;background:#fff;padding-block:104px;overflow:hidden}
 .say-sub{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:14px}
 .say-sub p{color:var(--slate);font-size:19px;max-width:36em}
@@ -145,14 +144,14 @@ h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .rv.k2{background:var(--rv-b)}
 .rv.k3{background:var(--rv-c)}
 .rv-who{display:flex;align-items:center;gap:14px}
-.rv-who .lg{flex:none;width:86px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;padding:7px}
+.rv-who .lg{flex:none;width:86px;height:56px;border-radius:var(--hr-radius-soft);background:#fff;display:grid;place-items:center;padding:7px}
 .rv-who img{width:72px;height:42px;object-fit:contain}
 .rv-who b{display:block;font-weight:800;font-size:18px;color:var(--navy);line-height:1.25}
 .rv-who span{display:block;color:var(--slate);font-size:15px}
 .rv p{margin-top:22px;font-size:17.5px;line-height:1.62;color:var(--slate)}
-.rv mark{background:#fff;color:var(--navy);font-weight:800;padding:2px 4px;margin:0 -2px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rv mark{background:#fff;color:var(--navy);font-weight:800;padding:2px 4px;margin:0 -2px;border-radius:var(--hr-radius-xs);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
-/* ---------- 10a. questions that open (one at a time) ---------- */
+/* questions that open (one at a time) */
 .faq{background:var(--tint);padding-block:96px}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:72px;align-items:start}
 .faq h2{font-size:50px}
@@ -178,7 +177,7 @@ footer a{color:inherit;padding-block:12px}
   .track{animation:none}
 }
 
-/* ---------- 4. scan reports: three lines on the left, one big picture on the right ---------- */
+/* scan reports: three lines on the left, one big picture on the right */
 .scan{background:#fff;padding-block:80px;overflow-x:clip}
 .scan .sh-sub{max-width:36em}
 .scan .ptile{background:var(--tint);border-radius:28px;padding:30px;display:grid;place-items:center}
@@ -205,8 +204,8 @@ footer a{color:inherit;padding-block:12px}
 .v1pic picture{display:none}
 .v1pic picture.on{display:block;width:100%}
 
-/* ---------- 5. the day's money: sliding panels, the middle one in front ---------- */
-.m5{background:linear-gradient(180deg,#0d1b3e 0%,#122652 100%);color:#c9d6ee;padding-block:80px;overflow-x:clip}
+/* the day's money: sliding panels, the middle one in front */
+.m5{background:linear-gradient(180deg,var(--hr-hero-bg) 0%,#122652 100%);color:#c9d6ee;padding-block:80px;overflow-x:clip}
 .m5 h2.big{color:#fff}
 .m5 h2 .hl{color:#9cc2ff}
 .m5 .sh-sub{color:#c9d6ee;max-width:38em}
@@ -219,7 +218,7 @@ footer a{color:inherit;padding-block:12px}
 .c3arr button{width:48px;height:48px;border-radius:48px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
 .c3arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .m5 .c3{position:relative;margin-top:40px;touch-action:pan-y;height:600px}
-.m5 .c3 .sl{position:absolute;left:50%;top:0;width:580px;margin-left:-290px;background:#fff;border-radius:24px;padding:22px 22px 28px;cursor:pointer;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.m5 .c3 .sl{position:absolute;left:50%;top:0;width:580px;margin-left:-290px;background:#fff;border-radius:var(--hr-radius-lg);padding:22px 22px 28px;cursor:pointer;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s}
 .m5 .c3 .sl[data-pos="0"]{z-index:3;cursor:default;box-shadow:0 40px 70px -40px rgba(0,0,0,.7)}
 .m5 .c3 .sl[data-pos="-1"]{z-index:2;transform:translateX(-440px) scale(.84);opacity:.45}
 .m5 .c3 .sl[data-pos="1"]{z-index:2;transform:translateX(440px) scale(.84);opacity:.45}
@@ -228,14 +227,14 @@ footer a{color:inherit;padding-block:12px}
 .m5 .c3 h3{font-size:24px;font-weight:800;letter-spacing:-.015em;line-height:1.25;color:var(--ink);margin:22px 6px 0}
 .m5 .c3 p{font-size:17px;line-height:1.55;margin:8px 6px 0;color:var(--slate)}
 .c3dots{display:flex;justify-content:center;gap:8px;margin-top:24px}
-.c3dots button{width:10px;height:10px;border-radius:10px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .3s,background-color .3s;position:relative}
+.c3dots button{width:10px;height:10px;border-radius:var(--hr-radius-sm);border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .3s,background-color .3s;position:relative}
 .c3dots button::after{content:"";position:absolute;inset:-15px -6px}
 .c3dots button.on{width:30px;background:#fff}
 
-/* ---------- 6. report on WhatsApp: scroll story (on a phone each point has its own picture) ---------- */
+/* report on WhatsApp: scroll story (on a phone each point has its own picture) */
 .r6{background:var(--tint);padding-block:80px;overflow-x:clip}
 .r6 .sh-sub{max-width:38em}
-.r6 .tile{background:#fff;border-radius:24px;padding:26px;box-shadow:0 0 0 1px #dfe7f5}
+.r6 .tile{background:#fff;border-radius:var(--hr-radius-lg);padding:26px;box-shadow:0 0 0 1px #dfe7f5}
 .r6 picture,.r6 picture img{display:block;width:100%;height:auto}
 .r6 .no{display:block;font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--blue)}
 .r6 h3{font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.25;color:var(--ink)}
@@ -252,8 +251,8 @@ footer a{color:inherit;padding-block:12px}
 .c6pic picture{opacity:0;transition:opacity .35s;position:absolute;inset:26px}
 .c6pic picture.on{opacity:1;position:relative;inset:auto}
 
-/* ---------- 7. price: big ₹0 to start ---------- */
-.p7{background:linear-gradient(180deg,#0d1b3e 0%,#122652 100%);color:#c9d6ee;padding-block:80px;overflow-x:clip}
+/* price: big ₹0 to start */
+.p7{background:linear-gradient(180deg,var(--hr-hero-bg) 0%,#122652 100%);color:#c9d6ee;padding-block:80px;overflow-x:clip}
 .p7 h2.big{color:#fff}
 .p7 h2 .hl{color:#9cc2ff}
 .p7 .sh-sub{color:#c9d6ee;max-width:38em}
@@ -268,10 +267,10 @@ footer a{color:inherit;padding-block:12px}
 .c7{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;margin-top:40px}
 .c7zero{font-size:200px;font-weight:800;letter-spacing:-.07em;line-height:.86;color:#fff;white-space:nowrap}
 .c7zero small{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.25;color:#9cc2ff;margin-top:14px;white-space:normal}
-.c7after{margin-top:44px;padding:28px 32px;border-radius:24px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center}
+.c7after{margin-top:44px;padding:28px 32px;border-radius:var(--hr-radius-lg);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center}
 .c7after .p7dep + .p7dep{margin-top:10px}
 
-/* ---------- 8. moving from Word files or another software: four big figures ---------- */
+/* moving from Word files or another software: four big figures */
 .s8{background:var(--tint);padding-block:80px;overflow-x:clip;color:var(--slate)}
 .s8 .sh-sub{max-width:36em}
 .s8 .ln{font-size:18px;line-height:1.6;color:var(--slate)}
@@ -286,16 +285,16 @@ footer a{color:inherit;padding-block:12px}
 .f8 span{display:block;font-size:16px;line-height:1.5;color:var(--slate);margin-top:6px}
 .f8x{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:40px}
 
-/* ---------- 10b. last call: one big button ---------- */
+/* last call: one big button */
 .lc10{background:#fff;padding-block:80px;text-align:center}
 .lc10 h2.big{margin-inline:auto;max-width:15em}
 .lc10 .sub{font-size:19px;line-height:1.55;color:var(--slate);margin:14px auto 0;max-width:30em}
 .lc10 .promise{margin-top:14px;font-size:15px;color:var(--muted)}
 .lc10 .go:focus-visible{outline:4px solid #7fb0ff;outline-offset:4px}
 .lc10 .logos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
-.lc10 .logos span{width:84px;height:54px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center}
+.lc10 .logos span{width:84px;height:54px;border-radius:var(--hr-radius-soft);background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center}
 .lc10 .logos img{width:66px;height:38px;object-fit:contain}
-.go1{display:inline-flex;align-items:center;justify-content:center;gap:14px;margin-top:34px;min-width:min(100%,520px);padding:24px 36px;border-radius:14px;background:var(--blue);color:#fff;font:800 22px var(--font);letter-spacing:-.01em;text-decoration:none;box-shadow:0 18px 36px -18px rgba(15,104,234,.7)}
+.go1{display:inline-flex;align-items:center;justify-content:center;gap:14px;margin-top:34px;min-width:min(100%,520px);padding:24px 36px;border-radius:var(--hr-radius-soft);background:var(--blue);color:#fff;font:800 22px var(--font);letter-spacing:-.01em;text-decoration:none;box-shadow:0 18px 36px -18px rgba(15,104,234,.7)}
 .go1 svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .go1:hover svg{transform:translateX(4px)}
 
@@ -304,7 +303,7 @@ h1,h2,h3,summary,.bt,.go,.opt{text-wrap:balance}
 p,li{text-wrap:pretty}
 .sh-sub,.head2 p,.p7dep,.s8 .ln,.r6 .txt,details p,.lc10 .sub,.lc10 .promise,.safe{text-wrap:balance}
 
-/* ---------- desktop (one size and spacing system) ---------- */
+/* desktop (one size and spacing system) */
 @media (min-width:821px){
   body{font-size:16px}
   h2.big,.see .head2 h2,.faq h2{font-size:44px;letter-spacing:-.03em;line-height:1.08;max-width:19em}
@@ -329,7 +328,7 @@ p,li{text-wrap:pretty}
   .say9 .rv-row{margin-top:40px;gap:16px;margin-right:0;padding-right:0}
   .rv{width:calc((100% - 32px) / 3);border-radius:20px;padding:26px 26px 28px}
   .rv p{font-size:16px;margin-top:18px}
-  .rv-who .lg{width:76px;height:50px;border-radius:12px}
+  .rv-who .lg{width:76px;height:50px;border-radius:var(--hr-radius-md)}
   .rv-who img{width:62px;height:38px}
   .rv-who b{font-size:16px}
   .rv-who span{font-size:15px}
@@ -348,7 +347,7 @@ p,li{text-wrap:pretty}
   footer{font-size:13px}
 }
 
-/* ---------- phone and small tablet ---------- */
+/* phone and small tablet */
 @media (max-width:820px){
   :root{--gut:16px}
   body{font-size:16.5px}
@@ -361,7 +360,7 @@ p,li{text-wrap:pretty}
 
   .tb img{height:34px}
   /* the header button stays on phones too, smaller (it opens the form popup) */
-  .tb-r .bt{padding:10px 14px;font-size:14px;min-height:44px;border-radius:10px}
+  .tb-r .bt{padding:10px 14px;font-size:14px;min-height:44px;border-radius:var(--hr-radius-sm)}
 
   .hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "form" "proof";gap:0;padding-block:28px 30px}
   .hero h1{font-size:31px;margin:10px 0 12px}
@@ -389,7 +388,7 @@ p,li{text-wrap:pretty}
   .labs h2{font-size:22px}
   .rail{margin-top:16px}
   .track{gap:10px;animation-duration:36s}
-  .lab{width:150px;padding:14px 8px 13px;border-radius:12px}
+  .lab{width:150px;padding:14px 8px 13px;border-radius:var(--hr-radius-md)}
   .lab .lg{width:104px;height:46px;margin-bottom:8px}
   .lab .lg img{width:104px;height:46px}
 
@@ -423,18 +422,18 @@ p,li{text-wrap:pretty}
   .m5-cta .bt{width:100%}
   .c3arr{display:none}
   .m5 .c3{margin-top:24px}
-  .m5 .c3 .sl{width:290px;margin-left:-145px;padding:12px 12px 18px;border-radius:18px}
+  .m5 .c3 .sl{width:290px;margin-left:-145px;padding:12px 12px 18px;border-radius:var(--hr-radius-card)}
   .m5 .c3 .sl[data-pos="-1"]{transform:translateX(-262px) scale(.88);opacity:.3}
   .m5 .c3 .sl[data-pos="1"]{transform:translateX(262px) scale(.88);opacity:.3}
   /* the panels beside the front one only hint, so no half-cut words show */
   .m5 .c3 .sl[data-pos="-1"] > *,.m5 .c3 .sl[data-pos="1"] > *{visibility:hidden}
-  .m5 .c3 .pt{padding:10px;border-radius:12px}
+  .m5 .c3 .pt{padding:10px;border-radius:var(--hr-radius-md)}
   .m5 .c3 h3{font-size:20px;margin:14px 4px 0}
   .m5 .c3 p{font-size:16px;margin:6px 4px 0}
   .c3dots{margin-top:16px}
 
   .r6{padding-block:44px}
-  .r6 .tile{padding:12px;border-radius:18px}
+  .r6 .tile{padding:12px;border-radius:var(--hr-radius-card)}
   .r6 .txt{font-size:16px}
   .r6-cta{margin-top:30px;flex-direction:column;gap:12px}
   .r6-cta p{font-size:16.5px}
@@ -499,29 +498,29 @@ p,li{text-wrap:pretty}
   .v1it.on .fill{animation:none;width:100%}
 }
 
-/* ---------- CF7 form "PPC - Diagnostic centre" inside the card ---------- */
+/* CF7 form "PPC - Diagnostic centre" inside the card */
 .fm .wpcf7,.fm form{margin:0}
 .fm .wpcf7-form-control-wrap{display:block}
 .fm input.wpcf7-form-control:not([type=submit]){height:50px;margin-top:5px}
-.fm .opt[aria-pressed="true"]{border-color:var(--blue);background:#eef4ff}
+.fm .opt[aria-pressed="true"]{border-color:var(--blue);background:var(--hr-sky)}
 .fm .mob{display:block;position:relative;margin-top:5px}
 .fm .mob b{position:absolute;left:1px;top:1px;height:48px;padding:0 12px;border-radius:9px 0 0 9px;z-index:1}
-.fm .mob input.wpcf7-form-control{margin:0;border:1px solid #c6d2e6;border-radius:10px;padding-left:62px}
+.fm .mob input.wpcf7-form-control{margin:0;border:1px solid #c6d2e6;border-radius:var(--hr-radius-sm);padding-left:62px}
 .fm .mob input.wpcf7-form-control:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
-.fm .wpcf7-not-valid-tip{display:block;margin-top:4px;color:#b42318;font-size:14px;font-weight:700}
-.fm input.wpcf7-not-valid{border-color:#b42318}
+.fm .wpcf7-not-valid-tip{display:block}
+
 /* the submit is an <input>: undo .fm input, keep the .bt look */
-.fm input.wpcf7-submit.bt{display:flex;width:100%;height:auto;margin-top:4px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;padding:16px 28px;cursor:pointer;-webkit-appearance:none;appearance:none}
-.fm input.wpcf7-submit.bt:hover{background:#0b57c9}
-.fm .wpcf7-spinner{display:none}
-.fm form.submitting .wpcf7-submit{opacity:.7;pointer-events:none}
-.fm .wpcf7-response-output{margin:12px 0 0!important;padding:10px 12px!important;border-radius:10px;font-size:14px;font-weight:700}
+.fm input.wpcf7-submit.bt{display:flex;width:100%;height:auto;margin-top:4px;border:0;border-radius:var(--hr-radius-md);background:var(--blue);color:#fff;font-weight:800;padding:16px 28px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.fm input.wpcf7-submit.bt:hover{background:var(--hr-blue-dark)}
+
+
+
 .fm .wpcf7-response-output:empty,.fm form.invalid .wpcf7-response-output{display:none}
 .fm .hr-s1 .err{margin:10px 0 0}
 .hr-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:821px){.fm input.wpcf7-submit.bt{font-size:16px}}
 
-/* ---------- demo popup: js/ppc-diagnostic.js moves the hero form card in here ---------- */
+/* demo popup: js/ppc-diagnostic.js moves the hero form card in here */
 .dg-pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px 16px;background:rgba(9,18,44,.72);overflow-y:auto;overscroll-behavior:contain;font-family:var(--font)}
 .dg-pop-in{position:relative;width:100%;max-width:460px;margin:auto}
 .dg-pop .fm{box-shadow:0 30px 80px rgba(4,12,36,.55)}
@@ -532,7 +531,7 @@ p,li{text-wrap:pretty}
 .dg-pop-on,.dg-pop-on body{overflow:hidden}
 @media (max-width:820px){.dg-pop{padding:12px}}
 
-/* ---------- 4b. Every scan, with real photos (25 Nov): 4 x 2 photo cards, the scan's name on the photo ---------- */
+/* Every scan, with real photos (25 Nov): 4 x 2 photo cards, the scan's name on the photo */
 .s11{background:var(--tint);padding-block:80px;overflow-x:clip;color:var(--slate)}
 .s11 h2.big{color:var(--ink)}
 .s11 .sh-sub{max-width:36em}

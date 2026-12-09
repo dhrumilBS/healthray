@@ -16,7 +16,7 @@
   --wash-cool: var(--hr-wash-cool);
   --slate: var(--hr-wash-slate);
   --ok: #137a4d;
-  --font: var(--font-body, 'Mulish', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+  --font: var(--hr-font);
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: var(--hr-radius-soft, 14px);
@@ -58,7 +58,7 @@
 .hrcs .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hrcs [hidden] { display: none !important; }
 
-/***** BUTTONS *****/
+/* BUTTONS */
 .hrcs .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border: 1px solid var(--blue); border-radius: var(--r-sm); background: var(--blue); color: #fff; font-family: var(--font); font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
 .hrcs .btn:hover,
 .hrcs .btn:active,
@@ -71,13 +71,13 @@
 .hrcs .btn-block { width: 100%; }
 .hrcs .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/***** EYEBROW LABELS *****/
+/* EYEBROW LABELS */
 .hrcs .label,
 .hrcs .card-eyebrow,
 .hrcs .toolbar-label { font-size: 13px; font-weight: 800; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-dark); }
 .hrcs .label { display: block; }
 
-/***** HERO *****/
+/* HERO */
 .hrcs .hero { padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4vw, 56px); background: var(--hr-hero-gradient); color: var(--hr-ink); }
 .hrcs .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
 .hrcs .crumbs > span[aria-hidden] { color: var(--hr-line-muted); font-size: 15px; line-height: 1; }
@@ -88,7 +88,7 @@
 .hrcs .hero h1 { font-weight: 800; line-height: 1.2; color: var(--hr-primary-color); text-wrap: balance; }
 .hrcs .hero .lede { font-size: var(--hr-hero-lead-size); line-height: 1.65; color: var(--ink-3); }
 
-/* Hub: centred, no image. */
+/* Hub: centred, no image */
 .hrcs .hero--hub { text-align: center; }
 .hrcs .hero--hub .crumbs { justify-content: center; }
 .hrcs .hero--hub h1 { max-width: 18ch; margin: 0 auto 16px; font-size: var(--hr-hero-title-size); }
@@ -112,7 +112,7 @@
   .hrcs .hero-photo img { aspect-ratio: 3 / 2; }
 }
 
-/***** RESULTS STRIP *****/
+/* RESULTS STRIP */
 .hrcs .strip-wrap { margin-top: 8px; }
 .hrcs .strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--line); }
 .hrcs .strip li { display: flex; flex-direction: column; justify-content: center; padding: clamp(18px, 2vw, 28px); background: #fff; }
@@ -140,7 +140,7 @@
 .hrcs .m-arrow { margin: 0 .3em; font-weight: 400; }
 .hrcs .m-after { color: var(--navy); }
 
-/***** BODY LAYOUT *****/
+/* BODY LAYOUT */
 .hrcs .layout { display: grid; gap: 40px; margin-top: 40px; }
 @media (min-width: 1024px) {
   .hrcs .layout { grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(40px, 4vw, 64px); align-items: start; margin-top: 56px; }
@@ -169,7 +169,7 @@
 .hrcs .chips a { color: var(--blue-dark); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-blue); text-underline-offset: 3px; }
 .hrcs .chips a:hover { text-decoration-color: currentColor; }
 
-/***** STORY SECTIONS *****/
+/* STORY SECTIONS */
 .hrcs .sec { padding-bottom: clamp(48px, 5vw, 72px); }
 .hrcs .sec:last-child { padding-bottom: 0; }
 .hrcs .sec h2 { max-width: 28ch; margin: 10px 0 16px; font-size: var(--h2); font-weight: 800; line-height: 1.25; }
@@ -195,7 +195,7 @@
 .hrcs .modules p { font-size: 15.5px; line-height: 1.6; color: var(--ink-3); }
 
 /* The module's own line icon, in a tinted square: it names the module. */
-.hrcs .m-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--pale); color: var(--blue-dark); }
+.hrcs .m-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--hr-radius-sm); background: var(--pale); color: var(--blue-dark); }
 
 /* Quote: the decision, in the hospital's own words. */
 .hrcs .quote { position: relative; margin: 8px 0 0; padding: 28px 28px 24px 32px; border-left: 4px solid var(--coral); border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--pale-cool); }
@@ -226,7 +226,7 @@
 .hrcs .r-num { color: var(--blue-dark); }
 .hrcs .results p { max-width: 64ch; margin-top: 4px; font-size: 15.5px; line-height: 1.6; color: var(--ink-3); }
 
-/* Before / after table. Stacks into one card per row on phones. */
+/* Before / after table */
 .hrcs .sec .ba-title { margin: 44px 0 16px; font-size: 20px; }
 .hrcs .ba { width: 100%; border: 1px solid var(--line-2); border-radius: var(--r-md); border-collapse: separate; border-spacing: 0; overflow: hidden; font-size: 15.5px; line-height: 1.5; }
 .hrcs .ba th,
@@ -266,7 +266,7 @@
 .hrcs .checks li { display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; font-size: 16px; color: var(--ink); }
 .hrcs .checks svg { margin-top: 5px; color: var(--blue); }
 
-/***** CTA BOX *****/
+/* CTA BOX */
 .hrcs .cta-box { margin-top: clamp(56px, 6vw, 88px); padding: clamp(28px, 4vw, 56px); border-radius: var(--r-xl); background: var(--navy); color: #dbe4f5; }
 .hrcs .cta-box h2 { max-width: 28ch; margin: 0 0 12px; font-size: clamp(24px, 1.6vw + 16px, 34px); font-weight: 800; line-height: 1.25; color: #fff; }
 .hrcs .cta-box p { max-width: 60ch; font-size: 17px; line-height: 1.7; color: #dbe4f5; }
@@ -280,15 +280,15 @@
 .hrcs .cta-box .btn-ghost:active { background: rgba(255, 255, 255, .1); border-color: #fff; color: #fff; }
 .hrcs .cta-box a:focus-visible { outline-color: #fff; }
 
-/***** HUB LIST AND FILTERS *****/
+/* HUB LIST AND FILTERS */
 .hrcs .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 48px 0 24px; }
 .hrcs .toolbar-label { flex: 1 0 100%; color: var(--ink-3); }
 .hrcs .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.hrcs .tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; color: var(--ink-2); font-family: var(--font); font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.hrcs .tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-2); border-radius: var(--hr-radius-pill); background: #fff; color: var(--ink-2); font-family: var(--font); font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
 .hrcs .tabs button:hover { border-color: var(--blue); color: var(--navy); }
 .hrcs .tabs button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
-.hrcs .tabs button:focus-visible { border-radius: 999px; }
-.hrcs .tabs .n { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--slate); color: var(--ink-3); font-size: 13px; font-weight: 700; text-align: center; }
+.hrcs .tabs button:focus-visible { border-radius: var(--hr-radius-pill); }
+.hrcs .tabs .n { min-width: 22px; padding: 1px 7px; border-radius: var(--hr-radius-pill); background: var(--slate); color: var(--ink-3); font-size: 13px; font-weight: 700; text-align: center; }
 .hrcs .tabs button[aria-pressed="true"] .n { background: rgba(255, 255, 255, .16); color: #fff; }
 .hrcs .count { font-size: 15px; color: var(--ink-3); }
 
@@ -305,7 +305,7 @@
 .hrcs .hub-list > .empty:first-child { margin-top: 48px; }
 .hrcs .featured + .cards { margin-top: 24px; }
 
-/***** CASE STUDY CARDS (hub + "More case studies") *****/
+/* CASE STUDY CARDS (hub + "More case studies") */
 .hrcs .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin: clamp(56px, 6vw, 88px) 0 24px; }
 .hrcs .sec-head h2 { font-size: var(--h2); font-weight: 800; line-height: 1.25; }
 .hrcs .sec-head a { font-size: 15px; font-weight: 700; text-decoration: none; }
@@ -374,7 +374,7 @@
 .hrcs .featured .card-foot { margin-top: 20px; }
 .hrcs .featured .card-link { font-size: 16px; }
 
-/***** MOBILE CALL BAR *****/
+/* MOBILE CALL BAR */
 .hrcs .mcta { display: none; }
 @media (max-width: 767px) {
   .hrcs { padding-bottom: 56px; }

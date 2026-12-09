@@ -7,13 +7,13 @@
 #hr-home .mock-bar span { margin-left: auto; font-size: .7rem; font-weight: 600; color: var(--brand); background: var(--brand-glow); padding: 3px 10px; border-radius: 99px; }
 #hr-home .mock-body { padding: 18px; display: grid; gap: 14px; }
 #hr-home .mock-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-#hr-home .mock-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+#hr-home .mock-card { border: 1px solid var(--line); border-radius: var(--hr-radius-md); padding: 14px; }
 #hr-home .mock-card small { font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 #hr-home .mock-card .big { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-top: 2px; }
 #hr-home .mock-card .up { font-size: .72rem; color: var(--brand); font-weight: 600; }
 #hr-home .bars { display: flex; align-items: flex-end; gap: 6px; height: 52px; margin-top: 10px; }
 #hr-home .bars i { flex: 1; background: linear-gradient(180deg, var(--brand), var(--brand-dark)); border-radius: 4px 4px 0 0; opacity: .9; }
-#hr-home .queue { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+#hr-home .queue { border: 1px solid var(--line); border-radius: var(--hr-radius-md); overflow: hidden; }
 #hr-home .queue-head { display: flex; justify-content: space-between; padding: 11px 14px; background: var(--brand-tint); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 #hr-home .q-item { display: flex; align-items: center; gap: 11px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: .82rem; }
 #hr-home .q-item .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--brand-tint); display: grid; place-items: center; font-weight: 600; font-size: .7rem; color: var(--brand); }
@@ -36,7 +36,7 @@
 
 #hr-home .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 #hr-home .why { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; gap: 18px; }
-#hr-home .why .icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--brand-tint); display: grid; place-items: center; }
+#hr-home .why .icon { flex: none; width: 44px; height: 44px; border-radius: var(--hr-radius-md); background: var(--brand-tint); display: grid; place-items: center; }
 #hr-home .why .icon svg { width: 22px; height: 22px; stroke: var(--brand); }
 #hr-home .why h3 { margin-bottom: 6px; }
 #hr-home .why p { font-size: .94rem; }

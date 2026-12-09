@@ -251,7 +251,7 @@
       <div class="outcome reveal"><b class="down">&darr;80%</b><span>Sample loss and mix-ups</span></div>
       <div class="outcome reveal"><b>&uarr;30%</b><span>Lab productivity overall</span></div>
     </div>
-    <p class="outcomes-note">Figures reflect ranges reported by Healthray partner laboratories; individual results vary by lab size and workflow. <a href="https://healthray.com/case-studies/" style="color:#8FB2F5;font-weight:600">Read the case studies &rarr;</a></p>
+    <p class="outcomes-note">Figures reflect ranges reported by Healthray partner laboratories; individual results vary by lab size and workflow. <a href="https://healthray.com/case-studies/" style="color:var(--hr-hero-accent);font-weight:600">Read the case studies &rarr;</a></p>
   </div>
 </section>
 

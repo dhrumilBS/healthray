@@ -6,7 +6,7 @@ function healthray_render_megamenu_notice($atts) {
     $atts = shortcode_atts(
         [
             'text'          => 'Have a look at our one-stop digital healthcare solution',
-            'link'          => 'https://calendly.com/healthray/healthray-technologies-lead-meeting',
+            'link'          => home_url('/contact/'),
             'link_text'     => 'Book A Demo',
             'brochure_link' => 'yes',
         ],
@@ -20,7 +20,7 @@ function healthray_render_megamenu_notice($atts) {
     
     <div class="mega-menu-notice">
         <span><?php echo esc_html($atts['text']); ?></span>
-        <a href="<?php echo esc_url($atts['link']); ?>" class="hr-cta-btn" target="_blank" rel="noopener noreferrer">
+        <a href="<?php echo esc_url($atts['link']); ?>" class="hr-cta-btn" data-hr-popup="hrDemoPopup">
             <?php echo esc_html($atts['link_text']); ?>
         </a>
 

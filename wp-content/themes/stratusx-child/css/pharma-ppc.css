@@ -1,7 +1,7 @@
 :root {--navy:#1A5692; --navy-dark:#123E6B; --sky:#E3F2FD; --sky-2:#F4F9FE; --green:#2E7D32; --red:#C62828; --text:#3E3D3D; --muted:#5F6670; --line:#D9E3EE; --cta:#C2410C; --cta-hover:#9A3412; --white:#fff; --ph:#B45309; --radius:12px; --shadow:0 10px 30px rgba(18,62,107,.12); --section:80px; --gap:56px;}
 * {box-sizing:border-box}
 html {scroll-behavior:smooth}
-body {margin:0;background:var(--white);color:var(--text);font:400 16px/1.6 Mulish,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body {margin:0;background:var(--white);color:var(--text);font:400 16px/1.6 var(--hr-font);-webkit-font-smoothing:antialiased}
 img,svg,video {max-width:100%}
 h1,h2,h3 {color:var(--navy-dark);line-height:1.2;margin:0 0 .5em;text-wrap:balance}
 .sec-head p,.feature-copy p {text-wrap:pretty}
@@ -18,9 +18,9 @@ section {padding:var(--section) 0}
 .sec-head p {margin:0}
 .lead {font-size:1.125rem;color:var(--muted)}
 .eyebrow {display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:.6rem}
-:focus-visible {outline:3px solid #F59E0B;outline-offset:2px}
+:focus-visible {outline:3px solid var(--hr-warning);outline-offset:2px}
 /* Buttons */
-.btn {display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:12px 24px;border-radius:10px;border:2px solid transparent;font-family:inherit;font-weight:800;font-size:1.05rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.btn {display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:12px 24px;border-radius:var(--hr-radius-sm);border:2px solid transparent;font-family:inherit;font-weight:800;font-size:1.05rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
 .btn-cta {background:var(--cta);color:#fff}
 .btn-cta:hover {background:var(--cta-hover);color:#fff}
 .btn-outline {background:#fff;color:var(--navy);border-color:var(--navy)}
@@ -62,9 +62,9 @@ section {padding:var(--section) 0}
 fieldset {border:0;margin:0;padding:0}
 .chips {display:flex;flex-wrap:wrap;gap:8px}
 .chips input {position:absolute;opacity:0;pointer-events:none}
-.chips label {display:inline-flex;align-items:center;min-height:44px;margin:0;padding:8px 14px;border:1.5px solid #B8C6D6;border-radius:999px;font-weight:600;cursor:pointer;background:#fff}
+.chips label {display:inline-flex;align-items:center;min-height:44px;margin:0;padding:8px 14px;border:1.5px solid #B8C6D6;border-radius:var(--hr-radius-pill);font-weight:600;cursor:pointer;background:#fff}
 .chips input:checked+label {background:var(--navy);border-color:var(--navy);color:#fff}
-.chips input:focus-visible+label {outline:3px solid #F59E0B;outline-offset:2px}
+.chips input:focus-visible+label {outline:3px solid var(--hr-warning);outline-offset:2px}
 .err {display:none;color:var(--red);font-size:.88rem;font-weight:700;margin-top:4px}
 .field.invalid .err {display:block}
 .field.invalid input[type=text],.field.invalid input[type=tel] {border-color:var(--red)}
@@ -80,14 +80,14 @@ fieldset {border:0;margin:0;padding:0}
 .fsteps-bar i.on {background:var(--green)}
 .options {display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .options input {position:absolute;opacity:0;pointer-events:none}
-.options label {position:relative;display:flex;flex-direction:column;justify-content:center;min-height:68px;margin:0;padding:10px 12px 10px 40px;border:1.5px solid #B8C6D6;border-radius:10px;background:#fff;cursor:pointer;line-height:1.3;transition:border-color .15s,background .15s}
+.options label {position:relative;display:flex;flex-direction:column;justify-content:center;min-height:68px;margin:0;padding:10px 12px 10px 40px;border:1.5px solid #B8C6D6;border-radius:var(--hr-radius-sm);background:#fff;cursor:pointer;line-height:1.3;transition:border-color .15s,background .15s}
 .options label::before {content:"";position:absolute;left:13px;top:50%;width:18px;height:18px;margin-top:-9px;border:2px solid #9AACBF;border-radius:50%;background:#fff;box-sizing:border-box}
 .options label b {font-weight:800;color:var(--navy-dark);font-size:.95rem}
 .options label small {font-size:.8rem;color:var(--muted);font-weight:600}
 .options label:hover {border-color:var(--navy)}
 .options input:checked+label {border-color:var(--navy);background:var(--sky-2);box-shadow:inset 0 0 0 1px var(--navy)}
 .options input:checked+label::before {border:5px solid var(--navy)}
-.options input:focus-visible+label {outline:3px solid #F59E0B;outline-offset:2px}
+.options input:focus-visible+label {outline:3px solid var(--hr-warning);outline-offset:2px}
 #f-software.invalid .options label {border-color:var(--red)}
 .step-note {text-align:center;font-size:.85rem;font-weight:700;color:var(--green);margin:10px 0 0}
 .picked {display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--sky-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.9rem;margin:0 0 16px}
@@ -134,7 +134,7 @@ fieldset {border:0;margin:0;padding:0}
 /* Problems */
 .problems {background:var(--sky-2)}
 .pain-list {list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:12px}
-.pain-list li {display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-weight:600;text-align:left}
+.pain-list li {display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--hr-radius-sm);padding:14px 16px;font-weight:600;text-align:left}
 .pain-list svg {flex:none;width:22px;height:22px;fill:var(--red);margin-top:1px}
 /* Feature blocks */
 /* Zig-zag features: text and screenshot side by side (screenshot ~600px), switching sides each row. */
@@ -150,21 +150,21 @@ fieldset {border:0;margin:0;padding:0}
 .feature-visual img {display:block;width:100%;height:auto}
 /* The screenshots carry no shadow of their own: this one follows the outline of each window and phone. */
 .feature-visual img {filter:drop-shadow(0 12px 22px rgba(18,52,90,.13)) drop-shadow(0 2px 4px rgba(18,52,90,.06))}
-.plan-note {display:inline-block;font-size:.85rem;font-weight:700;color:var(--navy);background:var(--sky);border-radius:6px;padding:3px 10px}
+.plan-note {display:inline-block;font-size:.85rem;font-weight:700;color:var(--navy);background:var(--sky);border-radius:var(--hr-radius-xs);padding:3px 10px}
 .ticks {list-style:none;padding:0;margin:0 0 1.1em}
 .ticks li {position:relative;padding-left:30px;margin-bottom:8px;font-weight:600}
 .ticks li::before {content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z'/%3E%3C/svg%3E") center/14px no-repeat}
 .also-wrap {margin-top:88px;padding-top:48px;border-top:1px solid var(--line)}
 .also-wrap h3 {text-align:center;margin-bottom:20px}
 .also {display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.also div {display:flex;align-items:center;justify-content:center;background:var(--sky-2);border:1px solid var(--line);border-radius:10px;padding:14px 12px;font-weight:700;font-size:.95rem;line-height:1.35;text-align:center}
+.also div {display:flex;align-items:center;justify-content:center;background:var(--sky-2);border:1px solid var(--line);border-radius:var(--hr-radius-sm);padding:14px 12px;font-weight:700;font-size:.95rem;line-height:1.35;text-align:center}
 /* Internet */
 .internet {background:var(--navy-dark);color:#E8F1FB}
 .internet h2 {color:#fff}
 .internet-grid {display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:center}
 .internet-grid>* {min-width:0}
 .internet-points {list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.internet-points li {background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:14px 16px}
+.internet-points li {background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:var(--hr-radius-sm);padding:14px 16px}
 .internet-points strong {color:#fff;display:block}
 /* Steps */
 .steps {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
@@ -186,13 +186,13 @@ fieldset {border:0;margin:0;padding:0}
 /* Pricing */
 .pricing-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;max-width:980px;margin:0 auto}
 .yearly {font-size:.88rem;color:var(--muted);line-height:1.45;margin:6px 0 14px;min-height:2.9em}
-.ent {max-width:980px;margin:24px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px 32px;background:var(--sky-2);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.ent {max-width:980px;margin:24px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px 32px;background:var(--sky-2);border:1px solid var(--line);border-radius:var(--hr-radius-soft);padding:22px 24px}
 .ent h3 {font-size:1.15rem;margin:0 0 4px}
 .ent p {margin:0;color:var(--muted);max-width:600px}
 .ent .btn {flex:none}
-.plan {border:1px solid var(--line);border-radius:14px;padding:22px 18px;display:flex;flex-direction:column;background:#fff}
+.plan {border:1px solid var(--line);border-radius:var(--hr-radius-soft);padding:22px 18px;display:flex;flex-direction:column;background:#fff}
 .plan.popular {border:2px solid var(--navy);box-shadow:var(--shadow);position:relative}
-.badge {position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge {position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:var(--hr-radius-pill);white-space:nowrap}
 .plan h3 {margin-bottom:4px;font-size:1.2rem}
 .price {font-size:1.7rem;font-weight:800;color:var(--navy-dark);line-height:1.2}
 .price small {font-size:.9rem;font-weight:700;color:var(--muted)}
@@ -231,7 +231,7 @@ footer a {display:inline-block;padding:10px 8px;color:var(--muted);white-space:n
   :root {--section:52px;--gap:24px}
   .hero {padding:28px 0 32px}
   .sec-head {margin-bottom:28px}
-  .tour-frame {border-radius:12px}
+  .tour-frame {border-radius:var(--hr-radius-md)}
   .features {gap:56px}
   .feature,.feature:nth-child(even) {gap:20px}
   .also-wrap {margin-top:56px;padding-top:36px}
@@ -263,22 +263,22 @@ footer a {display:inline-block;padding:10px 8px;color:var(--muted);white-space:n
 .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-form-control-wrap {display: block}
 .hr-pharmacy-landing #hr-pharmacy-cf7 :is(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], select, textarea) {width: 100%; min-height: 48px; border: 1.5px solid #B8C6D6; border-radius: 8px; padding: 10px 12px; font: inherit; color: var(--text); background: #fff}
 .hr-pharmacy-landing #hr-pharmacy-cf7 textarea {min-height: 100px; resize: vertical}
-.hr-pharmacy-landing #hr-pharmacy-cf7 :is(input[type="submit"], button[type="submit"]) {display: block; width: 100%; min-height: 48px; padding: 12px 24px; border: 0; border-radius: 10px; background: var(--cta); color: #fff; font: 800 1.05rem/1.2 Mulish, system-ui, sans-serif; cursor: pointer}
+.hr-pharmacy-landing #hr-pharmacy-cf7 :is(input[type="submit"], button[type="submit"]) {display: block; width: 100%; min-height: 48px; padding: 12px 24px; border: 0; border-radius: var(--hr-radius-sm); background: var(--cta); color: #fff; font: 800 1.05rem/1.2 var(--hr-font); cursor: pointer}
 .hr-pharmacy-landing #hr-pharmacy-cf7 :is(input[type="submit"], button[type="submit"]):hover {background: var(--cta-hover)}
-.hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-not-valid-tip {font-size: .85rem}
-.hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-response-output {margin: 16px 0 0; padding: 10px; font-size: .9rem}
+
+
 .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-acceptance label {display: flex; align-items: flex-start; gap: 8px}
 .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-acceptance input {flex: none; margin-top: 5px}
 /* Popup shell: override theme dialog/button defaults in both form steps. */
-dialog#hr-pharmacy-modal {box-sizing: border-box !important; position: fixed !important; inset: 0 !important; width: calc(100% - 32px) !important; min-width: 0 !important; max-width: 540px !important; height: fit-content !important; min-height: 0 !important; max-height: calc(100vh - 40px) !important; max-height: calc(100dvh - 40px) !important; margin: auto !important; padding: 28px !important; border: 1px solid #D9E3EE !important; border-radius: 18px !important; background: #fff !important; color: #3E3D3D !important; box-shadow: 0 20px 70px rgba(10,30,50,.24) !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior: contain; font: 400 16px/1.6 Mulish,system-ui,-apple-system,"Segoe UI",Arial,sans-serif !important; text-align: left !important; transform: none !important; float: none !important; outline: none}
+dialog#hr-pharmacy-modal {box-sizing: border-box !important; position: fixed !important; inset: 0 !important; width: calc(100% - 32px) !important; min-width: 0 !important; max-width: 540px !important; height: fit-content !important; min-height: 0 !important; max-height: calc(100vh - 40px) !important; max-height: calc(100dvh - 40px) !important; margin: auto !important; padding: 28px !important; border: 1px solid #D9E3EE !important; border-radius: var(--hr-radius-card) !important; background: #fff !important; color: #3E3D3D !important; box-shadow: 0 20px 70px rgba(10,30,50,.24) !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior: contain; font: 400 16px/1.6 var(--hr-font) !important; text-align: left !important; transform: none !important; float: none !important; outline: none}
 dialog#hr-pharmacy-modal:not([open]) {display: none !important}
 dialog#hr-pharmacy-modal[open] {display: block !important}
 dialog#hr-pharmacy-modal::backdrop {background: rgba(10,30,50,.62) !important}
 dialog#hr-pharmacy-modal button.hr-pharmacy-modal-close {box-sizing: border-box !important; position: absolute !important; top: 12px !important; right: 12px !important; bottom: auto !important; left: auto !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 36px !important; min-width: 36px !important; max-width: 36px !important; height: 36px !important; min-height: 36px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: #F4F9FE !important; background-image: none !important; color: #123E6B !important; box-shadow: none !important; font: 400 26px/1 Arial,sans-serif !important; text-transform: none !important; letter-spacing: normal !important; cursor: pointer; z-index: 2; appearance: none}
 dialog#hr-pharmacy-modal button.hr-pharmacy-modal-close:hover {background: #E3F2FD !important}
 dialog#hr-pharmacy-modal button.hr-pharmacy-modal-close:focus-visible {outline: 2px solid #1A5692 !important; outline-offset: 2px}
-dialog#hr-pharmacy-modal #hr-pharmacy-modal-title {display: block !important; margin: 0 32px 8px 0 !important; padding: 0 !important; color: #123E6B !important; font: 800 24px/1.3 Mulish,system-ui,sans-serif !important; letter-spacing: normal !important; text-transform: none !important}
-dialog#hr-pharmacy-modal #hr-pharmacy-modal-hint {margin: 0 0 20px !important; padding: 0 !important; color: #5F6670 !important; font: 400 14px/1.65 Mulish,system-ui,sans-serif !important}
+dialog#hr-pharmacy-modal #hr-pharmacy-modal-title {display: block !important; margin: 0 32px 8px 0 !important; padding: 0 !important; color: #123E6B !important; font: 800 24px/1.3 var(--hr-font) !important; letter-spacing: normal !important; text-transform: none !important}
+dialog#hr-pharmacy-modal #hr-pharmacy-modal-hint {margin: 0 0 20px !important; padding: 0 !important; color: #5F6670 !important; font: 400 14px/1.65 var(--hr-font) !important}
 dialog#hr-pharmacy-modal #hr-pharmacy-modal-slot {display: block; width: 100%; min-width: 0; margin: 0; padding: 0}
 html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow: hidden !important}
 @media (max-width: 540px) {
@@ -294,7 +294,7 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow: hidden 
 #hr-pharmacy-cf7 .hr-fsteps-bar i:first-child, #hr-pharmacy-cf7[data-step="2"] .hr-fsteps-bar i {background: var(--navy)}
 #hr-pharmacy-cf7 .hr-field {margin-bottom: 16px}
 #hr-pharmacy-cf7 .hr-field>label, #hr-pharmacy-cf7 .hr-field legend {display: block; margin-bottom: 6px; font-weight: 700; font-size: .95rem}
-#hr-pharmacy-cf7 .hr-next {display: block; width: 100%; min-height: 48px; padding: 12px 24px; border: 0; border-radius: 10px; background: var(--cta); color: #fff; font: 800 1.05rem/1.2 Mulish, system-ui, sans-serif; cursor: pointer}
+#hr-pharmacy-cf7 .hr-next {display: block; width: 100%; min-height: 48px; padding: 12px 24px; border: 0; border-radius: var(--hr-radius-sm); background: var(--cta); color: #fff; font: 800 1.05rem/1.2 var(--hr-font); cursor: pointer}
 #hr-pharmacy-cf7 .hr-next:hover {background: var(--cta-hover)}
 #hr-pharmacy-cf7 .hr-picked {display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .9rem}
 #hr-pharmacy-cf7 .hr-back {padding: 4px; border: 0; background: none; color: var(--navy); font: inherit; text-decoration: underline; cursor: pointer}
@@ -302,7 +302,7 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow: hidden 
 #hr-pharmacy-cf7 .hr-tel>span[aria-hidden] {display: flex; align-items: center; padding: 0 12px; border: 1.5px solid #B8C6D6; border-right: 0; border-radius: 8px 0 0 8px; background: var(--sky-2); font-weight: 700}
 #hr-pharmacy-cf7 .hr-tel>.wpcf7-form-control-wrap {flex: 1; min-width: 0}
 #hr-pharmacy-cf7 .hr-tel input {border-radius: 0 8px 8px 0}
-#hr-pharmacy-cf7 .hr-err {margin: 4px 0 0; color: var(--red); font-size: .88rem; font-weight: 700}
+
 #hr-pharmacy-cf7 .hr-step-note {margin: 10px 0 0; text-align: center; font-size: .85rem; color: var(--muted)}
 #hr-pharmacy-cf7 .hr-consent {margin: 12px 0 0; font-size: .8rem; color: var(--muted)}
 #hr-pharmacy-cf7 .hr-optin {margin-top: 10px; font-size: .85rem}
@@ -313,7 +313,7 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow: hidden 
 #hr-pharmacy-cf7 .hr-field>label {display: block !important; margin: 0 0 8px !important; padding: 0 !important; font-size: 15px; font-weight: 700; line-height: 1.4; text-align: left; }
 #hr-pharmacy-cf7 .hr-field>.wpcf7-form-control-wrap {display: block !important; width: 100% !important}
 #hr-pharmacy-cf7 .hr-field>br, #hr-pharmacy-cf7 .hr-tel br {display: none !important}
-#hr-pharmacy-cf7 input.wpcf7-text, #hr-pharmacy-cf7 input[name="your-name"], #hr-pharmacy-cf7 input[name="your-number"] {display: block !important; box-sizing: border-box !important; float: none !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; height: 48px !important; min-height: 48px !important; margin: 0 !important; padding: 10px 12px !important; border: 1.5px solid #B8C6D6 !important; border-radius: 8px !important; background: #fff !important; color: var(--text) !important; font: 400 16px/1.4 Mulish, system-ui, sans-serif !important; box-shadow: none !important; appearance: none}
+#hr-pharmacy-cf7 input.wpcf7-text, #hr-pharmacy-cf7 input[name="your-name"], #hr-pharmacy-cf7 input[name="your-number"] {display: block !important; box-sizing: border-box !important; float: none !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; height: 48px !important; min-height: 48px !important; margin: 0 !important; padding: 10px 12px !important; border: 1.5px solid #B8C6D6 !important; border-radius: 8px !important; background: #fff !important; color: var(--text) !important; font: 400 16px/1.4 var(--hr-font) !important; box-shadow: none !important; appearance: none}
 #hr-pharmacy-cf7 input.wpcf7-text:focus {border-color: var(--navy) !important; outline: 2px solid rgba(26, 86, 146, .18) !important; outline-offset: 1px}
 #hr-pharmacy-cf7 .hr-tel, #hr-pharmacy-cf7 .hr-tel>p {display: flex !important; align-items: stretch !important; gap: 0 !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important}
 #hr-pharmacy-cf7 .hr-tel>span[aria-hidden="true"], #hr-pharmacy-cf7 .hr-tel>p>span[aria-hidden="true"] {display: flex !important; align-items: center !important; justify-content: center !important; flex: 0 0 54px !important; height: 48px !important; box-sizing: border-box !important; margin: 0 !important; padding: 0 10px !important; border: 1.5px solid #B8C6D6 !important; border-right: 0 !important; border-radius: 8px 0 0 8px !important; background: var(--sky-2) !important; font-weight: 700}
@@ -322,19 +322,19 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow: hidden 
 #hr-pharmacy-cf7 .hr-picked {margin: 0 0 18px !important; line-height: 1.5}
 #hr-pharmacy-cf7 .hr-picked>span {min-width: 0}
 #hr-pharmacy-cf7 .hr-back {flex: none; min-height: 32px}
-#hr-pharmacy-cf7 .hr-fstep input.wpcf7-submit, #hr-pharmacy-cf7 .hr-fstep input[type="submit"], #hr-pharmacy-cf7 .hr-fstep button[type="submit"], #hr-pharmacy-cf7 .hr-next {display: flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box !important; float: none !important; width: 100% !important; max-width: none !important; min-height: 48px !important; height: auto !important; margin: 12px 0 0 !important; padding: 14px 20px !important; border: 0 !important; border-radius: 10px !important; background: var(--cta) !important; background-image: none !important; color: #fff !important; font: 800 16px/1.3 Mulish, system-ui, sans-serif !important; text-transform: none !important; letter-spacing: normal !important; box-shadow: none !important; cursor: pointer; appearance: none}
+#hr-pharmacy-cf7 .hr-fstep input.wpcf7-submit, #hr-pharmacy-cf7 .hr-fstep input[type="submit"], #hr-pharmacy-cf7 .hr-fstep button[type="submit"], #hr-pharmacy-cf7 .hr-next {display: flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box !important; float: none !important; width: 100% !important; max-width: none !important; min-height: 48px !important; height: auto !important; margin: 12px 0 0 !important; padding: 14px 20px !important; border: 0 !important; border-radius: var(--hr-radius-sm) !important; background: var(--cta) !important; background-image: none !important; color: #fff !important; font: 800 16px/1.3 var(--hr-font) !important; text-transform: none !important; letter-spacing: normal !important; box-shadow: none !important; cursor: pointer; appearance: none}
 #hr-pharmacy-cf7 .hr-fstep input[type="submit"]:hover, #hr-pharmacy-cf7 .hr-fstep button[type="submit"]:hover, #hr-pharmacy-cf7 .hr-next:hover {background: var(--cta-hover) !important}
 #hr-pharmacy-cf7 .hr-fstep input[type="submit"]:disabled {opacity: .65; cursor: wait}
 #hr-pharmacy-cf7 .hr-fstep>p:has(.wpcf7-submit) {position: relative; margin: 0 0 14px !important; padding: 0 !important}
 #hr-pharmacy-cf7 .hr-fstep>p:has(.wpcf7-submit)>br {display: none !important}
-#hr-pharmacy-cf7 .wpcf7-spinner {position: absolute; right: 8px; bottom: 12px; margin: 0 !important}
+
 #hr-pharmacy-cf7 .hr-consent {margin: 14px 0 0 !important; font-size: 12px !important; line-height: 1.7 !important}
 #hr-pharmacy-cf7 .hr-optin {margin: 12px 0 0 !important; font-size: 13px; line-height: 1.6}
 #hr-pharmacy-cf7 .hr-optin p {margin: 0 !important}
 #hr-pharmacy-cf7 .hr-optin label {display: flex !important; align-items: flex-start; gap: 8px; cursor: pointer}
 #hr-pharmacy-cf7 .hr-optin input[type="checkbox"] {appearance: auto !important; flex: 0 0 16px !important; width: 16px !important; height: 16px !important; min-height: 0 !important; margin: 3px 0 0 !important; padding: 0 !important; accent-color: var(--navy)}
-#hr-pharmacy-cf7 .wpcf7-not-valid-tip {margin-top: 5px; font-size: 12px; line-height: 1.5}
-#hr-pharmacy-cf7 .wpcf7-response-output {margin: 16px 0 0 !important; font-size: 13px; line-height: 1.5}
+
+
 
 /* Popup layout */
 dialog#hr-pharmacy-modal{max-width:500px!important;padding:28px!important;border-radius:20px!important;box-shadow:0 24px 80px rgba(10,30,50,.25)!important;}
@@ -344,16 +344,15 @@ dialog#hr-pharmacy-modal button.hr-pharmacy-modal-close{top:14px!important;right
 /* Prefix remains 48px high; validation text flows naturally below the input. */
 #hr-pharmacy-cf7 .hr-tel,#hr-pharmacy-cf7 .hr-tel>p{align-items:flex-start!important;}
 #hr-pharmacy-cf7 .hr-tel .wpcf7-form-control-wrap{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;}
-#hr-pharmacy-cf7 .wpcf7-not-valid-tip,#hr-pharmacy-cf7 .hr-err{position:static!important;display:block;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-height:0!important;height:auto!important;margin:6px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#C62828!important;font:400 12px/1.5 Mulish,system-ui,sans-serif!important;text-align:left!important;white-space:normal!important;}
+#hr-pharmacy-cf7 .wpcf7-not-valid-tip,#hr-pharmacy-cf7 .hr-err{position:static!important;display:block;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-height:0!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:400 12px/1.5 var(--hr-font)!important;text-align:left!important;white-space:normal!important}
 #hr-pharmacy-cf7 .wpcf7-not-valid-tip::before,#hr-pharmacy-cf7 .wpcf7-not-valid-tip::after{display:none!important;}
-#hr-pharmacy-cf7 input.wpcf7-not-valid{border-color:#C62828!important;}
+
 #hr-pharmacy-cf7 .hr-err[hidden]{display:none!important;}
 @media(max-width:480px){
   dialog#hr-pharmacy-modal{width:calc(100% - 24px)!important;padding:24px 18px!important;border-radius:16px!important;}
   dialog#hr-pharmacy-modal #hr-pharmacy-modal-title{font-size:21px!important;}
 }
-/* Phone reading (layout only, no copy changes): every screen gets one clear thing to look at.
-   First screen: headline, promise and the start of the form. Features: heading, picture, then ticks. */
+/* Phone reading (layout only, no copy changes): every screen gets one clear thing to look at. */
 @media (max-width:720px) {
   h1 {font-size:1.85rem;line-height:1.15}
   h2 {font-size:1.4rem}
@@ -374,7 +373,7 @@ dialog#hr-pharmacy-modal button.hr-pharmacy-modal-close{top:14px!important;right
   .pain-list {gap:10px}
   .pain-list li {padding:12px 14px;font-size:.98rem;line-height:1.5}
   .pain-list svg {width:20px;height:20px;margin-top:2px}
-  /* Each feature: label, heading and short text, then its picture, then the ticks. A line separates features. */
+  /* Each feature: label, heading and short text, then its picture, then the ticks. */
   .features {gap:0}
   .feature+.feature {margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
   .feature-head,.feature:nth-child(even) .feature-head {display:contents}
@@ -405,12 +404,12 @@ dialog#hr-pharmacy-modal button.hr-pharmacy-modal-close{top:14px!important;right
 #hr-pharmacy-cf7 .hr-bill-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%}
 #hr-pharmacy-cf7 .hr-bill-options>br{display:none!important}
 #hr-pharmacy-cf7 .hr-bill-options>p{display:contents!important}
-#hr-pharmacy-cf7 .hr-bill-option{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:4px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:76px!important;margin:0!important;padding:12px 12px 12px 40px!important;border:1px solid #D9E3EE!important;border-radius:12px!important;background:#fff!important;background-image:none!important;box-shadow:none!important;color:#123E6B!important;font:600 14px/1.4 Mulish,system-ui,sans-serif!important;text-align:left!important;text-transform:none!important;letter-spacing:normal!important;cursor:pointer;appearance:none;transition:border-color .15s,background .15s}
+#hr-pharmacy-cf7 .hr-bill-option{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:4px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:76px!important;margin:0!important;padding:12px 12px 12px 40px!important;border:1px solid #D9E3EE!important;border-radius:var(--hr-radius-md)!important;background:#fff!important;background-image:none!important;box-shadow:none!important;color:#123E6B!important;font:600 14px/1.4 var(--hr-font)!important;text-align:left!important;text-transform:none!important;letter-spacing:normal!important;cursor:pointer;appearance:none;transition:border-color .15s,background .15s}
 #hr-pharmacy-cf7 .hr-bill-option::before{content:"";position:absolute;left:13px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid #9AACBF;border-radius:50%;background:#fff;box-sizing:border-box}
 #hr-pharmacy-cf7 .hr-bill-option:hover{border-color:#1A5692!important;background:#F8FBFE!important}
 #hr-pharmacy-cf7 .hr-bill-option.is-selected{border-color:#1A5692!important;background:#F0F7FF!important;box-shadow:0 0 0 1px #1A5692!important}
 #hr-pharmacy-cf7 .hr-bill-option.is-selected::before{border:5px solid #1A5692}
-#hr-pharmacy-cf7 .hr-bill-option:focus-visible{outline:3px solid #F59E0B!important;outline-offset:2px}
+#hr-pharmacy-cf7 .hr-bill-option:focus-visible{outline:3px solid var(--hr-warning)!important;outline-offset:2px}
 #hr-pharmacy-cf7 .hr-bill-title{display:block;font-size:14px;font-weight:700;line-height:1.35;color:#123E6B}
 #hr-pharmacy-cf7 .hr-bill-option .hr-choice-note{display:block!important;margin:0!important;font-size:11px!important;font-weight:400!important;line-height:1.4!important;color:#697586!important}
 #hr-pharmacy-cf7 .hr-software.invalid .hr-bill-option{border-color:#C62828!important}
@@ -418,8 +417,7 @@ dialog#hr-pharmacy-modal button.hr-pharmacy-modal-close{top:14px!important;right
   #hr-pharmacy-cf7 .hr-bill-options{grid-template-columns:1fr!important;gap:8px!important}
   #hr-pharmacy-cf7 .hr-bill-option{min-height:60px!important;padding:10px 14px 10px 40px!important}
 }
-/* Step 2: two fields in a row (name + email, mobile + city) so the form is shorter; one per row on phones.
-   Everything that is not a field (picked line, button, notes, errors) keeps the full width. */
+/* Step 2: two fields in a row (name + email, mobile + city) so the form is shorter; one per row on phones. */
 @media (min-width: 481px) {
 #hr-pharmacy-cf7 .hr-fstep-2:not([hidden]) {display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px}
 #hr-pharmacy-cf7 .hr-fstep-2 > * {grid-column: 1 / -1}

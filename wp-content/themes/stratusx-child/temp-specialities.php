@@ -39,7 +39,7 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 ?>
 <style id="hr-spl-css">
 /* Specialities list page. Every rule is scoped under .hr-spl so it does not touch the theme. */
-.hr-spl{--ink:#0d1b3e;--navy:#1b3c74;--blue:#0f68ea;--blue-d:#0b57c7;--tint:#eff4ff;--soft:#f6f8fc;--slate:#475569;--muted:#5a6b7e;--line:#dde5f2;
+.hr-spl{--ink:var(--hr-hero-bg);--navy:var(--hr-primary-color);--blue:var(--hr-blue);--blue-d:var(--hr-blue-dark);--tint:var(--brand-tint);--soft:#f6f8fc;--slate:var(--hr-ink-soft);--muted:#5a6b7e;--line:#dde5f2;
   color:var(--slate);font-size:16px;line-height:1.55;background:#fff}
 .hr-spl *,.hr-spl *::before,.hr-spl *::after{box-sizing:border-box}
 .hr-spl :where(h1,h2,h3,p,ul,li,figure){margin:0;padding:0;font-family:inherit;text-transform:none}
@@ -47,12 +47,12 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 .hr-spl a{text-decoration:none}
 .hr-spl img{display:block;max-width:100%;height:auto;border:0;box-shadow:none}
 .hr-spl .in{max-width:1200px;margin:0 auto;padding:0 20px}
-.hr-spl .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;background:var(--blue);color:#fff;font-size:16.5px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 10px 24px rgba(15,104,234,.25);transition:background .15s}
+.hr-spl .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 28px;border-radius:var(--hr-radius-pill);background:var(--blue);color:#fff;font-size:16.5px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 10px 24px rgba(15,104,234,.25);transition:background .15s}
 .hr-spl .btn:hover,.hr-spl .btn:focus-visible{background:var(--blue-d);color:#fff}
-.hr-spl :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:10px}
+.hr-spl :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:var(--hr-radius-sm)}
 
 /* hero */
-.hr-spl .hero{padding:56px 0 66px;background:var(--hr-hero-gradient,linear-gradient(to bottom,#fff 0%,#fff 30%,#eff4ff 65%,#eff4ff 100%))}
+.hr-spl .hero{padding:56px 0 66px;background:var(--hr-hero-gradient,linear-gradient(to bottom,#fff 0%,#fff 30%,var(--brand-tint) 65%,var(--brand-tint) 100%))}
 .hr-spl .eb{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--blue);font-size:13.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .hr-spl .eb::before{content:"";width:28px;height:2px;background:currentColor}
 .hr-spl h1{max-width:16em;color:var(--ink);font-size:clamp(32px,4.4vw,50px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
@@ -60,11 +60,11 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 .hr-spl .lead{max-width:42em;margin-top:16px;font-size:18.5px;line-height:1.6;color:var(--slate)}
 .hr-spl .bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
 .hr-spl .find{position:relative;flex:1 1 320px;max-width:460px}
-.hr-spl .find input{width:100%;height:52px;margin:0;padding:0 18px 0 48px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:16.5px;box-shadow:0 4px 14px rgba(15,40,90,.05)}
-.hr-spl .find input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,104,234,.15)}
+.hr-spl .find input{width:100%;height:52px;margin:0;padding:0 18px 0 48px;border:1px solid var(--line);border-radius:var(--hr-radius-pill);background:#fff;color:var(--ink);font:inherit;font-size:16.5px;box-shadow:0 4px 14px rgba(15,40,90,.05)}
+.hr-spl .find input:focus{outline:0;border-color:var(--blue);box-shadow:var(--hr-ring)}
 .hr-spl .find svg{position:absolute;left:18px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .hr-spl .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.hr-spl .jump a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-size:14.5px;font-weight:700}
+.hr-spl .jump a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:var(--hr-radius-pill);background:#fff;color:var(--navy);font-size:14.5px;font-weight:700}
 .hr-spl .jump a:hover{border-color:var(--blue);color:var(--blue)}
 .hr-spl .jump b{color:var(--muted);font-weight:700}
 
@@ -75,7 +75,7 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 .hr-spl .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .hr-spl .cd{display:flex;gap:14px;height:100%;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s}
 .hr-spl .cd:hover{border-color:var(--blue);box-shadow:0 12px 28px rgba(15,40,90,.10);transform:translateY(-2px)}
-.hr-spl .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--tint)}
+.hr-spl .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:var(--hr-radius-soft);background:var(--tint)}
 .hr-spl .ic img{width:30px;height:30px;object-fit:contain}
 .hr-spl .cd>span:last-child{display:flex;flex-direction:column;min-width:0}
 .hr-spl .cd b{display:block;color:var(--ink);font-size:17px;line-height:1.3;font-weight:800}
@@ -86,7 +86,7 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 
 /* last call */
 .hr-spl .end{padding:48px 0 64px}
-.hr-spl .end .box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:36px 40px;border-radius:22px;background:linear-gradient(120deg,#0d1b3e 0%,#122652 60%,#1a4aa0 100%);color:#c8d5e3}
+.hr-spl .end .box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:36px 40px;border-radius:22px;background:linear-gradient(120deg,var(--hr-hero-bg) 0%,#122652 60%,#1a4aa0 100%);color:#c8d5e3}
 .hr-spl .end h2{color:#fff;font-size:clamp(22px,2.6vw,30px);line-height:1.25;font-weight:800}
 .hr-spl .end p{margin-top:8px;max-width:36em;font-size:17px}
 .hr-spl .end .btn{background:#fff;color:var(--ink);box-shadow:none}

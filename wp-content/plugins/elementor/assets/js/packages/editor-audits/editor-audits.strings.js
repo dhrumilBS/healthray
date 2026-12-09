@@ -187,21 +187,6 @@ __( 'Site name is missing or still uses the default.', 'elementor' );
 __( 'Site description is missing or still uses the default.', 'elementor' );
 __( 'Site logo is not set.', 'elementor' );
 __( 'Site favicon is not set.', 'elementor' );
-__( 'Page Audit Tool', 'elementor' );
-__( 'Feedback sent. Thanks for helping us out.', 'elementor' );
-__( 'Something went wrong. Please try sending your feedback again.', 'elementor' );
-__( 'Give feedback', 'elementor' );
-__( 'Let us know what you think', 'elementor' );
-__(
-								'Tell us what you had in mind, what we can improve or fix to make this feature better.',
-								'elementor'
-							);
-__(
-								"We appreciate your feedback! While we review all submissions, we can't guarantee that every suggestion will result in a change or update.",
-								'elementor'
-							);
-__( 'Cancel', 'elementor' );
-__( 'Send', 'elementor' );
 __( 'Page Audit', 'elementor' );
 __( 'Beta', 'elementor' );
 __( 'Last scan:', 'elementor' );

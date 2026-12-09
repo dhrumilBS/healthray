@@ -169,7 +169,7 @@
       var md = mob ? digits(mob.value) : '';
       if (mob && !(/^[6-9]\d{9}$/.test(md) && !/^(\d)\1{9}$/.test(md) && md !== '9876543210')) {
         stop();
-        if (err2) { err2.textContent = 'Please write a valid 10-digit mobile number.'; err2.hidden = false; }
+        if (err2) { err2.textContent = 'Please enter a valid 10-digit mobile number.'; err2.hidden = false; }
         mob.focus(); return;
       }
       if (err2) err2.hidden = true;

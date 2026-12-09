@@ -268,7 +268,7 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			<div class="outcome reveal"><b class="down">↓20%</b><span>Expired stock losses</span></div>
 			<div class="outcome reveal"><b class="down">↓35%</b><span>Claim and billing errors</span></div>
 		</div>
-		<p class="outcomes-note">Figures reflect ranges reported by Healthray partner pharmacies; individual results vary by store size and workflow. <a href="<?php echo esc_url( home_url( '/case-studies/' ) ); ?>" style="color:#8FB2F5;font-weight:600">Read the case studies →</a></p>
+		<p class="outcomes-note">Figures reflect ranges reported by Healthray partner pharmacies; individual results vary by store size and workflow. <a href="<?php echo esc_url( home_url( '/case-studies/' ) ); ?>" style="color:var(--hr-hero-accent);font-weight:600">Read the case studies →</a></p>
 	</div>
 </section>
 

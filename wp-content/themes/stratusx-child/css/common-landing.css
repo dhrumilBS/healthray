@@ -2,7 +2,7 @@
     --maxw: 1288px;
 }
 
-/* ---- base */
+/* base */
 html { scroll-behavior: smooth; }
 .landing-page { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased; }
 .landing-page img,
@@ -26,12 +26,12 @@ html { scroll-behavior: smooth; }
 .landing-page .section-head p { margin-top: 12px; font-size: 1.05rem; }
 .landing-page .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
 .landing-page .section-head.center .eyebrow { justify-content: center; }
-.landing-page .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 0.95rem; padding: 13px 24px; border-radius: 10px; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s; cursor: pointer; border: 0; }
+.landing-page .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 0.95rem; padding: 13px 24px; border-radius: var(--hr-radius-sm); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s; cursor: pointer; border: 0; }
 .landing-page .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 18px var(--brand-glow); }
 .landing-page .btn-primary:hover { background: var(--brand-dark); transform: translateY(-2px); color: #fff; }
 .landing-page .btn-ghost { border: 1.5px solid var(--line); color: var(--ink); background: #fff; }
 .landing-page .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
-.landing-page :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+.landing-page :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: var(--hr-radius-xs); }
 .landing-page header.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .landing-page .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
 .landing-page .brand-logo img { height: 38px; width: auto; }
@@ -55,7 +55,7 @@ html { scroll-behavior: smooth; }
     to { stroke-dashoffset: 0; }
 }
 
-.landing-page .lead-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px rgba(var(--ink-rgb), .12); padding: 28px; }
+.landing-page .lead-card { background: #fff; border: 1px solid var(--line); border-radius: var(--hr-radius-card); box-shadow: 0 24px 60px rgba(var(--ink-rgb), .12); padding: 28px; }
 .landing-page .lead-card h2 { font-size: 1.25rem; margin-bottom: 4px; }
 .landing-page .lead-card>p { font-size: .86rem; margin-bottom: 18px; }
 .landing-page .hero-sub { margin: 26px 0 26px; font-size: 1.1rem; max-width: 520px; }
@@ -75,8 +75,8 @@ html { scroll-behavior: smooth; }
 .landing-page .comp-item img[src*="ayushman-bharat-digital-mission"] { height: 76px; margin: -12px 0 0; }
 .landing-page .comp-item span { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .landing-page a.comp-link { color: inherit; text-decoration: none; }
-.landing-page .abdm-proof { max-width: 820px; margin: 28px auto 0; padding: 14px 18px; border: 1px solid var(--line, #e2e8f0); border-radius: 12px; background: #f5f9ff; font-size: 15px; line-height: 1.6; text-align: center; }
-.landing-page .abdm-proof a { color: var(--brand, #2563eb); font-weight: 700; white-space: nowrap; }
+.landing-page .abdm-proof { max-width: 820px; margin: 28px auto 0; padding: 14px 18px; border: 1px solid var(--line, var(--hr-line)); border-radius: var(--hr-radius-md); background: #f5f9ff; font-size: 15px; line-height: 1.6; text-align: center; }
+.landing-page .abdm-proof a { color: var(--brand); font-weight: 700; white-space: nowrap; }
 
 
 @media (max-width: 767px) {
@@ -135,7 +135,7 @@ html { scroll-behavior: smooth; }
 .landing-page .card h3 { margin-bottom: 8px; }
 .landing-page .card p { font-size: 0.92rem; }
 .landing-page .faq-list { max-width: 780px; margin: 0 auto; }
-.landing-page .cta { background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand-dark) 130%); border-radius: 24px; padding: 56px 48px; position: relative; overflow: hidden; }
+.landing-page .cta { background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand-dark) 130%); border-radius: var(--hr-radius-lg); padding: 56px 48px; position: relative; overflow: hidden; }
 .landing-page .cta-grid { display: grid; grid-template-columns: 1fr 0.95fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
 .landing-page .cta #cta-title { margin-bottom: 14px; color: #fff; }
 .landing-page .cta .cta-copy>p { color: #c6d6f5; max-width: 460px; margin-bottom: 26px; }
@@ -312,12 +312,12 @@ html { scroll-behavior: smooth; }
 }
 
 /* App download band (doctor / patient mobile app pages) */
-:is(.doctor-app-landing, .patient-app-landing) .app-dl { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand-dark) 130%); border-radius: 24px; padding: 52px 56px; overflow: hidden; }
+:is(.doctor-app-landing, .patient-app-landing) .app-dl { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand-dark) 130%); border-radius: var(--hr-radius-lg); padding: 52px 56px; overflow: hidden; }
 :is(.doctor-app-landing, .patient-app-landing) .app-dl .eyebrow { color: #9ec3ff; }
 :is(.doctor-app-landing, .patient-app-landing) .app-dl h2 { color: #fff; margin-bottom: 14px; }
 :is(.doctor-app-landing, .patient-app-landing) .app-dl-copy > p { color: #c6d6f5; max-width: 460px; margin-bottom: 26px; }
 :is(.doctor-app-landing, .patient-app-landing) .store-badges { display: flex; flex-wrap: wrap; gap: 14px; }
-:is(.doctor-app-landing, .patient-app-landing) .store-badge { display: inline-flex; align-items: center; gap: 12px; background: #0d1b3e; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px; padding: 10px 18px; color: #fff; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease; }
+:is(.doctor-app-landing, .patient-app-landing) .store-badge { display: inline-flex; align-items: center; gap: 12px; background: var(--hr-hero-bg); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--hr-radius-md); padding: 10px 18px; color: #fff; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease; }
 :is(.doctor-app-landing, .patient-app-landing) .store-badge:hover { background: #15275a; transform: translateY(-2px); }
 :is(.doctor-app-landing, .patient-app-landing) .store-badge svg { width: 26px; height: 26px; flex: none; }
 :is(.doctor-app-landing, .patient-app-landing) .store-badge span { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }

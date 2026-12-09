@@ -46,11 +46,11 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .btn,.hr-sec .btn:hover,.hr-sec .btn:focus,.hr-sec .btn:visited{color:#fff}
 .hr-sec .in{opacity:1}
 .hr-sec section[id],.hr-sec #a-form{scroll-margin-top:var(--hr-sticky,24px)}
-.hr-sec .err{background:#fdecec;color:#9b1c1c;border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:700;margin-bottom:12px}
+.hr-sec .err{background:#fdecec;color:#9b1c1c;border-radius:var(--hr-radius-sm);padding:10px 14px;font-size:14.5px;font-weight:700;margin-bottom:12px}
 
-.hr-sec{--ink:#0d1b3e; --navy:#1b3c74; --blue:#0f68ea; --blue-d:#0b57c7; --sky:#8ec0ff;
-  --tint:#eff4ff; --slate:#475569; --line:#d8e2f2; --white:#ffffff; --star:#f5a623;
-  --font:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+.hr-sec{--ink:var(--hr-hero-bg); --navy:var(--hr-primary-color); --blue:var(--hr-blue); --blue-d:var(--hr-blue-dark); --sky:#8ec0ff;
+  --tint:var(--brand-tint); --slate:var(--hr-ink-soft); --line:#d8e2f2; --white:#ffffff; --star:#f5a623;
+  --font: var(--hr-font);
   color-scheme:light;}
 .hr-sec,.hr-sec *{box-sizing:border-box}
 .hr-sec [hidden]{display:none!important}
@@ -66,9 +66,9 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .top img{height:38px;width:auto;display:block}
 .hr-sec .top nav{flex:1;display:flex;gap:4px;font-size:15px;font-weight:700;color:var(--navy)}
 .hr-sec .top nav span{padding:8px 10px}
-.hr-sec .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:var(--white);font-weight:800;text-decoration:none;border:0;border-radius:12px;padding:15px 26px;font-size:16px;cursor:pointer;line-height:1.2;min-height:48px}
+.hr-sec .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:var(--white);font-weight:800;text-decoration:none;border:0;border-radius:var(--hr-radius-md);padding:15px 26px;font-size:16px;cursor:pointer;line-height:1.2;min-height:48px}
 .hr-sec .btn:hover{background:var(--blue-d)}
-.hr-sec .top .btn{border-radius:999px;padding:11px 20px;font-size:14.5px;min-height:42px}
+.hr-sec .top .btn{border-radius:var(--hr-radius-pill);padding:11px 20px;font-size:14.5px;min-height:42px}
 .hr-sec .h1{font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
 .hr-sec .h1 em{font-style:normal}
 .hr-sec .lead{font-size:18px;line-height:1.55}
@@ -76,16 +76,16 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--white);background:var(--white)}
 .hr-sec .faces img+img{margin-left:-10px}
 .hr-sec .tiles{display:flex;gap:8px;flex:none}
-.hr-sec .tiles span{width:46px;height:46px;border-radius:10px;background:var(--white);display:grid;place-items:center;padding:6px}
+.hr-sec .tiles span{width:46px;height:46px;border-radius:var(--hr-radius-sm);background:var(--white);display:grid;place-items:center;padding:6px}
 .hr-sec .tiles img{max-width:100%;max-height:100%;display:block}
 .hr-sec .stars{color:var(--star);font-style:normal;letter-spacing:1px}
-.hr-sec .chosen{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--tint);border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:700;color:var(--navy)}
+.hr-sec .chosen{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--tint);border-radius:var(--hr-radius-sm);padding:10px 14px;font-size:14.5px;font-weight:700;color:var(--navy)}
 .hr-sec .chosen button{border:0;background:none;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;min-height:32px}
-.hr-sec .done{background:#eaf7ef;color:#14532d;border-radius:12px;padding:16px;font-weight:700;font-size:15px}
+.hr-sec .done{background:#eaf7ef;color:#14532d;border-radius:var(--hr-radius-md);padding:16px;font-weight:700;font-size:15px}
 .hr-sec .small{font-size:13.5px}
 .hr-sec .more{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;text-decoration:none}
 .hr-sec .more::after{content:"↓";font-size:18px}
-.hr-sec .a-hero{background:linear-gradient(135deg,#0D1B3E 0%,#122652 60%,#1B3C74 120%);color:#dce6f5}
+.hr-sec .a-hero{background:linear-gradient(135deg,var(--hr-hero-bg) 0%,#122652 60%,var(--hr-primary-color) 120%);color:#dce6f5}
 .hr-sec .a-hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;padding-block:60px 72px;align-items:center}
 .hr-sec .a-l{display:flex;flex-direction:column;gap:26px;min-width:0}
 .hr-sec .a-copy{display:flex;flex-direction:column;gap:16px}
@@ -110,7 +110,7 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .prog i{display:block;height:100%;width:50%;background:var(--blue);border-radius:9px}
 .hr-sec .q{font-size:18px;font-weight:800;color:var(--ink)}
 .hr-sec .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.hr-sec .opts button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--white);border-radius:12px;padding:14px 16px;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;min-height:52px}
+.hr-sec .opts button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--white);border-radius:var(--hr-radius-md);padding:14px 16px;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;min-height:52px}
 .hr-sec .opts button::after{content:"›";font-size:22px;line-height:1;color:var(--blue)}
 .hr-sec .opts button:hover{border-color:var(--blue);background:var(--tint)}
 .hr-sec .opts button.wide{grid-column:1/-1;border-style:dashed;font-weight:600;color:var(--slate)}
@@ -124,17 +124,17 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .sh h2 .hl{color:var(--blue)}
 .hr-sec .sh p.lead{max-width:62ch}
 .hr-sec .logos{padding-block:26px 24px;border-bottom:1px solid var(--line);background:var(--white)}
-.hr-sec .lg-label{font-size:13px;font-weight:700;color:#64748b;text-align:center;margin-bottom:8px}
+.hr-sec .lg-label{font-size:13px;font-weight:700;color:var(--hr-ink-faint);text-align:center;margin-bottom:8px}
 .hr-sec .marquee{overflow:hidden;padding-top:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .hr-sec .marquee-track{display:flex;width:max-content;animation:hr-sec-logoscroll 70s linear infinite}
 .hr-sec .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes hr-sec-logoscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hr-sec .logos ul{display:flex;align-items:center;gap:24px;padding:0 24px 0 0;flex:0 0 auto}
 .hr-sec .logos li{position:relative;flex:0 0 auto}
-.hr-sec .lg-tile{width:200px;height:94px;padding:0 12px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--white);display:grid;place-items:center;transition:border-color .2s,box-shadow .2s}
-.hr-sec .logos li:hover .lg-tile{border-color:#c5d6f2;box-shadow:0 8px 20px rgba(27,60,116,.08)}
+.hr-sec .lg-tile{width:200px;height:94px;padding:0 12px;overflow:hidden;border:1px solid var(--line);border-radius:var(--hr-radius-soft);background:var(--white);display:grid;place-items:center;transition:border-color .2s,box-shadow .2s}
+.hr-sec .logos li:hover .lg-tile{border-color:#c5d6f2;box-shadow:var(--hr-shadow-sm)}
 .hr-sec .lg-tile img{width:168px;height:62px;max-width:none;object-fit:contain;display:block}
-.hr-sec .lg-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:rgba(239,244,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #c5d6f2;color:var(--navy);font-size:11px;font-weight:700;border-radius:30px;padding:4px 9px 4px 7px;box-shadow:0 2px 6px rgba(27,60,116,.06)}
+.hr-sec .lg-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:rgba(239,244,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #c5d6f2;color:var(--navy);font-size:11px;font-weight:700;border-radius:30px;padding:4px 9px 4px 7px;box-shadow:var(--hr-shadow-xs)}
 .hr-sec .lg-badge svg{width:13px;height:13px;color:var(--blue);opacity:.8;flex:none}
 .hr-sec .lg-badge.mc{background:var(--blue);color:var(--white);font-size:11.5px;font-weight:800;border:0;box-shadow:0 0 0 3px var(--white);-webkit-backdrop-filter:none;backdrop-filter:none}
 .hr-sec .lg-badge.mc svg{color:var(--white);opacity:1}
@@ -169,7 +169,7 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .lg-tile{width:176px;height:84px}
 .hr-sec .lg-tile img{width:150px;height:54px}
 .hr-sec .marquee-track{animation-duration:52s}
-.hr-sec .player{border-radius:18px}
+.hr-sec .player{border-radius:var(--hr-radius-card)}
 .hr-sec .player .vt{width:42px;height:42px}
 .hr-sec .walk-cta{margin-top:24px}
 .hr-sec .walk-cta p{font-size:16px}
@@ -199,9 +199,9 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .lg-badge{font-size:12px}
 .hr-sec .top .btn{min-height:44px}
 .hr-sec .more{padding-block:10px}
-.hr-sec .card,.hr-sec .player{border-radius:24px}
+.hr-sec .card,.hr-sec .player{border-radius:var(--hr-radius-lg)}
 @container (max-width: 820px){
-.hr-sec .card,.hr-sec .player{border-radius:18px}
+.hr-sec .card,.hr-sec .player{border-radius:var(--hr-radius-card)}
 }
 .hr-sec .ld-short{display:none}
 @container (max-width: 820px){
@@ -214,7 +214,7 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .walk-cta{margin-top:28px;flex-direction:column;align-items:center;gap:14px}
 .hr-sec .walk-cta .btn{width:100%;max-width:360px}
 }
-.hr-sec .d-hero{--rule:rgba(255,255,255,.18);position:relative;isolation:isolate;background:#0d1b3e;color:#dce6f5;overflow:hidden}
+.hr-sec .d-hero{--rule:rgba(255,255,255,.18);position:relative;isolation:isolate;background:var(--hr-hero-bg);color:#dce6f5;overflow:hidden}
 .hr-sec .d-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 40%;max-width:none}
 .hr-sec .d-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,22,52,.95) 0%,rgba(11,22,52,.87) 40%,rgba(13,27,62,.48) 68%,rgba(13,27,62,.28) 100%),linear-gradient(180deg,rgba(11,22,52,.2) 0%,rgba(11,22,52,0) 30%,rgba(11,22,52,.5) 100%)}
 .hr-sec .d-hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;padding-block:64px 56px;align-items:center}
@@ -231,7 +231,7 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .d-trust{display:flex;flex-direction:column;gap:14px}
 .hr-sec .d-hero .tiles span{border:0}
 .hr-sec .card h2{text-wrap:balance}
-.hr-sec .d-cred{position:absolute;right:20px;bottom:14px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);background:rgba(11,22,52,.55);padding:5px 10px;border-radius:999px}
+.hr-sec .d-cred{position:absolute;right:20px;bottom:14px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);background:rgba(11,22,52,.55);padding:5px 10px;border-radius:var(--hr-radius-pill)}
 @container (max-width: 820px){
 .hr-sec .d-hero .in{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:150px 52px}
 .hr-sec .d-l{display:contents}
@@ -298,7 +298,7 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 @container (max-width: 900px){
 .hr-sec .l-pic figure{max-width:620px}
 }
-.hr-sec .l-pic img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 1px 2px rgba(27,60,116,.06),0 24px 48px -16px rgba(27,60,116,.28)}
+.hr-sec .l-pic img{display:block;width:100%;height:auto;border-radius:var(--hr-radius-lg);box-shadow:0 1px 2px rgba(27,60,116,.06),0 24px 48px -16px rgba(27,60,116,.28)}
 .hr-sec .l-pic figcaption{margin-top:16px;text-align:center;font-size:15px;color:var(--slate);text-wrap:balance}
 @container (max-width: 820px){
 .hr-sec .l-hero>.in{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:32px 36px}
@@ -307,7 +307,7 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .l-hero .card{order:2}
 .hr-sec .l-trust{order:3}
 .hr-sec .l-pic .in{padding-bottom:40px}
-.hr-sec .l-pic img{border-radius:18px}
+.hr-sec .l-pic img{border-radius:var(--hr-radius-card)}
 }
 .hr-sec .q4 mark{background:linear-gradient(transparent 55%,#ffe17a 55%);color:inherit;padding:0 1px}
 .hr-sec .f4{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;margin-top:36px}
@@ -329,8 +329,8 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .q5 mark{background:linear-gradient(transparent 55%,#ffe17a 55%);color:inherit;padding:0 1px}
 .hr-sec .fn5{margin-top:30px;font-size:13.5px;color:#7a6a2a}
 .hr-sec .s5b-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
-.hr-sec .doc5{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 34px 26px;box-shadow:0 1px 2px rgba(27,60,116,.05),0 22px 44px -22px rgba(27,60,116,.25)}
-.hr-sec .dsrc{font-size:13.5px;color:#64748b;font-weight:700}
+.hr-sec .doc5{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--hr-radius-card);padding:30px 34px 26px;box-shadow:0 1px 2px rgba(27,60,116,.05),0 22px 44px -22px rgba(27,60,116,.25)}
+.hr-sec .dsrc{font-size:13.5px;color:var(--hr-ink-faint);font-weight:700}
 .hr-sec .dh{margin-top:16px;font-size:15px;font-weight:800;color:var(--ink)}
 .hr-sec .doc5 blockquote{margin:10px 0 0;font-size:34px;line-height:1.25;font-weight:800;color:var(--navy);letter-spacing:-.015em;text-wrap:balance}
 .hr-sec .doc5 figcaption{margin-top:22px;font-size:14.5px;color:var(--slate)}
@@ -343,12 +343,12 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .doc5{padding:22px 20px;border-radius:16px}
 .hr-sec .doc5 blockquote{font-size:25px}
 }
-.hr-sec .s6n{background:linear-gradient(135deg,#0d1b3e 0%,#122652 100%);color:#c7d3ea}
+.hr-sec .s6n{background:linear-gradient(135deg,var(--hr-hero-bg) 0%,#122652 100%);color:#c7d3ea}
 .hr-sec .s6n .sh h2{color:#fff}
 .hr-sec .s6n .sh h2 .hl{color:#8fb4ff}
 .hr-sec .s6n .sh p.lead{color:#c7d3ea}
 .hr-sec .s6n mark{background:rgba(255,215,90,.22);color:#ffe9a6;padding:1px 3px;border-radius:4px}
-.hr-sec .s6n img{display:block;width:100%;height:auto;border-radius:14px}
+.hr-sec .s6n img{display:block;width:100%;height:auto;border-radius:var(--hr-radius-soft)}
 .hr-sec .fn6{margin-top:30px;font-size:13.5px;color:#9fb0cf;max-width:90ch}
 .hr-sec .s6c-lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px}
 .hr-sec .s6c-lines b{display:block;font-size:18px;font-weight:800;color:#fff}
@@ -368,7 +368,7 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 .hr-sec .s7btn{margin-top:22px}
 .hr-sec .fn7{margin-top:26px;font-size:13.5px;color:#7a6a2a}
 .hr-sec .fn7 mark{background:linear-gradient(transparent 55%,#ffe17a 55%);color:inherit}
-.hr-sec .ntc{display:grid;grid-template-columns:130px minmax(0,1fr) 300px;gap:36px;align-items:center;background:var(--tint);border-left:6px solid var(--navy);border-radius:4px 18px 18px 4px;padding:34px 36px}
+.hr-sec .ntc{display:grid;grid-template-columns:130px minmax(0,1fr) 300px;gap:36px;align-items:center;background:var(--tint);border-left:6px solid var(--navy);border-radius:4px var(--hr-radius-card) var(--hr-radius-card) 4px;padding:34px 36px}
 .hr-sec .nd{text-align:center;border-right:1px solid #c9d6ec;padding-right:30px}
 .hr-sec .nd b{display:block;font-size:64px;font-weight:900;color:var(--navy);line-height:1}
 .hr-sec .nd span{display:block;font-size:16px;font-weight:800;color:var(--blue);margin-top:6px;white-space:nowrap}

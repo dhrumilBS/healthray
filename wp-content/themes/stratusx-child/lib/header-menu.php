@@ -19,7 +19,7 @@ if (! defined('ABSPATH')) {
 
 // Every "Book a Demo" button links here; js/script.js turns the click into the site lead popup.
 if (! defined('HR_HEADER_DEMO_URL')) {
-	define('HR_HEADER_DEMO_URL', 'https://calendly.com/healthray/healthray-technologies-lead-meeting');
+	define('HR_HEADER_DEMO_URL', home_url('/contact/')); // .hr-cta-btn opens the NEW LEAD FORM popup (js/script.js); /contact/ is the no-JS fallback
 }
 
 // Header pictures and the tour video are served from the live uploads folder (the local copy is incomplete).

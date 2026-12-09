@@ -151,7 +151,7 @@ function initPopup() {
 		popupBg.addEventListener('click', closePopup);
 	}
 
-	document.querySelectorAll('.hr-cta-btn, a[href*="calendly.com/healthray/healthray-technologies-lead-meeting"]').forEach(function (btn) {
+	document.querySelectorAll('.hr-cta-btn, a[href*="calendly.com/healthray"]').forEach(function (btn) {
 		btn.addEventListener('click', function (e) {
 			e.preventDefault();
 

@@ -170,9 +170,9 @@ $hr_chn_badge = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 <style id="hr-chains-css">
 /* Hospital chains & groups page (design files: template-hospital-chains.php, chains.css).
    Every rule is scoped to #hr-chains, or #myPopup for the popup, so nothing reaches the site header and footer. */
-#hr-chains, #myPopup{--navy:#0D1B3E; --navy2:#1B3C74; --blue:#0F68EA; --ink:#14284F; --body:#4A5D73; --muted:#6C8093;
-  --tint:#EFF4FF; --line:#D9E2F2; --white:#FFFFFF; --sky:#8FB2F5; --soft:#C8D5E3; --green:#157A4A;
-  --font:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+#hr-chains, #myPopup{--navy:var(--hr-hero-bg); --navy2:var(--hr-primary-color); --blue:var(--hr-blue); --ink:#14284F; --body:#4A5D73; --muted:#6C8093;
+  --tint:var(--brand-tint); --line:var(--hr-line-strong); --white:#FFFFFF; --sky:var(--hr-hero-accent); --soft:#C8D5E3; --green:#157A4A;
+  --font: var(--hr-font);
   color-scheme:light;}
 #hr-chains, #hr-chains *{box-sizing:border-box}
 #hr-chains [hidden]{display:none!important}
@@ -201,8 +201,8 @@ html{scroll-behavior:smooth}
 #hr-chains .head.c{margin-inline:auto;text-align:center;align-items:center}
 #hr-chains .head p{font-size:18px}
 #hr-chains .label{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
-#hr-chains .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;border:0;border-radius:12px;padding:15px 26px;font-family:var(--font);font-size:16px;cursor:pointer;line-height:1.2;box-shadow:none;transition:none}
-#hr-chains .btn:hover{background:#0B57C7;color:#fff}
+#hr-chains .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;border:0;border-radius:var(--hr-radius-md);padding:15px 26px;font-family:var(--font);font-size:16px;cursor:pointer;line-height:1.2;box-shadow:none;transition:none}
+#hr-chains .btn:hover{background:var(--hr-blue-dark);color:#fff}
 #hr-chains .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 #hr-chains .btn.line:hover{border-color:var(--blue);background:#F7FAFF;color:var(--ink)}
 #hr-chains .small{font-size:13.5px;color:var(--muted)}
@@ -224,7 +224,7 @@ html{scroll-behavior:smooth}
 #hr-chains .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}
 #hr-chains .faces img+img{margin-left:-10px}
 #hr-chains .tiles{display:flex;gap:10px}
-#hr-chains .tiles span{width:52px;height:52px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;padding:5px}
+#hr-chains .tiles span{width:52px;height:52px;border-radius:var(--hr-radius-sm);background:#fff;display:flex;align-items:center;justify-content:center;padding:5px}
 #hr-chains .tiles img{max-height:100%;width:auto}
 #hr-chains .hrates{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:#DCE6F5}
 #hr-chains .hrates b{color:#fff;font-size:15px}
@@ -248,8 +248,8 @@ html{scroll-behavior:smooth}
 #hr-chains .marquee:hover .marquee-track{animation-play-state:paused}
 #hr-chains .marquee ul{display:flex;gap:24px;margin:0;padding:0 24px 0 0;list-style:none}
 #hr-chains .marquee li{position:relative;margin:0}
-#hr-chains .lg-tile{width:200px;height:94px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:#fff;display:grid;place-items:center;transition:border-color .2s,box-shadow .2s}
-#hr-chains .marquee li:hover .lg-tile{border-color:#BBD2FA;box-shadow:0 8px 20px rgba(27,60,116,.08)}
+#hr-chains .lg-tile{width:200px;height:94px;padding:0 12px;border:1px solid var(--line);border-radius:var(--hr-radius-soft);background:#fff;display:grid;place-items:center;transition:border-color .2s,box-shadow .2s}
+#hr-chains .marquee li:hover .lg-tile{border-color:#BBD2FA;box-shadow:var(--hr-shadow-sm)}
 #hr-chains .lg-tile img{width:168px;height:62px;max-width:none;object-fit:contain}
 #hr-chains .lg-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;background:rgba(239,244,255,.92);border:1px solid #BBD2FA;color:var(--ink);font-size:12px;font-weight:700;border-radius:30px;padding:4px 9px 4px 7px;white-space:nowrap;line-height:1}
 #hr-chains .lg-badge svg{width:13px;height:13px;color:var(--blue);flex:none}
@@ -301,7 +301,7 @@ html{scroll-behavior:smooth}
 #hr-chains .sh2-boxes>div{border-radius:16px;padding:22px 24px}
 #hr-chains .sh2-boxes b{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
 #hr-chains .sh2-boxes ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-#hr-chains .sh2-boxes li{border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;margin:0}
+#hr-chains .sh2-boxes li{border-radius:var(--hr-radius-pill);padding:8px 14px;font-size:15px;font-weight:700;margin:0}
 #hr-chains .sh2-shared{background:var(--ink)}
 #hr-chains .sh2-shared b{color:var(--sky)}
 #hr-chains .sh2-shared li{background:rgba(255,255,255,.1);color:#fff}
@@ -312,11 +312,11 @@ html{scroll-behavior:smooth}
 #hr-chains .sh2-next b{color:var(--blue)}
 /* 5 video */
 #hr-chains .vid-wrap{max-width:980px;margin:0 auto}
-#hr-chains .frame{position:relative;border-radius:18px;overflow:hidden;background:#0D1B3E;box-shadow:0 30px 70px rgba(27,60,116,.25);border:1px solid var(--line)}
+#hr-chains .frame{position:relative;border-radius:var(--hr-radius-card);overflow:hidden;background:var(--hr-hero-bg);box-shadow:0 30px 70px rgba(27,60,116,.25);border:1px solid var(--line)}
 #hr-chains .frame-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
 #hr-chains .frame-bar i{width:10px;height:10px;border-radius:50%;background:#DCE3EE}
-#hr-chains .frame-bar span{margin-left:10px;font-size:12px;color:var(--muted);background:var(--tint);border-radius:6px;padding:2px 12px}
-#hr-chains .frame video{width:100%;height:auto;aspect-ratio:16/9;cursor:pointer;background:#0D1B3E}
+#hr-chains .frame-bar span{margin-left:10px;font-size:12px;color:var(--muted);background:var(--tint);border-radius:var(--hr-radius-xs);padding:2px 12px}
+#hr-chains .frame video{width:100%;height:auto;aspect-ratio:16/9;cursor:pointer;background:var(--hr-hero-bg)}
 #hr-chains .vplay{display:none;position:absolute;left:50%;top:calc(50% + 18px);transform:translate(-50%,-50%);width:72px;height:72px;padding:0;border-radius:50%;border:0;background:#fff;color:var(--blue);cursor:pointer;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(13,27,62,.35)}
 #hr-chains .vplay:hover, #hr-chains .vplay:focus{background:#fff;color:var(--blue)}
 #hr-chains .vplay svg{width:28px;height:28px;margin-left:4px}
@@ -349,7 +349,7 @@ html{scroll-behavior:smooth}
 #hr-chains .s7c .c7-rows:hover .c7-track{animation-play-state:paused}
 #hr-chains .s7c .c7-row2 .c7-track{animation-direction:reverse;animation-duration:80s}
 @keyframes hr-chn-s7mq{to{transform:translateX(-50%)}}
-#hr-chains .s7c .c7-card{width:340px;margin-right:18px;flex:none;background:#fff;border:1px solid #E3E8F0;border-radius:12px;padding:20px 22px 22px}
+#hr-chains .s7c .c7-card{width:340px;margin-right:18px;flex:none;background:#fff;border:1px solid #E3E8F0;border-radius:var(--hr-radius-md);padding:20px 22px 22px}
 #hr-chains .s7c .c7-who{display:flex;gap:12px;align-items:center}
 #hr-chains .s7c .c7-who img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none}
 #hr-chains .s7c .c7-who b{display:block;color:var(--ink);font-size:15px;font-weight:700;line-height:1.3}
@@ -364,9 +364,9 @@ html{scroll-behavior:smooth}
 #hr-chains .price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 #hr-chains .price ol{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:16px}
 #hr-chains .price ol li{counter-increment:p;position:relative;padding-left:46px;color:var(--ink);font-weight:800;font-size:17px;margin:0}
-#hr-chains .price ol li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900}
+#hr-chains .price ol li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:var(--hr-radius-sm);background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900}
 #hr-chains .price ol li span{display:block;font-weight:500;color:var(--body);font-size:15px}
-#hr-chains .incl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+#hr-chains .incl{background:#fff;border:1px solid var(--line);border-radius:var(--hr-radius-card);padding:24px;display:flex;flex-direction:column;gap:12px}
 #hr-chains .incl ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink);font-weight:700}
 /* 9 faq */
 #hr-chains .faq{max-width:860px;border-top:2px solid var(--ink)}
@@ -395,12 +395,12 @@ html{scroll-behavior:smooth}
 :is(#hr-chains, #myPopup) .hr-progress-bar span{display:block;height:100%;border-radius:2px;background:var(--blue)}
 :is(#hr-chains, #myPopup) .hr-step-title{font-weight:800;color:var(--ink);font-size:16.5px}
 :is(#hr-chains, #myPopup) .hr-bed-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-:is(#hr-chains, #myPopup) .hr-bed-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:0;margin:0;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;box-shadow:none;color:var(--ink);font-family:var(--font);font-size:15.5px;font-weight:800;line-height:normal;letter-spacing:normal;text-align:left;text-transform:none;cursor:pointer}
+:is(#hr-chains, #myPopup) .hr-bed-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:0;margin:0;padding:13px 14px;border:1.5px solid var(--line);border-radius:var(--hr-radius-md);background:#fff;box-shadow:none;color:var(--ink);font-family:var(--font);font-size:15.5px;font-weight:800;line-height:normal;letter-spacing:normal;text-align:left;text-transform:none;cursor:pointer}
 :is(#hr-chains, #myPopup) .hr-bed-option:hover, :is(#hr-chains, #myPopup) .hr-bed-option:focus{border-color:var(--blue);background:#F2F7FF;color:var(--ink)}
 :is(#hr-chains, #myPopup) .hr-bed-option strong{font-weight:inherit}
 :is(#hr-chains, #myPopup) .hr-bed-option.hr-bed-full{grid-column:1/-1;font-weight:700;color:var(--muted)}
 :is(#hr-chains, #myPopup) .hr-arrow{flex:none;color:var(--blue);font-size:22px;line-height:1}
-:is(#hr-chains, #myPopup) .hr-selected-bed{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:10px;padding:9px 12px;color:var(--ink);font-size:14px;font-weight:800}
+:is(#hr-chains, #myPopup) .hr-selected-bed{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:var(--hr-radius-sm);padding:9px 12px;color:var(--ink);font-size:14px;font-weight:800}
 :is(#hr-chains, #myPopup) .hr-selected-bed-value{flex:1;min-width:0}
 :is(#hr-chains, #myPopup) .hr-selected-bed button{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--blue);font-family:var(--font);font-size:14px;font-weight:800;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer}
 :is(#hr-chains, #myPopup) .hr-selected-bed button:hover, :is(#hr-chains, #myPopup) .hr-selected-bed button:focus{background:none;color:var(--blue)}
@@ -409,19 +409,19 @@ html{scroll-behavior:smooth}
 :is(#hr-chains, #myPopup) .hr-demo-form .row-2{display:flex;flex-direction:column;gap:12px}
 :is(#hr-chains, #myPopup) .hr-demo-form .field{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0}
 :is(#hr-chains, #myPopup) .hr-demo-form .field label{position:static;display:block;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;color:var(--ink);font-size:12.5px;font-weight:800;line-height:inherit}
-:is(#hr-chains, #myPopup) .lead-form .row-2 .field .wpcf7-form-control{width:100%;min-width:0;height:auto;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:none;color:var(--body);font-family:var(--font);font-size:15px;line-height:normal;transition:none}
+:is(#hr-chains, #myPopup) .lead-form .row-2 .field .wpcf7-form-control{width:100%;min-width:0;height:auto;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;box-shadow:none;color:var(--body);font-family:var(--font);font-size:15px;line-height:normal;transition:none}
 :is(#hr-chains, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus{border-color:var(--line);outline:0}
 :is(#hr-chains, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 /* Mobile number: "+91" box in front of the field (built by the script below) */
-:is(#hr-chains, #myPopup) .hr-phone{display:flex;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+:is(#hr-chains, #myPopup) .hr-phone{display:flex;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;overflow:hidden}
 :is(#hr-chains, #myPopup) .hr-phone:focus-within{outline:3px solid var(--sky);outline-offset:2px}
-:is(#hr-chains, #myPopup) .hr-phone:has(.wpcf7-not-valid){border-color:#DC3232}
+
 :is(#hr-chains, #myPopup) .hr-cc{flex:none;display:flex;align-items:center;padding:0 10px 0 12px;border-right:1px solid var(--line);background:var(--tint);color:var(--ink);font-size:15px;font-weight:700}
 :is(#hr-chains, #myPopup) .lead-form .row-2 .field .hr-phone .wpcf7-form-control{flex:1;border:0;border-radius:0;outline:0}
-:is(#hr-chains, #myPopup) .hr-demo-form .wpcf7-not-valid-tip{margin-top:4px;color:#B42318;font-size:12.5px;font-weight:700;line-height:1.3}
+
 :is(#hr-chains, #myPopup) .hr-demo-form .form-submit-btn{display:flex;flex-direction:column;position:relative;margin:0}
-:is(#hr-chains, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit{display:block;width:100%;height:auto;margin:0;padding:15px 26px;border:0;border-radius:12px;background:var(--blue);box-shadow:none;color:#fff;font-family:var(--font);font-size:16px;font-weight:800;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer}
-:is(#hr-chains, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:hover{background:#0B57C7;box-shadow:none}
+:is(#hr-chains, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit{display:block;width:100%;height:auto;margin:0;padding:15px 26px;border:0;border-radius:var(--hr-radius-md);background:var(--blue);box-shadow:none;color:#fff;font-family:var(--font);font-size:16px;font-weight:800;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer}
+:is(#hr-chains, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:hover{background:var(--hr-blue-dark);box-shadow:none}
 :is(#hr-chains, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 :is(#hr-chains, #myPopup) .hr-demo-form .form-note{margin:0;color:var(--muted);font-size:13.5px;line-height:inherit;text-align:center}
 /* Site popup (#myPopup, templates/lead-popup.php) on this page: drawn like the hero form card */
@@ -443,7 +443,7 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   #hr-chains .mx{padding-block:56px}
   #hr-chains .mA .a-grid{grid-template-columns:minmax(0,1fr);gap:20px}
   #hr-chains .mA .a-tabs{flex-direction:row;overflow-x:auto;border-top:0;gap:8px;margin-top:20px;padding-bottom:4px}
-  #hr-chains .mA .a-tabs button{flex:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px}
+  #hr-chains .mA .a-tabs button{flex:none;border:1.5px solid var(--line);border-radius:var(--hr-radius-pill);padding:8px 14px}
   #hr-chains .mA .a-tabs button::before{display:none}
   #hr-chains .mA .a-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink)}
   #hr-chains .mA .a-tabs button[aria-selected="true"] b{color:#fff}

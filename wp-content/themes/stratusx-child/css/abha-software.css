@@ -1,7 +1,6 @@
 /* ABHA page (26834) - only what common-landing.css does not already cover. */
 
-/* Hero: the ABHA Card plugin form ([adharAuthForm]) takes the lead card's place.
-   style.css centres .hero-grid text below 992px; the form's labels stay left-aligned. */
+/* Hero: the ABHA Card plugin form ([adharAuthForm]) takes the lead card's place. style.css centres .hero-grid text below 992px */
 .abha-landing .abha-form { text-align: left; }
 .abha-landing .abha-form h2 { font-size: 1.25rem; }
 .abha-landing .abha-form h3 { font-size: 1.05rem; }

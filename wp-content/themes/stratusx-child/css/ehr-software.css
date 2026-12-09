@@ -24,7 +24,7 @@
   .ehr-landing .media-rows { gap: 56px; }
 }
 
-/* ---- record journey (animated ECG timeline, same pattern as EMR steps) */
+/* record journey (animated ECG timeline, same pattern as EMR steps) */
 .ehr-landing .steps-track path { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .85; stroke-dasharray: 1500; stroke-dashoffset: 1500; transition: stroke-dashoffset 1.8s ease .15s; }
 .ehr-landing .steps-track i { position: absolute; top: 50%; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--brand); transform: translate(-50%, -50%) scale(0); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
 .ehr-landing .steps-track i:nth-child(2) { left: 10%; transition-delay: .35s; }

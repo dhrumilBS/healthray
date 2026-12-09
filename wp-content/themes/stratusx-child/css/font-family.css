@@ -5,6 +5,7 @@
 	--hr-font-body: Mulish, system-ui, sans-serif;
 	--fb: Mulish, system-ui, sans-serif;
 	--fh: Mulish, system-ui, sans-serif;
+	--hr-font-mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 }
 
 html,
@@ -28,6 +29,8 @@ body :not(i,
 	[class*="flaticon"],
 	[class*="themify"],
 	[class*="dashicons"],
+	.msr,
+	[class*="material-symbols"],
 	[class*="elementor-icon"],
 	.hr-cell-icon,
 	code, kbd, pre, samp, tt,
@@ -68,5 +71,5 @@ kbd,
 pre,
 samp,
 tt {
-	font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+	font-family: var(--hr-font-mono);
 }

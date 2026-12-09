@@ -3980,7 +3980,10 @@ var import_regenerator = /* @__PURE__ */ __toESM(require_regenerator());
 			spacing: SECTIONS_SPACING,
 			px: 6,
 			py: 3
-		}, /*#__PURE__*/ react.default.createElement(_elementor_ui_Stack.default, { spacing: 2 }, /*#__PURE__*/ react.default.createElement(_elementor_ui_Typography.default, { variant: "subtitle1" }, (0, _wordpress_i18n.__)("Decide how AI agents can use your content", "elementor")), hasPhysicalFile && /*#__PURE__*/ react.default.createElement(_elementor_ui_Stack.default, { direction: "row" }, /*#__PURE__*/ react.default.createElement(_elementor_ui_Chip.default, {
+		}, /*#__PURE__*/ react.default.createElement(_elementor_ui_Stack.default, { spacing: 2 }, /*#__PURE__*/ react.default.createElement(_elementor_ui_Typography.default, { variant: "subtitle1" }, (0, _wordpress_i18n.__)("Decide how AI agents can use your content", "elementor")), /*#__PURE__*/ react.default.createElement(_elementor_ui_Typography.default, {
+			variant: "body2",
+			color: "text.secondary"
+		}, (0, _wordpress_i18n.__)("Turning off every option blocks a bot in robots.txt. Other options are content signals that bots may choose to follow.", "elementor")), hasPhysicalFile && /*#__PURE__*/ react.default.createElement(_elementor_ui_Stack.default, { direction: "row" }, /*#__PURE__*/ react.default.createElement(_elementor_ui_Chip.default, {
 			icon: /*#__PURE__*/ react.default.createElement(_elementor_icons.AlertCircleIcon, null),
 			label: (0, _wordpress_i18n.__)("A robots.txt file already exists and can’t be managed here.", "elementor"),
 			color: "warning",

@@ -32,6 +32,7 @@ __( 'Search', 'elementor' );
 __( 'Search bots', 'elementor' );
 __( 'No bots found', 'elementor' );
 __( 'Decide how AI agents can use your content', 'elementor' );
+__( 'Turning off every option blocks a bot in robots.txt. Other options are content signals that bots may choose to follow.', 'elementor' );
 __( 'A robots.txt file already exists and can’t be managed here.', 'elementor' );
 __( 'Manage bot access', 'elementor' );
 __( '%1$s for %2$s', 'elementor' );

@@ -414,7 +414,7 @@
         <div class="outcome reveal"><b class="down">↓70%</b><span>Time spent preparing for audits</span></div>
         <div class="outcome reveal"><b>↑20%</b><span>Bed utilization from live occupancy data</span></div>
       </div>
-      <p class="outcomes-note">Figures reflect ranges reported by Healthray partner hospitals; individual results vary by size, case mix and workflow. <a href="https://healthray.com/case-studies/" style="color:#8FB2F5;font-weight:600">Read the case studies →</a></p>
+      <p class="outcomes-note">Figures reflect ranges reported by Healthray partner hospitals; individual results vary by size, case mix and workflow. <a href="https://healthray.com/case-studies/" style="color:var(--hr-hero-accent);font-weight:600">Read the case studies →</a></p>
     </div>
   </section>
 

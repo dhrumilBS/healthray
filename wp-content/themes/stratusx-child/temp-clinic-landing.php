@@ -246,7 +246,7 @@ $hr_clinic_compliance = array(
       <div class="outcome reveal"><b>↑25%</b><span>Revenue captured, fewer missed charges</span></div>
       <div class="outcome reveal"><b>↑50%</b><span>Documentation speed with templates</span></div>
     </div>
-    <p class="outcomes-note">Figures reflect ranges reported by Healthray partner clinics; individual results vary by clinic size and workflow. <a href="https://healthray.com/case-studies/" style="color:#8FB2F5;font-weight:600">Read the case studies →</a></p>
+    <p class="outcomes-note">Figures reflect ranges reported by Healthray partner clinics; individual results vary by clinic size and workflow. <a href="https://healthray.com/case-studies/" style="color:var(--hr-hero-accent);font-weight:600">Read the case studies →</a></p>
   </div>
 </section>
 

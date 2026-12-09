@@ -4,7 +4,7 @@ Tags: ai, drag-and-drop, editor, landing page, mcp
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.4.2
+Stable tag: 4.4.3
 Beta tag: 4.4.0-beta3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -218,6 +218,8 @@ To improve the user experience, Elementor may use the following 3rd party servic
 
 - Google Fonts are loaded to add additional fonts to your website. Google’s [TOS](https://policies.google.com/terms) and [Privacy Policy](https://policies.google.com/privacy) apply.  
 - Some Elementor features require loading assets from Elementor.com. These assets are not used for tracking unless explicitly stated, and require your approval and manual opt-in. Learn more in our [TOS](https://go.elementor.com/wp-repo-description-tab-elementor-plugin-terms/) and [Privacy Policy](https://go.elementor.com/wp-repo-description-tab-elementor-plugin-privacy/).
+- Mixpanel is an analytics service used by the editor, including the editor top bar, to record usage events. The editor loads the Mixpanel library through a proxy on your site, which forwards event requests to Mixpanel (api-eu.mixpanel.com) and fetches the library from Mixpanel's CDN (cdn.mxpnl.com). Data is sent only when the site allows sending usage events (users who opt in to sharing usage data), when the user works in the editor, and includes event names, a user identifier, a hashed site URL, the Elementor and WordPress versions, site language, browser user agent, subscription details and, for a sample of sessions, session recordings of the editor. Mixpanel's [Terms of Service](https://mixpanel.com/legal/terms-of-use/) and [Privacy Policy](https://mixpanel.com/legal/privacy-policy/) apply.
+- Elementor Cloud Library and Cloud Kits (cloud-library.prod.builder.elementor.red) are cloud storage services provided by Elementor, used to save, list, import, rename and delete templates and website kits in your Elementor account. They are called only when a connected user uses these features, and send the template or kit content, its title and identifiers, the site URL and the user's Elementor connection credentials. Elementor's [Terms of Service](https://go.elementor.com/wp-repo-description-tab-elementor-plugin-terms/) and [Privacy Policy](https://go.elementor.com/wp-repo-description-tab-elementor-plugin-privacy/) apply.
 
 = 📧 Related products by Elementor =
 
@@ -233,13 +235,15 @@ To improve the user experience, Elementor may use the following 3rd party servic
 
 **[Activity Log](https://go.elementor.com/wp-repo-description-tab-elementor-activity-log)**: Records every change on your WordPress site, who did it, when, and where the request came from (WP Admin, REST API, WP-CLI, WP-Cron, or the WP Abilities API), for a full audit trail.
 
+**[Sticklight](https://stkl.it/elerepo)**: Your clients need more than websites. Now you can deliver more. Build client portals, dashboards and apps on top of any WordPress site with AI, using its real content and data. Nothing to migrate. Run Production Ready checks before launch and host it all in one place. Built for agencies by the team behind Elementor.
+
 = 📣 See what our users have to say =
 
 > “Elementor is hands down the best page builder out there” – ★★★★★ *[Graphicvision1](https://wordpress.org/support/topic/elementor-is-hands-down-the-best-page-builder-out-there/)*
 
 > “An incredibly user-friendly plugin” – ★★★★★ *[Hyeyoga](https://wordpress.org/support/topic/a-wonderful-experience/)*
 
-*[More testimonials](https://wordpress.org/support/plugin/elementor/reviews/?filter=5)*
+*[More testimonials](https://go.elementor.com/wp-dash-elementor-reviews-readme)*
 
 = 🌍 Join a global community =
 
@@ -350,6 +354,14 @@ If you want to contribute, go to our [Elementor GitHub Repository](https://githu
 6. **Motion Effects** - Add entrance animations and transitions to any element in your website to captivate visitors.
 
 == Changelog ==
+
+= 4.4.3 - 2026-12-08 =
+
+* Fix: Pages marked as noindex in SEOPress may still be accessible through Agent Ready ([#38259](https://github.com/elementor/elementor/issues/38259))
+* Fix: Agent Ready bot access settings may not correctly apply crawler restrictions in robots.txt ([#38262](https://github.com/elementor/elementor/issues/38262))
+* Fix: Agent Ready Markdown content may be cached and displayed to regular website visitors ([#38284](https://github.com/elementor/elementor/issues/38284))
+* Fix: Elementor menu styles may unintentionally affect other WordPress Admin menu items
+* Fix: Elementor top bar may display English text instead of the selected language in some locales
 
 = 4.4.2 - 2026-11-24 =
 

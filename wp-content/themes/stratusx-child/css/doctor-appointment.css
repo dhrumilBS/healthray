@@ -1,6 +1,4 @@
-/* Doctor Appointment System landing - page-only rules, scoped .doctor-appointment-landing.
-   Base type, hero, lead-card, .grid-3/.card, clients, testimonials, FAQ and CTA all come
-   from common-landing.css; only the genuine gaps live here. */
+/* Doctor Appointment System landing - page-only rules, scoped .doctor-appointment-landing. */
 
 /* Tinted section band (end-to-end flow + FAQ) */
 .doctor-appointment-landing .soft { background: var(--brand-tint); }

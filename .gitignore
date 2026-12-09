@@ -4,6 +4,7 @@ wp-content/uploads/
 # Cache
 wp-content/cache/
 wp-content/upgrade/
+wp-content/upgrade-temp-backup/
 
 # Environment / secrets
 .env
@@ -38,3 +39,6 @@ wp-content/plugins/wordpress-importer/
 
 # Wordfence firewall data (machine-specific, rewritten by Wordfence)
 wp-content/wflogs/
+
+# WordPress default theme added by core updates (only stratusx themes are tracked)
+wp-content/themes/ipsum/

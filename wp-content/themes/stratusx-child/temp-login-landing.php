@@ -132,14 +132,14 @@ if (! defined('ABSPATH')) {
 
 <style id="login-landing-inline-css">
 	.login-landing .portal-ray {
-		--portal-accent: #2563EB;
+		--portal-accent: var(--brand);
 		--portal-tint: #E8F0FE;
 		--portal-wash: linear-gradient(180deg, #F3F8FF 0%, #E9F1FE 100%);
 		--portal-border: #BFD6FB;
 	}
 
 	.login-landing .portal-pharmacy {
-		--portal-accent: #10B981;
+		--portal-accent: var(--hr-success);
 		--portal-tint: #DFF6EC;
 		--portal-wash: linear-gradient(180deg, #F2FDF8 0%, #E6F8F0 100%);
 		--portal-border: #A9E6CC;
@@ -186,14 +186,14 @@ if (! defined('ABSPATH')) {
 	.login-landing .login-portal-card.is-last-used { border-color: var(--portal-accent); }
 	.login-landing .login-portal-card .portal-last-used { position: absolute; top: 18px; right: 18px; padding: 4px 10px; border-radius: 99px; background: var(--portal-tint); color: var(--portal-accent); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.5; }
 	.login-landing .login-contact-note { padding: 8px 0 56px; }
-	.login-landing .login-help-card { display: flex; align-items: center; gap: 20px; max-width: 1020px; margin: 0 auto; padding: 20px 24px; background: #fff; border: 1px solid #E7ECF6; border-radius: 18px; box-shadow: 0 10px 30px rgba(18, 32, 51, 0.05); }
+	.login-landing .login-help-card { display: flex; align-items: center; gap: 20px; max-width: 1020px; margin: 0 auto; padding: 20px 24px; background: #fff; border: 1px solid #E7ECF6; border-radius: var(--hr-radius-card); box-shadow: 0 10px 30px rgba(18, 32, 51, 0.05); }
 	.login-landing .help-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #E8F0FE; color: var(--brand); }
 	.login-landing .help-icon svg { width: 24px; height: 24px; }
 	.login-landing .help-copy { flex: 1 1 0; min-width: 0; }
 	.login-landing .login-help-card .help-copy .help-title { margin: 0 0 3px; color: var(--brand-deep); font-family: var(--font-display); font-size: 1.06rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 	.login-landing .help-copy p { margin: 0; font-size: 0.92rem; color: var(--hr-ink-faint); }
 	.login-landing .help-divider { flex: none; align-self: stretch; width: 1px; margin: 2px 4px; background: rgba(18, 32, 51, 0.1); }
-	.login-landing .help-btn { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; background: #fff; border: 1.5px solid var(--portal-border, #BFD6FB); border-radius: 12px; color: var(--brand); font-size: 0.94rem; font-weight: 700; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+	.login-landing .help-btn { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; background: #fff; border: 1.5px solid var(--portal-border, #BFD6FB); border-radius: var(--hr-radius-md); color: var(--brand); font-size: 0.94rem; font-weight: 700; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
 	.login-landing .help-btn:hover { background: #F3F8FF; border-color: var(--brand); transform: translateY(-1px); }
 	.login-landing .help-btn svg { width: 18px; height: 18px; }
 	.login-landing .login-back { margin: 22px 0 0; text-align: center; }

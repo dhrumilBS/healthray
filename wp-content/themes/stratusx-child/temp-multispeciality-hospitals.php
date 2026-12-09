@@ -87,11 +87,11 @@ $msh_schema = array(
 <style id="msh-css">
 /* Healthray solutions page: multispeciality hospitals.
    Every rule is scoped to .msh so nothing leaks into the theme. Light theme only, like healthray.com. */
-.msh, #myPopup{--navy:#0D1B3E; --navy2:#1B3C74; --blue:#0F68EA; --ink:#14284F; --body:#4A5D73; --muted:#6C8093;
-  --tint:#EFF4FF; --line:#D9E2F2; --white:#FFFFFF; --sky:#8FB2F5; --soft:#C8D5E3;
+.msh, #myPopup{--navy:var(--hr-hero-bg); --navy2:var(--hr-primary-color); --blue:var(--hr-blue); --ink:#14284F; --body:#4A5D73; --muted:#6C8093;
+  --tint:var(--brand-tint); --line:var(--hr-line-strong); --white:#FFFFFF; --sky:var(--hr-hero-accent); --soft:#C8D5E3;
   --peach:#FDF1E7; --mint:#E7F6F1; --lilac:#EFEBFC; --sun:#FFF6DF; --green:#157A4A;
   --note-bg:#FFF6D6; --note-line:#E0B33A; --note-ink:#6B4E00;
-  --font:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font: var(--hr-font);
   color-scheme:light;}
 .msh, .msh *{box-sizing:border-box}
 .msh [hidden]{display:none!important}
@@ -110,8 +110,8 @@ $msh_schema = array(
 .msh .head.c{margin-inline:auto;text-align:center;align-items:center}
 .msh .head p{font-size:18px}
 .msh .label{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
-.msh .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;border:0;border-radius:12px;padding:15px 26px;font-family:var(--font);font-size:16px;cursor:pointer;line-height:1.2}
-.msh .btn:hover{background:#0B57C7}
+.msh .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;border:0;border-radius:var(--hr-radius-md);padding:15px 26px;font-family:var(--font);font-size:16px;cursor:pointer;line-height:1.2}
+.msh .btn:hover{background:var(--hr-blue-dark)}
 .msh .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .msh .btn.line:hover{border-color:var(--blue);background:#F7FAFF}
 .msh .small{font-size:13.5px;color:var(--muted)}
@@ -121,7 +121,7 @@ $msh_schema = array(
 .msh .ticks li{position:relative;padding-left:30px;color:var(--ink);font-weight:700}
 .msh .ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#E3F4EC}
 .msh .ticks li::after{content:"";position:absolute;left:6px;top:8px;width:8px;height:4px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
-.msh .hero{background:linear-gradient(135deg,#0D1B3E 0%,#1B3C74 58%,#0F68EA 135%);color:var(--soft)}
+.msh .hero{background:linear-gradient(135deg,var(--hr-hero-bg) 0%,var(--hr-primary-color) 58%,var(--hr-blue) 135%);color:var(--soft)}
 .msh .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;padding-block:60px 72px;align-items:center}
 .msh .hero-l{display:flex;flex-direction:column;gap:20px}
 .msh .hero h1{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--sky)}
@@ -136,7 +136,7 @@ $msh_schema = array(
 .msh .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}
 .msh .faces img+img{margin-left:-10px}
 .msh .tiles{display:flex;gap:10px}
-.msh .tiles span{width:52px;height:52px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;padding:5px}
+.msh .tiles span{width:52px;height:52px;border-radius:var(--hr-radius-sm);background:#fff;display:flex;align-items:center;justify-content:center;padding:5px}
 .msh .tiles img{max-height:100%;width:auto}
 .msh .hrates{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:#DCE6F5}
 .msh .hrates b{color:#fff;font-size:15px}
@@ -154,18 +154,18 @@ $msh_schema = array(
 .msh .marquee:hover .marquee-track{animation-play-state:paused}
 .msh .marquee ul{display:flex;gap:24px;margin:0;padding:0 24px 0 0;list-style:none}
 .msh .marquee li{position:relative}
-.msh .lg-tile{width:200px;height:94px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:#fff;display:grid;place-items:center;transition:border-color .2s,box-shadow .2s}
-.msh .marquee li:hover .lg-tile{border-color:#BBD2FA;box-shadow:0 8px 20px rgba(27,60,116,.08)}
+.msh .lg-tile{width:200px;height:94px;padding:0 12px;border:1px solid var(--line);border-radius:var(--hr-radius-soft);background:#fff;display:grid;place-items:center;transition:border-color .2s,box-shadow .2s}
+.msh .marquee li:hover .lg-tile{border-color:#BBD2FA;box-shadow:var(--hr-shadow-sm)}
 .msh .lg-tile img{width:168px;height:62px;max-width:none;object-fit:contain}
 .msh .lg-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;background:rgba(239,244,255,.92);border:1px solid #BBD2FA;color:var(--ink);font-size:11.5px;font-weight:700;border-radius:30px;padding:4px 9px 4px 7px;white-space:nowrap;line-height:1}
 .msh .lg-badge svg{width:13px;height:13px;color:var(--blue);flex:none}
 @keyframes msh-logoscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .msh .vid-wrap{max-width:980px;margin:0 auto}
-.msh .frame{position:relative;border-radius:18px;overflow:hidden;background:#0D1B3E;box-shadow:0 30px 70px rgba(27,60,116,.25);border:1px solid var(--line)}
+.msh .frame{position:relative;border-radius:var(--hr-radius-card);overflow:hidden;background:var(--hr-hero-bg);box-shadow:0 30px 70px rgba(27,60,116,.25);border:1px solid var(--line)}
 .msh .frame-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
 .msh .frame-bar i{width:10px;height:10px;border-radius:50%;background:#DCE3EE}
-.msh .frame-bar span{margin-left:10px;font-size:12px;color:var(--muted);background:var(--tint);border-radius:6px;padding:2px 12px}
-.msh .frame video{width:100%;height:auto;aspect-ratio:16/9;cursor:pointer;background:#0D1B3E}
+.msh .frame-bar span{margin-left:10px;font-size:12px;color:var(--muted);background:var(--tint);border-radius:var(--hr-radius-xs);padding:2px 12px}
+.msh .frame video{width:100%;height:auto;aspect-ratio:16/9;cursor:pointer;background:var(--hr-hero-bg)}
 .msh .vplay{display:none;position:absolute;left:50%;top:calc(50% + 18px);transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:0;background:#fff;color:var(--blue);cursor:pointer;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(13,27,62,.35)}
 .msh .vplay svg{width:28px;height:28px;margin-left:4px}
 .msh .frame.paused .vplay{display:flex}
@@ -187,7 +187,7 @@ $msh_schema = array(
 .msh .screens{position:relative;width:100%;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:var(--tint);border:1px solid var(--line);box-shadow:0 30px 70px rgba(27,60,116,.16)}
 .msh .screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .45s}
 .msh .screens img.on{opacity:1}
-.msh .count{position:absolute;right:14px;bottom:14px;background:rgba(13,27,62,.85);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px}
+.msh .count{position:absolute;right:14px;bottom:14px;background:rgba(13,27,62,.85);color:#fff;font-size:13px;font-weight:800;border-radius:var(--hr-radius-pill);padding:4px 12px}
 .msh .extra{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .msh .ex{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px}
 .msh .ex b{font-size:24px;font-weight:900;color:var(--green);white-space:nowrap}
@@ -206,14 +206,14 @@ $msh_schema = array(
 .msh .phone{background:#05080F;border-radius:44px;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 2px #2A3550}
 .msh .vv{position:relative;overflow:hidden;background:#000;aspect-ratio:9/16;border-radius:34px}
 .msh .vv img, .msh .vv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.msh .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#05080F;z-index:2}
+.msh .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:var(--hr-radius-md);background:#05080F;z-index:2}
 .msh .play{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;border:0;background:#fff;color:var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .msh .play svg{width:26px;height:26px;margin-left:4px}
 .msh .side{display:flex;flex-direction:column;gap:16px}
-.msh .bubble{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px}
+.msh .bubble{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--hr-radius-card);padding:16px 18px}
 .msh .bubble small{display:block;color:var(--sky);font-size:13px;font-weight:700;margin-bottom:4px}
 .msh .bubble p{color:#fff;font-size:18px;font-weight:800;line-height:1.35}
-.msh .sticker{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.msh .sticker{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:var(--hr-radius-card);padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
 .msh .sticker b{font-size:30px;font-weight:900;color:var(--green);line-height:1;white-space:nowrap}
 .msh .sticker span{font-size:14px;font-weight:700}
 .msh .sticker.gold b{color:var(--ink)}
@@ -259,7 +259,7 @@ $msh_schema = array(
 .msh .gl-sup b{color:var(--ink);font-size:18px;font-weight:900;margin-right:4px}
 .msh .hlist{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
 .msh .hr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.msh .hr img{width:64px;height:46px;border-radius:10px;object-fit:cover}
+.msh .hr img{width:64px;height:46px;border-radius:var(--hr-radius-sm);object-fit:cover}
 .msh .hr b{display:block;color:var(--ink);font-size:16px}
 .msh .hr span{font-size:13.5px;color:var(--muted)}
 .msh .hr .t{text-align:right;font-weight:900;color:var(--ink);font-size:15.5px;white-space:nowrap}
@@ -280,9 +280,9 @@ $msh_schema = array(
 .msh .price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 .msh .price ol{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:16px}
 .msh .price ol li{counter-increment:p;position:relative;padding-left:46px;color:var(--ink);font-weight:800;font-size:17px}
-.msh .price ol li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900}
+.msh .price ol li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:var(--hr-radius-sm);background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900}
 .msh .price ol li span{display:block;font-weight:500;color:var(--body);font-size:15px}
-.msh .incl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.msh .incl{background:#fff;border:1px solid var(--line);border-radius:var(--hr-radius-card);padding:24px;display:flex;flex-direction:column;gap:12px}
 .msh .incl ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink);font-weight:700}
 .msh .faq{max-width:860px;border-top:2px solid var(--ink)}
 .msh .faq details{border-bottom:1px solid var(--line)}
@@ -347,12 +347,12 @@ $msh_schema = array(
 :is(.msh, #myPopup) .hr-progress-bar span{display:block;height:100%;border-radius:2px;background:var(--blue)}
 :is(.msh, #myPopup) .hr-step-title{font-weight:800;color:var(--ink);font-size:16.5px}
 :is(.msh, #myPopup) .hr-bed-options{display:flex;flex-direction:column;gap:9px}
-:is(.msh, #myPopup) .hr-bed-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:0;margin:0;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;box-shadow:none;color:var(--ink);font-family:var(--font);font-size:15.5px;font-weight:800;line-height:normal;letter-spacing:normal;text-align:left;text-transform:none;cursor:pointer}
+:is(.msh, #myPopup) .hr-bed-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:0;margin:0;padding:13px 16px;border:1.5px solid var(--line);border-radius:var(--hr-radius-md);background:#fff;box-shadow:none;color:var(--ink);font-family:var(--font);font-size:15.5px;font-weight:800;line-height:normal;letter-spacing:normal;text-align:left;text-transform:none;cursor:pointer}
 :is(.msh, #myPopup) .hr-bed-option:hover{border-color:var(--blue);background:#F2F7FF}
 :is(.msh, #myPopup) .hr-bed-option strong{font-weight:inherit}
 :is(.msh, #myPopup) .hr-bed-option.hr-bed-full{font-weight:700;color:var(--muted)}
 :is(.msh, #myPopup) .hr-arrow{flex:none;color:var(--blue);font-size:22px;line-height:1}
-:is(.msh, #myPopup) .hr-selected-bed{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:10px;padding:9px 12px;color:var(--ink);font-size:14px;font-weight:800}
+:is(.msh, #myPopup) .hr-selected-bed{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:var(--hr-radius-sm);padding:9px 12px;color:var(--ink);font-size:14px;font-weight:800}
 :is(.msh, #myPopup) .hr-selected-bed-value{flex:1;min-width:0}
 :is(.msh, #myPopup) .hr-selected-bed button{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--blue);font-family:var(--font);font-size:14px;font-weight:800;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer}
 :is(.msh, #myPopup) .hr-selected-bed .hr-back-step{padding:0 2px;font-size:22px;line-height:1}
@@ -360,19 +360,19 @@ $msh_schema = array(
 :is(.msh, #myPopup) .hr-demo-form .row-2{display:flex;flex-direction:column;gap:12px}
 :is(.msh, #myPopup) .hr-demo-form .field{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0}
 :is(.msh, #myPopup) .hr-demo-form .field label{position:static;display:block;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;color:var(--ink);font-size:12.5px;font-weight:800;line-height:inherit}
-:is(.msh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control{width:100%;min-width:0;height:auto;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:none;color:var(--body);font-family:var(--font);font-size:15px;line-height:normal;transition:none}
+:is(.msh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control{width:100%;min-width:0;height:auto;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;box-shadow:none;color:var(--body);font-family:var(--font);font-size:15px;line-height:normal;transition:none}
 :is(.msh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus{border-color:var(--line);outline:0}
 :is(.msh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 /* Mobile number: "+91" box in front of the field (built by the script below) */
-:is(.msh, #myPopup) .hr-phone{display:flex;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+:is(.msh, #myPopup) .hr-phone{display:flex;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;overflow:hidden}
 :is(.msh, #myPopup) .hr-phone:focus-within{outline:3px solid var(--sky);outline-offset:2px}
-:is(.msh, #myPopup) .hr-phone:has(.wpcf7-not-valid){border-color:#DC3232}
+
 :is(.msh, #myPopup) .hr-cc{flex:none;display:flex;align-items:center;padding:0 10px 0 12px;border-right:1px solid var(--line);background:var(--tint);color:var(--ink);font-size:15px;font-weight:700}
 :is(.msh, #myPopup) .lead-form .row-2 .field .hr-phone .wpcf7-form-control{flex:1;border:0;border-radius:0;outline:0}
-:is(.msh, #myPopup) .hr-demo-form .wpcf7-not-valid-tip{margin-top:4px;color:#B42318;font-size:12.5px;font-weight:700;line-height:1.3}
+
 :is(.msh, #myPopup) .hr-demo-form .form-submit-btn{display:flex;flex-direction:column;position:relative;margin:0}
-:is(.msh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit{display:block;width:100%;height:auto;margin:0;padding:15px 26px;border:0;border-radius:12px;background:var(--blue);box-shadow:none;color:#fff;font-family:var(--font);font-size:16px;font-weight:800;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer}
-:is(.msh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:hover{background:#0B57C7;box-shadow:none}
+:is(.msh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit{display:block;width:100%;height:auto;margin:0;padding:15px 26px;border:0;border-radius:var(--hr-radius-md);background:var(--blue);box-shadow:none;color:#fff;font-family:var(--font);font-size:16px;font-weight:800;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer}
+:is(.msh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:hover{background:var(--hr-blue-dark);box-shadow:none}
 :is(.msh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 :is(.msh, #myPopup) .hr-demo-form .form-note{margin:0;color:var(--muted);font-size:13.5px;line-height:inherit;text-align:center}
 /* Site popup (#myPopup, templates/lead-popup.php) on this page: drawn like the hero form card */

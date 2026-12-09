@@ -1,29 +1,29 @@
-/* 1. Base: tokens, reset, typography, buttons */
+/* Base: tokens, reset, typography, buttons */
 body.ppc-hims {
 	color-scheme: light;
-	--midnight: #0d1b3e;
-	--navy: #1b3c74;
-	--blue: #0f68ea;
-	--coral: #f96d64;
+	--midnight: var(--hr-hero-bg);
+	--navy: var(--hr-primary-color);
+	--blue: var(--hr-blue);
+	--coral: var(--hr-accent-color);
 	--green-ink: #047857;
-	--green-pale: #d1fae5;
+	--green-pale: var(--hr-success-pale);
 	--red-ink: #b42318;
-	--ink: #0f172a;
-	--ink-2: #1e293b;
-	--slate: #475569;
+	--ink: var(--hr-ink-strong);
+	--ink-2: var(--hr-ink-slate);
+	--slate: var(--hr-ink-soft);
 	--muted: #6c8093;
-	--line: #e2e8f0;
-	--line-blue: #cfdcfa;
-	--tint: #eff4ff;
-	--wash: #f8faff;
+	--line: var(--hr-line);
+	--line-blue: var(--hr-line-blue);
+	--tint: var(--brand-tint);
+	--wash: var(--hr-wash-cool);
 	--white: #ffffff;
-	--hero-ink: #afc3e8;
-	--hero-accent: #8fb2f5;
+	--hero-ink: var(--hr-hero-ink);
+	--hero-accent: var(--hr-hero-accent);
 	--r: 12px;
 	--r-card: 18px;
 	--shadow-card: 0 8px 24px rgba(15, 23, 42, .06);
 	--shadow-cta: 0 14px 28px rgba(27, 60, 116, .24);
-	--font: "Mulish", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--font: var(--hr-font);
 	margin: 0;
 	background: var(--white);
 	color: var(--slate);
@@ -49,7 +49,7 @@ html {
 /* PPC HIMS – Consistent Mulish typography */
 
 body.ppc-hims {
-    font-family: "Mulish", sans-serif;
+    font-family: var(--hr-font);
 }
 
 body.ppc-hims button,
@@ -193,7 +193,7 @@ body.ppc-hims textarea {
 	background: var(--tint);
 }
 
-/* 2. Header */
+/* Header */
 .ppc-hims .top {
 	position: sticky;
 	top: env(safe-area-inset-top, 0px);
@@ -233,9 +233,9 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 3. Hero */
+/* Hero */
 .ppc-hims .hero {
-	background: linear-gradient(135deg, #0d1b3e 0%, #1b3c74 58%, #0f68ea 135%);
+	background: linear-gradient(135deg, var(--hr-hero-bg) 0%, var(--hr-primary-color) 58%, var(--hr-blue) 135%);
 	color: var(--hero-ink);
 	padding-block: 52px 60px;
 }
@@ -256,7 +256,7 @@ body.ppc-hims textarea {
 	grid-area: proof;
 }
 
-/* 4. Hero form card */
+/* Hero form card */
 .ppc-hims .form-card {
 	grid-area: form;
 }
@@ -295,7 +295,7 @@ body.ppc-hims textarea {
 	width: 44px;
 	height: 44px;
 	border-radius: 50%;
-	border: 2px solid #1b3c74;
+	border: 2px solid var(--hr-primary-color);
 	overflow: hidden;
 	background: #2a4a85;
 	margin-left: -10px;
@@ -345,7 +345,7 @@ body.ppc-hims textarea {
 .ppc-hims .seal {
 	width: 52px;
 	height: 52px;
-	border-radius: 12px;
+	border-radius: var(--hr-radius-md);
 	background: var(--white);
 	display: grid;
 	place-items: center;
@@ -398,7 +398,7 @@ body.ppc-hims textarea {
 
 .ppc-hims .ratings i {
 	font-style: normal;
-	color: #f0a93b;
+	color: var(--amber);
 	letter-spacing: 1px;
 	font-size: 12px;
 }
@@ -453,7 +453,7 @@ body.ppc-hims textarea {
 
 	.ppc-hims .ratings b::before {
 		content: "\2605  ";
-		color: #f0a93b;
+		color: var(--amber);
 	}
 }
 
@@ -495,7 +495,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 17. Hero trust line: phones only, where the full proof block sits below the form */
+/* Hero trust line: phones only, where the full proof block sits below the form */
 .ppc-hims .mini-trust {
 	display: none;
 	margin-top: 18px;
@@ -512,7 +512,7 @@ body.ppc-hims textarea {
 }
 
 .ppc-hims .mini-trust b:first-child {
-	color: #f0a93b;
+	color: var(--amber);
 }
 
 .ppc-hims .mini-trust i {
@@ -527,9 +527,9 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 5. Hospital logos marquee */
+/* Hospital logos marquee */
 
-/* 18. Logo strip with bed badges */
+/* Logo strip with bed badges */
 .ppc-hims .logos {
 	padding-block: 26px 24px;
 	border-bottom: 1px solid var(--line);
@@ -592,7 +592,7 @@ body.ppc-hims textarea {
 	padding: 0 12px;
 	overflow: hidden;
 	border: 1px solid var(--line);
-	border-radius: 14px;
+	border-radius: var(--hr-radius-soft);
 	background: var(--white);
 	display: grid;
 	place-items: center;
@@ -603,12 +603,11 @@ body.ppc-hims textarea {
 @media (min-width: 768px) {
 	.ppc-hims .logos li:hover .lg-tile {
 		border-color: var(--line-blue);
-		box-shadow: 0 8px 20px rgba(27, 60, 116, .08);
+		box-shadow: var(--hr-shadow-sm);
 	}
 }
 
-/* Every logo gets the same box and fills it as far as its shape allows:
-   wide logos use the full width, square or tall logos use the full height. */
+/* Every logo gets the same box and fills it as far as its shape allows: wide logos use the full width */
 .ppc-hims .lg-tile img {
 	width: 168px;
 	height: 62px;
@@ -667,7 +666,7 @@ body.ppc-hims textarea {
 	font-weight: 700;
 	border-radius: 30px;
 	padding: 4px 9px 4px 7px;
-	box-shadow: 0 2px 6px rgba(27, 60, 116, .06);
+	box-shadow: var(--hr-shadow-xs);
 	white-space: nowrap;
 	line-height: 1;
 }
@@ -754,7 +753,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 6. "Will your staff use it?" + customer story video */
+/* "Will your staff use it?" + customer story video */
 .ppc-hims .fear {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 340px;
@@ -990,7 +989,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 7. Results */
+/* Results */
 .ppc-hims .case-main {
 	display: grid;
 	grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
@@ -1024,7 +1023,7 @@ body.ppc-hims textarea {
 	color: var(--white);
 	font-weight: 800;
 	font-size: 20px;
-	background: linear-gradient(135deg, #0d1b3e, #1b3c74);
+	background: linear-gradient(135deg, var(--hr-hero-bg), var(--hr-primary-color));
 }
 
 .ppc-hims .case-body {
@@ -1152,7 +1151,7 @@ body.ppc-hims textarea {
 	margin-top: 16px;
 }
 
-/* 22. Logo box in a result card byline (wide logos do not fit a round avatar) */
+/* Logo box in a result card byline (wide logos do not fit a round avatar) */
 .ppc-hims .av.av-logo {
 	width: 64px;
 	height: 40px;
@@ -1199,7 +1198,6 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 7.1 / 19. Bed size: glass label on the BBMH photo + bed pill on the result cards */
 .ppc-hims .bed-glass {
 	position: absolute;
 	left: 16px;
@@ -1209,7 +1207,7 @@ body.ppc-hims textarea {
 	align-items: center;
 	gap: 12px;
 	padding: 12px 16px 12px 12px;
-	border-radius: 14px;
+	border-radius: var(--hr-radius-soft);
 	background: rgba(13, 27, 62, .42);
 	-webkit-backdrop-filter: blur(12px) saturate(1.2);
 	backdrop-filter: blur(12px) saturate(1.2);
@@ -1220,7 +1218,7 @@ body.ppc-hims textarea {
 .ppc-hims .bed-glass i {
 	width: 40px;
 	height: 40px;
-	border-radius: 10px;
+	border-radius: var(--hr-radius-sm);
 	background: rgba(255, 255, 255, .16);
 	display: grid;
 	place-items: center;
@@ -1298,7 +1296,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 8. The product: consultation screen, modules */
+/* The product: consultation screen, modules */
 .ppc-hims .doc-aside {
 	margin-top: 26px;
 	display: flex;
@@ -1377,7 +1375,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 20. Modules shown as the Healthray app menu */
+/* Modules shown as the Healthray app menu */
 .ppc-hims .mm-sec {
 	border-top: 1px solid var(--line);
 }
@@ -1436,7 +1434,7 @@ body.ppc-hims textarea {
 .ppc-hims .mm-logo {
 	width: 24px;
 	height: 24px;
-	border-radius: 6px;
+	border-radius: var(--hr-radius-xs);
 	object-fit: contain;
 	flex: none;
 }
@@ -1502,7 +1500,7 @@ body.ppc-hims textarea {
 	border-radius: 8px;
 	font-size: 14px;
 	font-weight: 600;
-	color: #334155;
+	color: var(--hr-ink-mid);
 	line-height: 1.25;
 }
 
@@ -1510,7 +1508,7 @@ body.ppc-hims textarea {
 	width: 17px;
 	height: 17px;
 	flex: none;
-	color: #64748b;
+	color: var(--hr-ink-faint);
 }
 
 .ppc-hims .mm-item.on {
@@ -1636,7 +1634,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 21. Price band: answers "what will it cost?" right after the modules */
+/* Price band: answers "what will it cost?" right after the modules */
 .ppc-hims .price-band {
 	padding-block: 8px 76px;
 }
@@ -1680,7 +1678,7 @@ body.ppc-hims textarea {
 	color: var(--navy);
 	background: var(--white);
 	border: 1px solid var(--line);
-	border-radius: 10px;
+	border-radius: var(--hr-radius-sm);
 	padding: 10px 14px;
 }
 
@@ -1742,7 +1740,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 9. Doctor wall (grid on desktop, carousel <= 1024px) */
+/* Doctor wall (grid on desktop, carousel <= 1024px) */
 .ppc-hims .wall {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1912,7 +1910,7 @@ body.ppc-hims textarea {
 	.ppc-hims .wall-dots button:focus-visible {
 		outline: 2px solid var(--blue);
 		outline-offset: 1px;
-		border-radius: 6px;
+		border-radius: var(--hr-radius-xs);
 	}
 }
 
@@ -1922,7 +1920,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 10. How the switch happens + certifications */
+/* How the switch happens + certifications */
 .ppc-hims .plan {
 	list-style: none;
 	margin: 0;
@@ -2058,7 +2056,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 11. FAQ */
+/* FAQ */
 .ppc-hims .faq-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, .42fr);
@@ -2116,9 +2114,9 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 12. Final CTA, footer, mobile action bar */
+/* Final CTA, footer, mobile action bar */
 .ppc-hims .final {
-	background: linear-gradient(135deg, #0d1b3e 0%, #1b3c74 60%, #0f68ea 140%);
+	background: linear-gradient(135deg, var(--hr-hero-bg) 0%, var(--hr-primary-color) 60%, var(--hr-blue) 140%);
 	color: var(--hero-ink);
 	padding-block: 64px;
 }
@@ -2173,8 +2171,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 23. Footer on phones: keep "Privacy policy" clear of the fixed "Book a free demo" bar.
-   The bar grows by the iPhone home-bar area (safe-area), so the footer space grows with it. */
+/* Footer on phones: keep "Privacy policy" clear of the fixed "Book a free demo" bar. */
 @media (max-width: 767px) {
 	.ppc-hims .foot {
 		padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
@@ -2235,7 +2232,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 13. Product walkthrough player */
+/* Product walkthrough player */
 .ppc-hims .walk .sec-head {
 	margin-inline: auto;
 	text-align: center;
@@ -2316,7 +2313,7 @@ body.ppc-hims textarea {
 	opacity: 1;
 }
 
-/* Touch screens have no hover: keep the buttons visible there. Keyboard focus shows them too. */
+/* Touch screens have no hover: keep the buttons visible there. */
 @media (hover: none) {
 	.ppc-hims .player .vt {
 		opacity: 1;
@@ -2376,14 +2373,14 @@ body.ppc-hims textarea {
 	color: var(--navy);
 }
 
-/* 14. Customer story video player */
+/* Customer story video player */
 .ppc-hims .video>video {
 	position: absolute;
 	inset: 0;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	background: #0d1b3e;
+	background: var(--hr-hero-bg);
 }
 
 .ppc-hims .video .story-cover {
@@ -2432,7 +2429,7 @@ body.ppc-hims textarea {
 	display: none;
 }
 
-/* 15. Consultation screen + callouts */
+/* Consultation screen + callouts */
 .ppc-hims .consult {
 	margin: 0;
 	border-radius: 22px;
@@ -2504,7 +2501,7 @@ body.ppc-hims textarea {
 	}
 
 	.ppc-hims .consult {
-		border-radius: 18px;
+		border-radius: var(--hr-radius-card);
 	}
 }
 
@@ -2517,7 +2514,7 @@ body.ppc-hims textarea {
 	}
 }
 
-/* 16. Shared CF7 lead form (9a13f7a): hero card and popup */
+/* Shared CF7 lead form (9a13f7a): hero card and popup */
 .ppc-hims .form-card .wpcf7 {
 	margin-top: 20px;
 }
@@ -2569,12 +2566,10 @@ body.ppc-hims textarea {
 
 .ppc-hims .hr-phone:focus-within {
 	border-color: var(--blue);
-	box-shadow: 0 0 0 3px rgba(15, 104, 234, .15);
+	box-shadow: var(--hr-ring);
 }
 
-.ppc-hims .hr-phone:has(.wpcf7-not-valid) {
-	border-color: var(--red-ink);
-}
+
 
 .ppc-hims .hr-cc {
 	flex: none;
@@ -2611,20 +2606,12 @@ body.ppc-hims textarea {
 .ppc-hims .field .wpcf7-form-control:focus {
 	outline: none;
 	border-color: var(--blue);
-	box-shadow: 0 0 0 3px rgba(15, 104, 234, .15);
+	box-shadow: var(--hr-ring);
 }
 
-.ppc-hims .field .wpcf7-form-control.wpcf7-not-valid {
-	border-color: var(--red-ink);
-}
 
-.ppc-hims .wpcf7 .wpcf7-not-valid-tip {
-	font-size: 13px;
-	line-height: 1.3;
-	color: var(--red-ink);
-	font-weight: 600;
-	margin-top: 4px;
-}
+
+
 
 .ppc-hims .other-field-wrap {
 	display: none;
@@ -2726,13 +2713,7 @@ body.ppc-hims textarea {
 	transform: none;
 }
 
-.ppc-hims .form-submit-btn .wpcf7-spinner {
-	position: absolute;
-	left: 50%;
-	top: 50%;
-	margin: 0;
-	transform: translate(-50%, -50%);
-}
+
 
 .ppc-hims .form-note {
 	margin-top: 14px;
@@ -2742,29 +2723,15 @@ body.ppc-hims textarea {
 	text-align: center;
 }
 
-.ppc-hims .wpcf7 form .wpcf7-response-output {
-	margin: 12px 0 0;
-	padding: 10px 12px;
-	border: 0;
-	border-radius: var(--r);
-	font-size: 14px;
-	font-weight: 600;
-}
+
 
 .ppc-hims .wpcf7 form.invalid .wpcf7-response-output {
 	display: none;
 }
 
-.ppc-hims .wpcf7 form.failed .wpcf7-response-output,
-.ppc-hims .wpcf7 form.spam .wpcf7-response-output {
-	background: #fee4e2;
-	color: var(--red-ink);
-}
 
-.ppc-hims .wpcf7 form.sent .wpcf7-response-output {
-	background: var(--green-pale);
-	color: var(--green-ink);
-}
+
+
 
 @media (max-width: 420px) {
 	.ppc-hims .lead-form .row-2 {
@@ -2806,7 +2773,7 @@ body.ppc-hims textarea {
 	height: 4px;
 	overflow: hidden;
 	background: #dce4ef;
-	border-radius: 10px;
+	border-radius: var(--hr-radius-sm);
 }
 
 .hr-progress-bar span {
@@ -2832,7 +2799,7 @@ body.ppc-hims textarea {
 	min-height: 48px;
 	padding: 12px 14px;
 	border: 1px solid #cbdcff;
-	border-radius: 12px;
+	border-radius: var(--hr-radius-md);
 	background: #f9fbff;
 	color: #49627f;
 	display: flex;
@@ -3051,7 +3018,7 @@ body.ppc-hims {
 	}
 }
 
-/* 25. Hero line parts (phones show only the second part) + switching section divider */
+/* Hero line parts (phones show only the second part) + switching section divider */
 .ppc-hims .sw-sec {
 	border-top: 1px solid var(--line);
 }
@@ -3064,7 +3031,7 @@ body.ppc-hims {
 	}
 }
 
-/* 26. Popup (#myPopup) with the stepper form: same heading as the hero form card */
+/* Popup (#myPopup) with the stepper form: same heading as the hero form card */
 .ppc-hims #myPopup {
 	padding: 28px;
 }
@@ -3100,8 +3067,7 @@ body.ppc-hims {
 	}
 }
 
-/* 27. Stepper form step 2: clear round back button (the CF7 markup prints a small text arrow; it is
-   replaced by a drawn chevron so it is always centred), bolder bed value and change link */
+/* Stepper form step 2: clear round back button (the CF7 markup prints a small text arrow */
 .ppc-hims .hr-selected-bed {
 	gap: 10px;
 	color: var(--navy);
@@ -3171,8 +3137,7 @@ body.ppc-hims {
 	color: var(--navy);
 }
 
-/* 28. Walkthrough fullscreen button (bottom right) + the video while it is full screen.
-   :fullscreen and :-webkit-full-screen stay in separate rules: one unknown selector in a list drops the rule. */
+/* Walkthrough fullscreen button (bottom right) + the video while it is full screen. :fullscreen and */
 .ppc-hims .player .vt-fs {
 	left: auto;
 	right: clamp(10px, 1.6vw, 18px);
@@ -3203,7 +3168,7 @@ body.ppc-hims {
 	}
 }
 
-/* 29. ChatGPT page (temp-ppc-hims-chatgpt.php): checklist, question in bold, plain answer under it, a green tick per row */
+/* ChatGPT page (temp-ppc-hims-chatgpt.php): checklist, question in bold, plain answer under it, a green tick per row */
 .ppc-hims .ck-list {
 	margin: 0;
 	display: grid;
@@ -3286,7 +3251,7 @@ body.ppc-hims {
 	}
 }
 
-/* 30. ChatGPT page: short header CTA on small phones, review-site ratings section, modules anchor offset, quote in the switching section */
+/* ChatGPT page: short header CTA on small phones, review-site ratings section, modules anchor offset, quote in the switching section */
 .ppc-hims .cta-short {
 	display: none;
 }
@@ -3320,13 +3285,12 @@ body.ppc-hims {
 	margin-top: 8px;
 }
 
-/* 31. "HMS, HIS, HMIS or hospital ERP?" and "Hospital billing software" sections (hms-google template).
-   Both reuse existing parts: the switching steps (.plan) and the consultation callouts (.callouts). */
+/* "HMS, HIS, HMIS or hospital ERP?" and "Hospital billing software" sections (hms-google template). */
 .ppc-hims .hb-sec .callouts {
 	margin-top: 0;
 }
 
-/* 32. Mobile bar */
+/* Mobile bar */
 .ppc-hims .mbar a {
 	gap: 8px;
 	padding: 8px 14px;
@@ -3334,8 +3298,7 @@ body.ppc-hims {
 	text-align: center;
 }
 
-/* 33. Meta page (temp-ppc-hims-meta.php): hero kicker and ticks, thank-you panel in the hero card, section CTA rows,
-   problems, staff list, cost, owner tiles. Everything else on that page uses the sections above. */
+/* Meta page (temp-ppc-hims-meta.php): hero kicker and ticks, thank-you panel in the hero card, section CTA rows, problems, staff list, cost */
 .ppc-hims .form-slot {
 	grid-area: form;
 	min-width: 0;
@@ -3651,7 +3614,7 @@ body.ppc-hims {
 .ppc-hims .tile .ti {
 	width: 44px;
 	height: 44px;
-	border-radius: 10px;
+	border-radius: var(--hr-radius-sm);
 	background: var(--tint);
 	display: grid;
 	place-items: center;

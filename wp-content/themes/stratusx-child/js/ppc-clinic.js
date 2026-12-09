@@ -65,10 +65,10 @@
 
     /* each field is checked when the doctor leaves it: green tick when right, a short red line under it when wrong */
     var RULES = {
-      'a-name': function (v) { return v.trim().length >= 2 ? '' : 'Please write your name.'; },
-      'a-mob': function (v) { var d = digits(v); return /^[6-9]\d{9}$/.test(d) && !/^(\d)\1{9}$/.test(d) && d !== '9876543210' ? '' : 'Please write a valid 10-digit mobile number.'; },
-      'a-mail': function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please write your email, for example you@gmail.com.'; },
-      'a-city': function (v) { return v.trim().length >= 2 ? '' : 'Please write your city.'; }
+      'a-name': function (v) { return v.trim().length >= 2 ? '' : 'Please enter your name.'; },
+      'a-mob': function (v) { var d = digits(v); return /^[6-9]\d{9}$/.test(d) && !/^(\d)\1{9}$/.test(d) && d !== '9876543210' ? '' : 'Please enter a valid 10-digit mobile number.'; },
+      'a-mail': function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address, for example you@gmail.com.'; },
+      'a-city': function (v) { return v.trim().length >= 2 ? '' : 'Please enter your city.'; }
     };
     function fieldCheck(id, show) {
       var el = $(id); if (!el) return '';

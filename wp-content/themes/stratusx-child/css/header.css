@@ -1,10 +1,7 @@
-/* ===== Healthray header menu =====
-   Markup: template-parts/site-header.php (main site), template-parts/site-header-subsite.php (country sites).
-   Script: js/header.js. Everything is scoped to .hr-nav so it will not clash with the theme.
-   Font: Mulish (loaded site-wide in functions.php). Colours from healthray.com/home-new-page. */
-.hr-nav{--bg:#fff;--tint:#eff4ff;--soft:#f6f8fc;--line:#e3e8f0;--ink:#0f172a;--navy:#1b3c74;--blue:#0f68ea;--blue-dk:#0a52bd;--slate:#475569;--muted:#5a6b7e;
+/* Healthray header menu */
+.hr-nav{--bg:#fff;--tint:var(--brand-tint);--soft:#f6f8fc;--line:#e3e8f0;--ink:var(--hr-ink-strong);--navy:var(--hr-primary-color);--blue:var(--hr-blue);--blue-dk:#0a52bd;--slate:var(--hr-ink-soft);--muted:#5a6b7e;
   --sh-bar:0 6px 24px rgba(15,40,90,.07);--sh-panel:0 24px 48px rgba(13,27,62,.16);--sh-cta:0 8px 20px rgba(15,104,234,.26);
-  position:sticky;top:0;z-index:1000;display:block;margin:0;padding:14px 0;background:transparent;font-family:"Mulish",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;color:var(--slate);text-align:left}
+  position:sticky;top:0;z-index:1000;display:block;margin:0;padding:14px 0;background:transparent;font-family:var(--hr-font);font-size:15px;line-height:1.5;color:var(--slate);text-align:left}
 .hr-nav *,.hr-nav *::before,.hr-nav *::after{box-sizing:border-box}
 .hr-nav a{color:inherit;text-decoration:none;box-shadow:none}
 .hr-nav img{max-width:100%;display:block;margin:0;border:0;border-radius:0;box-shadow:none}
@@ -16,7 +13,7 @@
 .hr-nav button::-moz-focus-inner{padding:0;border:0}
 .hr-nav :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
 .hr-nav .hrn-shell{padding:0 16px}
-.hr-nav .hrn-bar{position:relative;max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:24px;height:74px;padding:0 14px 0 22px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-bar)}
+.hr-nav .hrn-bar{position:relative;max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:24px;height:74px;padding:0 14px 0 22px;background:var(--bg);border:1px solid var(--line);border-radius:var(--hr-radius-card);box-shadow:var(--sh-bar)}
 .hr-nav .hrn-logo{flex:none;display:flex;align-items:center;min-height:44px}
 .hr-nav .hrn-logo img{height:50px;width:auto;max-width:none}
 .hr-nav .hrn-navwrap{display:flex;align-items:center;flex:1;gap:16px}
@@ -24,13 +21,13 @@
 .hr-nav .hrn-top{flex:1;justify-content:center;gap:4px}
 .hr-nav .hrn-right{gap:6px}
 .hr-nav .hrn-right>li{position:relative}
-.hr-nav .hrn-tl{font:inherit;font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.5;color:var(--ink);background:none;border:0;height:42px;padding:0 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:background .15s,color .15s}
+.hr-nav .hrn-tl{font:inherit;font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.5;color:var(--ink);background:none;border:0;height:42px;padding:0 16px;border-radius:var(--hr-radius-pill);cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:background .15s,color .15s}
 .hr-nav li.hrn-open>.hrn-tl{background:var(--tint);color:var(--blue)}
 .hr-nav .hrn-chev{width:10px;height:10px;flex:none;opacity:.7;transition:transform .2s}
 .hr-nav li.hrn-open>.hrn-tl .hrn-chev{transform:rotate(180deg)}
-.hr-nav .hrn-cta{display:flex;align-items:center;height:44px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-size:15.5px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:var(--sh-cta);transition:background .15s}
+.hr-nav .hrn-cta{display:flex;align-items:center;height:44px;padding:0 24px;border-radius:var(--hr-radius-pill);background:var(--blue);color:#fff;font-size:15.5px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:var(--sh-cta);transition:background .15s}
 .hr-nav .hrn-cta:hover,.hr-nav .hrn-cta:focus{background:var(--blue-dk);color:#fff}
-.hr-nav .hrn-burger{display:none;margin-left:auto;padding:0;background:none;border:1px solid var(--line);border-radius:12px;width:44px;height:44px;cursor:pointer;color:var(--ink)}
+.hr-nav .hrn-burger{display:none;margin-left:auto;padding:0;background:none;border:1px solid var(--line);border-radius:var(--hr-radius-md);width:44px;height:44px;cursor:pointer;color:var(--ink)}
 
 /* dropdown card: same width for every menu */
 .hr-nav .hrn-pnl,.hr-nav .hrn-lpnl{position:absolute;z-index:5;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s,visibility 0s .16s}
@@ -45,7 +42,7 @@
 .hr-nav .hrn-cols[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hr-nav .hrn-lab{margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.1em;line-height:1.5;text-transform:uppercase;color:var(--navy)}
 .hr-nav .hrn-col ul{display:grid;gap:2px}
-.hr-nav .hrn-lk{display:flex;align-items:center;min-height:40px;padding:9px 12px;margin:0 -12px;border-radius:10px;color:var(--navy);font-size:15px;font-weight:600;line-height:1.4;white-space:nowrap;transition:background .12s,color .12s}
+.hr-nav .hrn-lk{display:flex;align-items:center;min-height:40px;padding:9px 12px;margin:0 -12px;border-radius:var(--hr-radius-sm);color:var(--navy);font-size:15px;font-weight:600;line-height:1.4;white-space:nowrap;transition:background .12s,color .12s}
 @media (hover:hover){.hr-nav .hrn-tl:hover{background:var(--tint);color:var(--blue)}}
 @media (hover:hover){.hr-nav .hrn-lk:hover{background:var(--tint);color:var(--blue)}}
 .hr-nav .hrn-lk[aria-current="page"]{color:var(--blue)}
@@ -55,12 +52,12 @@
 .hr-nav .hrn-foot a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* third column: picture card */
-.hr-nav .hrn-card{display:block;align-self:start;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);transition:border-color .15s}
+.hr-nav .hrn-card{display:block;align-self:start;border:1px solid var(--line);border-radius:var(--hr-radius-soft);overflow:hidden;background:var(--bg);transition:border-color .15s}
 .hr-nav .hrn-card:hover{border-color:var(--blue)}
 .hr-nav .hrn-pic{position:relative;height:120px;background-repeat:no-repeat;background-color:var(--soft)}
-.hr-nav .hrn-play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(13,27,62,.86);color:#fff;font-size:12.5px;font-weight:700;line-height:1.4;padding:6px 10px 6px 8px;border-radius:999px}
+.hr-nav .hrn-play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(13,27,62,.86);color:#fff;font-size:12.5px;font-weight:700;line-height:1.4;padding:6px 10px 6px 8px;border-radius:var(--hr-radius-pill)}
 .hr-nav .hrn-play i{width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.hr-nav .hrn-play i::after{content:"";border-left:7px solid #0d1b3e;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.hr-nav .hrn-play i::after{content:"";border-left:7px solid var(--hr-hero-bg);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
 .hr-nav .hrn-cb{padding:14px 16px 16px}
 .hr-nav .hrn-card b{display:block;color:var(--navy);font-size:16px;font-weight:800;line-height:1.3}
 .hr-nav .hrn-card p{margin:6px 0 10px;color:var(--slate);font-size:13.5px;line-height:1.45}
@@ -79,7 +76,7 @@
 .hr-nav .hrn-tline span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .hr-nav .hrn-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .hr-nav .hrn-tiles figure{display:grid;justify-items:center;gap:6px}
-.hr-nav .hrn-tiles span{width:52px;height:52px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;padding:6px}
+.hr-nav .hrn-tiles span{width:52px;height:52px;border:1px solid var(--line);border-radius:var(--hr-radius-md);background:#fff;display:grid;place-items:center;padding:6px}
 .hr-nav .hrn-tiles img{max-width:100%;max-height:100%;object-fit:contain}
 .hr-nav .hrn-tiles figcaption{font-size:12px;font-weight:700;line-height:1.3;color:var(--muted);text-align:center;white-space:nowrap}
 .hr-nav .hrn-rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -91,10 +88,10 @@
 /* video pop-up for the tour card */
 .hr-nav .hr-video{position:fixed;inset:0;z-index:2000;background:rgba(8,15,35,.8);display:grid;place-items:center;padding:24px}
 .hr-nav .hr-video[hidden]{display:none}
-.hr-nav .hr-video-box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.hr-nav .hr-video-box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;background:#000;border-radius:var(--hr-radius-soft);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
 .hr-nav .hr-video-box video{width:100%;height:100%;display:block;background:#000}
-.hr-nav .hr-video-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#0f172a;font-size:26px;line-height:1;cursor:pointer}
-.hr-nav .hr-video-x:hover{background:#fff;color:#0f172a}
+.hr-nav .hr-video-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--hr-ink-strong);font-size:26px;line-height:1;cursor:pointer}
+.hr-nav .hr-video-x:hover{background:#fff;color:var(--hr-ink-strong)}
 
 /* phone-only tour row and dim layer (hidden on desktop) */
 .hr-nav .hrn-mtour,.hr-nav .hr-scrim,.hr-nav .hrn-burger .hrn-i-close{display:none}
@@ -110,7 +107,7 @@ html.hr-lock{overflow:hidden}
 /* phones and small tablets */
 @media (max-width:980px){
   .hr-nav{padding:10px 0}
-  .hr-nav .hrn-bar{height:64px;padding:0 10px 0 14px;border-radius:14px}
+  .hr-nav .hrn-bar{height:64px;padding:0 10px 0 14px;border-radius:var(--hr-radius-soft)}
   .hr-nav .hrn-logo img{height:42px}
   .hr-nav .hrn-navwrap{display:none}
   .hr-nav .hrn-burger{display:grid;place-items:center}
@@ -129,11 +126,11 @@ html.hr-lock{overflow:hidden}
   .hr-nav.hrn-open .hr-scrim{display:block;position:fixed;inset:0;z-index:0;background:rgba(13,27,62,.45)}
   .hr-nav.hrn-open .hrn-navwrap{overscroll-behavior:contain}
   /* an open group sits in a light box, so it reads as one group under its name */
-  .hr-nav li.hrn-open>.hrn-pnl{background:var(--soft);border-radius:14px;margin:8px 0 10px;padding:14px 14px 10px}
+  .hr-nav li.hrn-open>.hrn-pnl{background:var(--soft);border-radius:var(--hr-radius-soft);margin:8px 0 10px;padding:14px 14px 10px}
   .hr-nav .hrn-lab{border-bottom:0;padding-bottom:0;margin-bottom:4px;color:var(--muted)}
   .hr-nav .hrn-lk{margin:0 -8px;padding:10px 8px}
   /* tour row on phones (opens the same video pop-up) */
-  .hr-nav .hrn-mtour{display:flex;align-items:center;gap:12px;margin:12px 0 2px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--navy)}
+  .hr-nav .hrn-mtour{display:flex;align-items:center;gap:12px;margin:12px 0 2px;padding:12px;border-radius:var(--hr-radius-md);background:var(--bg);border:1px solid var(--line);color:var(--navy)}
   .hr-nav .hrn-mtour b{display:block;font-size:15px;font-weight:800}
   .hr-nav .hrn-mtour small{display:block;font-size:13px;color:var(--muted)}
   .hr-nav .hrn-mplay{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
@@ -153,7 +150,7 @@ html.hr-lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hr-nav *{transition:none!important}}
 
-/* ---- Country subsites: logo, Contact, Book a Demo (template-parts/site-header-subsite.php) ---- */
+/* Country subsites: logo, Contact, Book a Demo (template-parts/site-header-subsite.php) */
 .hr-nav--subsite .hrn-navwrap{justify-content:flex-end}
 .hr-nav--subsite .hrn-right .hrn-tl[aria-current="page"]{color:var(--blue)}
 @media (max-width:980px){
@@ -168,12 +165,12 @@ html.hr-lock{overflow:hidden}
   .hr-nav--subsite .hrn-cta{height:40px;padding:0 14px;font-size:14px}
 }
 
-/* ---- Page: anchor offset, admin bar, skip link ---- */
+/* Page: anchor offset, admin bar, skip link */
 html{scroll-padding-top:118px}
 @media (max-width:980px){html{scroll-padding-top:96px}}
 @media screen and (min-width:783px){.admin-bar .hr-nav{top:32px}}
 html.hr-lock #wpadminbar{z-index:0}
-a.hr-skip-link{position:fixed;left:12px;top:12px;z-index:1010;padding:12px 18px;border-radius:10px;background:#1b3c74;color:#fff;font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;transform:translateY(calc(-100% - 24px));transition:transform .16s}
+a.hr-skip-link{position:fixed;left:12px;top:12px;z-index:1010;padding:12px 18px;border-radius:var(--hr-radius-sm);background:var(--hr-primary-color);color:#fff;font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;transform:translateY(calc(-100% - 24px));transition:transform .16s}
 a.hr-skip-link:focus-visible{color:#fff;transform:translateY(0)}
 
 @media print{

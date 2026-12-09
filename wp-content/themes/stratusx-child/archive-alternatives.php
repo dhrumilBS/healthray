@@ -79,7 +79,7 @@ $has_results = have_posts();
 			<div class="alt-mid-cta__box">
 				<p>Ready to See Healthray in Action?</p>
 				<p>Skip the research book a free walkthrough tailored to your hospital&rsquo;s workflows.</p>
-				<a href="https://calendly.com/healthray/healthray-technologies-lead-meeting" class="alt-hero__cta-primary" target="_blank" rel="noopener noreferrer">
+				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="alt-hero__cta-primary hr-cta-btn" data-hr-popup="hrDemoPopup">
 					Book a Free Demo
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 						<path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />

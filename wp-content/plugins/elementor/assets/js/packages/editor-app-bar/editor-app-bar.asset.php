@@ -16,7 +16,6 @@ return [
 		'elementor-v2-editor-ui',
 		'elementor-v2-editor-v1-adapters',
 		'elementor-v2-events',
-		'elementor-v2-http-client',
 		'elementor-v2-icons',
 		'elementor-v2-locations',
 		'elementor-v2-menus',

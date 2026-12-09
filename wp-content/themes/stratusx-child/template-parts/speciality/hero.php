@@ -29,7 +29,8 @@ $hr_grid .= $hr_image ? '' : ' sp-hero__grid--no-media';
 				<div class="hero-sub"><?php echo wp_kses_post($hr_intro); ?></div>
 			<?php endif; ?>
 			<?php if ('' !== $hr_button && '' !== $hr_url) : ?>
-				<a class="btn btn-primary sp-hero__btn" href="<?php echo esc_url($hr_url); ?>"<?php echo 0 === strpos($hr_url, home_url()) ? '' : ' target="_blank" rel="noopener"'; ?>><?php echo esc_html($hr_button); ?></a>
+				<?php $hr_popup = false !== strpos($hr_url, 'calendly.com') || false !== strpos($hr_url, '/contact'); // demo links open the NEW LEAD FORM popup ?>
+				<a class="btn btn-primary sp-hero__btn<?php echo $hr_popup ? ' hr-cta-btn' : ''; ?>" href="<?php echo esc_url($hr_popup ? home_url('/contact/') : $hr_url); ?>"<?php echo $hr_popup ? ' data-hr-popup="hrDemoPopup"' : (0 === strpos($hr_url, home_url()) ? '' : ' target="_blank" rel="noopener"'); ?>><?php echo esc_html($hr_button); ?></a>
 			<?php endif; ?>
 			<?php if ('' !== $hr_button && ! empty($args['note'])) : ?>
 				<p class="sp-hero__note"><?php echo hr_sp_inline($args['note']); ?></p>

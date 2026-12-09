@@ -16,7 +16,7 @@
 @media (max-width:980px){.pharmacy-landing .t-track{grid-auto-columns:72%}}
 @media (max-width:720px){.pharmacy-landing .t-track{grid-auto-columns:88%}}
 
-/* ---- outcomes band (this page's visual signature) ---- */
+/* outcomes band (this page's visual signature) */
 .pharmacy-landing .outcomes{background:var(--brand-deep);color:#fff;padding:72px 0}
 .pharmacy-landing .outcomes .eyebrow{color:var(--hr-hero-accent)}
 .pharmacy-landing .outcomes .eyebrow::before{background:var(--hr-hero-accent)}

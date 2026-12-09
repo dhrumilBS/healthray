@@ -43,11 +43,11 @@ if (!function_exists('hr_stats_css')) {
         ob_start();
         ?>
         <style id="hr-stats-css">
-            .hr-stats-section { background: var(--brand-deep, #0F2A66); color: #fff; padding: 64px 0; }
+            .hr-stats-section { background: var(--brand-deep); color: #fff; padding: 64px 0; }
             .hr-stats-section .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
             .hr-stats-section .stats-grid { display: grid; grid-template-columns: repeat(<?php echo $columns; ?>, 1fr); gap: 24px; text-align: center; }
             .hr-stats-section .stat b { display: block; font-family: var(--font-display, inherit); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: #fff; }
-            .hr-stats-section .stat span { font-size: .85rem; color: #AFC3E8; }
+            .hr-stats-section .stat span { font-size: .85rem; color: var(--hr-hero-ink); }
             @media screen and (max-width: 980px) { .hr-stats-section .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 32px 16px; } }
             @media screen and (max-width: 640px) { .hr-stats-section .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; } }
         </style>

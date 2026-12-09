@@ -6,7 +6,7 @@
 /* Founder letter: card on the left, letter on the right */
 .our-story-landing .founder-grid { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start; }
 .our-story-landing .founder-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-.our-story-landing .founder-card img { width: 100%; border-radius: 12px; margin-bottom: 16px; }
+.our-story-landing .founder-card img { width: 100%; border-radius: var(--hr-radius-md); margin-bottom: 16px; }
 .our-story-landing .founder-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
 .our-story-landing .founder-card .role { font-size: .92rem; font-weight: 600; color: var(--ink); }
 .our-story-landing .founder-card .place { font-size: .88rem; margin-top: 2px; }

@@ -1,5 +1,4 @@
-/* IPD page (82361): page-only styles. Shared module styles (design tokens, hero, sections, buttons,
-   logo strip, reviews, final call to action, FAQ component) are in css/modules-common.css, printed first. */
+/* IPD page (82361): page-only styles */
 .ipd-landing .hx .sec,
 .ipd-landing .hx .ask,
 .ipd-landing .hx .final { padding-block: 72px; }
@@ -135,7 +134,7 @@
 .ipd-landing .hx .dots button:hover i { background: var(--navy-mute); }
 .ipd-landing .hx .dots button.on { width: 32px; }
 .ipd-landing .hx .dots button.on i { width: 22px; border-radius: 4px; background: var(--blue); }
-.ipd-landing .hx .rbar { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 44px; background: var(--navy-900); border-radius: 18px; padding: 18px 30px; color: var(--navy-ink); font-size: 15.5px; }
+.ipd-landing .hx .rbar { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 44px; background: var(--navy-900); border-radius: var(--hr-radius-card); padding: 18px 30px; color: var(--navy-ink); font-size: 15.5px; }
 .ipd-landing .hx .rbar span { display: inline-flex; align-items: baseline; gap: 10px; }
 .ipd-landing .hx .rbar b { font-size: 28px; line-height: 1; font-weight: 800; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; }
 .ipd-landing .hx .rbar i { font-style: normal; color: var(--star); font-size: 13px; letter-spacing: 2px; }

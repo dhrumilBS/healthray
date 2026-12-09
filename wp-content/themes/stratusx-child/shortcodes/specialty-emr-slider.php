@@ -139,7 +139,7 @@ function hrss_specialty_slider_shortcode($atts)
             100% { transform: translateX(0); }
         }
 
-        .hrss-card { flex-shrink: 0; width: var(--hrss-card-w); border: 1.5px solid #E2E8F8; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 14px rgba(0, 87, 255, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        .hrss-card { flex-shrink: 0; width: var(--hrss-card-w); border: 1.5px solid #E2E8F8; border-radius: var(--hr-radius-md); overflow: hidden; box-shadow: 0 2px 14px rgba(0, 87, 255, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
             transition: transform 0.28s cubic-bezier(.4, 0, .2, 1),
                         box-shadow 0.28s cubic-bezier(.4, 0, .2, 1),
                         border-color 0.28s; text-decoration: none; display: block; position: relative; cursor: pointer; }

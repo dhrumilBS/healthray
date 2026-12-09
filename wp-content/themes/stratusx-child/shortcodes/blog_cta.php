@@ -8,7 +8,7 @@ $atts = shortcode_atts(array(
 	'title'       => 'Make the Right Billing Decision, Without the Guesswork',
 	'description' => 'See how your medical billing process works in real scenarios before you invest. Explore workflows, reduce claim errors, and achieve faster reimbursements with the right system.',
 	'btn_text'    => 'Start Your Free Journey Today',
-	'btn_link'    => 'https://calendly.com/healthray/30min',
+	'btn_link'    => home_url('/contact/'),
 ), $atts);
 
 ob_start();
@@ -75,8 +75,7 @@ $trust_items = array(
 
 <a href="<?php echo esc_url($atts['btn_link']); ?>"
    class="hr-cta-btn"
-   target="_blank"
-   rel="noopener noreferrer"
+   data-hr-popup="hrDemoPopup"
    aria-label="Start your free journey with Healthray medical billing software">
 	<?php echo esc_html($atts['btn_text']); ?>
 	<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
@@ -89,7 +88,7 @@ $trust_items = array(
 </section>
 
 <style>
-.hr-blog-cta { background: #f0f5ff; border: 1px solid #d0e0ff; border-radius: 14px; padding: 2.25rem 2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; position: relative; overflow: hidden; margin: 2.5rem 0 1rem; }
+.hr-blog-cta { background: #f0f5ff; border: 1px solid #d0e0ff; border-radius: var(--hr-radius-soft); padding: 2.25rem 2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; position: relative; overflow: hidden; margin: 2.5rem 0 1rem; }
 .hr-blog-cta::before { content: ''; position: absolute; right: -60px; top: -60px;	width: 220px; height: 220px; border-radius: 50%; border: 1.5px solid rgba(30,111,255,0.12); pointer-events: none; }
 .hr-blog-cta::after { content: ''; position: absolute; right: -25px; top: -25px; width: 140px; height: 140px; border-radius: 50%; border: 1.5px solid rgba(30,111,255,0.08); pointer-events: none; }
 .hr-cta-badge { display: inline-flex; align-items: center; gap: 6px; background: #dceaff; color: #1e50b3; font-size: 11px; font-weight: 600; padding: 3px 11px; border-radius: 20px; letter-spacing: 0.4px; }
@@ -99,9 +98,9 @@ $trust_items = array(
 .hr-blog-cta .hr-cta-desc { color: #3a5070; font-size: 15px; line-height: 1.72; margin: 0; max-width: 650px; }
 .hr-cta-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0; }
 .hr-trust-item { display: flex; align-items: center; gap: 5px; color: #4a6080; font-size: 12px; font-weight: 500; }
-.hr-blog-cta a.hr-cta-btn { display: inline-flex; width: auto !important; max-width: 100%; align-self: flex-start; text-decoration: none !important; align-items: center; gap: 8px; background: #1e6fff; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 8px; text-decoration: none; position: relative; z-index: 1; transition: background 0.15s ease, transform 0.12s ease; }
-.hr-blog-cta a.hr-cta-btn:hover { background: #1558e0; color: #fff; transform: translateY(-1px); }
-.hr-blog-cta a.hr-cta-btn:focus-visible { outline: 3px solid #93b8ff; outline-offset: 3px; }
+.hr-blog-cta a.hr-cta-btn { display: inline-flex; width: auto !important; max-width: 100%; align-self: flex-start; align-items: center; justify-content: center; gap: 8px; min-height: var(--hr-btn-h); padding: var(--hr-btn-pad); border-radius: var(--hr-btn-radius); background: var(--hr-blue); color: #fff; font-size: var(--hr-btn-fs); font-weight: var(--hr-btn-fw); line-height: 1.2; text-decoration: none !important; position: relative; z-index: 1; transition: var(--hr-btn-transition); }
+.hr-blog-cta a.hr-cta-btn:hover { background: var(--hr-blue-dark); color: #fff; transform: translateY(-2px); box-shadow: var(--hr-shadow-cta); }
+.hr-blog-cta a.hr-cta-btn:focus-visible { outline: none; box-shadow: var(--hr-ring); }
 .hr-blog-cta .hr-cta-subtext { font-size: 11px; color: #7a95b0; margin: -4px 0 0; }
 
 @media (max-width: 600px) {

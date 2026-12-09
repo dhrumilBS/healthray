@@ -81,10 +81,10 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
 /* Straight answers: one row per thing chemists compare. Green tick = yes, amber = yes with a plan limit, grey = no. */
 .answers {background:var(--sky-2)}
 .facts {display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:980px;margin:0 auto}
-.fact {position:relative;margin:0;padding:14px 16px 14px 50px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.fact {position:relative;margin:0;padding:14px 16px 14px 50px;background:#fff;border:1px solid var(--line);border-radius:var(--hr-radius-sm)}
 .fact::before {content:"";position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z'/%3E%3C/svg%3E") center/16px no-repeat}
 .fact.part::before {background-color:#B45309}
-.fact.no::before {background:#6B7280 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z'/%3E%3C/svg%3E") center/14px no-repeat}
+.fact.no::before {background:var(--hr-ink-grey) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z'/%3E%3C/svg%3E") center/14px no-repeat}
 .fact dt {font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin:0 0 2px}
 .fact dd {margin:0;color:var(--muted);line-height:1.5}
 .fact dd b {color:var(--navy-dark)}

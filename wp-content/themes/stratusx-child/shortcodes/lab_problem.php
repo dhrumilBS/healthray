@@ -17,12 +17,12 @@ function healthray_lab_shortcode($atts)
         .blob-wrap .conn-line { fill: none; stroke: #3b82f6; stroke-width: 2; stroke-dasharray: 6 6; opacity: 0.5; animation: drawLine 8s linear infinite; }
         .blob-wrap .diagram { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: clamp(1.5rem, 4vw, 2.5rem); }
         .blob-wrap .row-top { display: flex; justify-content: center; gap: clamp(0.75rem, 2vw, 3.5rem); width: 100%; flex-wrap: wrap; }
-        .blob-wrap .problem-card { width: calc((100% - (clamp(0.75rem, 2vw, 3.5rem) * 2)) / 3); position: relative; background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(14px); border-radius: 18px; padding: 18px; border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15), 0 12px 35px rgba(59, 130, 246, 0.12); transition: all 0.3s ease; }
+        .blob-wrap .problem-card { width: calc((100% - (clamp(0.75rem, 2vw, 3.5rem) * 2)) / 3); position: relative; background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(14px); border-radius: var(--hr-radius-card); padding: 18px; border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15), 0 12px 35px rgba(59, 130, 246, 0.12); transition: all 0.3s ease; }
         .blob-wrap .problem-card:hover { transform: scale(1.02); background: rgba(255, 255, 255, 0.48); box-shadow: 0 0 0 1.5px rgba(59, 130, 246, 0.35), 0 20px 50px rgba(59, 130, 246, 0.25); }
         .blob-wrap .problem-card h3 { font-size: 18px; font-weight: 700; color: #0b1220; }
-        .blob-wrap .problem-card p { font-size: 14px; color: #475569; line-height: 1.6; }
-        .blob-wrap .cloud-body { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(16px); border-radius: 999px; padding: 16px 40px; border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2), 0 15px 40px rgba(59, 130, 246, 0.2); }
-        .blob-wrap .cloud-body h3 { font-size: 18px; color: #2563eb; letter-spacing: 0.05em; margin: 0; text-transform: uppercase; }
+        .blob-wrap .problem-card p { font-size: 14px; color: var(--hr-ink-soft); line-height: 1.6; }
+        .blob-wrap .cloud-body { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(16px); border-radius: var(--hr-radius-pill); padding: 16px 40px; border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2), 0 15px 40px rgba(59, 130, 246, 0.2); }
+        .blob-wrap .cloud-body h3 { font-size: 18px; color: var(--brand); letter-spacing: 0.05em; margin: 0; text-transform: uppercase; }
         @keyframes drawLine {
             from { stroke-dashoffset: 100; }
             to { stroke-dashoffset: 0; }        

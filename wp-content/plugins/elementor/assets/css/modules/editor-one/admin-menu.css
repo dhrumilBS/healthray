@@ -1,4 +1,4 @@
-#adminmenu {
+#adminmenu .elementor-has-flyout {
   --editor-one-flyout-menu-bg: #2c3338;
   --editor-one-flyout-menu-bg-level-4: #23282d;
   --editor-one-flyout-menu-bg-hover: #2c3338;
@@ -141,7 +141,7 @@
   display: none !important;
 }
 
-[class*=branch-7] #adminmenu {
+[class*=branch-7] #adminmenu .elementor-has-flyout {
   --editor-one-flyout-menu-bg: rgb(12.15, 12.15, 12.15);
   --editor-one-flyout-menu-bg-level-4: rgb(12.15, 12.15, 12.15);
   --editor-one-flyout-menu-bg-hover: rgb(12.15, 12.15, 12.15);

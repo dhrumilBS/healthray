@@ -33,30 +33,12 @@ Template Name: Book a Demo
 								<h1	>Get a Demo</h1>
 							</div> 
 
-							<form action="javascript:void(0);" id="demo_bookings_form" onsubmit="return validateBookDemo();" class="d-none" >
-								<div class="form-group">
-									<input type="email" class="form-control" id="demo_email" name="email" aria-describedby="inputGroupPrepend" placeholder="Email address" required="" value="">
-									<input type="text" class="form-control" id="demo_name" name="name" aria-describedby="inputGroupPrepend" placeholder="Your Name" required="" value="">
-									<input type="hidden" name="fname" id="demo_fname">
-									<input type="hidden" name="lname" id="demo_lname">
-									<textarea class="form-control" id="demo_message" name="message" placeholder="Anything else that you'd like us to know" rows="2"></textarea>
-									<button type="submit" class="btn btn-primary btn-block">Book a Demo</button>
-								</div>
-							</form>
+							<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); // was a hidden form + Calendly widget ?>
 						</div>
 					</div>
 				</div>
 			</div>
 
-			<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async> </script>
-			<script>
-				jQuery('#demo_bookings_form').hide(); 
-				Calendly.initInlineWidget({
-					url: 'https://calendly.com/healthray/healthray-technologies-lead-meeting?hide_landing_page_details=1&hide_gdpr_banner=1',
-					parentElement: document.querySelector('.calendly-inline-widget'),
-				});
-
-			</script>
 		</div>
 
 	</body>

@@ -25,7 +25,7 @@ document.addEventListener('wpcf7init', function () {
 
     function validate() {
         if (input.value.trim() === '') {
-            showError('Mobile number is required.');
+            showError('Please enter your mobile number.');
             return false;
         }
         if (!iti.isValidNumber()) {

@@ -46,10 +46,10 @@ $related_query = new WP_Query([
 		.bf-related-faq-header h2 { font-size: 22px; font-weight: 700; }
 		.bf-related-faq-header a { font-size: 14px; color: #4f46e5; text-decoration: none; }
 		.sfaq-masonry { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 16px; }
-		.sfaq-masonry .sfaq { break-inside: avoid; background: #fff; border: 1px solid #e2e2ec; border-radius: 14px; margin-bottom: 16px; overflow: hidden; transition: .25s; }
+		.sfaq-masonry .sfaq { break-inside: avoid; background: #fff; border: 1px solid #e2e2ec; border-radius: var(--hr-radius-soft); margin-bottom: 16px; overflow: hidden; transition: .25s; }
 		.sfaq-masonry .sfaq:hover { border-color: #c7d2fe; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 0, 0, .08); }
 		.sfaq-masonry .sfaq-head { padding: 18px; display: flex; align-items: center; gap: 10px; }
-		.sfaq-masonry .sfaq-num { width: 28px; height: 28px; border-radius: 6px; background: #f2f2f7; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+		.sfaq-masonry .sfaq-num { width: 28px; height: 28px; border-radius: var(--hr-radius-xs); background: #f2f2f7; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
 		.sfaq-masonry .sfaq-head .sfaq-q { flex: 1; font-size: 15px; margin: 0; }
 		.sfaq-masonry .sfaq-count { font-size: 11px; background: #f2f2f7; border: 1px solid #e2e2ec; padding: 2px 8px; border-radius: 100px; }
 		.sfaq-masonry .sfaq-body { padding: 0 18px 18px; font-size: 14px; color: #4a4a65; line-height: 1.6; }

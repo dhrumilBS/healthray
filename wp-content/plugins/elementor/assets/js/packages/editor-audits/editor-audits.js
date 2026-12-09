@@ -1,4 +1,4 @@
-(function(_elementor_editor_floating_panels, _elementor_store, _elementor_editor_app_bar, _wordpress_i18n, react, _elementor_icons, _elementor_ui, _elementor_editor_elements, _elementor_http_client, _elementor_editor_props, _elementor_session, _elementor_editor_notifications, _elementor_editor_v1_adapters, _elementor_events, _elementor_editor_mcp) {
+(function(_elementor_editor_floating_panels, _elementor_store, _elementor_editor_app_bar, _wordpress_i18n, react, _elementor_icons, _elementor_ui, _elementor_editor_elements, _elementor_http_client, _elementor_editor_props, _elementor_session, _elementor_editor_v1_adapters, _elementor_editor_mcp) {
 
 //#region \0rolldown/runtime.js
 	var __create = Object.create;
@@ -125,12 +125,6 @@ react = __toESM(react);
 	var REPORT_STORAGE_KEY_PREFIX = "elementor/audits/report";
 	var CREATE_WIDGET_EVENT = "elementor/editor/create-widget";
 	var ANGIE_FIX_ENTRY_POINT = "audit_violation";
-	var FEEDBACK_EXPERIMENT_NAME = "in_editor_feedback";
-	var FEEDBACK_ENTRY_POINT = "audit_panel";
-	var FEEDBACK_CLICKED_EVENT = "audit_feedback_clicked";
-	var FEEDBACK_SENT_EVENT = "audit_feedback_sent";
-	var FEEDBACK_CANCELLED_EVENT = "audit_feedback_cancelled";
-	var FEEDBACK_CLOSED_EVENT = "audit_feedback_closed";
 	var ALL_CATEGORIES = [
 		"best-practices",
 		"seo",
@@ -673,123 +667,6 @@ react = __toESM(react);
 			isStale,
 			run
 		};
-	}
-
-//#endregion
-//#region packages/packages/core/editor-audits/src/components/audit-feedback.tsx
-	var FEEDBACK_SUBJECT = "Page Audit Tool";
-	var FEEDBACK_SUBJECT_LABEL = (0, _wordpress_i18n.__)("Page Audit Tool", "elementor");
-	var SUCCESS_NOTIFICATION_ID = "audit-feedback-success";
-	var ERROR_NOTIFICATION_ID = "audit-feedback-error";
-	var DIALOG_TITLE_ID = "audit-feedback-dialog-title";
-	var DIALOG_DESCRIPTION_ID = "audit-feedback-dialog-description";
-	var isUserConnected = () => Boolean(window.elementorCommon?.config?.library_connect?.is_connected || window.elementorPro?.config?.isActive);
-	var notifySuccess = () => (0, _elementor_editor_notifications.notify)({
-		id: SUCCESS_NOTIFICATION_ID,
-		type: "success",
-		message: (0, _wordpress_i18n.__)("Feedback sent. Thanks for helping us out.", "elementor")
-	});
-	var notifyError = () => (0, _elementor_editor_notifications.notify)({
-		id: ERROR_NOTIFICATION_ID,
-		type: "error",
-		message: (0, _wordpress_i18n.__)("Something went wrong. Please try sending your feedback again.", "elementor")
-	});
-	function AuditFeedback() {
-		const [isOpen, setIsOpen] = (0, react.useState)(false);
-		const [feedbackText, setFeedbackText] = (0, react.useState)("");
-		const [isSubmitting, setIsSubmitting] = (0, react.useState)(false);
-		const { dispatchEvent: trackEvent = (...args) => void 0 } = (0, _elementor_events.useMixpanel)();
-		const panelZIndex = (0, _elementor_editor_floating_panels.useFloatingPanelZIndex)(AUDIT_PANEL_ID);
-		if (!(0, _elementor_editor_v1_adapters.isExperimentActive)("in_editor_feedback")) return null;
-		const connected = isUserConnected();
-		const connectUrl = window.elementor?.config?.user?.top_bar?.connect_url;
-		if (!connected && !connectUrl) return null;
-		const triggerLabel = (0, _wordpress_i18n.__)("Give feedback", "elementor");
-		const handleOpen = () => {
-			if (!connected) {
-				window.open(connectUrl, "_blank", "noopener");
-				trackEvent(FEEDBACK_CLICKED_EVENT, {
-					entry_point: FEEDBACK_ENTRY_POINT,
-					connected: false
-				});
-				return;
-			}
-			setIsOpen(true);
-			trackEvent(FEEDBACK_CLICKED_EVENT, {
-				entry_point: FEEDBACK_ENTRY_POINT,
-				connected: true
-			});
-		};
-		const dismiss = (eventName) => {
-			setIsOpen(false);
-			setFeedbackText("");
-			trackEvent(eventName, { entry_point: FEEDBACK_ENTRY_POINT });
-		};
-		const handleCancel = () => dismiss(FEEDBACK_CANCELLED_EVENT);
-		const handleClose = () => dismiss(FEEDBACK_CLOSED_EVENT);
-		const handleSubmit = () => {
-			setIsSubmitting(true);
-			(0, _elementor_http_client.httpService)().post("elementor/v1/feedback/submit", {
-				subject: FEEDBACK_SUBJECT,
-				description: feedbackText.trim()
-			}).then((response) => {
-				if (!response.data.success) {
-					notifyError();
-					return;
-				}
-				setIsOpen(false);
-				setFeedbackText("");
-				notifySuccess();
-				trackEvent(FEEDBACK_SENT_EVENT, { entry_point: FEEDBACK_ENTRY_POINT });
-			}).catch(notifyError).finally(() => setIsSubmitting(false));
-		};
-		return /* @__PURE__ */ react.createElement(react.Fragment, null, /* @__PURE__ */ react.createElement(_elementor_ui.Tooltip, {
-			title: triggerLabel,
-			placement: "top",
-			PopperProps: { sx: { zIndex: panelZIndex } }
-		}, /* @__PURE__ */ react.createElement(_elementor_ui.IconButton, {
-			size: "small",
-			"aria-label": triggerLabel,
-			onClick: handleOpen
-		}, /* @__PURE__ */ react.createElement(_elementor_icons.MessageLinesIcon, { fontSize: "small" }))), /* @__PURE__ */ react.createElement(_elementor_ui.Dialog, {
-			open: isOpen,
-			onClose: handleClose,
-			"aria-labelledby": DIALOG_TITLE_ID,
-			"aria-describedby": DIALOG_DESCRIPTION_ID,
-			PaperProps: { sx: { borderRadius: 1 } }
-		}, /* @__PURE__ */ react.createElement(_elementor_ui.DialogHeader, {
-			logo: false,
-			onClose: handleClose
-		}, /* @__PURE__ */ react.createElement(_elementor_ui.DialogTitle, { id: DIALOG_TITLE_ID }, (0, _wordpress_i18n.__)("Let us know what you think", "elementor"))), /* @__PURE__ */ react.createElement(_elementor_ui.DialogContent, { dividers: true }, /* @__PURE__ */ react.createElement(_elementor_ui.Stack, {
-			direction: "column",
-			gap: 2
-		}, /* @__PURE__ */ react.createElement(_elementor_ui.TextField, {
-			value: FEEDBACK_SUBJECT_LABEL,
-			disabled: true,
-			fullWidth: true,
-			size: "small"
-		}), /* @__PURE__ */ react.createElement(_elementor_ui.TextField, {
-			placeholder: (0, _wordpress_i18n.__)("Tell us what you had in mind, what we can improve or fix to make this feature better.", "elementor"),
-			fullWidth: true,
-			multiline: true,
-			rows: 4,
-			disabled: isSubmitting,
-			onChange: (event) => setFeedbackText(event.target.value),
-			value: feedbackText
-		}), /* @__PURE__ */ react.createElement(_elementor_ui.Typography, {
-			id: DIALOG_DESCRIPTION_ID,
-			variant: "caption",
-			color: "text.secondary"
-		}, (0, _wordpress_i18n.__)("We appreciate your feedback! While we review all submissions, we can't guarantee that every suggestion will result in a change or update.", "elementor")))), /* @__PURE__ */ react.createElement(_elementor_ui.DialogActions, null, /* @__PURE__ */ react.createElement(_elementor_ui.Button, {
-			variant: "text",
-			color: "secondary",
-			onClick: handleCancel
-		}, (0, _wordpress_i18n.__)("Cancel", "elementor")), /* @__PURE__ */ react.createElement(_elementor_ui.Button, {
-			variant: "contained",
-			color: "primary",
-			disabled: isSubmitting || feedbackText.trim().length === 0,
-			onClick: handleSubmit
-		}, (0, _wordpress_i18n.__)("Send", "elementor")))));
 	}
 
 //#endregion
@@ -1652,7 +1529,7 @@ react = __toESM(react);
 		}), status === "ready" && report && /* @__PURE__ */ react.createElement(ReportShell, { report })), /* @__PURE__ */ react.createElement(_elementor_editor_floating_panels.FloatingPanelFooter, null, lastScanLabel ? /* @__PURE__ */ react.createElement(_elementor_ui.Typography, {
 			variant: "caption",
 			sx: { flex: 1 }
-		}, (0, _wordpress_i18n.__)("Last scan:", "elementor"), " ", lastScanLabel) : /* @__PURE__ */ react.createElement(_elementor_ui.Box, { sx: { flex: 1 } }), lastScanLabel && /* @__PURE__ */ react.createElement(AuditFeedback, null), /* @__PURE__ */ react.createElement(RescanButton, {
+		}, (0, _wordpress_i18n.__)("Last scan:", "elementor"), " ", lastScanLabel) : /* @__PURE__ */ react.createElement(_elementor_ui.Box, { sx: { flex: 1 } }), /* @__PURE__ */ react.createElement(RescanButton, {
 			hasScanned: Boolean(lastScanLabel),
 			isStale,
 			disabled: status === "loading" || hostDocumentId === 0,
@@ -3007,6 +2884,6 @@ react = __toESM(react);
 	(window.elementorV2 = window.elementorV2 || {}).editorAudits = src_exports;
 
 //#endregion
-})(elementorV2.editorFloatingPanels, elementorV2.store, elementorV2.editorAppBar, wp.i18n, React, elementorV2.icons, elementorV2.ui, elementorV2.editorElements, elementorV2.httpClient, elementorV2.editorProps, elementorV2.session, elementorV2.editorNotifications, elementorV2.editorV1Adapters, elementorV2.events, elementorV2.editorMcp);
+})(elementorV2.editorFloatingPanels, elementorV2.store, elementorV2.editorAppBar, wp.i18n, React, elementorV2.icons, elementorV2.ui, elementorV2.editorElements, elementorV2.httpClient, elementorV2.editorProps, elementorV2.session, elementorV2.editorV1Adapters, elementorV2.editorMcp);
 window.elementorV2.editorAudits?.init?.();
 //# sourceMappingURL=editor-audits.js.map

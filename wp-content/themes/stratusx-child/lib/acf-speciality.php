@@ -400,7 +400,7 @@ function hr_sp_register_fields()
 					'label'             => 'Button link',
 					'name'              => 'sp_hero_button_url',
 					'type'              => 'text',
-					'default_value'     => 'https://calendly.com/healthray/30min',
+					'default_value'     => '/contact/',
 					'instructions'      => 'A full URL, or a site path such as /contact/.',
 					'wrapper'           => array('width' => 66),
 					'conditional_logic' => array(array(array('field' => 'field_sp_hero_form', 'operator' => '==', 'value' => 'button'))),

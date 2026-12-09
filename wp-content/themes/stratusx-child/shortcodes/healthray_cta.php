@@ -14,7 +14,7 @@ function healthray_cta_shortcode($atts)
 <div class="cta-box">
 	<h3 class="cta-title"><?= esc_html($atts['title']); ?> </h3>
 	<p class="cta-subtext"><?= esc_html($atts['text']); ?> </p>
-	<a href="https://calendly.com/healthray/healthray-technologies-lead-meeting" class="cta-btn">
+	<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="cta-btn hr-cta-btn" data-hr-popup="hrDemoPopup">
 		<?= esc_html($atts['button_text']); ?>
 	</a>
 </div>

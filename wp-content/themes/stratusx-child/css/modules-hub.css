@@ -1,5 +1,4 @@
-/* Modules hub (/modules/): page-only styles. Shared module styles (design tokens, hero, sections, buttons,
-   logo strip, reviews, final call to action, FAQ component) are in css/modules-common.css, printed first. */
+/* Modules hub (/modules/): page-only styles. */
 .modules-landing .hx .sec,
 .modules-landing .hx .ask,
 .modules-landing .hx .final { padding-block: 72px; }
@@ -47,7 +46,7 @@
   .modules-landing .hx .mod-links .btn { width: 100%; white-space: normal  }
 }
 
-/* Module cards: 2 x 2 on desktop (OPD, IPD, Billing, TPA), picture on top at 16:9. Tablet: one card per row, picture beside the text. Phone: stacked. */
+/* Module cards: 2 x 2 on desktop (OPD, IPD, Billing, TPA), picture on top at 16:9. */
 @media (min-width:1081px) {
   .modules-landing .hx .mod-pic { aspect-ratio: 16/9; }
   .modules-landing .hx .mod-pic:not(.cut) img { object-position: 50% 0; }

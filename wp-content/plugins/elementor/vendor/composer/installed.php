@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'elementor/elementor',
-        'pretty_version' => '4.4.2',
-        'version' => '4.4.2.0',
-        'reference' => 'b53d8230f8262db3cd2258dd6df6422e4b81eef4',
+        'pretty_version' => '4.4.3',
+        'version' => '4.4.3.0',
+        'reference' => '42fbc489f02bc0c31493d54d514681e2ce5d5d0c',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'elementor/elementor' => array(
-            'pretty_version' => '4.4.2',
-            'version' => '4.4.2.0',
-            'reference' => 'b53d8230f8262db3cd2258dd6df6422e4b81eef4',
+            'pretty_version' => '4.4.3',
+            'version' => '4.4.3.0',
+            'reference' => '42fbc489f02bc0c31493d54d514681e2ce5d5d0c',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -5,7 +5,7 @@ Template Name: CTA
 ?>
 <style>
 :root{
-  --blue:#0057FF;--blue-d:#003FCC;--blue-pale:#EEF4FF;
+  --blue:#0057FF;--blue-d:#003FCC;--blue-pale:var(--hr-sky);
   --teal:#00BFA6;--teal-pale:#E6FAF8;--navy:#0A1F5C;
   --surf:#F4F7FB;--bdr:#E2E8F2;--bdr-mid:#C7D0DF;
   --tx:#1A2B45;--tx-mid:#4B5C72;--tx-soft:#8496AE;
@@ -33,9 +33,9 @@ Template Name: CTA
 .card__idx{font-size:10px;font-weight:700;letter-spacing:.08em;background:var(--surf);color:var(--tx-soft);padding:2px 7px;border-radius:4px;flex-shrink:0}
 .card__name{font-size:12.5px;font-weight:700;color:var(--tx)}
 .og-badge{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;border-radius:4px;padding:1px 7px;font-size:10px;font-weight:700;letter-spacing:.03em}
-.new-badge{background:#EEF4FF;color:#0057FF;border:1px solid #C7D9FF;border-radius:4px;padding:1px 7px;font-size:10px;font-weight:700;letter-spacing:.03em}
+.new-badge{background:var(--hr-sky);color:#0057FF;border:1px solid #C7D9FF;border-radius:4px;padding:1px 7px;font-size:10px;font-weight:700;letter-spacing:.03em}
 .card__acts{display:flex;gap:6px;flex-shrink:0}
-.hbtn{font-family:var(--fb);font-size:11px;font-weight:600;padding:5px 12px;border-radius:6px;border:none;cursor:pointer;transition:all .12s;line-height:1;white-space:nowrap}
+.hbtn{font-family:var(--fb);font-size:11px;font-weight:600;padding:5px 12px;border-radius:var(--hr-radius-xs);border:none;cursor:pointer;transition:all .12s;line-height:1;white-space:nowrap}
 .hbtn--edit{background:var(--surf);color:var(--tx-mid)}.hbtn--edit:hover{background:var(--bdr-mid)}
 .hbtn--code{background:var(--blue-pale);color:var(--blue)}.hbtn--code:hover{background:#dce9ff}
 .hbtn--copy{background:var(--blue);color:#fff}.hbtn--copy:hover{background:var(--blue-d)}.hbtn--copy.ok{background:var(--teal)}
@@ -47,7 +47,7 @@ Template Name: CTA
 .f{display:flex;flex-direction:column;gap:3px;min-width:150px;flex:1}
 .f--w{flex:2;min-width:260px}.f--f{flex:1 0 100%}
 .f label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tx-soft)}
-.f input,.f textarea{font-family:var(--fb);font-size:12.5px;color:var(--tx);padding:6px 9px;border:1.5px solid var(--bdr);border-radius:6px;outline:none;transition:border-color .12s;background:#fff;width:100%}
+.f input,.f textarea{font-family:var(--fb);font-size:12.5px;color:var(--tx);padding:6px 9px;border:1.5px solid var(--bdr);border-radius:var(--hr-radius-xs);outline:none;transition:border-color .12s;background:#fff;width:100%}
 .f input:focus,.f textarea:focus{border-color:var(--blue)}
 .f textarea{resize:vertical;min-height:52px;line-height:1.5}
 
@@ -55,7 +55,7 @@ Template Name: CTA
 .dyn-section{flex:1 0 100%;display:flex;flex-direction:column;gap:6px}
 .dyn-section__label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tx-soft);margin-bottom:2px;display:flex;align-items:center;justify-content:space-between}
 .dyn-row{display:flex;gap:6px;align-items:center}
-.dyn-row input{font-family:var(--fb);font-size:12.5px;color:var(--tx);padding:6px 9px;border:1.5px solid var(--bdr);border-radius:6px;outline:none;background:#fff;flex:1;transition:border-color .12s}
+.dyn-row input{font-family:var(--fb);font-size:12.5px;color:var(--tx);padding:6px 9px;border:1.5px solid var(--bdr);border-radius:var(--hr-radius-xs);outline:none;background:#fff;flex:1;transition:border-color .12s}
 .dyn-row input:focus{border-color:var(--blue)}
 .dyn-row input.url{min-width:220px}
 .dyn-add,.dyn-rm{font-family:var(--fb);font-size:11px;font-weight:600;padding:4px 10px;border-radius:5px;border:none;cursor:pointer;line-height:1;transition:all .12s;white-space:nowrap}
@@ -73,7 +73,7 @@ Template Name: CTA
 .code-cp{font-family:var(--fb);font-size:11px;font-weight:600;padding:3px 11px;border-radius:4px;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.55);cursor:pointer;transition:all .12s}
 .code-cp:hover{background:rgba(255,255,255,.08);color:#fff}.code-cp.ok{border-color:var(--teal);color:var(--teal)}
 .code-body{background:#0D1525;padding:16px 18px;max-height:300px;overflow:auto}
-.code-body pre{font-family:'Courier New',monospace;font-size:11.5px;line-height:1.7;color:#C9D3E8;white-space:pre}
+.code-body pre{font-family:var(--hr-font-mono);font-size:11.5px;line-height:1.7;color:#C9D3E8;white-space:pre}
 
 /* toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--navy);color:#fff;font-family:var(--fb);font-size:13px;font-weight:600;padding:9px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:9999;white-space:nowrap}
@@ -117,8 +117,8 @@ Template Name: CTA
 /* ── CTA G — blog-cta-section preview (builder only) ── */
 .blog-cta-section__headline{color:#211f40;font-size:26px;font-style:normal;font-weight:700;margin-bottom:12px;line-height:1.3}
 .blog-cta-section__sub{color:var(--tx-mid);font-size:15px;line-height:1.65;max-width:560px;margin:0 auto 24px}
-.blog-cta-section__btn{display:inline-flex;align-items:center;justify-content:center;background:#477bff;color:#fff;font-size:16px;font-weight:700;padding:13px 32px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
-.blog-cta-section__btn:hover{background:#2d5fdb;color:#fff}
+.blog-cta-section__btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--hr-btn-h);padding:var(--hr-btn-pad);border-radius:var(--hr-btn-radius);background:var(--hr-blue);color:#fff;font-size:var(--hr-btn-fs);font-weight:var(--hr-btn-fw);line-height:1.2;text-decoration:none;border:none;cursor:pointer;transition:var(--hr-btn-transition)}
+.blog-cta-section__btn:hover{background:var(--hr-blue-dark);color:#fff;transform:translateY(-2px);box-shadow:var(--hr-shadow-cta)}
 
 /* ── Blog H — Info Box (.info-callout) ── */
 .info-callout{display:flex;gap:14px;align-items:flex-start;background:var(--blue-pale);border:1px solid #CFE0FF;border-left:4px solid var(--blue);border-radius:var(--r-sm);padding:18px 20px}
@@ -163,7 +163,7 @@ Template Name: CTA
 			<div class="sb-lbl">CTA Blocks</div>
 			<a class="sb-item active" href="#card-a"><span class="sb-dot" style="background:var(--blue)"></span>Inline Banner</a>
 			<a class="sb-item" href="#card-b"><span class="sb-dot" style="background:var(--navy)"></span>Split Card</a>
-			<a class="sb-item" href="#card-g"><span class="sb-dot" style="background:#477bff"></span>Blog CTA Section</a>
+			<a class="sb-item" href="#card-g"><span class="sb-dot" style="background:var(--hr-blue-bright)"></span>Blog CTA Section</a>
 		</div>
 		<div class="sb-sec">
 			<div class="sb-lbl">Blog Components</div>
@@ -352,7 +352,7 @@ Template Name: CTA
 					<div class="f f--w"><label>Headline</label><input id="g-hl" value="Step towards digital era with our healthcare solution" oninput="uG()"></div>
 					<div class="f f--f"><label>Subtext</label><textarea id="g-sub" oninput="uG()">Revamp your hospital facilities and embrace change for better healthcare management. Ease in managing and organizing large medical datasets leads to effective analysis. Seize the opportunity now!</textarea></div>
 					<div class="f"><label>Button Text</label><input id="g-bt" value="Request Demo Now" oninput="uG()"></div>
-					<div class="f f--w"><label>Button URL</label><input id="g-bl" value="https://calendly.com/healthray/30min" oninput="uG()"></div>
+					<div class="f f--w"><label>Button URL</label><input id="g-bl" value="https://healthray.com/contact/" oninput="uG()"></div>
 				</div>
 			</div>
 
@@ -367,7 +367,7 @@ Template Name: CTA
 							    Revamp your hospital facilities and embrace change for better healthcare management. Ease in managing and organizing large medical datasets leads to effective analysis. Seize the opportunity now!
 						    </p>
 						    <div class="wp-block-button is-style-fill">
-						        <a class="wp-block-button__link wp-element-button" href="https://calendly.com/healthray/30min" id="gl-btn" style="border-radius:8px;background-color:#477bff;font-size:16px" target="_blank" rel="noreferrer noopener">
+						        <a class="wp-block-button__link wp-element-button hr-cta-btn" href="https://healthray.com/contact/" id="gl-btn" style="border-radius:8px;background-color:var(--hr-blue-bright);font-size:16px">
 						            <strong>Request Demo Now</strong>
 					            </a>
 				            </div>

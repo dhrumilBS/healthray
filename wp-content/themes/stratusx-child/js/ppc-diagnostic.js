@@ -99,10 +99,10 @@
       if (!bed || !bed.value) { stop(); if (err1) err1.hidden = false; step(1, true); return; }
       /* every field is required: name, mobile, email, city */
       var nm = f.querySelector('input[name="your-name"]'), em = f.querySelector('input[name="your-email"]'), ct = f.querySelector('input[name="your-city"]'), bad = null, msg = '';
-      if (nm && nm.value.trim().length < 2) { bad = nm; msg = 'Please write your name.'; }
-      else if (mob && !(/^[6-9]\d{9}$/.test(digits(mob.value)) && !/^(\d)\1{9}$/.test(digits(mob.value)) && digits(mob.value) !== '9876543210')) { bad = mob; msg = 'Please write a valid 10-digit mobile number.'; }
-      else if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { bad = em; msg = 'Please write your email, for example you@gmail.com.'; }
-      else if (ct && ct.value.trim().length < 2) { bad = ct; msg = 'Please write your city.'; }
+      if (nm && nm.value.trim().length < 2) { bad = nm; msg = 'Please enter your name.'; }
+      else if (mob && !(/^[6-9]\d{9}$/.test(digits(mob.value)) && !/^(\d)\1{9}$/.test(digits(mob.value)) && digits(mob.value) !== '9876543210')) { bad = mob; msg = 'Please enter a valid 10-digit mobile number.'; }
+      else if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { bad = em; msg = 'Please enter a valid email address, for example you@gmail.com.'; }
+      else if (ct && ct.value.trim().length < 2) { bad = ct; msg = 'Please enter your city.'; }
       if (bad) {
         stop();
         if (err2) { err2.textContent = msg; err2.hidden = false; }

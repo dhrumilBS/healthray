@@ -1,7 +1,7 @@
 @media (max-width:980px) { .emr-landing .t-grid { grid-template-columns: 1fr; } }
 
 .emr-landing .video-grid { display: grid; grid-template-columns: minmax(240px, 300px) 1fr; gap: 48px; align-items: center; }
-.emr-landing .video-wrap { position: relative; aspect-ratio: 9/16; width: 100%; max-width: 300px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(var(--ink-rgb), 0.16); cursor: pointer; background: var(--brand-deep); }
+.emr-landing .video-wrap { position: relative; aspect-ratio: 9/16; width: 100%; max-width: 300px; border-radius: var(--hr-radius-card); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(var(--ink-rgb), 0.16); cursor: pointer; background: var(--brand-deep); }
 .emr-landing .video-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease, opacity 0.3s; }
 .emr-landing .video-wrap:hover img { transform: scale(1.03); opacity: 0.85; }
 .emr-landing .video-wrap .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: var(--brand); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transition: transform 0.25s ease, background 0.2s; border: 0; cursor: pointer; padding: 0; }

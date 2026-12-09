@@ -88,7 +88,7 @@ if (!function_exists('hr_testimonials_css')) {
             .hr-testimonials-section .t-card blockquote { font-size: .9rem; color: var(--ink, #122033); line-height: 1.55; border: 0; margin: 0; padding: 0; }
             .hr-testimonials-section .t-card blockquote::before { content: "\201C"; font-family: var(--font-display, inherit); font-size: 2rem; color: var(--brand, #1a73e8); display: block; line-height: .6; margin-bottom: 10px; }
             .hr-testimonials-section .t-who { display: flex; align-items: center; gap: 11px; }
-            .hr-testimonials-section .t-who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--brand-tint, #eff4ff); flex: none; }
+            .hr-testimonials-section .t-who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--brand-tint); flex: none; }
             .hr-testimonials-section .t-who b { display: block; font-size: .88rem; }
             .hr-testimonials-section .t-who span { font-size: .75rem; color: var(--ink-soft, #5b6472); }
             .hr-testimonials-section .ratings { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-top: 32px; }

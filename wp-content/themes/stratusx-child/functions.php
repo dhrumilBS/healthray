@@ -24,7 +24,15 @@
 // =============================================================================
 
 // Theme libraries
-require_once get_stylesheet_directory() . '/lib/widgets.php';
+// Widgets: the site shows no widget areas, so drop the parent theme's sidebars and widgets
+add_action('widgets_init', function () {
+	foreach (array('sidebar-primary', 'sidebar-blog-single', 'sidebar-social-icon', 'sidebar-footer-1', 'sidebar-footer-2', 'sidebar-footer-3', 'sidebar-footer-4', 'sidebar-footer-5') as $hr_sidebar) {
+		unregister_sidebar($hr_sidebar);
+	}
+	foreach (array('WP_Widget_Themo_Social_Icons', 'WP_Widget_Themo_Payments_Accepted', 'WP_Widget_Themo_Contact_Info', 'WP_Widget_Themo_Logo') as $hr_widget) {
+		unregister_widget($hr_widget);
+	}
+}, 20);
 require_once get_stylesheet_directory() . '/lib/compliance-badges.php';
 require_once get_stylesheet_directory() . '/lib/faq.php';
 require_once get_stylesheet_directory() . '/lib/customField.php';
@@ -293,6 +301,11 @@ add_action('wp_enqueue_scripts', function () {
 		wp_enqueue_style('pricing', get_stylesheet_directory_uri() . '/css/pricing.css', array(), hr_asset_version('/css/pricing.css'));
 	}
 
+	// ABDM page (27377): page script (temp-abdm-landing.php)
+	if (is_page(27377)) {
+		wp_enqueue_script('hr-abdm', get_stylesheet_directory_uri() . '/js/abdm.js', array(), hr_asset_version('/js/abdm.js'), true);
+	}
+
 	if (is_page(79928)) {
 		wp_enqueue_script('pharmacy-software', get_stylesheet_directory_uri() . '/js/pharmacy-software.js', array(), hr_asset_version('/js/pharmacy-software.js'), true);
 	}
@@ -406,8 +419,11 @@ function remove_from_homepage()
 
 add_action('wp_enqueue_scripts', 'remove_from_homepage', 100);
 
-// Site-wide Mulish font
+// Site-wide brand palette and Mulish font
 add_action('wp_enqueue_scripts', function () {
+	wp_enqueue_style('hr-brand', get_stylesheet_directory_uri() . '/css/brand.css', array(), hr_asset_version('/css/brand.css'));
+	wp_enqueue_style('hr-buttons', get_stylesheet_directory_uri() . '/css/buttons.css', array('hr-brand'), hr_asset_version('/css/buttons.css'));
+	wp_enqueue_style('hr-forms', get_stylesheet_directory_uri() . '/css/forms.css', array('hr-brand'), hr_asset_version('/css/forms.css'));
 	wp_enqueue_style('hr-mulish', 'https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap', array(), null);
 	wp_enqueue_style('hr-font-family', get_stylesheet_directory_uri() . '/css/font-family.css', array('hr-mulish'), hr_asset_version('/css/font-family.css'));
 }, 999);
@@ -1647,15 +1663,13 @@ function healthray_security_faq_items()
 // ABDM FAQs - one list for the page accordion (temp-abdm-landing.php) and the FAQPage schema
 function healthray_abdm_faq_items()
 {
+	// 'lead' is printed in bold at the start of the answer on the page; 'a' is the full answer (also used for the FAQPage schema).
 	return array(
-		array('q' => 'What is ABDM?', 'a' => "ABDM, the Ayushman Bharat Digital Mission, is the Government of India's programme to build a connected digital health ecosystem. It gives every resident a free ABHA health ID, keeps national registries of doctors (HPR) and health facilities (HFR), and lets health records move between providers with the patient's consent.",),
-		array('q' => 'When was ABDM launched and who runs it?', 'a' => 'Prime Minister Narendra Modi launched ABDM nationwide on 27 September 2021. It started as a pilot, the National Digital Health Mission, in six union territories in August 2020. The National Health Authority (NHA), under the Ministry of Health and Family Welfare, implements it.',),
-		array('q' => 'What does ABDM integration mean for a hospital or clinic?', 'a' => "It means your hospital software can create and verify patients' ABHA numbers, link the records you create to those ABHA numbers, and share or receive records through ABDM with the patient's consent. Your facility is listed on the Health Facility Registry and your doctors on the Healthcare Professionals Registry.",),
-		array('q' => 'What are ABDM milestones M1, M2 and M3?', 'a' => 'They are the three stages of ABDM integration for software. M1 covers creating and verifying ABHA numbers at registration. M2 makes your facility a Health Information Provider: the records you create are linked to the ABHA and can be shared. M3 makes it a Health Information User: with consent, you can request and view records created by other providers.',),
-		array('q' => "Does ABDM store patients' medical records centrally?", 'a' => 'No. ABDM uses a federated design: records stay with the hospital, clinic or lab that created them. ABDM only routes a record from one provider to another when the patient approves the request through the consent manager.',),
-		array('q' => 'Can patient records be shared through ABDM without consent?', 'a' => 'No. Every request to see a patient\'s records needs the patient\'s consent, given in the ABHA app or another approved app. The patient can choose which records to share, set how long access lasts and withdraw consent at any time.',),
-		array('q' => 'Do hospitals get incentives for using ABDM?', 'a' => 'Yes. Under the Digital Health Incentive Scheme (DHIS), eligible hospitals, clinics, labs and digital solution companies earn incentives for health records linked to ABHA numbers, above a baseline set by the scheme. See our DHIS page for how the scheme works.',),
-		array('q' => 'Is Healthray ABDM compliant?', 'a' => 'Yes. Healthray is an ABDM certified HMIS partner, integrated for milestones M1, M2 and M3 and for NHCX, the National Health Claims Exchange (integration completed 4 December 2026). It is listed on the partners page of abdm.gov.in and is NHA approved. ABHA creation and verification, and linking records to the patient\'s ABHA, are part of the normal OPD and IPD workflow, so your staff do not need a separate portal or a second login.',),
+		array('q' => 'What if a patient says no to ABHA?', 'lead' => "It is the patient's choice.", 'a' => "It is the patient's choice. The government says no patient can be forced to join ABDM. In Healthray you register and treat the patient as before, without an ABHA number.",),
+		array('q' => "Who can see my patients' records?", 'lead' => 'Only a doctor or hospital that the patient allows.', 'a' => 'Only a doctor or hospital that the patient allows. The patient gives the permission, and can choose which records to share.',),
+		array('q' => 'Where are the records kept? Does the government get a copy?', 'lead' => "They stay in your hospital's software.", 'a' => "They stay in your hospital's software. The government says that ABDM does not keep any medical records, and cannot see them.",),
+		array('q' => "What if the patient's phone is not linked to Aadhaar?", 'a' => 'Healthray has three ways to find or create the ABHA number: with Aadhaar, with the mobile number, or with the ABHA number itself. If none works at the desk, you register the patient without it.',),
+		array('q' => 'What is ABDM, and when did it start?', 'a' => "ABDM is the Ayushman Bharat Digital Mission. It is the Government of India's programme that lets a patient's health records go from one hospital to another, with the patient's permission. It started on 27 September 2021.",),
 	);
 }
 
@@ -2626,6 +2640,23 @@ function load_custom_410_template($template)
 
 add_filter('template_include', 'load_custom_410_template');
 
+// A whitepaper moved to the trash answers 410 Gone (not 404), so search engines drop it for good.
+// Runs before template_include, which then loads 410.php.
+add_action('template_redirect', function () {
+	if (! is_404()) {
+		return;
+	}
+	$path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+	if (! preg_match('#^whitepaper/([^/]+)$#', $path, $m)) {
+		return;
+	}
+	$gone = get_posts(array('post_type' => 'whitepaper', 'post_status' => 'trash', 'meta_key' => '_wp_desired_post_slug', 'meta_value' => sanitize_title($m[1]), 'fields' => 'ids', 'numberposts' => 1));
+	if ($gone) {
+		status_header(410);
+		nocache_headers();
+	}
+}, 1);
+
 // 410 page: its own tab title (Yoast would show the 404 one) and noindex in <head>.
 function hr_410_title($title)
 {
@@ -2874,7 +2905,7 @@ function cf7_validate_mobile_unified($result, $tag)
 	$mobile_raw = isset($_POST['your-number']) ? wp_unslash($_POST['your-number']) : '';
 
 	if (trim($mobile_raw) === '') {
-		$result->invalidate($tag, 'Mobile number is required.');
+		$result->invalidate($tag, 'Please enter your mobile number.');
 		return $result;
 	}
 
@@ -2976,7 +3007,7 @@ function hr_validate_ppc_india_mobile($result, $tag)
 		return $result;
 	}
 	if (hr_india_mobile_digits($raw) === '') {
-		$result->invalidate($tag, 'Please enter a valid 10-digit Indian mobile number.');
+		$result->invalidate($tag, 'Please enter a valid 10-digit mobile number.');
 	}
 	return $result;
 }
@@ -2990,7 +3021,7 @@ add_action('wp_footer', function () {
 ?>
 	<script id="hr-ppc-india-phone">
 		(function() {
-			var MSG = 'Please enter a valid 10-digit Indian mobile number.';
+			var MSG = 'Please enter a valid 10-digit mobile number.';
 
 			function mobile(v) {
 				var s = String(v || '').trim(),
@@ -3602,7 +3633,6 @@ add_action('wp_enqueue_scripts', function () {
 		'main_style',
 		'custom',
 		'owl.carousal',
-		'hr-font-family',
 		'hr-header',
 		'megamenu',
 		'megamenu-genericons',

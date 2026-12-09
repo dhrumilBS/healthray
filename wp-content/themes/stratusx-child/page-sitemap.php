@@ -21,7 +21,7 @@ $speciality_pages = new WP_Query($speciality_args);
 <style>
 	body .hero { padding: 40px 0; }
 	body .site-search { position: relative; max-width: 480px; margin-top: 4px; }
-	body .site-search input { width: 100%; height: 50px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 46px 0 16px; font: inherit; font-size: .95rem; color: var(--ink); background: #fff; transition: .15s; }
+	body .site-search input { width: 100%; height: 50px; border: 1.5px solid var(--line); border-radius: var(--hr-radius-md); padding: 0 46px 0 16px; font: inherit; font-size: .95rem; color: var(--ink); background: #fff; transition: .15s; }
 	body .site-search input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-glow); }
 	body .site-search svg { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--ink-soft); pointer-events: none; }
 	body .search-status { margin-top: 10px; font-size: .85rem; color: var(--ink-soft); min-height: 1.2em; }

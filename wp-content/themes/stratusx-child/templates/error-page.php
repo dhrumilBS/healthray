@@ -17,8 +17,8 @@ $hr_err = wp_parse_args($args ?? array(), array(
 
 ?>
 <style>
-	.hr-err { --ink: #0d1b3e; --navy: #1b3c74; --blue: #0f68ea; --blue-dk: #0a52bd; --slate: #475569; --line: #e3e8f0; --tint: #eff4ff;
-		display: block; padding: 72px 0 96px; background: var(--hr-hero-gradient); font-family: "Mulish", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--slate); text-align: center; }
+	.hr-err { --ink: var(--hr-hero-bg); --navy: var(--hr-primary-color); --blue: var(--hr-blue); --blue-dk: #0a52bd; --slate: var(--hr-ink-soft); --line: #e3e8f0; --tint: var(--brand-tint);
+		display: block; padding: 72px 0 96px; background: var(--hr-hero-gradient); font-family: var(--hr-font); color: var(--slate); text-align: center; }
 	.hr-err *, .hr-err *::before, .hr-err *::after { box-sizing: border-box; }
 	.hr-err .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 	.hr-err-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--blue); font-size: 14px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
@@ -27,7 +27,7 @@ $hr_err = wp_parse_args($args ?? array(), array(
 	.hr-err h1 { max-width: 760px; margin: 18px auto 0; font-family: inherit; font-size: clamp(30px, 4vw, 44px); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; text-transform: none; color: var(--ink); }
 	.hr-err-text { max-width: 600px; margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: var(--slate); }
 	.hr-err-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
-	.hr-err-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 28px; border: 2px solid var(--blue); border-radius: 999px; background: var(--blue); color: #fff; font-size: 16px; font-weight: 700; line-height: 1; text-decoration: none; box-shadow: 0 8px 20px rgba(15, 104, 234, .26); transition: background .15s, border-color .15s, color .15s; }
+	.hr-err-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 28px; border: 2px solid var(--blue); border-radius: var(--hr-radius-pill); background: var(--blue); color: #fff; font-size: 16px; font-weight: 700; line-height: 1; text-decoration: none; box-shadow: 0 8px 20px rgba(15, 104, 234, .26); transition: background .15s, border-color .15s, color .15s; }
 	.hr-err-btn:hover, .hr-err-btn:focus { background: var(--blue-dk); border-color: var(--blue-dk); color: #fff; }
 	.hr-err-btn.is-ghost { background: #fff; color: var(--blue); box-shadow: none; }
 	.hr-err-btn.is-ghost:hover, .hr-err-btn.is-ghost:focus { background: var(--tint); color: var(--blue-dk); }

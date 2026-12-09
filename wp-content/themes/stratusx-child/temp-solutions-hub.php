@@ -90,10 +90,10 @@ $sxh_schema = array(
 
 <style id="sxh-css">
 /* Solutions hub. Every rule is scoped to .sxh (and #myPopup for the popup). Same look as the solution pages. */
-.sxh, #myPopup{--navy:#0D1B3E; --navy2:#1B3C74; --blue:#0F68EA; --ink:#14284F; --body:#4A5D73; --muted:#6C8093;
-  --tint:#EFF4FF; --line:#D9E2F2; --white:#FFFFFF; --sky:#8FB2F5; --soft:#C8D5E3; --green:#157A4A;
+.sxh, #myPopup{--navy:var(--hr-hero-bg); --navy2:var(--hr-primary-color); --blue:var(--hr-blue); --ink:#14284F; --body:#4A5D73; --muted:#6C8093;
+  --tint:var(--brand-tint); --line:var(--hr-line-strong); --white:#FFFFFF; --sky:var(--hr-hero-accent); --soft:#C8D5E3; --green:#157A4A;
   --peach:#FDF1E7; --mint:#E7F6F1; --lilac:#EFEBFC;
-  --font:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font: var(--hr-font);
   color-scheme:light;}
 .sxh, .sxh *{box-sizing:border-box}
 .sxh [hidden]{display:none!important}
@@ -112,15 +112,15 @@ $sxh_schema = array(
 .sxh .head{max-width:760px;display:flex;flex-direction:column;gap:12px;margin:0 auto 44px;text-align:center;align-items:center}
 .sxh .head p{font-size:18px}
 .sxh .label{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
-.sxh .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;border:0;border-radius:12px;padding:15px 26px;font-family:var(--font);font-size:16px;line-height:1.2;cursor:pointer;box-shadow:none;transition:none}
-.sxh .btn:hover{background:#0B57C7;color:#fff}
+.sxh .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;border:0;border-radius:var(--hr-radius-md);padding:15px 26px;font-family:var(--font);font-size:16px;line-height:1.2;cursor:pointer;box-shadow:none;transition:none}
+.sxh .btn:hover{background:var(--hr-blue-dark);color:#fff}
 .sxh .ticks{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
 .sxh .ticks li{position:relative;padding-left:30px;color:var(--ink);font-weight:700;margin:0}
 .sxh .ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#E3F4EC}
 .sxh .ticks li::after{content:"";position:absolute;left:6px;top:8px;width:8px;height:4px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
 
 /* hero */
-.sxh .hero{background:linear-gradient(135deg,#0D1B3E 0%,#1B3C74 58%,#0F68EA 135%);color:var(--soft)}
+.sxh .hero{background:linear-gradient(135deg,var(--hr-hero-bg) 0%,var(--hr-primary-color) 58%,var(--hr-blue) 135%);color:var(--soft)}
 .sxh .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;padding-block:60px 72px;align-items:center}
 .sxh .hero-l{display:flex;flex-direction:column;gap:20px}
 .sxh .copy{display:flex;flex-direction:column;gap:20px}
@@ -128,7 +128,7 @@ $sxh_schema = array(
 .sxh .big{color:#fff;font-weight:900;font-size:clamp(32px,3.9vw,48px);line-height:1.07;letter-spacing:-.02em;text-wrap:balance}
 .sxh .lead{font-size:18.5px;color:#DCE6F5;max-width:52ch}
 .sxh .jump{display:flex;flex-wrap:wrap;gap:10px}
-.sxh .jump a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14.5px;font-weight:700;text-decoration:none}
+.sxh .jump a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--hr-radius-pill);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14.5px;font-weight:700;text-decoration:none}
 .sxh .jump a:hover{background:rgba(255,255,255,.18)}
 .sxh .jump small{color:var(--sky);font-size:13px;font-weight:700}
 .sxh .htrust{display:flex;flex-direction:column;gap:18px;margin-top:6px}
@@ -140,7 +140,7 @@ $sxh_schema = array(
 .sxh .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}
 .sxh .faces img+img{margin-left:-10px}
 .sxh .tiles{display:flex;gap:10px}
-.sxh .tiles span{width:52px;height:52px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;padding:5px}
+.sxh .tiles span{width:52px;height:52px;border-radius:var(--hr-radius-sm);background:#fff;display:flex;align-items:center;justify-content:center;padding:5px}
 .sxh .tiles img{max-height:100%;width:auto}
 .sxh .form{color:var(--body);background:#fff;border-radius:20px;padding:28px;box-shadow:0 30px 70px rgba(3,10,30,.45);display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px}
 .sxh .form h2{font-size:24px}
@@ -157,7 +157,7 @@ $sxh_schema = array(
 .sxh .card.lilac .pic{background:var(--lilac)}
 .sxh .card .pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .sxh .card .body{flex:1;display:flex;flex-direction:column;gap:14px;padding:24px 24px 26px}
-.sxh .size{align-self:flex-start;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--tint);border-radius:999px;padding:4px 10px}
+.sxh .size{align-self:flex-start;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--tint);border-radius:var(--hr-radius-pill);padding:4px 10px}
 .sxh .card h3 a{color:var(--ink);text-decoration:none}
 .sxh .card h3 a:hover{color:var(--blue)}
 .sxh .card .text{font-size:16.5px}
@@ -196,12 +196,12 @@ $sxh_schema = array(
 :is(.sxh, #myPopup) .hr-progress-bar span{display:block;height:100%;border-radius:2px;background:var(--blue)}
 :is(.sxh, #myPopup) .hr-step-title{font-weight:800;color:var(--ink);font-size:16.5px}
 :is(.sxh, #myPopup) .hr-bed-options{display:flex;flex-direction:column;gap:9px}
-:is(.sxh, #myPopup) .hr-bed-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:0;margin:0;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;box-shadow:none;color:var(--ink);font-family:var(--font);font-size:15.5px;font-weight:800;line-height:normal;letter-spacing:normal;text-align:left;text-transform:none;cursor:pointer}
+:is(.sxh, #myPopup) .hr-bed-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:0;margin:0;padding:13px 16px;border:1.5px solid var(--line);border-radius:var(--hr-radius-md);background:#fff;box-shadow:none;color:var(--ink);font-family:var(--font);font-size:15.5px;font-weight:800;line-height:normal;letter-spacing:normal;text-align:left;text-transform:none;cursor:pointer}
 :is(.sxh, #myPopup) .hr-bed-option:hover{border-color:var(--blue);background:#F2F7FF}
 :is(.sxh, #myPopup) .hr-bed-option strong{font-weight:inherit}
 :is(.sxh, #myPopup) .hr-bed-option.hr-bed-full{font-weight:700;color:var(--muted)}
 :is(.sxh, #myPopup) .hr-arrow{flex:none;color:var(--blue);font-size:22px;line-height:1}
-:is(.sxh, #myPopup) .hr-selected-bed{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:10px;padding:9px 12px;color:var(--ink);font-size:14px;font-weight:800}
+:is(.sxh, #myPopup) .hr-selected-bed{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:var(--hr-radius-sm);padding:9px 12px;color:var(--ink);font-size:14px;font-weight:800}
 :is(.sxh, #myPopup) .hr-selected-bed-value{flex:1;min-width:0}
 :is(.sxh, #myPopup) .hr-selected-bed button{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--blue);font-family:var(--font);font-size:14px;font-weight:800;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer}
 :is(.sxh, #myPopup) .hr-selected-bed .hr-back-step{padding:0 2px;font-size:22px;line-height:1}
@@ -209,19 +209,19 @@ $sxh_schema = array(
 :is(.sxh, #myPopup) .hr-demo-form .row-2{display:flex;flex-direction:column;gap:12px}
 :is(.sxh, #myPopup) .hr-demo-form .field{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0}
 :is(.sxh, #myPopup) .hr-demo-form .field label{position:static;display:block;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;color:var(--ink);font-size:12.5px;font-weight:800;line-height:inherit}
-:is(.sxh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control{width:100%;min-width:0;height:auto;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:none;color:var(--body);font-family:var(--font);font-size:15px;line-height:normal;transition:none}
+:is(.sxh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control{width:100%;min-width:0;height:auto;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;box-shadow:none;color:var(--body);font-family:var(--font);font-size:15px;line-height:normal;transition:none}
 :is(.sxh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus{border-color:var(--line);outline:0}
 :is(.sxh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 /* Mobile number: "+91" box in front of the field (built by the script below) */
-:is(.sxh, #myPopup) .hr-phone{display:flex;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+:is(.sxh, #myPopup) .hr-phone{display:flex;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;overflow:hidden}
 :is(.sxh, #myPopup) .hr-phone:focus-within{outline:3px solid var(--sky);outline-offset:2px}
-:is(.sxh, #myPopup) .hr-phone:has(.wpcf7-not-valid){border-color:#DC3232}
+
 :is(.sxh, #myPopup) .hr-cc{flex:none;display:flex;align-items:center;padding:0 10px 0 12px;border-right:1px solid var(--line);background:var(--tint);color:var(--ink);font-size:15px;font-weight:700}
 :is(.sxh, #myPopup) .lead-form .row-2 .field .hr-phone .wpcf7-form-control{flex:1;border:0;border-radius:0;outline:0}
-:is(.sxh, #myPopup) .hr-demo-form .wpcf7-not-valid-tip{margin-top:4px;color:#B42318;font-size:12.5px;font-weight:700;line-height:1.3}
+
 :is(.sxh, #myPopup) .hr-demo-form .form-submit-btn{display:flex;flex-direction:column;position:relative;margin:0}
-:is(.sxh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit{display:block;width:100%;height:auto;margin:0;padding:15px 26px;border:0;border-radius:12px;background:var(--blue);box-shadow:none;color:#fff;font-family:var(--font);font-size:16px;font-weight:800;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer}
-:is(.sxh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:hover{background:#0B57C7;box-shadow:none}
+:is(.sxh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit{display:block;width:100%;height:auto;margin:0;padding:15px 26px;border:0;border-radius:var(--hr-radius-md);background:var(--blue);box-shadow:none;color:#fff;font-family:var(--font);font-size:16px;font-weight:800;line-height:1.2;letter-spacing:normal;text-transform:none;cursor:pointer}
+:is(.sxh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:hover{background:var(--hr-blue-dark);box-shadow:none}
 :is(.sxh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 :is(.sxh, #myPopup) .hr-demo-form .form-note{margin:0;color:var(--muted);font-size:13.5px;line-height:inherit;text-align:center}
 /* Site popup (#myPopup, templates/lead-popup.php) on this page: drawn like the hero form card */
