@@ -305,6 +305,10 @@ add_action('wp_enqueue_scripts', function () {
 	if (is_page(27377)) {
 		wp_enqueue_script('hr-abdm', get_stylesheet_directory_uri() . '/js/abdm.js', array(), hr_asset_version('/js/abdm.js'), true);
 	}
+	// Why Healthray page (30243): logo strip, video tour, GTM events (temp-why-healthray-landing.php)
+	if (is_page(30243)) {
+		wp_enqueue_script('hr-why', get_stylesheet_directory_uri() . '/js/why-healthray.js', array(), hr_asset_version('/js/why-healthray.js'), true);
+	}
 
 	if (is_page(79928)) {
 		wp_enqueue_script('pharmacy-software', get_stylesheet_directory_uri() . '/js/pharmacy-software.js', array(), hr_asset_version('/js/pharmacy-software.js'), true);
@@ -1067,6 +1071,14 @@ add_action('wp_head', function () {
 		echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 	}
 
+	// Why Healthray page
+	if (is_page(30243)) {
+		$why_css_path = get_stylesheet_directory() . '/css/why-healthray.css';
+		if (file_exists($why_css_path)) {
+			echo '<style id="why-healthray-css-inline">' . file_get_contents($why_css_path) . '</style>' . "\n";
+		}
+	}
+
 	// ABDM page
 	if (is_page(27377)) {
 		$abdm_css_path = get_stylesheet_directory() . '/css/abdm-software.css';
@@ -1741,14 +1753,13 @@ function healthray_awards_faq_items()
 function healthray_why_faq_items()
 {
 	return array(
-		array('q' => 'What makes Healthray different from other hospital software?', 'a' => 'Healthray runs the whole hospital on one platform - OPD, IPD, EMR and EHR, laboratory, pharmacy, billing and HR - instead of separate tools that do not talk to each other. One patient record flows across every department, and the platform is NHA approved, ABDM compliant and NABH certified.',),
-		array('q' => 'Does Healthray scale as our hospital grows?', 'a' => 'Yes. A single clinic can start with appointments and EMR, then switch on pharmacy, laboratory, IPD, billing and extra branches later on the same platform, without changing systems or re-entering data.',),
-		array('q' => 'How does Healthray help management make decisions?', 'a' => 'Real-time dashboards and MIS reports show occupancy, revenue, department performance and stock, so management can act on current data instead of month-old spreadsheets.',),
-		array('q' => 'Is Healthray ABDM compliant and secure?', 'a' => 'Yes. Healthray is NHA approved and ABDM compliant, ISO 27001 certified and HIPAA compliant, with role-based access, encryption and audit logs, and a security audit by a CERT-In empanelled auditor.',),
-		array('q' => 'Does Healthray handle medical billing and insurance claims?', 'a' => 'Yes. Healthray covers OPD and IPD billing, GST invoicing, TPA and insurance claims, and PM-JAY and government scheme workflows, with charges posting to the patient bill in real time.',),
-		array('q' => 'Which facilities use Healthray?', 'a' => 'Multi-speciality hospitals, hospital and clinic chains, diagnostic and laboratory centres, pharmacy networks, government and trust hospitals, and healthcare providers in India and the USA.',),
-		array('q' => 'How long does it take to go live?', 'a' => 'Most clinics go live in about a week; mid-size hospitals in one to three weeks, including data migration, configuration and staff training. A dedicated onboarding team handles the transition so care is never interrupted.',),
-		array('q' => 'Is there a free demo?', 'a' => 'Yes. You can book a free 30-minute demo on your own workflow, with no credit card and no commitment. Data migration and staff training are included with implementation.',),
+		array('q' => 'How many days does it take to start using Healthray?', 'a' => 'Hospitals of 100 to 300+ beds started in 11 to 18 working days. Clinics and labs can start in one day.',),
+		array('q' => 'What do we need to use Healthray?', 'a' => 'A computer or laptop with internet, and a browser like Google Chrome.',),
+		array('q' => 'Can we keep Healthray on our own server at the hospital?', 'a' => 'Yes. Healthray can run on the cloud (internet) or on a server at your hospital. Your own server costs a lot more.',),
+		array('q' => 'Do you work with hospitals outside Gujarat?', 'a' => 'Yes. Healthray is used across India, for example by hospitals in Madhya Pradesh and Puducherry.',),
+		array('q' => 'How old is the Healthray company?', 'a' => 'Since 2019. Healthray started in Surat, Gujarat.',),
+		array('q' => 'Can we talk to a hospital that uses Healthray?', 'a' => 'Yes. Ask us, and we connect you with a hospital named on this page.',),
+		array('q' => 'Do we have to sign for a fixed number of years?', 'a' => 'No. There is no fixed time you must stay with Healthray.',),
 	);
 }
 
