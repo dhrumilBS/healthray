@@ -339,3 +339,26 @@ html { scroll-behavior: smooth; }
   :is(.doctor-app-landing, .patient-app-landing) .app-dl { padding: 34px 16px; }
   :is(.doctor-app-landing, .patient-app-landing) .store-badge { padding: 9px 16px; }
 }
+/* Plain feature list (no cards): icon, title, one line, a rule on top. <ul class="plain-feats"><li>svg h3 p</li></ul> */
+.landing-page .plain-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 40px; }
+.landing-page .plain-feats li { padding-top: 22px; border-top: 1px solid var(--line); }
+.landing-page .plain-feats svg { width: 28px; height: 28px; stroke: var(--brand); margin-bottom: 12px; }
+.landing-page .plain-feats h3 { margin-bottom: 6px; }
+.landing-page .plain-feats p { font-size: .95rem; }
+.landing-page .plain-feats a { color: var(--brand); font-weight: 600; }
+/* Plain "go to" links (no cards): bold title with an arrow, one line under it. <ul class="go-links"><li><a><b></b><span></span></a></li></ul> */
+.landing-page .go-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.landing-page .go-links a { display: block; padding: 18px 0; border-top: 1px solid var(--line); }
+.landing-page .go-links b { display: block; font-family: var(--font-display); font-size: 1.08rem; color: var(--ink); }
+.landing-page .go-links b::after { content: " \2192"; color: var(--brand); }
+.landing-page .go-links span { display: block; margin-top: 4px; font-size: .95rem; color: var(--ink-soft); }
+.landing-page .go-links a:hover b { color: var(--brand); }
+@media (max-width: 980px) {
+  .landing-page .plain-feats,
+  .landing-page .go-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .landing-page .plain-feats,
+  .landing-page .go-links { grid-template-columns: 1fr; }
+  .landing-page .plain-feats { gap: 24px; }
+}

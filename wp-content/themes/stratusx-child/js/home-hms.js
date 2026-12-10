@@ -626,7 +626,13 @@
 	addEventListener('resize', relayout);
 	addEventListener('load', function () { relayout(true); });
 	if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { relayout(true); });
-	stack.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { relayout(true); }, { once: true }); });
+	/* No re-layout when a screenshot loads: the frame has a fixed 16:9 size, and re-measuring while scrolling made the page jump.
+	   Instead, load all screenshots before the section is reached, so the next one never fades in empty. */
+	var pre = function () { stack.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; }); };
+	if ('IntersectionObserver' in window) {
+		var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { pre(); io.disconnect(); } }, { rootMargin: '800px 0px' });
+		io.observe(root);
+	} else pre();
 
 	show(0);
 	lastSize = innerWidth + 'x' + innerHeight;

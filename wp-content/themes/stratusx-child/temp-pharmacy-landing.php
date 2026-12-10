@@ -6,11 +6,10 @@
  * Page ID: 79928 | body class: pharmacy-landing | CSS file: pharmacy-software.css
  *
  * No get_header()/get_footer() - matches every other template on this
- * site. Real nav/footer render independently via Elementor Theme Builder.
+ * site. The site header and footer come from the theme (lib/header.php, templates/footer.php).
  *
  * CSS inlining, schema, and body_class additions for this page are
- * centralized in functions.php (is_page(79928) blocks) - see
- * functions-pharmacy-additions.php.
+ * in inc/landing-pages.php and inc/body-classes.php (is_page_template('temp-pharmacy-landing.php') blocks).
  *
  * FAQ content is inlined directly in this file (below) AND separately
  * inlined again in functions.php's schema block, per explicit
@@ -66,8 +65,8 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 
 		<div class="lead-card" id="demo-form">
 			<h2>Book a free pharmacy demo</h2>
-			<p>See a prescription go from counter to compliant bill. Our team replies within one business day. <strong>10% off premium plans</strong> is currently available.</p>
-			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+			<p>See a prescription go from counter to compliant bill. <strong>10% off premium plans</strong> is currently available.</p>
+			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
 		</div>
 	</div>
 </section>
@@ -479,8 +478,8 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 
 				<div class="lead-card">
 					<h2>Book a free pharmacy demo</h2>
-					<p>See a prescription go from counter to compliant bill. Our team replies within one business day. <strong>10% off premium plans</strong> is currently available.</p>
-					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+					<p>See a prescription go from counter to compliant bill. <strong>10% off premium plans</strong> is currently available.</p>
+					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
 				</div>
 			</div>
 			<svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

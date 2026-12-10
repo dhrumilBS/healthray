@@ -7,7 +7,7 @@
  * Source: marketing's package "healthray-hospital-billing-wordpress" (25 Nov 2026). Words, pictures and spacing are approved: do not change.
  * Files:  css/hospital-billing.css and js/hospital-billing.js (enqueued in functions.php). Images and video: media
  *         library (uploads/2026/11 for this page's own pictures; existing faces, badges, photos) and assets/ppc-hims/ logos.
- *         CSS and JS are enqueued in functions.php (is_page(82741)): base.php prints <head> before this file runs,
+ *         CSS and JS are enqueued in inc/assets.php (is_page_template('temp-hospital-billing.php')): base.php prints <head> before this file runs,
  *         so the package's own get_header()/wp_enqueue_scripts lines were removed. Mulish already loads site-wide.
  * Form:   the PPC Form (CF7 11eec7d) in the hero card and in the site popup. Its 2 steps and the "+91" box run in
  *         js/hospital-billing.js (ppc-hims.js loads only on PPC pages). Every "Book a free demo" button opens the popup.

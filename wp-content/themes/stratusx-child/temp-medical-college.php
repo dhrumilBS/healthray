@@ -5,7 +5,7 @@
  *
  * Page:   /solutions/medical-college/ (page 82836).
  * Source: marketing's package "healthray-medical-college-wordpress" (28 Nov 2026). Words, pictures and spacing are approved.
- * Files:  css/medical-college.css and js/medical-college.js (enqueued in functions.php, is_page(82836)).
+ * Files:  css/medical-college.css and js/medical-college.js (enqueued in inc/assets.php, is_page_template('temp-medical-college.php')).
  *         Page pictures and video: media library uploads/2026/11. Faces and badges: existing media library files.
  *         Hospital logos: assets/ppc-hims/ (same as the billing page).
  * Form:   CF7 8bc4c78 "Medical college software", in the hero card and in the site popup (#myPopup).

@@ -49,7 +49,7 @@ $hr_opd_faqs = function_exists( 'healthray_opd_faq_items' ) ? healthray_opd_faq_
     <div class="formbox" id="demo">
       <p class="hr-cta-title">Book a Free Demo</p>
       <p class="fsub">A short video call. We'll show the OPD set up for a place like yours.</p>
-      <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+      <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
     </div>
   </div>
 </section>

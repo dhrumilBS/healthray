@@ -58,6 +58,7 @@ function hr_virtual_url_map()
 			82606,
 			82618,
 			82661,
+			83186,
 		),
 	);
 }

@@ -1391,8 +1391,9 @@ html { scroll-behavior: smooth; }
 .ppc-hims #departments.pinned .g3-grid { position: sticky; top: var(--pin-top, 96px); }
 .ppc-hims #departments.pinned .st-stack { max-width: var(--stack-w, none); }
 .ppc-hims #departments.pinned .g3-copy { display: grid; min-height: 0; }
-.ppc-hims #departments.pinned .g3-copy>div { grid-area: 1/1; display: grid; visibility: hidden; align-content: start; }
-.ppc-hims #departments.pinned .g3-copy>div.on { visibility: visible; }
+.ppc-hims #departments.pinned .g3-copy>div { grid-area: 1/1; display: grid; visibility: hidden; align-content: start; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
+.ppc-hims #departments.pinned .g3-copy>div.on { visibility: visible; opacity: 1; transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) { .ppc-hims #departments.pinned .g3-copy>div { transition: none; } }
 .ppc-hims #departments.pinned .col-item.on .col-bar i { animation: none; width: calc(var(--step-p, 0) * 100%); transition: width .12s linear; }
 @media (max-width: 900px) {
 	.ppc-hims #departments.pinned .g3-grid { gap: 12px; background: var(--white); }

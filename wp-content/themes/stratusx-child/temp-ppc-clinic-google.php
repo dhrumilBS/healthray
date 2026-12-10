@@ -41,7 +41,7 @@ $hr_cl_n        = 0;
           <div class="a-trust">
             <div class="hrow">
               <div class="faces" aria-hidden="true"><img src="<?php echo esc_url($hr_cl_up . '/2024/04/Dr.-Milan-Modi.webp'); ?>" alt=""><img src="<?php echo esc_url($hr_cl_up . '/2025/10/Dr.-kaivan-shah.webp'); ?>" alt=""><img src="<?php echo esc_url($hr_cl_up . '/2025/10/Dr.-Gautam-Beladiya.webp'); ?>" alt=""><img src="<?php echo esc_url($hr_cl_up . '/2025/10/Dr.-Purav-Kansara.webp'); ?>" alt=""><img src="<?php echo esc_url($hr_cl_up . '/2026/10/Dr.-Hinal-Parmar-Rainbow-Hospital.webp'); ?>" alt=""></div>
-              <p><b>5000+ hospitals and clinics</b> across India use Healthray</p>
+              <p><b>2,500+ hospitals and clinics</b> across India use Healthray</p>
             </div>
             <div class="hrow">
               <div class="tiles"><span><img src="<?php echo esc_url($hr_cl_up . '/2026/07/NABH-ehr-certified-150x150.webp'); ?>" alt="NABH certified"></span><span><img src="<?php echo esc_url($hr_cl_up . '/2026/12/ayushman-bharat-digital-mission-150x150.webp'); ?>" alt="ABDM compliant"></span><span><img src="<?php echo esc_url($hr_cl_up . '/2025/07/NHA.webp'); ?>" alt="NHA approved"></span><span><img src="<?php echo esc_url($hr_cl_up . '/2026/03/iso-27001-healthray-150x150.webp'); ?>" alt="ISO 27001"></span></div>

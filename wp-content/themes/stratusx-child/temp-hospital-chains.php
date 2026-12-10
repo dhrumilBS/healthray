@@ -4,7 +4,6 @@
  * Template Post Type: page
  *
  * Solutions page for groups with two or more hospitals (/solutions/hospital-chains/).
- * WordPress also picks this file by slug (page-{slug}.php), so the page can stay on "Default template".
  *
  * Built from the design files template-hospital-chains.php / chains.css / chains.js: same content, markup, CSS and
  * JS. The Roots wrapper prints <head>, the site header and the site footer around this file, so there are no

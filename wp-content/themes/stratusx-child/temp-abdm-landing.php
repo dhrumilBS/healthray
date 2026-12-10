@@ -36,7 +36,7 @@ $hr_ext      = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tru
 					<div class="card hf" id="demo-form">
 						<h2>Book a free ABDM demo</h2>
 						<p>On a video call, we show ABDM working in Healthray. You do not have to buy.</p>
-						<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+						<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
 					</div>
 				</div>
 				<p class="cr">Photo: Shraddha Aarogya Mandir Hospital, Vapi. This hospital uses Healthray.</p>

@@ -360,7 +360,6 @@ $schema = [
 					<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="hr-author-cta-btn hr-author-cta-btn--primary hr-cta-btn" data-hr-popup="hrDemoPopup">Book a Free Demo</a>
 					<a href="<?php echo esc_url(home_url('/contact/')); ?>" class="hr-author-cta-btn hr-author-cta-btn--secondary">Contact Us</a>
 				</div>
-				<p class="hr-author-cta-note">Our team replies within one business day.</p>
 			</div>
 		</div>
 	</section>

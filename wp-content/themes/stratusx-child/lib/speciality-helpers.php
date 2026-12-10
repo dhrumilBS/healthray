@@ -48,9 +48,9 @@ function hr_sp_upload_url($path)
 function hr_sp_defaults()
 {
 	return array(
-		'form_lead'    => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]',
-		'form_demo'    => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]',
-		'form_footer'  => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]',
+		'form_lead'    => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]',
+		'form_demo'    => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]',
+		'form_footer'  => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]',
 		'key_points'   => array(
 			array('icon' => 'globe', 'label' => 'World-wide compliance'),
 			array('icon' => 'clock', 'label' => '24/7 support'),

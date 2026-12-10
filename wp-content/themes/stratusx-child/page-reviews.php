@@ -1076,8 +1076,8 @@ $hr_security_features = array(
 			</div>
 			<div class="lead-card">
 				<p class="lead-card-title">Book A Free Demo</p>
-				<p>See how Healthray fits your hospital workflows. Our team replies within one business day.</p>
-				<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+				<p>See how Healthray fits your hospital workflows.</p>
+				<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
 			</div>
 		</div>
 	</div>

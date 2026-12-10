@@ -45,8 +45,8 @@
       </div>
       <div class="lead-card" id="demo-form">
         <h2>Book a free HIMS demo</h2>
-        <p>A walkthrough built around your hospital's departments and rollout plan. Our team replies within one business day.</p>
-        <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+        <p>A walkthrough built around your hospital's departments and rollout plan.</p>
+        <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
       </div>
     </div>
   </section>
@@ -634,8 +634,8 @@
           </div>
           <div class="lead-card">
             <h2>Book a free HIMS demo</h2>
-            <p>A walkthrough built around your hospital's departments and rollout plan. Our team replies within one business day.</p>
-            <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+            <p>A walkthrough built around your hospital's departments and rollout plan.</p>
+            <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
           </div>
         </div>
         <svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

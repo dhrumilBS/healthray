@@ -2282,7 +2282,7 @@
         </div>
         <div class="price-cta-card">
           <h3>Book a free demo</h3>
-          <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+          <?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
         </div>
       </div>
     </div>

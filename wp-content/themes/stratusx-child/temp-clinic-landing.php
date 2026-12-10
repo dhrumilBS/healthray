@@ -50,8 +50,8 @@ JS file:      js/clinic-landing.js (EMPTY placeholder - this
     <!-- Compact demo form (same shared CF7 form as every other product page) -->
     <div class="lead-card" id="demo-form">
       <h2>Book a free clinic demo</h2>
-      <p>See your clinic's daily flow live - booking to billing. Our team replies within one business day.</p>
-      <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+      <p>See your clinic's daily flow live - booking to billing.</p>
+      <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
     </div>
   </div>
 </section>
@@ -441,8 +441,8 @@ $hr_clinic_clients = array(
 
         <div class="lead-card">
           <h2>Book a free clinic demo</h2>
-          <p>See your clinic's daily flow live. Our team replies within one business day.</p>
-          <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+          <p>See your clinic's daily flow live.</p>
+          <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
         </div>
       </div>
       <svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

@@ -50,8 +50,8 @@
     <!-- Compact demo form (same component as other product pages) -->
     <div class="lead-card" id="demo-form">
       <h2>Book a free LIMS demo</h2>
-      <p>See a sample travel from collection to signed report. Our team replies within one business day. <strong>10% off premium plans</strong> is currently available.</p>
-      <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+      <p>See a sample travel from collection to signed report. <strong>10% off premium plans</strong> is currently available.</p>
+      <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
     </div>
   </div>
 </section>
@@ -453,8 +453,8 @@ $hr_lims_faq = array(
 
         <div class="lead-card">
           <h2>Book a free LIMS demo</h2>
-          <p>See a sample travel from collection to signed report. Our team replies within one business day. <strong>10% off premium plans</strong> is currently available.</p>
-          <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+          <p>See a sample travel from collection to signed report. <strong>10% off premium plans</strong> is currently available.</p>
+          <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
         </div>
       </div>
       <svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

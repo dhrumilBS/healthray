@@ -1,24 +1,36 @@
-/* Doctor Appointment System landing - page-only rules, scoped .doctor-appointment-landing. */
+/* Doctor Appointment System landing - page-only rules, scoped .doctor-appointment-landing. Few boxes: lists, not cards. */
 
 /* Tinted section band (end-to-end flow + FAQ) */
 .doctor-appointment-landing .soft { background: var(--brand-tint); }
 
-/* Booking engine: four cards read better 2x2 than 3 + 1 */
-.doctor-appointment-landing .appt-engine { grid-template-columns: repeat(2, 1fr); }
+/* Booking engine: four items read better 2x2 than 3 + 1 (plain-feats from common-landing.css) */
+.doctor-appointment-landing .appt-engine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-/* End-to-end flow: card with a cover image bleeding to its top and side edges */
-.doctor-appointment-landing .appt-flow .card { overflow: hidden; display: flex; flex-direction: column; }
-.doctor-appointment-landing .appt-flow__media { margin: -26px -26px 20px; aspect-ratio: 3 / 2; background: var(--brand-tint); }
-.doctor-appointment-landing .appt-flow__media img { width: 100%; height: 100%; object-fit: cover; }
+/* End-to-end flow: picture, title and two lines, no card */
+.doctor-appointment-landing .appt-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+.doctor-appointment-landing .appt-flow img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--hr-radius-md); background: #fff; margin-bottom: 14px; }
+.doctor-appointment-landing .appt-flow h3 { margin-bottom: 6px; }
+.doctor-appointment-landing .appt-flow p { font-size: .95rem; }
 
-/* What it means for your clinic: five outcome groups, three cards each */
-.doctor-appointment-landing .appt-ben { margin-top: 44px; }
-.doctor-appointment-landing .appt-ben:first-of-type { margin-top: 0; }
-.doctor-appointment-landing .appt-ben__title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
-.doctor-appointment-landing .appt-ben__title::before { content: ""; width: 26px; height: 3px; background: var(--brand); border-radius: 2px; flex: none; }
-.doctor-appointment-landing .appt-ben .card h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
-.doctor-appointment-landing .appt-ben .card p { font-size: 0.92rem; }
+/* What it means for your clinic: five short lists */
+.doctor-appointment-landing .appt-ben { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
+.doctor-appointment-landing .appt-ben h3 { font-size: 1.15rem; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid var(--brand); display: inline-block; }
+.doctor-appointment-landing .appt-ben ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.doctor-appointment-landing .appt-ben li { font-size: .95rem; color: var(--ink-soft); line-height: 1.5; }
+.doctor-appointment-landing .appt-ben li b { display: block; color: var(--ink); font-weight: 700; }
 
+@media (max-width: 980px) {
+    .doctor-appointment-landing .appt-flow,
+    .doctor-appointment-landing .appt-ben { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 720px) {
-    .doctor-appointment-landing .appt-engine { grid-template-columns: 1fr; }
+    .doctor-appointment-landing .appt-engine,
+    .doctor-appointment-landing .appt-flow,
+    .doctor-appointment-landing .appt-ben { grid-template-columns: 1fr; }
+    /* phone: small picture beside the text, so twelve steps do not make a very long page */
+    .doctor-appointment-landing .appt-flow { gap: 22px; }
+    .doctor-appointment-landing .appt-flow li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+    .doctor-appointment-landing .appt-flow img { grid-row: span 2; width: 92px; aspect-ratio: 1 / 1; margin: 0; border-radius: 12px; }
+    .doctor-appointment-landing .appt-flow h3 { font-size: 1rem; margin-bottom: 4px; }
+    .doctor-appointment-landing .appt-flow p { font-size: .92rem; }
 }

@@ -46,7 +46,7 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
       <div class="card hf" id="a-form">
         <h2>Book a free demo. <span class="h2b">Ask us every question you have.</span></h2>
         <p>In a <span class="nw">30-minute</span> video call, we show you the software for your kind of work.</p>
-        <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+        <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
         <p class="small">The demo is free. You do not have to buy.</p>
       </div>
     </div>

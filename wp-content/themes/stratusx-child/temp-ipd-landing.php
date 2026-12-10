@@ -48,7 +48,7 @@ $hr_ipd_faqs = function_exists( 'healthray_ipd_faq_items' ) ? healthray_ipd_faq_
     <div class="formbox" id="demo">
       <p class="hr-cta-title">Book a Free Demo</p>
       <p class="fsub">A video call. We show the software set up for your number of beds.</p>
-      <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+      <?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
     </div>
   </div>
 </section>

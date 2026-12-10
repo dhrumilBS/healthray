@@ -41,8 +41,8 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 
 		<div class="lead-card" id="demo-form">
 			<h2>Book a free EHR demo</h2>
-			<p>See cross-department record sharing live. Our team replies within one business day.</p>
-			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+			<p>See cross-department record sharing live.</p>
+			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
 		</div>
 	</div>
 </section>
@@ -373,8 +373,8 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 
 				<div class="lead-card">
 					<h2>Book a free EHR demo</h2>
-					<p>See cross-department record sharing live. Our team replies within one business day.</p>
-					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+					<p>See cross-department record sharing live.</p>
+					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
 				</div>
 			</div>
 			<svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

@@ -55,28 +55,8 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 
 		<div class="lead-card" id="demo-form">
 			<h2>Book a free ABDM demo</h2>
-			<p>See ABHA record linking live. Our team replies within one business day.</p>
-			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
-		</div>
-	</div>
-</section>
-
-<!-- ============ COMPLIANCE STANDARDS ============ -->
-<section class="compliance" aria-labelledby="compliance-title">
-	<div class="wrap">
-		<div class="section-head center">
-			<p class="eyebrow">Compliance built in</p>
-			<h2 id="compliance-title">Approved, certified and built on open health standards</h2>
-		</div>
-		<div class="comp-grid">
-			<a class="comp-item comp-link reveal" href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener" title="Official ABDM listing for Healthray (opens a PDF on abdm.gov.in)"><img src="<?php echo esc_url( $hr_media . '/2026/12/ayushman-bharat-digital-mission-150x150.webp' ); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></a>
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/12/abha-healthray-emblem-150x150.webp' ); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/NHA.webp' ); ?>" alt="NHA approved software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>
-			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal"><img src="<?php echo esc_url( $hr_media . '/2026/07/NABH-ehr-certified-150x150.webp' ); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span></a>
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/FHIR.webp' ); ?>" alt="FHIR compliant health record exchange" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/hl7-healthray-150x150.webp' ); ?>" alt="HL7 interoperable hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/iso-27001-healthray-150x150.webp' ); ?>" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
-			<?php hr_compliance_extra_badges(); ?>
+			<p>See ABHA record linking live, on a free video call.</p>
+			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
 		</div>
 	</div>
 </section>
@@ -103,23 +83,23 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 			<h2 id="who-title">Who can claim DHIS incentives?</h2>
 			<p>The scheme is open to all public and private sector entities that create or carry ABHA-linked records.</p>
 		</div>
-		<div class="grid-3">
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M3 21h18M5 21V7l7-4 7 4v14M10 11h4M12 9v4M9 21v-4h6v4"/>' ); ?></span>
+		<ul class="plain-feats">
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M3 21h18M5 21V7l7-4 7 4v14M10 11h4M12 9v4M9 21v-4h6v4"/>' ); ?>
 				<h3>Hospitals, clinics and nursing homes</h3>
 				<p>Public or private, of any bed size, registered on the Health Facility Registry (HFR).</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>' ); ?>
 				<h3>Labs, diagnostic centres and pharmacies</h3>
 				<p>Laboratories, imaging and diagnostic centres and pharmacies, also registered on HFR.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>' ); ?>
 				<h3>Digital solution companies</h3>
 				<p>Companies whose software, such as an HMIS or LMIS, facilities use. They claim for transactions done in their software, when at least 10 of their facilities link records in a month.</p>
-			</div>
-		</div>
+			</li>
+		</ul>
 	</div>
 </section>
 
@@ -218,23 +198,23 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 			<h2 id="healthray-title">Create DHIS-eligible records without extra work</h2>
 			<p>DHIS pays for records your staff already create. The work is making sure each one is linked to the right ABHA.</p>
 		</div>
-		<div class="grid-3">
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2M14.5 10h4M14.5 13.5h3"/>' ); ?></span>
+		<ul class="plain-feats">
+			<li class="reveal">
+				<?php echo $hr_icon( '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2M14.5 10h4M14.5 13.5h3"/>' ); ?>
 				<h3>ABHA at registration</h3>
 				<p>Create or verify the patient's ABHA at the front desk, so the records that follow can be linked to it.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>' ); ?>
 				<h3>Records linked after every visit</h3>
 				<p>Prescriptions, lab reports and discharge summaries are linked to the patient's ABHA inside the OPD and IPD workflow, with no separate portal.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>' ); ?>
 				<h3>OPD, IPD, lab and pharmacy on one system</h3>
 				<p>Category 1 records, discharge summaries and diagnostic reports, come from IPD and the lab. With both on Healthray, both count.</p>
-			</div>
-		</div>
+			</li>
+		</ul>
 		<p class="versus-cta">PM-JAY claims linked to ABHA earn their own DHIS incentive. Healthray supports PM-JAY and government scheme workflows inside billing and claims; read more in our <a href="<?php echo esc_url( home_url( '/pmjay/' ) ); ?>">PM-JAY guide</a> and on the <a href="<?php echo esc_url( home_url( '/hospital-information-management-system/' ) ); ?>">HIMS software</a> page.</p>
 	</div>
 </section>
@@ -246,22 +226,30 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 			<p class="eyebrow">Keep reading</p>
 			<h2 id="related-title">More on India's digital health schemes</h2>
 		</div>
-		<div class="grid-3 related-grid">
-			<a class="card reveal" href="<?php echo esc_url( home_url( '/abdm/' ) ); ?>">
-				<h3>ABDM integration</h3>
-				<p>What ABDM integration means for a hospital: registries, consent and the M1, M2 and M3 milestones.</p>
-				<span class="more">Read about ABDM</span>
-			</a>
-			<a class="card reveal" href="<?php echo esc_url( home_url( '/abha/' ) ); ?>">
-				<h3>ABHA card</h3>
-				<p>What the Ayushman Bharat Health Account is, and how patients create one in a few steps.</p>
-				<span class="more">Read about ABHA</span>
-			</a>
-			<a class="card reveal" href="<?php echo esc_url( home_url( '/pmjay/' ) ); ?>">
-				<h3>PM-JAY</h3>
-				<p>Pradhan Mantri Jan Arogya Yojana: cover, eligibility and what it means for hospitals.</p>
-				<span class="more">Read about PM-JAY</span>
-			</a>
+		<ul class="go-links">
+			<li><a href="<?php echo esc_url( home_url( '/abdm/' ) ); ?>"><b>ABDM integration</b><span>What ABDM integration means for a hospital: registries, consent and the M1, M2 and M3 milestones.</span></a></li>
+			<li><a href="<?php echo esc_url( home_url( '/abha/' ) ); ?>"><b>ABHA card</b><span>What the Ayushman Bharat Health Account is, and how patients create one in a few steps.</span></a></li>
+			<li><a href="<?php echo esc_url( home_url( '/pmjay/' ) ); ?>"><b>PM-JAY</b><span>Pradhan Mantri Jan Arogya Yojana: cover, eligibility and what it means for hospitals.</span></a></li>
+		</ul>
+	</div>
+</section>
+
+<!-- ============ COMPLIANCE STANDARDS ============ -->
+<section class="compliance" aria-labelledby="compliance-title">
+	<div class="wrap">
+		<div class="section-head center">
+			<p class="eyebrow">Compliance built in</p>
+			<h2 id="compliance-title">Approved, certified and built on open health standards</h2>
+		</div>
+		<div class="comp-grid">
+			<a class="comp-item comp-link reveal" href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener" title="Official ABDM listing for Healthray (opens a PDF on abdm.gov.in)"><img src="<?php echo esc_url( $hr_media . '/2026/12/ayushman-bharat-digital-mission-150x150.webp' ); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></a>
+			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/12/abha-healthray-emblem-150x150.webp' ); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
+			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/NHA.webp' ); ?>" alt="NHA approved software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>
+			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal"><img src="<?php echo esc_url( $hr_media . '/2026/07/NABH-ehr-certified-150x150.webp' ); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span></a>
+			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/FHIR.webp' ); ?>" alt="FHIR compliant health record exchange" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
+			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/hl7-healthray-150x150.webp' ); ?>" alt="HL7 interoperable hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
+			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/iso-27001-healthray-150x150.webp' ); ?>" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
+			<?php hr_compliance_extra_badges(); ?>
 		</div>
 	</div>
 </section>
@@ -302,7 +290,7 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 					<h2 id="cta-title">Turn every visit into an ABHA-linked record</h2>
 					<p>A 30-minute demo on your own workflow: ABHA at registration, record linking after each visit and consent-based sharing, so you see exactly what changes for your staff.</p>
 					<ul class="cta-points">
-						<li><?php echo $hr_check; ?> Free demo - no credit card required</li>
+						<li><?php echo $hr_check; ?> Free demo, you do not have to buy</li>
 						<li><?php echo $hr_check; ?> Data migration and staff training included</li>
 						<li><?php echo $hr_check; ?> Support in English, Hindi and Gujarati</li>
 					</ul>
@@ -310,8 +298,8 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 
 				<div class="lead-card">
 					<h2>Book a free ABDM demo</h2>
-					<p>See ABHA record linking live. Our team replies within one business day.</p>
-					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+					<p>Tell us about your hospital, and we call you to fix a time.</p>
+					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
 				</div>
 			</div>
 			<svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

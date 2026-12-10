@@ -3,7 +3,7 @@
  * Template Name: Multispeciality Hospitals
  * Template Post Type: page
  *
- * /solutions/multispeciality-hospitals/ (page 82553). Also picked up by slug (page-{slug}.php).
+ * /solutions/multispeciality-hospitals/ (page 82553).
  * Everything for this page is in this ONE file: images, FAQs, schema, CSS (<style>) and JS (<script>).
  * The Roots wrapper prints <head>, the site header and footer, so no wp_head / enqueue hooks here.
  * CSS is scoped to .msh, and to #myPopup for the popup. Yoast handles title, meta, canonical and base schema; this adds FAQPage.

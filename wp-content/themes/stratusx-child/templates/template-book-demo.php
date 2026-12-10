@@ -33,7 +33,7 @@ Template Name: Book a Demo
 								<h1	>Get a Demo</h1>
 							</div> 
 
-							<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); // was a hidden form + Calendly widget ?>
+							<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); // was a hidden form + Calendly widget ?>
 						</div>
 					</div>
 				</div>

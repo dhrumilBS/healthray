@@ -1,14 +1,13 @@
 <?php
 
 /**
- * Site header and mega menu, coded in the theme (replaces Elementor header template 567 + Max Mega Menu).
+ * Site header and its menu, coded in the theme (the old Elementor header and Max Mega Menu are no longer used).
  *
  * How it is printed: the parent theme's base.php shows an Elementor header when one applies to the page,
- * and otherwise loads templates/header-top-navbar.php. The filter below stops Elementor using template 567
- * (its "Entire Site" header) on the main site, so every normal page falls through to the child theme's
- * templates/header-top-navbar.php, which prints template-parts/site-header.php.
- * Page-specific Elementor headers (template 30745 on /facebook-campaign/) and the country subsites'
- * headers are left alone. PPC and Login pages use templates/base-standalone.php and print no header.
+ * and otherwise loads templates/header-top-navbar.php, which prints template-parts/site-header.php on the main
+ * site and template-parts/site-header-subsite.php on country subsites. The main site has no Elementor header
+ * any more; on subsites the filter below drops their Elementor headers so the common subsite header shows.
+ * PPC and Login pages use templates/base-standalone.php and print no header.
  *
  *   Content  lib/header-menu.php       Markup  template-parts/site-header.php
  *   Styles   css/header.css            Script  js/header.js
@@ -22,11 +21,6 @@ if (! defined('ABSPATH')) {
 
 require_once __DIR__ . '/header-menu.php';
 
-// Elementor header template that this code replaces (main site, condition "Entire Site").
-if (! defined('HR_HEADER_ELEMENTOR_TEMPLATE')) {
-	define('HR_HEADER_ELEMENTOR_TEMPLATE', 567);
-}
-
 /**
  * Is the coded header used on this site? The main site only; country subsites keep their own headers.
  * @return bool
@@ -37,15 +31,11 @@ function hr_site_header_enabled()
 }
 
 /**
- * Elementor Pro: drop template 567 from the header location on the main site.
+ * Elementor Pro, country subsites: every Elementor header gives way to the common subsite header.
  * Returning ID 0 leaves Elementor with no document for it, so it prints nothing and base.php falls back
- * to templates/header-top-navbar.php. Read-only: the template and its display conditions stay as they are.
+ * to templates/header-top-navbar.php. Read-only: the templates and their display conditions stay as they are.
  */
 add_filter('elementor/theme/get_location_templates/template_id', function ($template_id, $location) {
-	if ('header' === $location && HR_HEADER_ELEMENTOR_TEMPLATE === (int) $template_id && hr_site_header_enabled()) {
-		return 0;
-	}
-	// Subsites: every Elementor header gives way to the common subsite header.
 	if ('header' === $location && hr_subsite_header_enabled()) {
 		return 0;
 	}
@@ -105,20 +95,12 @@ add_action('wp_enqueue_scripts', function () {
 }, 20);
 
 /**
- * Max Mega Menu (+ Pro) still load their CSS, icon fonts and scripts while the plugins are active,
- * although nothing renders their menu any more. Drop them on the main site.
+ * Dashicons: only the admin bar uses them on the front end, so drop them for visitors on the main site.
  */
 add_action('wp_enqueue_scripts', function () {
 	if (! hr_site_header_enabled()) {
 		return;
 	}
-	foreach (array('megamenu', 'megamenu-genericons', 'megamenu-fontawesome5', 'megamenu-fontawesome', 'megamenu-fontawesome4', 'megamenu-google-fonts') as $handle) {
-		wp_dequeue_style($handle);
-	}
-	foreach (array('megamenu', 'megamenu-pro') as $handle) {
-		wp_dequeue_script($handle);
-	}
-	// Max Mega Menu enqueued Dashicons for its arrows and close button; the admin bar still needs it.
 	if (! is_admin_bar_showing()) {
 		wp_dequeue_style('dashicons');
 	}

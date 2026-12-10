@@ -54,8 +54,8 @@ $hr_icon      = static function ( $paths ) {
 
 		<div class="lead-card" id="demo-form">
 			<h2>Book a free hospital software demo</h2>
-			<p>For empanelled hospitals: see PM-JAY billing and claims in Healthray. Our team replies within one business day.</p>
-			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+			<p>For empanelled hospitals: see PM-JAY billing and claims in Healthray, on a free video call.</p>
+			<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
 		</div>
 	</div>
 </section>
@@ -149,38 +149,38 @@ $hr_icon      = static function ( $paths ) {
 			<h2 id="benefits-title">What PMJAY covers</h2>
 			<p>Covered treatment is cashless at the hospital. Any member of an eligible family can use the ₹5 lakh, and the cover includes:</p>
 		</div>
-		<div class="grid-3">
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>' ); ?></span>
+		<ul class="plain-feats">
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>' ); ?>
 				<h3>Consultation and treatment</h3>
 				<p>Medical examination, consultation and treatment during the admission.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7zM8.5 8.5l7 7"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7zM8.5 8.5l7 7"/>' ); ?>
 				<h3>Medicines and tests</h3>
 				<p>Medicines, medical consumables, and diagnostic and laboratory tests.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' ); ?>
 				<h3>Surgery, ICU and implants</h3>
 				<p>Intensive and non-intensive care, and implants where the treatment needs them.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>' ); ?>
 				<h3>Hospital stay and food</h3>
 				<p>A bed and food during your stay in hospital.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>' ); ?>
 				<h3>Before and after admission</h3>
 				<p>Tests and medicines for up to 3 days before admission and up to 15 days after discharge.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>' ); ?>
 				<h3>Complications</h3>
 				<p>Treatment of complications that arise during the hospital stay.</p>
-			</div>
-		</div>
+			</li>
+		</ul>
 		<p class="versus-cta">Examples of major treatments covered: prostate cancer treatment, coronary artery bypass grafting, double valve replacement, carotid angioplasty with stent, pulmonary valve replacement, skull base surgery, anterior spine fixation, laryngopharyngectomy with gastric pull-up, and tissue expanders for disfigurement after burns.</p>
 	</div>
 </section>
@@ -248,23 +248,23 @@ $hr_icon      = static function ( $paths ) {
 			<p class="eyebrow">For empanelled hospitals</p>
 			<h2 id="hospitals-title">Running PM-JAY in your hospital</h2>
 		</div>
-		<div class="grid-3">
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M3 21h18M5 21V7l7-4 7 4v14M10 11h4M12 9v4M9 21v-4h6v4"/>' ); ?></span>
+		<ul class="plain-feats">
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M3 21h18M5 21V7l7-4 7 4v14M10 11h4M12 9v4M9 21v-4h6v4"/>' ); ?>
 				<h3>Empanelment</h3>
 				<p>Hospitals apply to their State Health Agency to join PM-JAY and treat patients under its benefit packages.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/>' ); ?>
 				<h3>Pre-authorisation and claims</h3>
 				<p>Most planned treatments need pre-authorisation before admission, and the hospital claims the package rate after discharge.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon( '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2M14.5 10h4M14.5 13.5h3"/>' ); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon( '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2M14.5 10h4M14.5 13.5h3"/>' ); ?>
 				<h3>ABHA-linked claims</h3>
 				<p>PM-JAY claims linked to ABHA and filed through NHCX earn a <a href="<?php echo esc_url( home_url( '/dhis/' ) ); ?>">DHIS incentive</a> of ₹200 or 10% of the claim, whichever is lower (April-September 2026 rates).</p>
-			</div>
-		</div>
+			</li>
+		</ul>
 		<p class="versus-cta">Healthray's hospital software supports PM-JAY and government scheme workflows inside billing and claims, with ABHA created and verified at registration. Healthray is integrated with NHCX, so PM-JAY claims are sent from the patient's bill. See our <a href="<?php echo esc_url( home_url( '/hospital-information-management-system/' ) ); ?>">HIMS software</a>.</p>
 	</div>
 </section>
@@ -276,23 +276,11 @@ $hr_icon      = static function ( $paths ) {
 			<p class="eyebrow">Keep reading</p>
 			<h2 id="related-title">More on India's digital health schemes</h2>
 		</div>
-		<div class="grid-3 related-grid">
-			<a class="card reveal" href="<?php echo esc_url( home_url( '/abha/' ) ); ?>">
-				<h3>ABHA card</h3>
-				<p>Create your free Ayushman Bharat Health Account online and keep your records in one place.</p>
-				<span class="more">Read about ABHA</span>
-			</a>
-			<a class="card reveal" href="<?php echo esc_url( home_url( '/abdm/' ) ); ?>">
-				<h3>Ayushman Bharat Digital Mission</h3>
-				<p>How ABDM connects hospitals, labs and patients, with records shared only on consent.</p>
-				<span class="more">Read about ABDM</span>
-			</a>
-			<a class="card reveal" href="<?php echo esc_url( home_url( '/dhis/' ) ); ?>">
-				<h3>Digital Health Incentive Scheme</h3>
-				<p>How hospitals and labs earn incentives for ABHA-linked records and PM-JAY claims.</p>
-				<span class="more">Read about DHIS</span>
-			</a>
-		</div>
+		<ul class="go-links">
+			<li><a href="<?php echo esc_url( home_url( '/abha/' ) ); ?>"><b>ABHA card</b><span>Create your free Ayushman Bharat Health Account online and keep your records in one place.</span></a></li>
+			<li><a href="<?php echo esc_url( home_url( '/abdm/' ) ); ?>"><b>Ayushman Bharat Digital Mission</b><span>How ABDM connects hospitals, labs and patients, with records shared only on consent.</span></a></li>
+			<li><a href="<?php echo esc_url( home_url( '/dhis/' ) ); ?>"><b>Digital Health Incentive Scheme</b><span>How hospitals and labs earn incentives for ABHA-linked records and PM-JAY claims.</span></a></li>
+		</ul>
 	</div>
 </section>
 
@@ -332,7 +320,7 @@ $hr_icon      = static function ( $paths ) {
 					<h2 id="cta-title">Run PM-JAY billing and claims from one hospital system</h2>
 					<p>A 30-minute demo on your own workflow: ABHA at registration, PM-JAY and government scheme billing, and records linked after every visit.</p>
 					<ul class="cta-points">
-						<li><?php echo $hr_check; ?> Free demo - no credit card required</li>
+						<li><?php echo $hr_check; ?> Free demo, you do not have to buy</li>
 						<li><?php echo $hr_check; ?> Data migration and staff training included</li>
 						<li><?php echo $hr_check; ?> Support in English, Hindi and Gujarati</li>
 					</ul>
@@ -340,8 +328,8 @@ $hr_icon      = static function ( $paths ) {
 
 				<div class="lead-card">
 					<h2>Book a free hospital software demo</h2>
-					<p>See PM-JAY billing and claims in Healthray. Our team replies within one business day.</p>
-					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]' ); ?>
+					<p>Tell us about your hospital, and we call you to fix a time.</p>
+					<?php echo do_shortcode( '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]' ); ?>
 				</div>
 			</div>
 			<svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

@@ -39,7 +39,7 @@
     // Google Ads lead conversion: only on the thank-you pages the forms redirect to after a successful submission.
     // (It used to fire on every page view, so every ad click counted as a conversion.)
     // Thank-you pages: /thank-you/ 28110, /thank-you-fb/ 60060, /thank-you-linkedin/ 60090, /thank-you-openai/ 81370.
-    if (is_page(array(28110, 60060, 60090, 81370))) :
+    if (is_page_template('templates/thank-you.php')) :
     ?>
       gtag('event', 'conversion', {
         'send_to': 'AW-10935864100/Yc8NCInZxdYDEKSW0N4o'

@@ -54,29 +54,8 @@ $hr_icon = static function ($paths) {
 
 		<div class="lead-card" id="demo-form">
 			<h2>Book a free demo</h2>
-			<p>See the doctor app on your own workflow. Our team replies within one business day.</p>
-			<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
-		</div>
-	</div>
-</section>
-
-<!-- ============ COMPLIANCE STANDARDS ============ -->
-<section class="compliance" aria-labelledby="compliance-title">
-	<div class="wrap">
-		<div class="section-head center">
-			<p class="eyebrow">Built on standards</p>
-			<h2 id="compliance-title">Approved, certified and built on open health standards</h2>
-		</div>
-		<div class="comp-grid">
-			<a class="comp-item comp-link reveal" href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener" title="Official ABDM listing for Healthray (opens a PDF on abdm.gov.in)"><img src="<?php echo esc_url($hr_media . '/2026/12/ayushman-bharat-digital-mission-150x150.webp'); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></a>
-			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/12/abha-healthray-emblem-150x150.webp'); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2025/07/NHA.webp'); ?>" alt="NHA approved software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>
-			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal"><img src="<?php echo esc_url($hr_media . '/2026/07/NABH-ehr-certified-150x150.webp'); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span></a>
-			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/Hipaa-healthray-150x150.webp'); ?>" alt="HIPAA compliant hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HIPAA</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/iso-27001-healthray-150x150.webp'); ?>" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/hl7-healthray-150x150.webp'); ?>" alt="HL7 interoperable hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
-			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2025/07/FHIR.webp'); ?>" alt="FHIR compliant health record exchange" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
-			<?php hr_compliance_extra_badges(); ?>
+			<p>See the doctor app on your own workflow, on a free video call.</p>
+			<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
 		</div>
 	</div>
 </section>
@@ -163,38 +142,38 @@ $hr_icon = static function ($paths) {
 			<p class="eyebrow">What you can do</p>
 			<h2 id="features-title">Explore the doctor app features</h2>
 		</div>
-		<div class="grid-3">
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01M9 6h6"/>'); ?></span>
+		<ul class="plain-feats">
+			<li class="reveal">
+				<?php echo $hr_icon('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01M9 6h6"/>'); ?>
 				<h3>EMR on the go</h3>
 				<p>Open a patient's full record on your phone: history, diagnoses, medicines and past visits, ready before you see them.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon('<path d="M9 4H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>'); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon('<path d="M9 4H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>'); ?>
 				<h3>E-prescriptions</h3>
 				<p>Write and share e-prescriptions in a few taps. Each one saves to the same patient record your front desk and pharmacy use.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>'); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>'); ?>
 				<h3>Appointments &amp; OPD queue</h3>
 				<p>See your day at a glance, track the OPD queue and get an alert when a patient books, reschedules or cancels.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon('<path d="M9 2h6M10 2v6l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V2"/><path d="M7 15h10"/>'); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon('<path d="M9 2h6M10 2v6l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V2"/><path d="M7 15h10"/>'); ?>
 				<h3>Lab &amp; radiology reports</h3>
 				<p>Open lab and radiology reports as soon as they are ready, so you can act without waiting for a printout.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon('<rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>'); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon('<rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>'); ?>
 				<h3>Teleconsultation</h3>
 				<p>Consult patients by video, audio or chat from the app, linked to the same record as an in-person visit. <a href="<?php echo esc_url(home_url('/telehealth-services/')); ?>">See telehealth services</a>.</p>
-			</div>
-			<div class="card reveal">
-				<span class="icon"><?php echo $hr_icon('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'); ?></span>
+			</li>
+			<li class="reveal">
+				<?php echo $hr_icon('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'); ?>
 				<h3>Collections &amp; doctor share</h3>
 				<p>Track your consultations, collections and doctor share from your phone, so your numbers are always with you.</p>
-			</div>
-		</div>
+			</li>
+		</ul>
 	</div>
 </section>
 
@@ -235,22 +214,31 @@ $hr_icon = static function ($paths) {
 			<p class="eyebrow">Keep reading</p>
 			<h2 id="related-title">Explore the rest of the platform</h2>
 		</div>
-		<div class="grid-3 related-grid">
-			<a class="card reveal" href="<?php echo esc_url(home_url('/emr-software/')); ?>">
-				<h3>EMR software</h3>
-				<p>The electronic medical record the app opens for every patient.</p>
-				<span class="more">Explore EMR</span>
-			</a>
-			<a class="card reveal" href="<?php echo esc_url(home_url('/ehr-software/')); ?>">
-				<h3>EHR software</h3>
-				<p>The longitudinal record shared across departments and visits.</p>
-				<span class="more">Explore EHR</span>
-			</a>
-			<a class="card reveal" href="<?php echo esc_url(home_url('/patient-mobile-app/')); ?>">
-				<h3>Patient app</h3>
-				<p>The patient's side: booking, reminders, reports and payments.</p>
-				<span class="more">See the patient app</span>
-			</a>
+		<ul class="go-links">
+			<li><a href="<?php echo esc_url(home_url('/emr-software/')); ?>"><b>EMR software</b><span>The electronic medical record the app opens for every patient.</span></a></li>
+			<li><a href="<?php echo esc_url(home_url('/ehr-software/')); ?>"><b>EHR software</b><span>The longitudinal record shared across departments and visits.</span></a></li>
+			<li><a href="<?php echo esc_url(home_url('/patient-mobile-app/')); ?>"><b>Patient app</b><span>The patient's side: booking, reminders, reports and payments.</span></a></li>
+		</ul>
+	</div>
+</section>
+
+<!-- ============ COMPLIANCE STANDARDS ============ -->
+<section class="compliance" aria-labelledby="compliance-title">
+	<div class="wrap">
+		<div class="section-head center">
+			<p class="eyebrow">Built on standards</p>
+			<h2 id="compliance-title">Approved, certified and built on open health standards</h2>
+		</div>
+		<div class="comp-grid">
+			<a class="comp-item comp-link reveal" href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener" title="Official ABDM listing for Healthray (opens a PDF on abdm.gov.in)"><img src="<?php echo esc_url($hr_media . '/2026/12/ayushman-bharat-digital-mission-150x150.webp'); ?>" alt="ABDM compliant hospital software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></a>
+			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/12/abha-healthray-emblem-150x150.webp'); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
+			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2025/07/NHA.webp'); ?>" alt="NHA approved software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>
+			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal"><img src="<?php echo esc_url($hr_media . '/2026/07/NABH-ehr-certified-150x150.webp'); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span></a>
+			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/Hipaa-healthray-150x150.webp'); ?>" alt="HIPAA compliant hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HIPAA</span></div>
+			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/iso-27001-healthray-150x150.webp'); ?>" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
+			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2026/03/hl7-healthray-150x150.webp'); ?>" alt="HL7 interoperable hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
+			<div class="comp-item reveal"><img src="<?php echo esc_url($hr_media . '/2025/07/FHIR.webp'); ?>" alt="FHIR compliant health record exchange" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
+			<?php hr_compliance_extra_badges(); ?>
 		</div>
 	</div>
 </section>
@@ -294,7 +282,7 @@ $hr_icon = static function ($paths) {
 					<h2 id="cta-title">Run your practice from your phone</h2>
 					<p>A 30-minute demo on your own workflow: patient records, e-prescriptions, appointments and the OPD queue, lab and radiology reports, teleconsultation and your collections.</p>
 					<ul class="cta-points">
-						<li><?php echo $hr_check; ?> Free demo - no credit card required</li>
+						<li><?php echo $hr_check; ?> Free demo, you do not have to buy</li>
 						<li><?php echo $hr_check; ?> Data migration and staff training included</li>
 						<li><?php echo $hr_check; ?> Support in English, Hindi and Gujarati</li>
 					</ul>
@@ -302,8 +290,8 @@ $hr_icon = static function ($paths) {
 
 				<div class="lead-card">
 					<h2>Book a free demo</h2>
-					<p>See the doctor app on your own workflow. Our team replies within one business day.</p>
-					<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM - Home Page"]'); ?>
+					<p>Tell us about your hospital, and we call you to fix a time.</p>
+					<?php echo do_shortcode('[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]'); ?>
 				</div>
 			</div>
 			<svg class="ecg-bg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

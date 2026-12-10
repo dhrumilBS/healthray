@@ -4,7 +4,6 @@
  * Template Post Type: page
  *
  * Solutions page for 10-50 bed hospitals and nursing homes (/solutions/small-hospitals-nursing-homes/).
- * WordPress also picks this file by slug (page-{slug}.php), so the page can stay on "Default template".
  *
  * Built from the design file small-hospitals-nursing-homes/index.html: same content, markup, CSS and JS. Images are
  * the files already in the media library (wp-content/uploads), mapped in $hr_shn_map below. An empty entry in that map
