@@ -58,7 +58,7 @@ add_action('wp_head', function () {
 	echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 });
 
-// /blog/ai-in-healthcare-statistics/ only (SEO request, 28 Nov 2026): Dataset schema printed as given,
+// /blog/ai-in-healthcare-statistics/ only (SEO request, 28 Nov 2026; updated 11 Dec 2026): Dataset schema printed as given,
 // the older Dataset from the post's _hr_schema_extra field removed from Yoast's graph (one Dataset only),
 // and the CSV download box placed before the "Top 10 AI in Healthcare Statistics in India (2026)" heading.
 function hr_is_ai_stats_post()
@@ -75,35 +75,52 @@ add_action('wp_head', function () {
   "@context": "https://schema.org/",
   "@type": "Dataset",
   "@id": "https://healthray.com/blog/ai-in-healthcare-statistics/#dataset",
-  "name": "AI in Healthcare Statistics 2026: India Market Size, Adoption & Impact",
-  "description": "A dataset of AI in healthcare statistics for India in 2026. It covers India AI in healthcare market size and growth (CAGR) from different research firms, AI adoption by clinicians and hospitals, hospital IT budgets and EMR adoption, patient views on AI, Ayushman Bharat Digital Mission (ABDM) numbers, government AI health programmes, measured results from AI use in radiology, TB screening, critical care and maternal care, AI healthcare startup funding, and the main challenges. Each number links to its original source.",
+  "name": "India AI in Healthcare Statistics 2026",
+  "alternateName": [
+    "AI in Indian Healthcare Statistics 2026",
+    "India Healthcare AI Adoption and Market Data 2026"
+  ],
+  "description": "India AI in healthcare statistics (2026): 86 source-attributed data points in 11 categories: market size and CAGR estimates by research firm (IMARC Group, Grand View Research, TechSci Research), clinician AI adoption (Elsevier, Philips Future Health Index 2026), hospital AI investment and pilot-to-production rates (EY-CII, CII-PwC), EMR adoption, patient views on generative AI, Ayushman Bharat Digital Mission (ABDM) figures, government AI programmes for TB and diabetic retinopathy screening, measured outcomes in tele-ICU and maternal care, AI healthcare startup funding (Tracxn), and adoption challenges. Columns: id, category, metric, value, unit, qualifier, period, geography, source, source_date, source_url and notes. Every row links to its source. Seventy-six rows are third-party figures that remain attributed to their publishers. Ten rows are original Healthray Research figures from hospitals and clinics on the Healthray platform (OPD workload, wait time, EMR adoption, ABDM integration, AI-assisted prescription time); they describe Healthray users, not all of India. Market estimates from different firms use different definitions and must not be combined. Forecast rows (2030-2034) are marked 'forecast' in the metric name. The CC BY 4.0 licence covers Healthray's compilation and Healthray Research figures; third-party figures remain subject to their publishers' terms.",
   "url": "https://healthray.com/blog/ai-in-healthcare-statistics/",
-  "mainEntityOfPage": {
-    "@id": "https://healthray.com/blog/ai-in-healthcare-statistics/"
-  },
-  "isPartOf": {
-    "@id": "https://healthray.com/blog/ai-in-healthcare-statistics/#article"
-  },
+  "subjectOf": { "@id": "https://healthray.com/blog/ai-in-healthcare-statistics/#article" },
   "creator": {
     "@type": "Organization",
     "@id": "https://healthray.com/#organization",
     "name": "Healthray Technologies",
-    "url": "https://healthray.com/",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "sales",
-      "telephone": "+91-971-487-4435"
-    }
+    "url": "https://healthray.com/"
   },
   "publisher": {
-    "@id": "https://healthray.com/#organization"
+    "@type": "Organization",
+    "@id": "https://healthray.com/#organization",
+    "name": "Healthray Technologies",
+    "url": "https://healthray.com/"
   },
   "datePublished": "2026-11-19",
-  "dateModified": "2026-11-20",
-  "inLanguage": "en-US",
+  "dateModified": "2026-11-28",
+  "version": "1.1",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "creditText": "Healthray Research (2026). AI in Healthcare Statistics 2026: India Market Size, Adoption & Impact. https://healthray.com/blog/ai-in-healthcare-statistics/",
+  "creditText": "Healthray Technologies (2026). India AI in Healthcare Statistics 2026. https://healthray.com/blog/ai-in-healthcare-statistics/",
+  "measurementTechnique": [
+    "Secondary compilation of government publications, parliamentary replies, market research reports and published surveys, with one source URL per data point",
+    "Original analysis of aggregated operational data from hospitals and clinics using the Healthray platform (Healthray Research)"
+  ],
+  "temporalCoverage": "2014/2034",
+  "spatialCoverage": { "@type": "Country", "name": "India" },
+  "variableMeasured": [
+    { "@type": "PropertyValue", "name": "Market size", "description": "India AI in healthcare, generative AI in healthcare and AI in medical diagnostics market size and CAGR, by research firm and year", "unitText": "USD million; percent" },
+    { "@type": "PropertyValue", "name": "Workforce and disease burden", "description": "Registered doctors, nurses and AYUSH practitioners, doctor-population ratio, medical colleges and seats, cancer cases, OPD patients per doctor and patient wait time", "unitText": "count; ratio; patients per day; minutes" },
+    { "@type": "PropertyValue", "name": "Clinician adoption", "description": "Share of clinicians using AI for work and healthcare professionals' views on AI", "unitText": "percent" },
+    { "@type": "PropertyValue", "name": "Hospital investment and AI use", "description": "Provider AI priorities, IT innovation budgets, AI pilot and production rates and barriers", "unitText": "percent" },
+    { "@type": "PropertyValue", "name": "EMR adoption", "description": "Share of hospitals and clinics with fully electronic medical records, by facility type", "unitText": "percent" },
+    { "@type": "PropertyValue", "name": "Patient views", "description": "Share of patients who found generative AI useful during doctor visits", "unitText": "percent" },
+    { "@type": "PropertyValue", "name": "ABDM", "description": "ABHA IDs, linked health records, registered facilities and professionals, and ABDM integration among Healthray users", "unitText": "count; percent" },
+    { "@type": "PropertyValue", "name": "Government AI programmes", "description": "Reach and outcomes of public-sector AI for TB screening, diabetic retinopathy, telemedicine decision support and disease surveillance", "unitText": "count; percent" },
+    { "@type": "PropertyValue", "name": "AI use cases", "description": "Measured reach and impact of AI in breast screening, tele-ICU, maternal and newborn monitoring and prescription time", "unitText": "count; percent; minutes" },
+    { "@type": "PropertyValue", "name": "Startups and funding", "description": "Number of native AI in healthcare companies in India and funding raised by year", "unitText": "count; USD million" },
+    { "@type": "PropertyValue", "name": "Challenges", "description": "AI training gaps, AI output correction, human oversight and data integration barriers", "unitText": "percent" }
+  ],
   "isBasedOn": [
     "https://www.imarcgroup.com/india-artificial-intelligence-in-healthcare-market",
     "https://www.grandviewresearch.com/horizon/outlook/ai-in-healthcare-market/india",
@@ -119,9 +136,9 @@ add_action('wp_head', function () {
     "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU931_DhFQWt.pdf",
     "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2313393&lang=2&reg=48",
     "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=157923&lang=3&reg=3",
-    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227410&lang=1&reg=1",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227410&lang=1&reg=3",
     "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2199422&lang=2&reg=3",
-    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2113683&lang=2&reg=48",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2113683&lang=2&reg=3",
     "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2291777&lang=2&reg=48",
     "https://www.wadhwaniai.org/impact/healthcare/madhunetrai/",
     "https://india.un.org/sites/default/files/2026-03/AI_Health_Compendium_2026_5604af298c.pdf",
@@ -133,43 +150,24 @@ add_action('wp_head', function () {
   "distribution": [
     {
       "@type": "DataDownload",
-      "name": "AI in Healthcare Statistics India 2026 (CSV)",
+      "name": "India AI in Healthcare Statistics 2026 (CSV, 86 rows)",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://healthray.com/wp-content/uploads/2026/11/ai-in-healthcare-statistics-india-2026.csv"
+      "contentUrl": "https://healthray.com/wp-content/uploads/2026/11/ai-in-healthcare-statistics-india-2026.csv",
+      "contentSize": "23 KB",
+      "dateModified": "2026-11-28"
     }
   ],
   "image": "https://healthray.com/wp-content/uploads/2026/11/featured-ai-in-healthcare-statistics-2026-india-market-size-adoption-impact.webp",
   "keywords": [
-    "AI in healthcare statistics",
     "AI in healthcare statistics India",
-    "AI adoption in Indian healthcare",
-    "AI in healthcare market size India",
-    "healthcare AI market",
-    "AI adoption in hospitals",
-    "AI adoption among clinicians",
+    "India AI in healthcare market size",
+    "AI adoption in Indian hospitals",
+    "clinician AI adoption India",
+    "EMR adoption India",
     "ABDM statistics",
-    "AI in radiology India",
-    "AI healthcare startups India"
-  ],
-  "temporalCoverage": "2024/2034",
-  "spatialCoverage": {
-    "@type": "Place",
-    "name": "India"
-  },
-  "variableMeasured": [
-    "India AI in healthcare market size (USD)",
-    "AI in healthcare market growth rate (CAGR)",
-    "Clinicians using AI for work (%)",
-    "Healthcare providers prioritising AI (%)",
-    "Hospital IT innovation budget growth (%)",
-    "Hospital EMR adoption",
-    "Patient views on AI in healthcare",
-    "ABDM health records and IDs",
-    "Government AI health programmes",
-    "AI results in radiology and TB screening",
-    "AI results in critical, maternal and newborn care",
-    "AI healthcare startup funding",
-    "Challenges to AI adoption"
+    "AI TB screening India",
+    "AI healthcare startups India",
+    "healthcare AI dataset India"
   ]
 }
 JSON;

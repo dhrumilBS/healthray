@@ -233,7 +233,7 @@ $hr_cl_n        = 0;
 
 <section class="sec tint"><div class="in">
   <div class="sh-wrap"><h2 class="sh">Questions doctors ask <em>before the demo.</em></h2></div>
-  <div class="faq">
+  <div class="faq hr-fq-list">
     <details name="clinic-faq" open><summary>Will I get many sales calls after I fill this?</summary><p>Our team calls you in Hindi to choose a demo time with you. If you miss the call, we call again. You don’t have to buy anything on the call.</p></details>
     <details name="clinic-faq"><summary>I have only one doctor. Is Healthray too big for my clinic?</summary><p>No. Single-doctor clinics use it. You start with appointments, prescriptions and bills, and add pharmacy or lab later in the same software.</p></details>
     <details name="clinic-faq"><summary>Is it made for my speciality?</summary><p>Yes. Healthray has ready templates for 40+ specialities, like general physician, gynaec, child, bone, eye, ENT, skin and heart. Every doctor also makes their own prescription templates, so the medicines you write most are one click away.</p></details>
