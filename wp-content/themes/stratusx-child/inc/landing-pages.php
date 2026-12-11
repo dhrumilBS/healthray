@@ -741,6 +741,14 @@ add_action('wp_head', function () {
 		echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 	}
 
+	// Free software pages: pathology lab (32906) and pharmacy (45963) share one stylesheet
+	if (is_page_template(array('temp-free-pathology-landing.php', 'temp-free-pharmacy-landing.php'))) {
+		$fpl_css_path = get_stylesheet_directory() . '/css/free-software.css';
+		if (file_exists($fpl_css_path)) {
+			echo '<style id="free-software-css-inline">' . file_get_contents($fpl_css_path) . '</style>' . "\n";
+		}
+	}
+
 	// Doctor Appointment System page (page CSS + product schema)
 	if (is_page_template('temp-doctor-appointment-landing.php')) {
 		$appt_css_path = get_stylesheet_directory() . '/css/doctor-appointment.css';
@@ -1352,8 +1360,52 @@ function healthray_doctor_appointment_faq_items()
 	);
 }
 
+// Free Pathology Lab Software FAQs - page accordion (temp-free-pathology-landing.php) and FAQPage schema.
+// Answers are HTML (<p>/<ul>). Copy edited 11 Dec 2026: free plan answer added, grammar and facts fixed.
+function healthray_free_pathology_faq_items()
+{
+	return array(
+		array('q' => 'Is Healthray’s pathology lab software really free?', 'a' => '<p>Yes, you can start for free. Healthray offers a free demo and a free trial, so you can use the pathology lab software in your own lab before you pay. Small pathology labs can also use our free plan; ask us during the demo if your lab fits. For larger labs, the price depends on your lab size, branches and modules, and we share it after the demo.</p>'),
+		array('q' => 'Which is the most reliable pathology lab software?', 'a' => '<p>Healthray is a reliable choice for pathology labs of every size. It covers sample tracking, lab inventory management and electronic billing, and it integrates with other systems such as human resource management systems and electronic health records (EHR). You can start with a free demo and a free trial of Healthray’s lab report software.</p>'),
+		array('q' => 'How does pathology lab software enhance patient satisfaction?', 'a' => '<p>Pathology lab software speeds up lab work, shortens report turnaround time and keeps each patient’s information in one place. A pathology lab management system automates tasks across every lab department, which reduces errors and improves diagnostic accuracy. Patients get faster, more reliable results.</p>'),
+		array('q' => 'What are the key advantages of pathology lab software?', 'a' => '<p>Pathology lab software removes manual tasks and raises lab efficiency. It streamlines work in every lab department, from patient handling to accounts and administration. A pathology laboratory management system also keeps all lab records in a structured, compliant format.</p>'),
+		array('q' => 'Is there reliable online pathology lab software for big laboratories?', 'a' => '<p>Yes. Big laboratories need software that can collect, sort and report on large amounts of data, so check scalability, data security and compliance with lab regulations when you choose. Healthray’s online pathology lab software is built for this. Large labs can start with a free demo and a free trial, then get a price based on their size, branches and modules. The free plan is meant for small pathology labs.</p>'),
+		array('q' => 'Does pathology lab software provide mobile accessibility?', 'a' => '<p>Yes. Healthray’s pathology lab software is cloud-based, so you can use it from any device, including your phone. Mobile access helps you:</p><ul><li>Check patient reports from anywhere.</li><li>Oversee the work of lab staff.</li><li>Track inventory at any time.</li><li>Improve coordination among staff members.</li><li>Share lab information easily.</li></ul>'),
+		array('q' => 'How does pathology reporting software expand lab services?', 'a' => '<p>Pathology reporting software helps your lab work with licensed healthcare providers and hospitals. It receives test orders and can refer patients to a particular physician, which brings in more revenue and expands your lab services. Automated workflows also improve turnaround time and free up staff time for more productive work.</p>'),
+		array('q' => 'Can pathology lab software consolidate patient data?', 'a' => '<p>Yes. Through electronic health record (EHR) integration, pathology lab software brings each patient’s medical information and details together in one place. Patient data stays centralized, and test reports are easy to share with other doctors.</p>'),
+		array('q' => 'What are the advantages of sample tracking?', 'a' => '<p>Tracking samples by hand is slow and error-prone. Pathology reporting software makes it simple: the path lab software follows each sample through the lab, makes errors easy to spot and keeps a systematic record. This raises overall lab efficiency and builds patients’ trust in your lab.</p>'),
+		array('q' => 'Does pathology software improve workflow management?', 'a' => '<p>Yes. Pathology software automates the whole lab process, from sample management to test reports. It follows lab guidelines, supports good lab practice and lets you set lab tasks by priority.</p>'),
+		array('q' => 'How does pathology software support continuous monitoring?', 'a' => '<p>Pathology software keeps your lab under constant watch. It brings patient data and lab information into one place, sends alerts and regular notifications about lab activity, gives timely reminders and keeps information up to date. This helps doctors make treatment decisions faster.</p>'),
+	);
+}
+
+// Free Pharmacy Software FAQs - page accordion (temp-free-pharmacy-landing.php) and FAQPage schema.
+// Answers are HTML (<p>). Copy edited 11 Dec 2026 from the Elementor toggle; plan facts match temp-pharma-software.php.
+function healthray_free_pharmacy_faq_items()
+{
+	return array(
+		array('q' => 'Is Healthray’s pharmacy software really free?', 'a' => '<p>Yes. The free plan includes 10 bills a month and 1 user, with no time limit. No card is needed and there is no auto payment. If you need more, the Basic plan is ₹4,999 a year + 18% GST (₹5,899) and the Advance plan is ₹9,999 a year + 18% GST (₹11,799). We move your old data for free.</p>'),
+		array('q' => 'Which is the best software for a pharmacy business?', 'a' => '<p>Healthray is a strong choice for pharmacy businesses. It gives you graphical reports, all your data in one place, smooth daily operations, control over large stocks, expiry tracking and digital invoices. Together, these make your pharmacy more efficient.</p>'),
+		array('q' => 'What are the main advantages of free pharmacy software?', 'a' => '<p>Free pharmacy software lets you start without any upfront cost. With Healthray you get a free plan, free training and low-cost paid plans when you grow, so any pharmacy can afford it. It also helps you track staff work and lower pharmacy expenses.</p>'),
+		array('q' => 'Which is the best free pharmacy software?', 'a' => '<p>We recommend Healthray pharmacy management software. It raises efficiency and productivity, lowers expenses and helps your team work smoothly with physicians, pharmacy staff and third parties. You can start on the free plan and upgrade only if you need to.</p>'),
+		array('q' => 'Does free pharmacy management software help improve patient safety?', 'a' => '<p>Yes. It keeps each patient’s past prescriptions and billing records together, protected under strict rules and in line with pharmacy standards. It also keeps exact stock figures and tracks them continuously, which helps avoid dispensing errors.</p>'),
+		array('q' => 'What are the key features of a pharmacy management system?', 'a' => '<p>Key features include prescription management, data security, clear reports, electronic payments and customer relationship management (CRM). It also creates personalized invoices, stores customers’ prescriptions and gives you an analytics dashboard for better decisions.</p>'),
+		array('q' => 'What are the main reasons to choose free pharmacy software?', 'a' => '<p>Pharmacies choose it to improve data quality, meet regulations, automate routine work, reduce medication fraud, work more efficiently and use custom templates. It also scales: you can add or remove features as your needs change.</p>'),
+		array('q' => 'What are the main benefits of pharmacy software?', 'a' => '<p>Pharmacy software controls your inventory in a few clicks, keeps customer data accurate, handles orders from receipt to bill and helps you follow pharmacy guidelines. Other benefits include payroll management, better patient safety and higher profits.</p>'),
+		array('q' => 'How can a pharmacy reduce its costs?', 'a' => '<p>Poor management raises costs for both the pharmacy and its customers. Pharmacy management software cuts costs by digitizing daily operations, raising staff output and reducing losses from expired or excess stock, which helps improve revenue.</p>'),
+		array('q' => 'Does pharmacy management software support inventory analysis?', 'a' => '<p>Yes. It tracks inventory data and analyzes it accurately, so you can manage large stocks, save costs, keep customers satisfied and improve your revenue cycle.</p>'),
+		array('q' => 'What are the main functions of a pharmacy management system?', 'a' => '<p>The main functions are inventory control, billing, customer relationship management, digital invoices and calendar management. Together they reduce clerical errors, improve the customer experience and help grow revenue.</p>'),
+	);
+}
+
 // IPD/OPD/Modules/Hospital billing/ABDM/ABHA/DHIS/PM-JAY/Awards/Why Healthray/Telehealth/Patient Flow/Patient Engagement/Medical IoT/Inventory/EPR/Medical College/Doctor App/Patient App/Billing Software/Billing Services/Doctor Appointment FAQ schema
 add_filter('hr_head_faqs', function ($faqs) {
+	if (is_page_template('temp-free-pathology-landing.php')) {
+		return healthray_free_pathology_faq_items();
+	}
+	if (is_page_template('temp-free-pharmacy-landing.php')) {
+		return healthray_free_pharmacy_faq_items();
+	}
 	if (is_page_template('temp-abdm-landing.php')) {
 		return healthray_abdm_faq_items();
 	}

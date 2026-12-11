@@ -85,6 +85,15 @@ add_filter('body_class', function ($classes) {
 	if (hr_is_login_portal_page()) {
 		$classes[] = 'landing-page';
 	}
+	// Free software pages (lab, pharmacy): shared class for css/free-software.css + a page class; no shared landing styles
+	if (is_page_template('temp-free-pathology-landing.php')) {
+		$classes[] = 'free-software-landing';
+		$classes[] = 'free-pathology-landing';
+	}
+	if (is_page_template('temp-free-pharmacy-landing.php')) {
+		$classes[] = 'free-software-landing';
+		$classes[] = 'free-pharmacy-landing';
+	}
 
 	return array_unique($classes);
 }, 999);
