@@ -96,7 +96,10 @@ function hr_ppc_page_key()
 	if (is_page()) {
 		$template = (string) get_page_template_slug(get_queried_object_id());
 		// Pharmacy and partner pages load their own CSS, JS and popup (standalone via hr_is_login_portal_page())
-		if (preg_match('/^temp-ppc-([a-z0-9]+)(?:-[a-z0-9-]+)?\.php$/', $template, $m) && !in_array($m[1], array('pharma', 'partner'), true)) {
+		if ('temp-ppc-ke-meta.php' === $template) {
+			// Kenya Meta page: own CSS/JS (css/ppc-ke-meta.css, js/ppc-ke-meta.js), not the shared "ke" files
+			$found = 'ke-meta';
+		} elseif (preg_match('/^temp-ppc-([a-z0-9]+)(?:-[a-z0-9-]+)?\.php$/', $template, $m) && !in_array($m[1], array('pharma', 'partner'), true)) {
 			$found = $m[1];
 		}
 	}

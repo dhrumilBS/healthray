@@ -59,6 +59,9 @@ function hr_virtual_url_map()
 			82618,
 			82661,
 			83186,
+			83287, // Kenya Meta ads (temp-ppc-ke-meta.php)
+			83289, // Ghana Google ads (temp-ppc-gh-google.php)
+			83298, // Ghana Meta ads (temp-ppc-gh-meta.php)
 		),
 	);
 }
