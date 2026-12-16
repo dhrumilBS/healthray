@@ -1,22 +1,17 @@
 <?php
 /**
  * Template Name: PPC - HIMS Meta
- *
- * Meta / Instagram ads landing page (healthray.com/ppc/hms-meta/). Same system as the Google and ChatGPT pages:
- * css/ppc-hims.css (section 33 = this page), js/ppc-hims.js (section 8 = this page), templates/ppc-hims/ partials,
- * the PPC Form stepper in the hero card and the site-wide popup that every "Book free demo" button opens.
+ * TODO: confirm the cost section (free trial, and what the written quote includes).
  */
 
 defined('ABSPATH') || exit;
 
-// Popup heading and text for this page (setup.php adds the form).
 $ppc_popup = array(
 	'title' => 'Book free demo',
 	'text'  => 'Free 30-minute live demo. Answer 2 quick questions and we will show you the software set up for a hospital like yours.',
 );
 require __DIR__ . '/templates/ppc-hims/setup.php';
 
-// js/ppc-hims.js section 8 (GTM events, UTM / fbclid into the form, thank-you panel) runs on this class.
 add_filter('body_class', function ($classes) {
 	$classes[] = 'hr-hms-meta';
 	return $classes;
@@ -40,7 +35,7 @@ $ppc_problems = array(
 <?php get_template_part('templates/ppc/header', null, array('cta' => 'Book free demo', 'class' => 'hr-cta-btn', 'attrs' => array('data-from' => 'header'))); ?>
 
 <main>
-  <!-- 1. HERO: the pain from the ad in their words (kicker), what it is (h1), their 3 fears (sub). Form beside it. -->
+
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -119,8 +114,6 @@ $ppc_problems = array(
 
   <?php include __DIR__ . '/templates/ppc-hims/logos.php'; ?>
 
-  <!-- 3. PROBLEMS: the same list as the ad, so the reader knows they are in the right place.
-       Each card = the problem in their words, then what Healthray does, in plain words. -->
   <section class="section tint">
     <div class="wrap">
       <div class="sec-head">
@@ -143,7 +136,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 4. PRODUCT WALKTHROUGH: "what does it look like, is it easy?" -->
   <section class="section walk" aria-labelledby="walkTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -159,7 +151,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 5. THE BIGGEST WORRY: "will my staff use it?" Asked in the owner's own words, answered by a customer first -->
   <section class="section tint">
     <div class="wrap">
       <div class="sec-head">
@@ -214,7 +205,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 6. RESULTS from named hospitals -->
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
@@ -271,8 +261,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 7. COST: their exact question. No price list, but a clear answer and a reason to book.
-       CONFIRM: free trial, and that the written quote lists what is included and what is extra. -->
   <section class="section tint" id="cost">
     <div class="wrap">
       <div class="sec-head">
@@ -312,7 +300,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 8. THE SOFTWARE (real screen) + modules -->
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
@@ -349,7 +336,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 9. FOR THE OWNER -->
   <section class="section tint">
     <div class="wrap">
       <div class="owner">
@@ -371,7 +357,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 10. REVIEWS: each one answers one worry -->
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
@@ -434,7 +419,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 11. HOW WE START + certificates -->
   <section class="section tint">
     <div class="wrap">
       <div class="sec-head">
@@ -473,7 +457,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 12. QUESTIONS, in the order they stop people from filling the form -->
   <section class="section faq-sec">
     <div class="wrap faq-grid">
       <div class="faq">
@@ -481,52 +464,21 @@ $ppc_problems = array(
           <p class="eyebrow">Questions</p>
           <h2 class="h2">Questions hospital owners ask us</h2>
         </div>
-        <div class="hr-fq-list">
-<details name="ppc-faq" open>
-          <summary>Will you keep calling me after I fill the form?</summary>
-          <p>No. We call you once to fix a demo time that suits you. Your number is not shared with anyone.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>How much will it cost?</summary>
-          <p>It depends on your number of beds, the modules you need, and cloud or a server in your hospital. Setup, shifting your old data and staff training are included. After the demo we send you a written quote. A free trial is also available.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>How long is the demo?</summary>
-          <p>About 30 minutes. We show you registration to discharge, billing, TPA claims and reports, set up for a hospital of your size. It helps if your administrator or billing head joins.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>My staff is not good with computers. Will they manage?</summary>
-          <p>Yes. We train each person on their own work before you start, and we start one department at a time. Doctors get ready templates for their speciality. If anyone gets stuck, they can call us during OPD hours.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>We already use another software. What happens to our old data?</summary>
-          <p>We shift your patient, billing and stock data from your current software during setup. At BBMH Hospital in Cuttack it took 1 day, and work did not stop. If you are on paper today, we start with registration and billing.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>What if the internet goes?</summary>
-          <p>Healthray can run on a server inside your hospital, or in a mix of cloud and server. Then OPD, billing and pharmacy keep working even when the internet is down.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>We tried a software before and it did not work out. Why will this be different?</summary>
-          <p>Usually a software fails when staff get one training session and nobody sets it up as per the hospital. We set it up for your departments first, train every person on their own work, start one department at a time, and stay on call during OPD hours after you start.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Can you change it as per our hospital?</summary>
-          <p>Yes. Forms, bill formats, packages and templates are set as per your departments and speciality during setup.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Is it ABDM compliant? Does it handle TPA and insurance bills?</summary>
-          <p>Yes. Healthray is ABDM compliant and NHA approved, with ABHA creation at registration, and NABH certified. Over 1 million ABHA IDs have been made through Healthray. TPA and insurance claims are made from the same patient file as the IPD bill.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Do you have hospitals in my state?</summary>
-          <p>Healthray is used in hospitals in Gujarat, Maharashtra, Uttar Pradesh, Telangana, Odisha, Puducherry and other states. Tell us your city in the form and we can share hospitals near you.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>I sell software, or I am a student.</summary>
-          <p>If you sell software, see the <a href="https://healthray.com/become-a-partner/" rel="nofollow" target="_blank">Healthray partner programme</a>. This page is for hospitals, and we do not share source code or project files.</p>
-        </details>
-</div>
+        <?php
+	hr_faq_list(array(
+		array('q' => 'Will you keep calling me after I fill the form?', 'a' => 'No. We call you once to fix a demo time that suits you. Your number is not shared with anyone.'),
+		array('q' => 'How much will it cost?', 'a' => 'It depends on your number of beds, the modules you need, and cloud or a server in your hospital. Setup, shifting your old data and staff training are included. After the demo we send you a written quote. A free trial is also available.'),
+		array('q' => 'How long is the demo?', 'a' => 'About 30 minutes. We show you registration to discharge, billing, TPA claims and reports, set up for a hospital of your size. It helps if your administrator or billing head joins.'),
+		array('q' => 'My staff is not good with computers. Will they manage?', 'a' => 'Yes. We train each person on their own work before you start, and we start one department at a time. Doctors get ready templates for their speciality. If anyone gets stuck, they can call us during OPD hours.'),
+		array('q' => 'We already use another software. What happens to our old data?', 'a' => 'We shift your patient, billing and stock data from your current software during setup. At BBMH Hospital in Cuttack it took 1 day, and work did not stop. If you are on paper today, we start with registration and billing.'),
+		array('q' => 'What if the internet goes?', 'a' => 'Healthray can run on a server inside your hospital, or in a mix of cloud and server. Then OPD, billing and pharmacy keep working even when the internet is down.'),
+		array('q' => 'We tried a software before and it did not work out. Why will this be different?', 'a' => 'Usually a software fails when staff get one training session and nobody sets it up as per the hospital. We set it up for your departments first, train every person on their own work, start one department at a time, and stay on call during OPD hours after you start.'),
+		array('q' => 'Can you change it as per our hospital?', 'a' => 'Yes. Forms, bill formats, packages and templates are set as per your departments and speciality during setup.'),
+		array('q' => 'Is it ABDM compliant? Does it handle TPA and insurance bills?', 'a' => 'Yes. Healthray is ABDM compliant and NHA approved, with ABHA creation at registration, and NABH certified. Over 1 million ABHA IDs have been made through Healthray. TPA and insurance claims are made from the same patient file as the IPD bill.'),
+		array('q' => 'Do you have hospitals in my state?', 'a' => 'Healthray is used in hospitals in Gujarat, Maharashtra, Uttar Pradesh, Telangana, Odisha, Puducherry and other states. Tell us your city in the form and we can share hospitals near you.'),
+		array('q' => 'I sell software, or I am a student.', 'html' => 'If you sell software, see the <a href="https://healthray.com/become-a-partner/" rel="nofollow" target="_blank">Healthray partner programme</a>. This page is for hospitals, and we do not share source code or project files.'),
+	), 'ppc-faq');
+	?>
       </div>
       <aside class="ask">
         <h3>Still have a question?</h3>
@@ -536,7 +488,6 @@ $ppc_problems = array(
     </div>
   </section>
 
-  <!-- 13. LAST CTA -->
   <section class="final">
     <div class="wrap">
       <div>

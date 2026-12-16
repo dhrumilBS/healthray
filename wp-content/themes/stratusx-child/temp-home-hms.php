@@ -30,7 +30,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
 </script>
 <div class="ppc-hims">
   <div class="hr-home-main" id="hr-home-main">
-    <!-- Hero -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -76,7 +75,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       </div>
     </section>
 
-    <!-- Hospitals -->
     <section class="logos" aria-label="Hospitals using Healthray">
       <div class="wrap">
         <p class="lg-label">Hospitals and medical colleges that run on Healthray</p>
@@ -411,7 +409,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       </div>
     </section>
 
-    <!-- Walkthrough -->
     <section class="section tint walk" id="video-tour" aria-labelledby="walkTitle">
       <div class="wrap">
         <div class="sec-head">
@@ -448,7 +445,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       </div>
     </section>
 
-    <!-- Departments -->
     <section class="section dp dpG auto" id="departments" aria-labelledby="departmentsTitle" style="--auto:6000ms" data-auto="6000">
       <div class="wrap">
         <div class="dp-head">
@@ -660,7 +656,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       </div>
     </section>
 
-    <!-- Who it's for -->
     <section class="section ty" id="hospital-types" aria-labelledby="typesTitle">
       <div class="wrap t2-grid">
         <div class="t2-head">
@@ -703,7 +698,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       </div>
     </section>
 
-    <!-- Staff fear -->
     <section class="section tint" id="staff">
       <div class="wrap">
         <div class="sec-head">
@@ -761,7 +755,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       </div>
     </section>
 
-    <!-- Switch steps -->
     <section class="section sw-sec" id="switching">
       <div class="wrap">
         <div class="sec-head">
@@ -797,7 +790,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       </div>
     </section>
 
-    <!-- Case studies -->
     <section class="section tint rs" id="case-studies">
       <div class="wrap">
         <div class="sec-head">
@@ -835,7 +827,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
         <p class="cs-all"><a href="https://healthray.com/case-studies/">See all case studies →</a></p>
       </div>
     </section>
-    <!-- Testimonials -->
     <section class="section rs" id="testimonials" data-rail>
       <div class="wrap">
         <div class="tm-head">
@@ -881,7 +872,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       </div>
     </section>
 
-    <!-- Pricing -->
     <section class="section tint pr" id="pricing" aria-labelledby="pricingTitle">
       <div class="wrap">
         <div class="p1-head">
@@ -916,7 +906,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
         </div>
       </div>
     </section>
-    <!-- Data safety -->
     <section class="d1 dz" id="data-safety" aria-labelledby="dataSafetyTitle">
       <div class="wrap d1-grid">
         <div>
@@ -986,7 +975,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       </div>
     </section>
 
-    <!-- FAQ -->
     <section class="section tint fq" id="faq" aria-labelledby="faqTitle">
       <div class="wrap f1-grid">
         <div class="f1-side">
@@ -1146,7 +1134,6 @@ $hr_img = 'https://healthray.com/wp-content/uploads/2026/11'; // department imag
       }
     </script>
 
-    <!-- Closing CTA -->
     <section class="section n2 cz" id="book-demo" aria-labelledby="bookDemoTitle">
       <div class="wrap">
         <div class="n2-faces" aria-hidden="true"><img src="https://healthray.com/wp-content/uploads/2026/10/Dr.-Hinal-Parmar-Rainbow-Hospital-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2026/10/Dr.-Deepika-Singhavi-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2025/12/Dr.-Bhaumik-Rathore-Vibrant-Multispecialty-Hospital-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2025/11/Dr.-Gunjan-Desai-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2026/10/Dr.-Ishita-Das-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2026/10/Dr.-Rajesh-B.-Dhirawani-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2024/04/Dr.-Vimal-Dhaduk-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Maharshi-Desai-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2024/04/Dr.-Ketan-Rupala-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Arpit-gajjar-150x150.webp" alt="" loading="lazy" width="68" height="68"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Monil-Parmar-150x150.webp" alt="" loading="lazy" width="68" height="68"></div>

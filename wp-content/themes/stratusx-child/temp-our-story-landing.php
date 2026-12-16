@@ -2,18 +2,6 @@
 /**
  * Template Name: Our Story Landing
  * Template Post Type: page
- *
- * Page:       /our-story/ (page 31213). Body class: landing-page our-story-landing (inc/body-classes.php).
- * CSS:        css/common-landing.css + css/our-story-software.css (inlined by inc/landing-pages.php).
- * JS:         none: reveal-on-scroll and the form handlers live in script.js.
- * Layout:     hero with form, numbers ([hr_stats]), founder letter, journey (timeline below, in code: no ACF),
- *             vision / mission / values, standards, who we serve (links), testimonials, final form.
- *             Short and few boxes: the old "problem" and "values" card grids are now plain lists.
- * Journey:    edit $hr_journey below. The last item is drawn as "now". The old [journey_timeline] shortcode
- *             (ACF fields journey_milestones) is no longer used.
- * Founder:    Ketan's Gravatar from his user account (get_avatar_url(), as author.php does), so the photo
- *             matches /author/ketan-mangukiya/. Avatars are off in Settings > Discussion, so get_avatar()
- *             returns nothing; get_avatar_url() still works.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -28,7 +16,6 @@ $hr_icon         = static function ( $paths ) {
 	return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $paths . '</svg>';
 };
 
-// Our journey, oldest first. Facts as the company gave them (was ACF on this page); edit here.
 $hr_journey = array(
 	array( '2019', 'The beginning', 'Healthray Technologies started in Surat, Gujarat. We built the first version with hospital administrators and clinical staff, from real conversations, not boardroom ideas.' ),
 	array( '2020', 'First hospitals go live', 'During the pandemic, the first hospitals went live on Healthray. The crisis showed how much hospitals need software they can rely on.' ),
@@ -43,7 +30,6 @@ $hr_journey = array(
 
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
 	<div class="wrap">
 		<ol>
@@ -53,7 +39,6 @@ $hr_journey = array(
 	</div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
@@ -82,10 +67,8 @@ $hr_journey = array(
 	</div>
 </section>
 
-<!-- ============ NUMBERS ============ -->
 <?php echo do_shortcode( '[hr_stats aria_label="Healthray in numbers"]' ); ?>
 
-<!-- ============ FOUNDER LETTER (also tells the problem we saw) ============ -->
 <section class="define" aria-labelledby="founder-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -119,7 +102,6 @@ $hr_journey = array(
 	</div>
 </section>
 
-<!-- ============ JOURNEY (in code, no ACF) ============ -->
 <section aria-labelledby="journey-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -138,7 +120,6 @@ $hr_journey = array(
 	</div>
 </section>
 
-<!-- ============ VISION, MISSION AND VALUES ============ -->
 <section class="define" aria-labelledby="mission-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -182,7 +163,6 @@ $hr_journey = array(
 	</div>
 </section>
 
-<!-- ============ STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -203,7 +183,6 @@ $hr_journey = array(
 	</div>
 </section>
 
-<!-- ============ WHO WE SERVE (plain links, no cards) ============ -->
 <section class="define" aria-labelledby="serve-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -221,10 +200,8 @@ $hr_journey = array(
 	</div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
 <?php echo do_shortcode( '[hr_testimonials eyebrow="Customer stories" title="What hospitals say about Healthray"]' ); ?>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta">

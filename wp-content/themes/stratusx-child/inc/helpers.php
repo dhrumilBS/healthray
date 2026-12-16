@@ -83,6 +83,12 @@ function hr_is_login_portal_page()
 	return is_page_template(array('temp-ppc-ng.php', 'temp-login-landing.php', 'temp-ppc-pharma-chatgpt.php', 'temp-ppc-pharma-meta.php', 'temp-ppc-pharma-google.php', 'temp-ppc-partner-meta.php', 'temp-ppc-hims-meta.php'));
 }
 
+// Is any PPC ads page (temp-ppc-*.php)? Noindex, nofollow, ads only.
+function hr_is_ppc_page()
+{
+	return is_page() && 0 === strpos(basename((string) get_page_template_slug(get_queried_object_id())), 'temp-ppc-');
+}
+
 // PPC page key or empty
 function hr_ppc_page_key()
 {
@@ -97,7 +103,7 @@ function hr_ppc_page_key()
 		$template = (string) get_page_template_slug(get_queried_object_id());
 		// Pharmacy and partner pages load their own CSS, JS and popup (standalone via hr_is_login_portal_page())
 		if ('temp-ppc-ke-meta.php' === $template) {
-			// Kenya Meta page: own CSS/JS (css/ppc-ke-meta.css, js/ppc-ke-meta.js), not the shared "ke" files
+			// Kenya Meta page: key 'ke-meta' (body class, script handle, hrPpcKeMeta settings); CSS and JS are the shared ppc-shared files with Kenya and Nigeria
 			$found = 'ke-meta';
 		} elseif (preg_match('/^temp-ppc-([a-z0-9]+)(?:-[a-z0-9-]+)?\.php$/', $template, $m) && !in_array($m[1], array('pharma', 'partner'), true)) {
 			$found = $m[1];

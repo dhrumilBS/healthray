@@ -2,9 +2,6 @@
 
 /**
  * Template Name: PPC - Clinic Google
- *
- * Page 82618, /ppc/clinic-google/. CSS/JS: css/ppc-clinic.css, js/ppc-clinic.js (loaded by functions.php, key "clinic").
- * Form: CF7 "PPC - Clinic", 2 steps; step 1 speciality goes in bed_size; Odoo keys bed_size, name, mobile, email, ref.
  */
 
 defined('ABSPATH') || exit;
@@ -12,9 +9,6 @@ defined('ABSPATH') || exit;
 $hr_cl_form = '[contact-form-7 id="e8978a5" title="PPC - Clinic"]';
 $hr_cl_up   = 'https://healthray.com/wp-content/uploads';
 
-// Google Ads (India) rejects drug names in images. doctor-screen-desk.webp and doctor-screen-phone.webp were
-// exported again on 24 Nov 2026: they now show "Allergy: Dust" (no medicine name). Upload the new files first
-// (replace /2026/11/doctor-screen-desk.webp and /2026/11/doctor-screen-phone.webp), then keep this true.
 $hr_cl_rx_media = true;
 $hr_cl_n        = 0;
 ?>
@@ -425,51 +419,22 @@ $hr_cl_n        = 0;
       <div class="sh-wrap">
         <h2 class="sh">Questions doctors <em>ask us.</em></h2>
       </div>
-      <div class="faq hr-fq-list">
-        <details name="clinic-faq" open>
-          <summary>What is clinic management software?</summary>
-          <p>Software that runs your clinic: patient registration, appointment booking, EMR, e-prescription, billing and reports, all in one place. Healthray does all of this in Chrome or on the mobile app.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>What is a clinic management system?</summary>
-          <p>A clinic management system puts appointments, EMR, e-prescription, billing and reports in one place, so your front desk and doctors work from the same patient file. Healthray is a clinic management system for single-doctor and multi-doctor clinics.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>Is Healthray an EMR or an EHR?</summary>
-          <p>Both. Each patient's records (visits, vitals, reports, prescriptions, notes) are kept as an EMR in your clinic, and can be shared as an ABDM-linked health record (EHR) with the patient's ABHA ID.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>Can I write e-prescriptions?</summary>
-          <p>Yes. Pick from your own templates or repeat the last prescription in one click. It prints on your letterhead and goes to the patient on WhatsApp, in Hindi, Gujarati or 8 more languages.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>I have only one doctor. Is Healthray too big for my clinic?</summary>
-          <p>No. Single-doctor clinics use it. You start with appointments, prescriptions and bills, and add pharmacy or lab later in the same software.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>Is it made for my speciality?</summary>
-          <p>Yes. Healthray has ready templates for 40+ specialities, like general physician, gynaec, child, bone, eye, ENT, skin and heart. Every doctor also makes their own prescription templates, so the medicines you write most are one click away.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>My receptionist is not good with computers. Can they use it?</summary>
-          <p>Yes. Each person learns only their own screen, and a receptionist usually learns it in a day or two. Training is free.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>Do I have to type every prescription?</summary>
-          <p>No. Repeat the last prescription in one click, pick from your own templates, or talk to your patient and let AI Scribe write the notes. You check and save.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>Can I use it on my phone?</summary>
-          <p>Yes. It works in Chrome on a computer, tablet or mobile. Nothing to install. Doctors also use the Healthray DR app on Android and iPhone to see appointments and a patient's history, and to write prescriptions.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>Is it free?</summary>
-          <p>No. Healthray is paid software. The demo, moving your old data and training your staff are free. Your price comes in writing within 24 hours of the demo.</p>
-        </details>
-        <details name="clinic-faq">
-          <summary>Does it make ABHA IDs?</summary>
-          <p>Yes. The ABHA ID is made or checked while the patient is being registered. Healthray is ABDM compliant.</p>
-        </details>
+      <div class="faq">
+        <?php
+        hr_faq_list(array(
+          array('q' => 'What is clinic management software?', 'a' => 'Software that runs your clinic: patient registration, appointment booking, EMR, e-prescription, billing and reports, all in one place. Healthray does all of this in Chrome or on the mobile app.'),
+          array('q' => 'What is a clinic management system?', 'a' => 'A clinic management system puts appointments, EMR, e-prescription, billing and reports in one place, so your front desk and doctors work from the same patient file. Healthray is a clinic management system for single-doctor and multi-doctor clinics.'),
+          array('q' => 'Is Healthray an EMR or an EHR?', 'a' => 'Both. Each patient\'s records (visits, vitals, reports, prescriptions, notes) are kept as an EMR in your clinic, and can be shared as an ABDM-linked health record (EHR) with the patient\'s ABHA ID.'),
+          array('q' => 'Can I write e-prescriptions?', 'a' => 'Yes. Pick from your own templates or repeat the last prescription in one click. It prints on your letterhead and goes to the patient on WhatsApp, in Hindi, Gujarati or 8 more languages.'),
+          array('q' => 'I have only one doctor. Is Healthray too big for my clinic?', 'a' => 'No. Single-doctor clinics use it. You start with appointments, prescriptions and bills, and add pharmacy or lab later in the same software.'),
+          array('q' => 'Is it made for my speciality?', 'a' => 'Yes. Healthray has ready templates for 40+ specialities, like general physician, gynaec, child, bone, eye, ENT, skin and heart. Every doctor also makes their own prescription templates, so the medicines you write most are one click away.'),
+          array('q' => 'My receptionist is not good with computers. Can they use it?', 'a' => 'Yes. Each person learns only their own screen, and a receptionist usually learns it in a day or two. Training is free.'),
+          array('q' => 'Do I have to type every prescription?', 'a' => 'No. Repeat the last prescription in one click, pick from your own templates, or talk to your patient and let AI Scribe write the notes. You check and save.'),
+          array('q' => 'Can I use it on my phone?', 'a' => 'Yes. It works in Chrome on a computer, tablet or mobile. Nothing to install. Doctors also use the Healthray DR app on Android and iPhone to see appointments and a patient\'s history, and to write prescriptions.'),
+          array('q' => 'Is it free?', 'a' => 'No. Healthray is paid software. The demo, moving your old data and training your staff are free. Your price comes in writing within 24 hours of the demo.'),
+          array('q' => 'Does it make ABHA IDs?', 'a' => 'Yes. The ABHA ID is made or checked while the patient is being registered. Healthray is ABDM compliant.'),
+        ), 'clinic-faq');
+        ?>
       </div>
       <p class="notfor"><b>Who Healthray is not for:</b> students looking for a project, and anyone looking for free software or source code.</p>
     </div>

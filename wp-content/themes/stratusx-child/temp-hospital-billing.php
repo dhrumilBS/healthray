@@ -2,25 +2,12 @@
 /**
  * Template Name: Healthray - Hospital Billing Software
  * Template Post Type: page
- *
- * Page:   /modules/hospital-billing-software/ (page 82741, child of /modules/ 82372). Organic SEO page: indexed.
- * Source: marketing's package "healthray-hospital-billing-wordpress" (25 Nov 2026). Words, pictures and spacing are approved: do not change.
- * Files:  css/hospital-billing.css and js/hospital-billing.js (enqueued in functions.php). Images and video: media
- *         library (uploads/2026/11 for this page's own pictures; existing faces, badges, photos) and assets/ppc-hims/ logos.
- *         CSS and JS are enqueued in inc/assets.php (is_page_template('temp-hospital-billing.php')): base.php prints <head> before this file runs,
- *         so the package's own get_header()/wp_enqueue_scripts lines were removed. Mulish already loads site-wide.
- * Form:   the PPC Form (CF7 11eec7d) in the hero card and in the site popup. Its 2 steps and the "+91" box run in
- *         js/hospital-billing.js (ppc-hims.js loads only on PPC pages). Every "Book a free demo" button opens the popup.
- * SEO:    title and description are set in Yoast for this page.
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-// Lead form: the PPC Form (CF7 11eec7d, post 81836), in the hero card and in the site popup (#myPopup)
 $hr_bill_form = '[contact-form-7 id="11eec7d" title="PPC Form"]';
 
-// Site popup: same form, heading and line as the hero card. The 8 "Book a demo" buttons have .hr-cta-btn,
-// so js/script.js opens it (templates/footer.php -> templates/lead-popup.php).
 add_filter( 'hr_ppc_popup_args', static function () use ( $hr_bill_form ) {
 	return array(
 		'form'  => $hr_bill_form,
@@ -29,17 +16,13 @@ add_filter( 'hr_ppc_popup_args', static function () use ( $hr_bill_form ) {
 	);
 } );
 
-// Pictures, video and poster made for this page: media library, uploads/2026/11 (same file names as marketing's package)
 $hr_up   = 'https://healthray.com/wp-content/uploads/2026/11/';
-// Hospital logos used across the site (theme folder). Faces, badges and hospital photos: existing media library files.
 $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
 ?>
-
 
 <div class="hr-billing">
 <div class="hr-page">
 
-  <!-- ===== Section 1 · Hero (approved) ===== -->
   <section class="a-hero"><div class="in">
     <div class="a-l">
       <div class="a-copy">
@@ -72,7 +55,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div>
   </div></section>
 
-  <!-- ===== Section 2 · Logo strip (fixed: same as home-new-page) ===== -->
   <section class="logos" aria-label="Hospitals using Healthray"><div class="in">
     <p class="lg-label">Hospitals and medical colleges that use Healthray</p>
     <div class="marquee"><div class="marquee-track" id="lgtrack">
@@ -96,7 +78,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div></div>
   </div></section>
 
-  <!-- ===== Section 3 · Video tour (fixed: same as home-new-page, billing words) ===== -->
   <section class="sec tint" id="how" aria-labelledby="walkTitle"><div class="in">
     <div class="sh c">
       <p class="eyebrow">Video tour</p>
@@ -122,7 +103,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div>
   </div></section>
 
-  <!-- ===== What is hospital billing software (organic SEO, approved 25 Nov 2026) ===== -->
   <section class="sec wh" id="what">
     <div class="in"><div class="wh2">
       <div><h2>What is <span class="hl">hospital billing software</span>?</h2>
@@ -132,7 +112,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div></div>
   </section>
 
-  <!-- ===== Section 4 · Four places a hospital bill loses money (Version A, temporary pick) ===== -->
   <section class="sec tint s4t" id="money">
     <div class="in">
       <div class="sh">
@@ -161,7 +140,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div>
   </section>
 
-<!-- ===== Section 5 · Every bill in one software (Version D, approved) ===== -->
   <section class="sec s5 s5w" id="bills">
     <div class="in">
       <div class="cm-head"><div class="sh"><h2>All your hospital bills <span class="hl">in one software</span></h2><p class="lead">OPD bill, IPD bill, cashless TPA bill and package bill. One patient file and one rate list, from the first visit to the final bill.</p></div><div class="cm-nav"><button type="button" class="cm-prev" aria-label="Previous bill">‹</button><button type="button" class="cm-next" aria-label="Next bill">›</button></div></div>
@@ -171,7 +149,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div>
   </section>
 
-<!-- ===== Hospital billing process, step by step (organic SEO, approved 25 Nov 2026) ===== -->
   <section class="sec tint pr" id="process">
     <div class="in">
       <div class="sh"><h2>Hospital billing process in Healthray, <span class="hl">step by step</span></h2><p class="lead">How one patient's bill is made, from the first visit to discharge.</p></div>
@@ -179,7 +156,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div>
   </section>
 
-<!-- ===== Section 6 · The right rate for every patient (Version 3, approved) ===== -->
   <section class="sec s6" id="rates">
     <div class="in">
       <div class="sh c"><h2>The right rate on every bill: <span class="hl">cash, TPA or company patient</span></h2><p class="lead">Set your rates once for cash, each TPA and each company, and for each ward. The bill takes the right rate by itself, so counter staff do not need to check a rate list.</p></div>
@@ -189,7 +165,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div>
   </section>
 
-<!-- ===== Section 7 · What changed at hospitals like yours (Version 1, approved) ===== -->
   <section class="sec tint s7" id="results">
     <div class="in">
       <div class="hd7"><div class="sh"><h2>Results at hospitals <span class="hl">like yours</span></h2><p class="lead">Four hospitals that make all their bills in Healthray. These numbers are from their case studies.</p></div><div class="ar7"><button type="button" class="p7" aria-label="Previous hospitals">←</button><button type="button" class="n7" aria-label="Next hospitals">→</button></div></div>
@@ -198,7 +173,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div>
   </section>
 
-<!-- ===== Section 8 · Move to Healthray without stopping your billing (Version 1, approved) ===== -->
   <section class="sec s8" id="move">
     <div class="in">
       <div class="sh"><h2>Move to Healthray <span class="hl">without stopping your billing</span></h2><p class="lead">Our team brings in your old records, teaches your staff and starts one counter at a time. Most hospitals in our case studies started in under 2 weeks.</p></div>
@@ -208,7 +182,6 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div>
   </section>
 
-<!-- ===== Section 9 · What Healthray costs for a hospital your size (Version 1, approved) ===== -->
   <section class="sec s9 nv9" id="price">
     <div class="in">
       <div class="sh"><h2>What Healthray costs for <span class="hl">a hospital your size</span></h2><p class="lead">There is no fixed price list. Three things decide your price, so a 30-bed hospital pays less than a 300-bed hospital.</p></div>
@@ -220,9 +193,7 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     </div>
   </section>
 
-  <!-- ===== Section 10 · Questions + last call (Version 1, approved) ===== -->
   <?php
-  // FAQ: shared section (templates/module-faq.php); the same items feed the FAQPage schema
   get_template_part( 'templates/module-faq', null, array(
     'section_class' => 'sec tint q10',
     'wrap_class'    => 'in',
@@ -237,5 +208,5 @@ $hr_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
     <div class="in c10"><div class="faces10" aria-hidden="true"><span class="fs10"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Bhaumik-Rathore-150x150.webp" alt="" width="44" height="44"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Monil-Parmar-150x150.webp" alt="" width="44" height="44"><img src="https://healthray.com/wp-content/uploads/2024/04/Dr.-Vimal-Dhaduk-150x150.webp" alt="" width="44" height="44"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Arpit-gajjar-150x150.webp" alt="" width="44" height="44"></span><span>2,500+ hospitals and clinics use Healthray</span></div><p class="lh10 hr-cta-title">See your own bills in Healthray, <span class="hl">before you decide</span></p><p class="lead">In a free 30-minute demo we make an OPD bill, an admitted patient's bill and a cashless bill for a hospital like yours.</p><a class="btn hr-cta-btn big10" href="#a-form">Show me Healthray for my hospital <span aria-hidden="true">→</span></a><p class="prom10">The demo is free. You do not have to buy.</p></div>
   </section>
 </div>
-</div><!-- /.hr-billing -->
+</div>
 

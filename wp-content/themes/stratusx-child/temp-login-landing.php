@@ -1,9 +1,8 @@
 <?php
 
-/*
-Template Name: Login Portal Landing Page
-Page ID:     81325   (/log-in/)
-*/
+/**
+ * Template Name: Login Portal Landing Page
+ */
 
 if (! defined('ABSPATH')) {
 	exit;
@@ -25,7 +24,6 @@ if (! defined('ABSPATH')) {
 		</div>
 	</section>
 
-	<!-- ---- Portal cards ---- -->
 	<section class="login-portals" aria-label="Choose your Healthray portal">
 		<div class="wrap">
 			<div class="grid-3 login-portal-grid">
@@ -87,7 +85,6 @@ if (! defined('ABSPATH')) {
 		</div>
 	</section>
 
-	<!-- ---- Support card (stands in for the removed site footer) ---- -->
 	<section class="login-contact-note" aria-labelledby="login-help-title">
 		<div class="wrap">
 

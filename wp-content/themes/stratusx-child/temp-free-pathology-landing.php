@@ -2,19 +2,6 @@
 /**
  * Template Name: Free Pathology Lab Software
  * Template Post Type: page
- *
- * Page:       /free-pathology-lab-software/ (page 32906)
- * Body class: free-software-landing free-pathology-landing (no shared landing-page class)
- * CSS:        css/free-software.css, shared with the free pharmacy page (inlined in wp_head, inc/landing-pages.php)
- * JS:         js/free-software.js (testimonial slider, shared; enqueued in inc/assets.php). FAQ: shared hr_faq_list() (lib/faq.php).
- * FAQ:        healthray_free_pathology_faq_items() in inc/landing-pages.php (page accordion + FAQPage schema)
- *
- * Rebuilt in code from the Elementor page. Copy edited 11 Dec 2026 (grammar, facts, free plan FAQ); keep
- * the keywords (free pathology lab software, pathology reporting software) when editing. Forms unchanged:
- *   - hero: CF7 "Lab Page Form" (e197127)
- *   - CTA:  CF7 "CTA Form - CTA section" (3de5d32)
- * Testimonials and the data protection + CTA band were the Elementor templates 38272 and 26869;
- * their copy is now in this file (new design). The templates stay in use on templates/template-lab-state*.php.
  */
 $fpl_media = 'https://healthray.com/wp-content/uploads';
 $fpl_tick  = $fpl_media . '/2024/03/tick.svg';
@@ -65,8 +52,6 @@ $fpl_benefits = array(
 	)),
 );
 
-// Testimonials: logo, name, location, quote, stars. Quotes are the customers' own words (Elementor template 38272);
-// the Pratham Laboratory and Bansal Diagnostics quotes were dropped on 11 Dec 2026 (garbled wording).
 $fpl_testimonials = array(
 	array('2024/01/Diabcare-lab-1.webp', 'Diabcare Laboratory', 'Mumbai, Maharashtra', 'Healthray’s LIMS solution has comprehensive features that improves collaboration among internal staff and helps in immense patient satisfaction.', 5),
 	array('2024/01/Universal-lab-1.webp', 'Universal Hospital', 'Surat, Gujarat', 'Healthray’s LIMS solution is the best lab software. It is the leading solution for automating the lab system and enhances productivity.', 5),
@@ -78,7 +63,6 @@ $fpl_testimonials = array(
 ?>
 <main class="fpl-page">
 
-	<!-- Hero -->
 	<section class="fpl-hero">
 		<div class="fpl-wrap fpl-hero-row">
 			<div class="fpl-hero-text">
@@ -91,7 +75,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Stats -->
 	<section class="fpl-stats-sec">
 		<div class="fpl-wrap fpl-wrap-wide">
 			<div class="fpl-stats">
@@ -106,7 +89,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Why choose -->
 	<section class="fpl-features-sec">
 		<div class="fpl-wrap">
 			<h2 class="fpl-sec-title">Why Choose the Best Free <span>Pathology Lab Software?</span></h2>
@@ -125,7 +107,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Unique benefits -->
 	<section class="fpl-benefits-sec">
 		<div class="fpl-wrap">
 			<h2 class="fpl-sec-title">Unique Benefits of Our <span>Free Pathology</span> Software</h2>
@@ -146,7 +127,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Reports band -->
 	<section class="fpl-reports-sec">
 		<div class="fpl-wrap">
 			<h2 class="fpl-reports-title">Optimize Your Lab Resources with Our Software</h2>
@@ -155,7 +135,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Testimonials (copy from the Lab Testimonial Elementor template 38272) -->
 	<section class="fpl-testi-sec" aria-labelledby="fpl-testi-title">
 		<div class="fpl-wrap">
 			<h2 id="fpl-testi-title" class="fpl-sec-title">What <span>Our Customers</span> Say About <span>Our LIMS</span> System</h2>
@@ -190,7 +169,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- FAQ -->
 	<section class="fpl-faq-sec" aria-labelledby="fpl-faq-title">
 		<div class="fpl-wrap fpl-wrap-faq">
 			<div class="fpl-pre">GET ANSWERS​</div>
@@ -199,7 +177,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Data protection + CTA (copy from the CTA footer Elementor template 26869) -->
 	<section class="fpl-dp-sec">
 		<div class="fpl-wrap fpl-dp">
 			<div class="fpl-dp-text">

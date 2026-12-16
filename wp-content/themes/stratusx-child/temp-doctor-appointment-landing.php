@@ -2,27 +2,11 @@
 /**
  * Template Name: Doctor Appointment System Landing
  * Template Post Type: page
- *
- * Page:       /doctor-appointment-system/ (page 67557)
- * Body class: landing-page doctor-appointment-landing
- * CSS:        css/common-landing.css + css/doctor-appointment.css (both inlined in wp_head, inc/landing-pages.php)
- * Layout:     hero with form, clients, booking engine (plain list), 12-step flow (image + 2 lines, no cards),
- *             benefits (5 short lists), testimonials, FAQ, final form. Short copy, no number claims (10 Dec 2026).
- * JS:         none (FAQ uses native <details> + script.js initExclusiveDetails)
- * FAQ:        healthray_doctor_appointment_faq_items() in functions.php (page accordion + FAQPage schema)
- *
- * Rebuilt in code from the Elementor page; published copy preserved. Dropped on rebuild:
- *   - [journey_timeline]  (Our Story company timeline, out of place here)
- *   - Hospital Logo Slider (elementor-template 25539) -> native [hr_clients]
- *   - CTA footer (elementor-template 26869)            -> native .cta band
- *   - the app-store badge strip (peripheral)
- * The hero lead form keeps the same CF7 form id (9a13f7a).
  */
 $hr_media    = 'https://healthray.com/wp-content/uploads';
 $hr_appt_faq = function_exists('healthray_doctor_appointment_faq_items') ? healthray_doctor_appointment_faq_items() : array();
 $hr_check    = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
-// End-to-end flow: 12 features, each with its cover image (uploads 2025/11). Short, plain copy; no number claims.
 $hr_flow = array(
 	array('Dynamic-Appointment-Queue', 'Live appointment queue', 'See the whole day at a glance: who booked, who checked in and who is with the doctor now, with the expected waiting time.'),
 	array('Front-Desk-Workflow-Hub', 'Front desk on one screen', 'Confirm, check in and reschedule from one screen. A cancelled slot opens for booking at once, with no double bookings.'),
@@ -38,7 +22,6 @@ $hr_flow = array(
 	array('Doctor-Staff-and-Patient-Custom-Logins', 'Own login for every role', 'Doctors, front desk and patients each get their own login and see only what they need.'),
 );
 
-// "What it means for your clinic": five groups, three short points each (no cards).
 $hr_benefits = array(
 	array('Revenue', array(
 		array('Fewer empty slots', 'Doctors stay busy, so the day is predictable.'),

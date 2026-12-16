@@ -1,7 +1,7 @@
 <?php
-/*
-Template Name: CTA
-*/
+/**
+ * Template Name: CTA
+ */
 ?>
 <style>
 :root{
@@ -12,7 +12,6 @@ Template Name: CTA
   --r-sm:8px;--r-md:12px;--r-lg:18px;
 }
 
-/* layout */
 .layout{display:flex;height:calc(100vh - 50px);overflow:hidden}
 .sidebar{width:200px;background:#fff;border-right:1px solid var(--bdr);overflow-y:auto;flex-shrink:0}
 .sb-sec{padding:12px 0 4px}
@@ -26,7 +25,6 @@ Template Name: CTA
 .sec-div span{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-soft);white-space:nowrap}
 .sec-div::before,.sec-div::after{content:'';flex:1;height:1px;background:var(--bdr)}
 
-/* card */
 .card{background:#fff;border-radius:var(--r-lg);border:1.5px solid var(--bdr);overflow:hidden;margin-bottom:20px}
 .card__hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--bdr);gap:10px}
 .card__meta{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
@@ -40,7 +38,6 @@ Template Name: CTA
 .hbtn--code{background:var(--blue-pale);color:var(--blue)}.hbtn--code:hover{background:#dce9ff}
 .hbtn--copy{background:var(--blue);color:#fff}.hbtn--copy:hover{background:var(--blue-d)}.hbtn--copy.ok{background:var(--teal)}
 
-/* edit panel */
 .ep{display:none;padding:14px 16px;background:#fafbfd;border-bottom:1px solid var(--bdr)}
 .ep.open{display:block}
 .ep-rows{display:flex;flex-wrap:wrap;gap:10px}
@@ -51,7 +48,6 @@ Template Name: CTA
 .f input:focus,.f textarea:focus{border-color:var(--blue)}
 .f textarea{resize:vertical;min-height:52px;line-height:1.5}
 
-/* dynamic rows */
 .dyn-section{flex:1 0 100%;display:flex;flex-direction:column;gap:6px}
 .dyn-section__label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tx-soft);margin-bottom:2px;display:flex;align-items:center;justify-content:space-between}
 .dyn-row{display:flex;gap:6px;align-items:center}
@@ -62,10 +58,8 @@ Template Name: CTA
 .dyn-add{background:var(--blue-pale);color:var(--blue)}.dyn-add:hover{background:#dce9ff}
 .dyn-rm{background:#FEE2E2;color:#DC2626;padding:4px 8px}.dyn-rm:hover{background:#FECACA}
 
-/* preview */
 .card__preview{padding:20px;background:var(--surf)}
 
-/* code pane */
 .codepane{display:none;border-top:1px solid var(--bdr)}
 .codepane.open{display:block}
 .code-hdr{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;background:#18243A}
@@ -75,11 +69,9 @@ Template Name: CTA
 .code-body{background:#0D1525;padding:16px 18px;max-height:300px;overflow:auto}
 .code-body pre{font-family:var(--hr-font-mono);font-size:11.5px;line-height:1.7;color:#C9D3E8;white-space:pre}
 
-/* toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--navy);color:#fff;font-family:var(--fb);font-size:13px;font-weight:600;padding:9px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:9999;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ── CTA A styles ── */
 .hr-cta-inline{background:#fff;border-radius:var(--r-md);border:1.5px solid var(--bdr);padding:34px 42px;display:flex;align-items:center;justify-content:space-between;gap:32px}
 .hr-cta-inline__body{flex:1;min-width:0}
 .hr-cta-inline__headline{font-family:var(--fh);font-size:21px;font-weight:800;color:var(--navy);line-height:1.25;margin-bottom:8px}
@@ -92,7 +84,6 @@ Template Name: CTA
 .hr-cta-inline__btn--primary{background:var(--blue);color:#fff}.hr-cta-inline__btn--primary:hover{background:var(--blue-d);color:#fff}
 .hr-cta-inline__btn--secondary{background:transparent;border:1.5px solid var(--blue);color:var(--blue)}.hr-cta-inline__btn--secondary:hover{background:var(--blue-pale)}
 
-/* ── CTA B styles ── */
 .hr-cta-split{background:#fff;border-radius:var(--r-md);border:1.5px solid var(--bdr);display:flex;overflow:hidden;}
 .hr-cta-split__accent{width:5px;background:linear-gradient(180deg,var(--blue),var(--teal));flex-shrink:0}
 .hr-cta-split__body{flex:1;padding:30px 38px;min-width:0}
@@ -109,27 +100,19 @@ Template Name: CTA
 .hr-cta-split__pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .hr-cta-split__pill{font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--surf);color:var(--tx-soft);border:1px solid var(--bdr)}
 
-/* ── Blog component preview fallbacks (builder only) ── */
-
-/* SVG check icon inside preview */
 .chk-svg{width:18px;height:18px;flex-shrink:0}
 
-/* ── CTA G — blog-cta-section preview (builder only) ── */
 .blog-cta-section__headline{color:#211f40;font-size:26px;font-style:normal;font-weight:700;margin-bottom:12px;line-height:1.3}
 .blog-cta-section__sub{color:var(--tx-mid);font-size:15px;line-height:1.65;max-width:560px;margin:0 auto 24px}
 .blog-cta-section__btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--hr-btn-h);padding:var(--hr-btn-pad);border-radius:var(--hr-btn-radius);background:var(--hr-blue);color:#fff;font-size:var(--hr-btn-fs);font-weight:var(--hr-btn-fw);line-height:1.2;text-decoration:none;border:none;cursor:pointer;transition:var(--hr-btn-transition)}
 .blog-cta-section__btn:hover{background:var(--hr-blue-dark);color:#fff;transform:translateY(-2px);box-shadow:var(--hr-shadow-cta)}
 
-/* ── Blog H — Info Box (.info-callout) ── */
 .info-callout{display:flex;gap:14px;align-items:flex-start;background:var(--blue-pale);border:1px solid #CFE0FF;border-left:4px solid var(--blue);border-radius:var(--r-sm);padding:18px 20px}
 .info-callout__icon{width:22px;height:22px;flex-shrink:0;margin-top:2px}
 .info-callout__body{flex:1;min-width:0}
 .info-callout__label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
 .info-callout__text{font-size:14px;color:var(--tx);line-height:1.6;margin:0}
 
-/* ── Blog I — Pros & Cons + Review (.proscons-review-box) ──
-   Each side (Pros / Cons) carries its own supporting review quote,
-   so the list and the social proof for that side sit together. */
 .proscons-review-box{border:1.5px solid var(--bdr);border-radius:var(--r-md);overflow:hidden;background:#fff}
 .proscons-review-box__title{font-family:var(--fh);font-weight:800;font-size:15px;color:var(--navy);padding:14px 20px;background:var(--surf);border-bottom:1px solid var(--bdr);margin:0}
 .proscons-review-box__col{padding:20px;display:flex;flex-direction:column}
@@ -179,7 +162,6 @@ Template Name: CTA
 	<main class="main">
 		<div class="sec-div"><span>CTA Blocks</span></div>
 
-		<!-- ════════════ CTA A ════════════ -->
 		<div class="card" id="card-a">
 			<div class="card__hdr">
 				<div class="card__meta">
@@ -245,7 +227,6 @@ Template Name: CTA
 			</div>
 		</div>
 
-		<!-- ════════════ CTA B ════════════ -->
 		<div class="card" id="card-b">
 			<div class="card__hdr">
 				<div class="card__meta">
@@ -328,7 +309,6 @@ Template Name: CTA
 			</div>
 		</div>
 
-		<!-- ════════════ CTA G — Blog CTA Section ════════════ -->
 		<div class="card" id="card-g">
 			<div class="card__hdr">
 				<div class="card__meta">
@@ -383,7 +363,6 @@ Template Name: CTA
 
 		<div class="sec-div"><span>Blog Components</span></div>
 
-		<!-- ════════════ BLOG C ════════════ -->
 		<div class="card" id="card-c">
 			<div class="card__hdr">
 				<div class="card__meta">
@@ -422,7 +401,6 @@ Template Name: CTA
 			</div>
 		</div>
 
-		<!-- ════════════ BLOG D ════════════ -->
 		<div class="card" id="card-d">
 			<div class="card__hdr">
 				<div class="card__meta">
@@ -459,7 +437,6 @@ Template Name: CTA
 			</div>
 		</div>
 
-		<!-- ════════════ BLOG E ════════════ -->
 		<div class="card" id="card-e">
 			<div class="card__hdr">
 				<div class="card__meta">
@@ -501,7 +478,6 @@ Template Name: CTA
 			</div>
 		</div>
 
-		<!-- ════════════ BLOG F ════════════ -->
 		<div class="card" id="card-f">
 			<div class="card__hdr">
 				<div class="card__meta">
@@ -543,7 +519,6 @@ Template Name: CTA
 			</div>
 		</div>
 
-		<!-- ════════════ BLOG H — Info Box ════════════ -->
 		<div class="card" id="card-h">
 			<div class="card__hdr">
 				<div class="card__meta">
@@ -585,7 +560,6 @@ Template Name: CTA
 			</div>
 		</div>
 
-		<!-- ════════════ BLOG I — Pros & Cons + Review ════════════ -->
 		<div class="card" id="card-i">
 			<div class="card__hdr">
 				<div class="card__meta">

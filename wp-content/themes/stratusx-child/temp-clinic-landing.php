@@ -1,22 +1,10 @@
 <?php
-/*
-Template Name: Clinic Management Software Landing
---------------------------------------------------------------
-Page ID:      79865  (replaces the existing live
-              /clinic-management-software/ page - confirm this
-              is intended before publishing; the current live
-              page has different content built a different way)
-Body class:   clinic-landing
-CSS file:     css/clinic-landing.css (enqueued + inlined via
-              functions-clinic-additions.php)
-JS file:      js/clinic-landing.js (EMPTY placeholder - this
-              page has no genuinely page-specific interactivity;
-              see comment in that file)
-*/
+/**
+ * Template Name: Clinic Management Software Landing
+ */
 ?>
 <main>
 
-<!-- ============ BREADCRUMBS (matches BreadcrumbList schema) ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
   <div class="wrap">
     <ol>
@@ -26,7 +14,6 @@ JS file:      js/clinic-landing.js (EMPTY placeholder - this
   </div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
   <div class="wrap hero-grid">
     <div>
@@ -47,7 +34,6 @@ JS file:      js/clinic-landing.js (EMPTY placeholder - this
       <p class="hero-proof"><strong>2,500+ clinics &amp; hospitals</strong> <span class="dot"></span> <strong>5M+ patient records</strong> <span class="dot"></span> Rated <strong>4.8/5</strong> on Capterra &amp; SoftwareSuggest</p>
     </div>
 
-    <!-- Compact demo form (same shared CF7 form as every other product page) -->
     <div class="lead-card" id="demo-form">
       <h2>Book a free clinic demo</h2>
       <p>See your clinic's daily flow live - booking to billing.</p>
@@ -56,7 +42,6 @@ JS file:      js/clinic-landing.js (EMPTY placeholder - this
   </div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <?php
 $hr_clinic_compliance = array(
     array( 'href' => 'https://nabh.co/software/healthray/', 'target' => true, 'img' => 'https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp', 'alt' => "NABH certified healthcare software - Healthray listed on the official NABH portal", 'label' => 'NABH Certified' ),
@@ -76,7 +61,6 @@ $hr_clinic_compliance = array(
       <h2 id="compliance-title">One Clinic Platform, Every Compliance Standard</h2>
       <p>Healthray is <strong>NABH-certified healthcare software</strong> - listed on the official NABH portal - and HIPAA and ABDM compliant by design. Built for Ayushman Bharat workflows, HL7/FHIR interoperability and ICD-10/11 coding, compliance lives at the platform level, so it's never your clinic's extra work.</p>
     </div>
-    <!-- NOTE: verify each certification (esp. ISO 27001) is current before deploy. -->
     <div class="comp-grid">
       <?php foreach ( $hr_clinic_compliance as $hr_comp ) :
         $hr_tag = $hr_comp['href'] ? 'a' : 'div';
@@ -90,7 +74,6 @@ $hr_clinic_compliance = array(
   </div>
 </section>
 
-<!-- ============ WHAT IS CLINIC MANAGEMENT SOFTWARE (+ practice mgmt absorption) ============ -->
 <section class="define" aria-labelledby="define-title">
   <div class="wrap define-grid">
     <div>
@@ -104,7 +87,6 @@ $hr_clinic_compliance = array(
   </div>
 </section>
 
-<!-- ============ WHO IT SERVES (preserved from current page, copy corrected) ============ -->
 <section aria-labelledby="serves-title">
   <div class="wrap">
     <div class="section-head">
@@ -129,7 +111,6 @@ $hr_clinic_compliance = array(
   </div>
 </section>
 
-<!-- ============ FEATURES (12 modules, corrected copy, hub links to sibling pages) ============ -->
 <section class="define" id="features" aria-labelledby="features-title">
   <div class="wrap">
     <div class="section-head">
@@ -206,7 +187,6 @@ $hr_clinic_compliance = array(
   </div>
 </section>
 
-<!-- ============ CLINIC vs HOSPITAL SOFTWARE (boundary section) ============ -->
 <section id="clinic-vs-hospital" aria-labelledby="versus-title">
   <div class="wrap">
     <div class="section-head">
@@ -230,7 +210,6 @@ $hr_clinic_compliance = array(
   </div>
 </section>
 
-<!-- ============ OUTCOMES BAND (visual signature - reframed, attributed) ============ -->
 <section class="outcomes" aria-labelledby="outcomes-title">
   <div class="wrap">
     <div class="section-head center">
@@ -250,7 +229,6 @@ $hr_clinic_compliance = array(
   </div>
 </section>
 
-<!-- ============ ARCHITECTURE, SECURITY & SUPPORT (preserved content, cleaned) ============ -->
 <section class="define" aria-labelledby="arch-title">
   <div class="wrap">
     <div class="section-head">
@@ -299,7 +277,6 @@ $hr_clinic_compliance = array(
   </div>
 </section>
 
-<!-- ============ CLIENTS (10, single instance, clinic-weighted) ============ -->
 <?php
 $hr_media = 'https://healthray.com/wp-content/uploads';
 $hr_clinic_clients = array(
@@ -335,7 +312,6 @@ $hr_clinic_clients = array(
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
 <section class="define" aria-labelledby="testi-title">
   <div class="wrap">
     <div class="section-head">
@@ -367,7 +343,6 @@ $hr_clinic_clients = array(
   </div>
 </section>
 
-<!-- ============ FAQ (matches FAQPage schema word-for-word via shared helper) ============ -->
 <section id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section-head center">
@@ -424,7 +399,6 @@ $hr_clinic_clients = array(
   </div>
 </section>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
   <div class="wrap">
     <div class="cta">

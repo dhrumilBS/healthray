@@ -2,12 +2,10 @@
 
 /**
  * Template Name: PPC - HIMS Google Nigeria
- * Nigeria Google Ads page; CSS/JS/popup wiring in functions.php section 12 (key "ng").
  */
 
 defined('ABSPATH') || exit;
 
-// Lead form shown in the hero card and in the popup opened by every .hr-cta-btn.
 $ppc_form = '[contact-form-7 id="11eec7d" title="PPC Form"]';
 add_filter('hr_ppc_popup_args', function () use ($ppc_form) {
   return array(
@@ -17,7 +15,6 @@ add_filter('hr_ppc_popup_args', function () use ($ppc_form) {
   );
 });
 
-// Settings for js/ppc-ng.js: Ads conversion ID as AW-XXX/label.
 $ppc_ng = array(
   'adsConversion'   => '',
 );
@@ -32,7 +29,7 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
 <?php get_template_part('templates/ppc/header', null, array('class' => 'hr-cta-btn')); ?>
 
 <main>
-  <!-- Hero -->
+
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -75,7 +72,6 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- Client logos -->
   <section class="logos" aria-label="Hospitals using Healthray">
     <div class="wrap">
       <p>Hospitals and clinics already using Healthray</p>
@@ -106,7 +102,6 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- Where money leaks -->
   <section class="section" aria-labelledby="leakTitle">
     <div class="wrap">
       <div class="sec-head center">
@@ -177,7 +172,6 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- Dashboard -->
   <section class="section tint" aria-labelledby="appTitle">
     <div class="wrap">
       <div class="sec-head center">
@@ -301,7 +295,6 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- HMO claims -->
   <section class="section" aria-labelledby="hmoTitle">
     <div class="wrap hmo">
       <div>
@@ -392,7 +385,6 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- Cloud -->
   <section class="cloud3" aria-labelledby="cloudTitle">
     <div class="wrap grid">
       <div class="intro">
@@ -410,7 +402,6 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- Testimonials -->
   <section class="section" aria-labelledby="wallTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -449,7 +440,6 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- Modules -->
   <section class="section tint" aria-labelledby="modTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -498,7 +488,6 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- Onboarding -->
   <section class="section" aria-labelledby="planTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -547,63 +536,28 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- FAQ -->
   <section class="section tint" aria-labelledby="faqTitle">
     <div class="wrap faq-grid">
       <div class="faq">
         <div class="sec-head">
           <h2 class="h2" id="faqTitle">Questions hospital owners ask us</h2>
         </div>
-        <div class="hr-fq-list">
-<details name="ppc-faq" open>
-          <summary>How much does it cost?</summary>
-          <p>We have plans for every size, from small clinics to large hospitals and groups. The price depends on your size and the departments you need. After the demo, we send you a clear written quote for your hospital.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>What happens if our internet goes off?</summary>
-          <p>Healthray runs online, so it needs internet. A simple backup, like a second internet line or a MiFi, keeps work going. Your records are never lost, because they are saved online and not on one computer. We'll help you plan your setup on the demo.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Can it handle HMO and NHIA patients?</summary>
-          <p>Yes. Each HMO's prices are saved in the system. The front desk adds the PA code before treatment, and you can see every claim: sent, paid, rejected or still waiting. Company patients work the same way.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Will we lose our records when we switch?</summary>
-          <p>No. We bring over your patient, billing and stock records from your current software. We also help you enter key records from paper files.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>My staff are not good with computers. Will they manage?</summary>
-          <p>Yes. Each person only sees the screens for their own job, so it's easy to learn. We train every team before you start. When a staff member leaves, you remove their access in one click.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Is our patient data safe?</summary>
-          <p>Yes. Healthray is ISO 27001 certified for data security. Each staff member sees only what they need, and every change is recorded with their name. This helps you follow Nigeria's data protection law (NDPA 2023). Your data belongs to you.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Is it only for big hospitals?</summary>
-          <p>No. Clinics, small hospitals, specialist centres and hospital groups use Healthray. We set it up for your size and only turn on the departments you need.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Do we need to buy new computers?</summary>
-          <p>In most cases, no. Healthray opens in a web browser, so your current computers, and even your phone, are usually enough. We'll check your setup with you on the demo.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>How long before we start using it?</summary>
-          <p>Most hospitals start in about two weeks. We set it up, bring over your records and train your staff, one department at a time, so your hospital keeps running.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>We have more than one branch. Can all of them use it?</summary>
-          <p>Yes. Each branch runs its own front desk, pharmacy and billing, and you see every branch on one screen.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Who helps us after we start?</summary>
-          <p>Our team sets everything up, trains your staff and stays with you afterwards. You can reach us on WhatsApp, by phone or by email.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>What happens in the demo?</summary>
-          <p>It's a free online call. We show you registration to discharge, billing, HMO claims and owner reports, set up for a hospital your size, and answer your questions. It helps to bring your administrator or accountant.</p>
-        </details>
-</div>
+        <?php
+	hr_faq_list(array(
+		array('q' => 'How much does it cost?', 'a' => 'We have plans for every size, from small clinics to large hospitals and groups. The price depends on your size and the departments you need. After the demo, we send you a clear written quote for your hospital.'),
+		array('q' => 'What happens if our internet goes off?', 'a' => 'Healthray runs online, so it needs internet. A simple backup, like a second internet line or a MiFi, keeps work going. Your records are never lost, because they are saved online and not on one computer. We\'ll help you plan your setup on the demo.'),
+		array('q' => 'Can it handle HMO and NHIA patients?', 'a' => 'Yes. Each HMO\'s prices are saved in the system. The front desk adds the PA code before treatment, and you can see every claim: sent, paid, rejected or still waiting. Company patients work the same way.'),
+		array('q' => 'Will we lose our records when we switch?', 'a' => 'No. We bring over your patient, billing and stock records from your current software. We also help you enter key records from paper files.'),
+		array('q' => 'My staff are not good with computers. Will they manage?', 'a' => 'Yes. Each person only sees the screens for their own job, so it\'s easy to learn. We train every team before you start. When a staff member leaves, you remove their access in one click.'),
+		array('q' => 'Is our patient data safe?', 'a' => 'Yes. Healthray is ISO 27001 certified for data security. Each staff member sees only what they need, and every change is recorded with their name. This helps you follow Nigeria\'s data protection law (NDPA 2023). Your data belongs to you.'),
+		array('q' => 'Is it only for big hospitals?', 'a' => 'No. Clinics, small hospitals, specialist centres and hospital groups use Healthray. We set it up for your size and only turn on the departments you need.'),
+		array('q' => 'Do we need to buy new computers?', 'a' => 'In most cases, no. Healthray opens in a web browser, so your current computers, and even your phone, are usually enough. We\'ll check your setup with you on the demo.'),
+		array('q' => 'How long before we start using it?', 'a' => 'Most hospitals start in about two weeks. We set it up, bring over your records and train your staff, one department at a time, so your hospital keeps running.'),
+		array('q' => 'We have more than one branch. Can all of them use it?', 'a' => 'Yes. Each branch runs its own front desk, pharmacy and billing, and you see every branch on one screen.'),
+		array('q' => 'Who helps us after we start?', 'a' => 'Our team sets everything up, trains your staff and stays with you afterwards. You can reach us on WhatsApp, by phone or by email.'),
+		array('q' => 'What happens in the demo?', 'a' => 'It\'s a free online call. We show you registration to discharge, billing, HMO claims and owner reports, set up for a hospital your size, and answer your questions. It helps to bring your administrator or accountant.'),
+	), 'ppc-faq');
+	?>
       </div>
       <aside class="ask">
         <h3>Have another question?</h3>
@@ -613,7 +567,6 @@ wp_add_inline_script('ppc-ng', 'var hrPpcNg = ' . wp_json_encode($ppc_ng) . ';',
     </div>
   </section>
 
-  <!-- Final CTA -->
   <section class="final">
     <div class="wrap">
       <div>

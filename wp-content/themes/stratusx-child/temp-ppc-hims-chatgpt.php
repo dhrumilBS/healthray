@@ -5,7 +5,6 @@
 
 defined('ABSPATH') || exit;
 
-// Popup heading and text for this page (setup.php adds the form).
 $ppc_popup = array(
 	'title' => 'Get a free demo and quotation',
 	'text'  => "30 minutes, on your hospital's size and departments.",
@@ -15,7 +14,7 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
 <?php get_template_part('templates/ppc/header', null, array('cta' => 'Get free demo and quotation', 'cta_short' => 'Free demo + quotation', 'class' => 'hr-cta-btn')); ?>
 
 <main>
-  <!-- 1. HERO: continues the ChatGPT conversation ("checking options") + the offer (demo + quotation) + form -->
+
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -74,7 +73,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
     </div>
   </section>
 
-  <!-- 2. CHECKLIST: the reader arrives with ChatGPT's checklist; each row = their own question, answered plainly -->
   <section class="section tint ck-sec" aria-labelledby="ckTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -120,7 +118,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
 
   <?php include __DIR__ . '/templates/ppc-hims/logos.php'; ?>
 
-  <!-- 4. PRODUCT WALKTHROUGH: "what does it look like, is it easy?" - shown right after peer proof. -->
   <section class="section tint walk" aria-labelledby="walkTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -136,7 +133,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
     </div>
   </section>
 
-  <!-- 5. RESULTS from named hospitals (specific beats vague) -->
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
@@ -200,9 +196,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
     </div>
   </section>
 
-
-
-  <!-- 6. THE PRODUCT: doctor consultation screen (real screenshot) -->
   <section class="section tint">
     <div class="wrap">
       <div class="sec-head">
@@ -244,7 +237,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
     </div>
   </section>
 
-  <!-- 7. HOW THE SWITCH HAPPENS: after the proof, answering "is switching safe?" (real sequence, so it is numbered) + real certification badges -->
   <section class="section sw-sec">
     <div class="wrap">
       <div class="sec-head">
@@ -284,12 +276,10 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
             Parmar, Universal Superspeciality Hospital</small></blockquote>
       </figure>
 
-
       <?php include __DIR__ . '/templates/ppc-hims/certs.php'; ?>
     </div>
   </section>
 
-  <!-- 8. MODULES: shown as the real Healthray menu, so visitors instantly read them as modules -->
   <section class="section mm-sec" id="modules" aria-labelledby="mmTitle">
     <div class="wrap mm-in">
       <div class="mm-copy">
@@ -314,7 +304,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
     </div>
   </section>
 
-  <!-- 8b. PRICE: answers "what will it cost?" where the reader starts asking it, with a matching CTA -->
   <section class="price-band" aria-labelledby="priceTitle">
     <div class="wrap">
       <div class="pb-card">
@@ -336,7 +325,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
     </div>
   </section>
 
-  <!-- 9. RATINGS on outside review sites (this reader trusts these more than quotes we pick) -->
   <section class="section tint rt-sec" aria-labelledby="rtTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -354,7 +342,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
     </div>
   </section>
 
-  <!-- 10. QUESTIONS: in the order an evaluator asks them, "how is it different?" first -->
   <section class="section faq-sec">
     <div class="wrap faq-grid">
       <div class="faq">
@@ -362,71 +349,22 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
           <p class="eyebrow">Before you book</p>
           <h2 class="h2">Questions hospital owners ask us</h2>
         </div>
-        <div class="hr-fq-list">
-<details name="ppc-faq" open>
-          <summary>How is Healthray different from other hospital software?</summary>
-          <p>Most hospitals start using Healthray in 1 to 3 weeks. We move your old data and train your staff as part of
-            setup, and our support team is there 24×7 in Hindi, Gujarati and English. Healthray is ABDM compliant, NHA
-            approved and NABH certified, and you can run it online or on your own server.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>How much does Healthray cost?</summary>
-          <p>The price depends on three things: how many beds you have, which departments you want to use (OPD, IPD,
-            pharmacy, lab and so on), and whether you want it on the cloud or on your own server. So a 40-bed hospital
-            pays less than a 300-bed hospital. Tell us your bed count in the form, and after the demo we'll send you a
-            quotation for your hospital.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Is our patient data safe? Can we take it with us if we leave?</summary>
-          <p>Your hospital owns its data. You can export your records at any time, so you are never locked in. Data is
-            encrypted when stored and when sent, with automatic backups and disaster recovery. Healthray is ISO 27001
-            certified.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Is Healthray ABDM compliant and NABH ready?</summary>
-          <p>Yes. Healthray is ABDM compliant and NHA approved, with ABHA creation and linking at registration, and is
-            NABH certified as healthcare software. Over 1 million ABHA IDs have been created through Healthray.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>What support do we get after we start?</summary>
-          <p>24×7 support in English, Hindi, Gujarati and more, from a team that understands how hospitals work.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>What happens to billing if the internet goes down?</summary>
-          <p>Healthray can run on a server inside your hospital, or online and on your own server together, so OPD,
-            billing and pharmacy keep working when the internet is down.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>We already use another software. Will we lose our data?</summary>
-          <p>No. Moving your data is included in every setup. Patient, billing and stock records come over from your
-            current system before you start. At BBMH Hospital in Cuttack, this took one day with zero downtime.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Does it handle Ayushman Bharat (PMJAY) and TPA claims?</summary>
-          <p>Yes. PMJAY and other government schemes are built into billing and claims, along with TPA and
-            insurance claims.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>We have more than one branch. Can all of them use Healthray?</summary>
-          <p>Yes. All branches run on one system with shared patient records. Each branch keeps its own tariffs,
-            medicine list, departments and reports.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Our staff isn't good with computers. Will they manage?</summary>
-          <p>Every department is trained on its own screens before you start, and departments switch one at a time. Doctors get
-            templates set up for their speciality, so a consultation does not take longer than writing on paper.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Our hospital works differently. Can the software be changed for us?</summary>
-          <p>Yes. Forms, bill formats and packages are set up for your departments and speciality before you start.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>What happens in the demo?</summary>
-          <p>A free, no-obligation 30-minute demo with a Healthray product specialist, using your own departments and bill formats.
-            You'll see registration to discharge, billing, TPA claims and reports, set up for a hospital of your size, and
-            we'll send you a quotation after. It helps to bring your administrator or billing head.</p>
-        </details>
-</div>
+        <?php
+	hr_faq_list(array(
+		array('q' => 'How is Healthray different from other hospital software?', 'a' => 'Most hospitals start using Healthray in 1 to 3 weeks. We move your old data and train your staff as part of setup, and our support team is there 24×7 in Hindi, Gujarati and English. Healthray is ABDM compliant, NHA approved and NABH certified, and you can run it online or on your own server.'),
+		array('q' => 'How much does Healthray cost?', 'a' => 'The price depends on three things: how many beds you have, which departments you want to use (OPD, IPD, pharmacy, lab and so on), and whether you want it on the cloud or on your own server. So a 40-bed hospital pays less than a 300-bed hospital. Tell us your bed count in the form, and after the demo we\'ll send you a quotation for your hospital.'),
+		array('q' => 'Is our patient data safe? Can we take it with us if we leave?', 'a' => 'Your hospital owns its data. You can export your records at any time, so you are never locked in. Data is encrypted when stored and when sent, with automatic backups and disaster recovery. Healthray is ISO 27001 certified.'),
+		array('q' => 'Is Healthray ABDM compliant and NABH ready?', 'a' => 'Yes. Healthray is ABDM compliant and NHA approved, with ABHA creation and linking at registration, and is NABH certified as healthcare software. Over 1 million ABHA IDs have been created through Healthray.'),
+		array('q' => 'What support do we get after we start?', 'a' => '24×7 support in English, Hindi, Gujarati and more, from a team that understands how hospitals work.'),
+		array('q' => 'What happens to billing if the internet goes down?', 'a' => 'Healthray can run on a server inside your hospital, or online and on your own server together, so OPD, billing and pharmacy keep working when the internet is down.'),
+		array('q' => 'We already use another software. Will we lose our data?', 'a' => 'No. Moving your data is included in every setup. Patient, billing and stock records come over from your current system before you start. At BBMH Hospital in Cuttack, this took one day with zero downtime.'),
+		array('q' => 'Does it handle Ayushman Bharat (PMJAY) and TPA claims?', 'a' => 'Yes. PMJAY and other government schemes are built into billing and claims, along with TPA and insurance claims.'),
+		array('q' => 'We have more than one branch. Can all of them use Healthray?', 'a' => 'Yes. All branches run on one system with shared patient records. Each branch keeps its own tariffs, medicine list, departments and reports.'),
+		array('q' => 'Our staff isn\'t good with computers. Will they manage?', 'a' => 'Every department is trained on its own screens before you start, and departments switch one at a time. Doctors get templates set up for their speciality, so a consultation does not take longer than writing on paper.'),
+		array('q' => 'Our hospital works differently. Can the software be changed for us?', 'a' => 'Yes. Forms, bill formats and packages are set up for your departments and speciality before you start.'),
+		array('q' => 'What happens in the demo?', 'a' => 'A free, no-obligation 30-minute demo with a Healthray product specialist, using your own departments and bill formats. You\'ll see registration to discharge, billing, TPA claims and reports, set up for a hospital of your size, and we\'ll send you a quotation after. It helps to bring your administrator or billing head.'),
+	), 'ppc-faq');
+	?>
       </div>
       <aside class="ask">
         <h3>Still have questions?</h3>
@@ -436,7 +374,6 @@ require __DIR__ . '/templates/ppc-hims/setup.php';
     </div>
   </section>
 
-  <!-- 11. FINAL STEP: closes their own checking process -->
   <section class="final">
     <div class="wrap">
       <div>

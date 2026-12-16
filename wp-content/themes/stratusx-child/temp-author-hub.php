@@ -1,5 +1,5 @@
 <?php
-/*
+/**
  * Template Name: Author Hub
  */
 
@@ -7,10 +7,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-/** User IDs never listed, even if they have posts (e.g. a generic admin account). */
 $hub_exclude_ids = [1];
 
-/* ── Authors with published blog posts, most articles first ── */
 $hub_users = get_users([
     'has_published_posts' => ['post'],
     'exclude'             => $hub_exclude_ids,
@@ -19,7 +17,6 @@ $hub_users = get_users([
 
 global $wpdb;
 
-/* Top categories per author in one query (skips "Uncategorized"). */
 $hub_topics = [];
 if ($hub_users) {
     $ids = implode(',', array_map('intval', wp_list_pluck($hub_users, 'ID')));
@@ -35,12 +32,10 @@ if ($hub_users) {
           ORDER BY n DESC, t.name ASC"
     );
     foreach ((array) $rows as $r) {
-        // Term names are stored HTML-encoded ("Billing &amp; Claims") - decode once; esc_html() re-encodes on output.
         $hub_topics[(int) $r->author][] = ['id' => (int) $r->term_id, 'name' => html_entity_decode($r->name, ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'n' => (int) $r->n];
     }
 }
 
-/** Profile photo: ACF "user_profile_photo" (ID / URL / array) when set, otherwise the Gravatar. */
 function healthray_hub_author_photo($user_id, $size = 240)
 {
     $photo = function_exists('get_field') ? get_field('user_profile_photo', 'user_' . $user_id) : '';
@@ -57,14 +52,12 @@ function healthray_hub_author_photo($user_id, $size = 240)
         return $photo;
     }
 
-    /* Gravatar: build the URL directly from the user's email (d=mp = mystery person if no Gravatar exists). */
     $user = get_userdata($user_id);
     if ($user && !empty($user->user_email)) {
         $hash = md5(strtolower(trim($user->user_email)));
         return 'https://secure.gravatar.com/avatar/' . $hash . '?s=' . (int) $size . '&d=mp&r=g';
     }
 
-    /* No email at all: Gravatar's default silhouette. */
     return 'https://secure.gravatar.com/avatar/00000000000000000000000000000000?s=' . (int) $size . '&d=mp&f=y';
 }
 
@@ -106,7 +99,6 @@ foreach ($hub_users as $u) {
 }
 usort($hub_authors, fn($a, $b) => $b['count'] <=> $a['count'] ?: strcasecmp($a['name'], $b['name']));
 
-/* Latest three articles across all listed authors */
 $hub_latest = $hub_authors ? get_posts([
     'post_type'      => 'post',
     'post_status'    => 'publish',
@@ -403,7 +395,6 @@ $hub_page_url = get_permalink();
 </main>
 
 <?php
-/* Structured data: the page as a list of Person entities (Yoast already outputs the WebPage/breadcrumb graph). */
 if ($hub_authors) {
     $items = [];
     foreach ($hub_authors as $pos => $a) {
@@ -440,7 +431,6 @@ if ($hub_authors) {
 ?>
 
 <script>
-	/* Author Hub: search (name, role, topic, bio) + sort. No reveal-on-scroll here - script.js handles .reveal sitewide. */
 	(function () {
 		var grid = document.getElementById('hubGrid');
 		if (!grid) return;
@@ -453,7 +443,6 @@ if ($hub_authors) {
 		var cards = Array.prototype.slice.call(grid.children);
 		var total = cards.length;
 
-		/* Remember each highlightable element's plain text once, so highlighting never stacks. */
 		cards.forEach(function (card) {
 			card.querySelectorAll('[data-hl]').forEach(function (el) { el.setAttribute('data-text', el.textContent); });
 		});

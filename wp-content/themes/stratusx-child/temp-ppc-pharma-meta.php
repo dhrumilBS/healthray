@@ -6,27 +6,18 @@
  */
 defined('ABSPATH') || exit;
 
-// Testimonials: customers' permission received. Set to false to hide the section again.
 $hr_show_testimonials = true;
 
-// Media files hosted in the Healthray WordPress uploads directory.
 $hr_pharmacy_asset_base = 'https://healthray.com/wp-content/uploads/2026/10/';
 
-// Render one CF7 instance, shared between the hero and popup to avoid duplicate field IDs.
 $hr_pharmacy_cf7 = '';
 if (shortcode_exists('contact-form-7')) {
-  if (function_exists('wpcf7_enqueue_styles')) {
-    wpcf7_enqueue_styles();
-  }
   if (function_exists('wpcf7_enqueue_scripts')) {
     wpcf7_enqueue_scripts();
   }
   $hr_pharmacy_cf7 = do_shortcode('[contact-form-7 id="63d0105" title="Pharmacy - PPC"]');
 }
 
-// ---------- Per-page settings for the shared script (js/pharma-ppc.js) ----------
-// channel: sent with every dataLayer event. variants: headline per ad, picked with ?v= on the ad link.
-// The first variant is the default and should match the H1 written in the hero below.
 $hr_pharma_page = array(
   'channel'        => 'meta',
   'defaultVariant' => 'main',
@@ -42,51 +33,18 @@ $hr_pharma_page = array(
   ),
 );
 
-// ---------- Shared pharmacy PPC assets (child theme) ----------
-$hr_pharma_css_file = get_stylesheet_directory() . '/css/pharma-ppc.css';
-$hr_pharma_js_file  = get_stylesheet_directory() . '/js/pharma-ppc.js';
-$hr_pharma_css      = is_readable($hr_pharma_css_file) ? file_get_contents($hr_pharma_css_file) : '';
+wp_add_inline_script('hr-pharma-ppc', 'window.hrPharmaPage = ' . wp_json_encode($hr_pharma_page) . ';', 'before');
 
-add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma_page) {
-  if (!is_readable($hr_pharma_js_file)) {
-    return;
-  }
-  wp_enqueue_script(
-    'hr-pharma-ppc',
-    get_stylesheet_directory_uri() . '/js/pharma-ppc.js',
-    array(),
-    (string) filemtime($hr_pharma_js_file), // new version on every edit, so browsers and caches pick it up
-    true
-  );
-  wp_add_inline_script('hr-pharma-ppc', 'window.hrPharmaPage = ' . wp_json_encode($hr_pharma_page) . ';', 'before');
-});
-
-// Indexing is managed through Yoast in the page editor.
 ?>
-<!doctype html>
-<html <?php language_attributes(); ?>>
-<head>
-<meta charset="<?php bloginfo('charset'); ?>">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<?php if (!current_theme_supports('title-tag')) : ?>
-<title><?php echo esc_html(wp_get_document_title()); ?></title>
-<?php endif; ?>
-<?php wp_head(); ?>
-<?php if ($hr_pharma_css) : ?>
-<style id="hr-pharma-ppc-css"><?php echo $hr_pharma_css; // Theme file, trusted. ?></style>
-<?php endif; ?>
-</head>
-<body <?php body_class('hr-pharmacy-landing'); ?>>
-<?php wp_body_open(); ?>
 
 <?php get_template_part('templates/ppc/header', null, array('cta' => 'Start free', 'href' => '#start', 'class' => 'js-start', 'attrs' => array('data-cta' => 'header_start'), 'label' => 'Pharmacy')); ?>
 
 <main>
-<!-- ============ HERO ============ -->
+
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <!-- Meta visitors were scrolling, not searching: say who this is for first, then one clear promise. -->
+
       <span class="eyebrow" id="hero-eyebrow">For medical store owners</span>
       <h1 id="hero-title">Easy Billing Software for Your Medical Store. Free to Start.</h1>
       <p class="sub" id="hero-sub">Fast GST bills, the near-expiry list on WhatsApp, and the day's collection every night. Works on your computer or mobile.</p>
@@ -101,7 +59,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
       </ul>
     </div>
 
-    <!-- ============ FORM ============ -->
     <div class="form-card" id="start">
       <h2 id="form-title">Start free today</h2>
       <p class="hint" id="form-hint">Takes 30 seconds. Our team will call you to set it up and move your old data free.</p>
@@ -119,7 +76,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
   </div>
 </section>
 
-<!-- ============ PROBLEMS (first after the hero: a Meta visitor needs to see their own counter before the product) ============ -->
 <section class="problems">
   <div class="wrap">
     <div class="sec-head"><h2>Does this happen at your counter?</h2></div>
@@ -133,7 +89,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
   </div>
 </section>
 
-<!-- ============ PRODUCT TOUR VIDEO (right after the problems: the answer, shown not told) ============ -->
 <section class="tour" id="tour" aria-labelledby="tour-title">
   <div class="wrap">
     <div class="sec-head">
@@ -142,7 +97,7 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
       <p class="lead">Watch a bill being made and sent on WhatsApp, a purchase being added, and the expiry list. This is the real software.</p>
     </div>
     <div class="tour-frame">
-      <!-- No audio track and no controls: plays by itself when scrolled into view, pauses when out of view. -->
+
       <video id="tour-video" width="1280" height="682" muted playsinline loop disablepictureinpicture preload="metadata"
              poster="https://healthray.com/wp-content/uploads/2026/10/tour-poster.jpg" aria-label="1-minute tour of Healthray pharmacy billing software">
         <source src="https://healthray.com/wp-content/uploads/2026/10/product-tour.mp4" type="video/mp4">
@@ -155,12 +110,11 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
   </div>
 </section>
 
-<!-- ============ PROOF STRIP ============ -->
 <div class="proof">
   <div class="wrap">
     <p class="logos-title">2,000+ pharmacies use Healthray</p>
-    <!-- Customer logos, served from healthray.com (same files as the free-pharmacy-software page) -->
-    <!-- Scrolls right to left in a loop; the second set is a copy so the loop has no gap. Pauses on hover. -->
+
+    
     <div class="logo-marquee">
       <div class="logo-track">
         <div class="logo-set">
@@ -194,13 +148,12 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
   </div>
 </div>
 
-<!-- ============ FEATURES ============ -->
 <section id="features">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">What you get</span><h2>Billing, stock, expiry and GST in one simple software</h2></div>
 
     <div class="features">
-      <!-- 1 Billing -->
+
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -222,7 +175,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
         </div>
       </div>
 
-      <!-- 2 Expiry & stock alerts -->
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -245,7 +197,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
         </div>
       </div>
 
-      <!-- 3 Purchase -->
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -268,7 +219,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
         </div>
       </div>
 
-      <!-- 4 GST -->
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -290,7 +240,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
         </div>
       </div>
 
-      <!-- 5 Staff + owner view -->
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -329,8 +278,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
   </div>
 </section>
 
-<!-- ============ HOW TO START ============ -->
-<!-- Light blue, so it doesn't merge with the white features above into one big empty gap. -->
 <section class="how">
   <div class="wrap">
     <div class="sec-head"><h2>Start in 3 easy steps</h2></div>
@@ -342,8 +289,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS (placeholders: use only real customers' exact words, with permission) ============ -->
-<!-- Shown while $hr_show_testimonials is true (top of this file). Use only real customers' exact words, with permission. -->
 <?php if ($hr_show_testimonials) : ?>
 <section class="testi">
   <div class="wrap">
@@ -366,7 +311,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
 </section>
 <?php endif; ?>
 
-<!-- ============ INTERNET QUESTION (after the proof: by now the visitor is interested, so answer the big doubt) ============ -->
 <section class="internet" id="internet">
   <div class="wrap internet-grid">
     <div>
@@ -382,11 +326,10 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
   </div>
 </section>
 
-<!-- ============ PRICING ============ -->
 <section id="pricing">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Pricing</span><h2>Simple prices. Start at ₹0.</h2><p class="lead">Start free. Upgrade only when you need more bills or users.</p></div>
-    <!-- Monthly price is the yearly price ÷ 12 (as shown in the app's own pricing). The yearly amount and GST stay right under it. -->
+
     <div class="pricing-grid">
       <div class="plan">
         <h3>Free</h3>
@@ -412,7 +355,6 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
       </div>
     </div>
 
-    <!-- Enterprise is not a price card: big stores and chains book a demo instead. -->
     <div class="ent">
       <div>
         <h3>Have more than one medical store?</h3>
@@ -427,28 +369,30 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
 <section style="background:var(--sky-2)" id="faq">
   <div class="wrap">
     <div class="sec-head"><h2>Questions chemists ask us</h2></div>
-    <div class="faq hr-fq-list">
-      <!-- Order follows the doubts of someone who came from an ad: "Is free really free?" first, then "Who will call me?". -->
-      <details name="hr-pharmacy-faq" open><summary>Is the free plan really free?</summary><p>Yes. 10 bills a month and 1 user, with no time limit. No card needed, no auto payment. Upgrade only if you want to.</p></details>
-      <details name="hr-pharmacy-faq"><summary>What happens after I fill the form?</summary><p>Someone from our team calls you to set up your account, printer and bill format, and to move your old data free. There is nothing to pay to start.</p></details>
-      <details name="hr-pharmacy-faq"><summary>Can I use it on my mobile?</summary><p>Yes. It works on your counter computer, laptop or mobile, so you can check sales and stock even when you are not at the store.</p></details>
-      <details name="hr-pharmacy-faq"><summary>Can you move my data from Marg or my current software?</summary><p>Yes, free. Our team moves your medicines, stock, suppliers and customers from Marg, any other software or Excel, so everything is ready from day one.</p></details>
-      <details name="hr-pharmacy-faq"><summary>What if the internet goes down?</summary><p>Healthray Pharmacy works online, so you need internet. It works on any computer, laptop or mobile, so if Wi-Fi stops you can use your phone's hotspot. Your data stays safe online even if a computer breaks, and our team is available 24×7.</p></details>
-      <details name="hr-pharmacy-faq"><summary>Is it only for billing?</summary><p>No. Billing, batch-wise stock and expiry, purchase entry, GST reports and staff control are all in one place. Start with billing and use the rest when you need it.</p></details>
-      <details name="hr-pharmacy-faq"><summary>Is my data safe?</summary><p>Your data is saved online, not on one computer, so a broken computer or theft can't delete it. Each staff member sees only what you allow, and every change is saved.</p></details>
-      <details name="hr-pharmacy-faq"><summary>Does it have a medicine list?</summary><p>Yes, a ready medicine list is included, so you can start billing straight away. You can add your own items any time.</p></details>
-      <details name="hr-pharmacy-faq"><summary>Will it print on my printer?</summary><p>Yes. It prints A4, A5 and 80 mm thermal bills, with GST invoice layouts, your logo, and your DL and GST numbers.</p></details>
-      <details name="hr-pharmacy-faq"><summary>How long will my staff take to learn it?</summary><p>It's easy: type a few letters, pick the medicine, press Enter. Search by name, salt or barcode. Our team is one call away while your staff learn.</p></details>
-      <details name="hr-pharmacy-faq"><summary>What support do I get?</summary><p>24×7 help on phone, even in the evening and on Sunday.</p></details>
+    <div class="faq">
+
+      <?php
+      hr_faq_list(array(
+        array('q' => 'Is the free plan really free?', 'a' => 'Yes. 10 bills a month and 1 user, with no time limit. No card needed, no auto payment. Upgrade only if you want to.'),
+        array('q' => 'What happens after I fill the form?', 'a' => 'Someone from our team calls you to set up your account, printer and bill format, and to move your old data free. There is nothing to pay to start.'),
+        array('q' => 'Can I use it on my mobile?', 'a' => 'Yes. It works on your counter computer, laptop or mobile, so you can check sales and stock even when you are not at the store.'),
+        array('q' => 'Can you move my data from Marg or my current software?', 'a' => 'Yes, free. Our team moves your medicines, stock, suppliers and customers from Marg, any other software or Excel, so everything is ready from day one.'),
+        array('q' => 'What if the internet goes down?', 'a' => 'Healthray Pharmacy works online, so you need internet. It works on any computer, laptop or mobile, so if Wi-Fi stops you can use your phone\'s hotspot. Your data stays safe online even if a computer breaks, and our team is available 24×7.'),
+        array('q' => 'Is it only for billing?', 'a' => 'No. Billing, batch-wise stock and expiry, purchase entry, GST reports and staff control are all in one place. Start with billing and use the rest when you need it.'),
+        array('q' => 'Is my data safe?', 'a' => 'Your data is saved online, not on one computer, so a broken computer or theft can\'t delete it. Each staff member sees only what you allow, and every change is saved.'),
+        array('q' => 'Does it have a medicine list?', 'a' => 'Yes, a ready medicine list is included, so you can start billing straight away. You can add your own items any time.'),
+        array('q' => 'Will it print on my printer?', 'a' => 'Yes. It prints A4, A5 and 80 mm thermal bills, with GST invoice layouts, your logo, and your DL and GST numbers.'),
+        array('q' => 'How long will my staff take to learn it?', 'a' => 'It\'s easy: type a few letters, pick the medicine, press Enter. Search by name, salt or barcode. Our team is one call away while your staff learn.'),
+        array('q' => 'What support do I get?', 'a' => '24×7 help on phone, even in the evening and on Sunday.'),
+      ), 'hr-pharmacy-faq');
+      ?>
     </div>
   </div>
 </section>
 
-<!-- ============ FINAL CTA ============ -->
 <section class="final">
   <div class="wrap">
     <h2>Try it free in your medical store</h2>
@@ -466,13 +410,9 @@ add_action('wp_enqueue_scripts', function () use ($hr_pharma_js_file, $hr_pharma
   <a class="btn btn-cta js-start" href="#start" data-cta="sticky_start" tabindex="-1">Start free</a>
 </div>
 
-
 <dialog id="hr-pharmacy-modal" aria-labelledby="hr-pharmacy-modal-title" aria-describedby="hr-pharmacy-modal-hint">
     <button type="button" class="hr-pharmacy-modal-close" aria-label="Close form">×</button>
     <h2 id="hr-pharmacy-modal-title">Start free today</h2>
     <p class="hint" id="hr-pharmacy-modal-hint">Takes 30 seconds. Our team will call you to set it up and move your old data free.</p>
     <div id="hr-pharmacy-modal-slot"></div>
   </dialog>
-<?php wp_footer(); ?>
-</body>
-</html>

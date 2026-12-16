@@ -1,13 +1,10 @@
 <?php
-/*
+/**
  * Template Name: Pricing
- * Page: /pricing/ (79197). Styles: css/pricing.css, everything scoped to .hr-pricing (new site look:
- * Mulish, navy #1b3c74, blue #0f68ea, hero gradient, pill buttons). FAQ list: shared css/faq.css.
  */
 ?>
 <div class="hr-pricing">
 
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-eyebrow">No. 1 for Transparency in India</div>
     <h1>Simple, Honest<br><span>Healthcare Pricing</span></h1>
@@ -18,7 +15,6 @@
     </div>
   </section>
 
-  <!-- PRICING -->
   <section class="sec">
     <div class="container">
       <div class="sec-head">
@@ -27,7 +23,6 @@
         <p class="sec-sub">Pick the product that fits your practice. All plans billed annually per care center.</p>
       </div>
 
-      <!-- Product Tabs -->
       <div class="tab-strip">
         <button class="tab-pill" onclick="showProd('telehealth',this)">Telehealth Software</button>
         <button class="tab-pill on" onclick="showProd('clinical',this)">Clinical Management</button>
@@ -37,7 +32,6 @@
         <button class="tab-pill" onclick="showProd('hms',this)">Hospital Management</button>
       </div>
 
-      <!-- TELEHEALTH -->
       <div class="prod-pane" id="pp-telehealth">
         <div class="telehealth-card">
           <h3>Telehealth Software</h3>
@@ -49,7 +43,6 @@
         </div>
       </div>
 
-      <!-- CLINICAL -->
       <div class="prod-pane on" id="pp-clinical">
         <div class="prod-note">Clinical Management &nbsp;·&nbsp; User Capacity up to 10 &nbsp;·&nbsp; Per Year / Per Care Center</div>
         <div class="cards">
@@ -97,7 +90,6 @@
         </div>
       </div>
 
-      <!-- PRACTICE -->
       <div class="prod-pane" id="pp-practice">
         <div class="prod-note">Practice Management (Clinic Management + EHR) &nbsp;·&nbsp; User Capacity up to 10 &nbsp;·&nbsp; Per Year / Per Care Center</div>
         <div class="cards">
@@ -139,7 +131,6 @@
         </div>
       </div>
 
-      <!-- HCRM -->
       <div class="prod-pane" id="pp-hcrm">
         <div class="prod-note">Healthcare CRM (HCRM) &nbsp;·&nbsp; User Capacity up to 10 &nbsp;·&nbsp; Per Year / Per Care Center</div>
         <div class="cards">
@@ -181,7 +172,6 @@
         </div>
       </div>
 
-      <!-- HOMECARE -->
       <div class="prod-pane" id="pp-homecare">
         <div class="prod-note">Home Healthcare &nbsp;·&nbsp; User Capacity up to 10 &nbsp;·&nbsp; Per Year / Per Care Center</div>
         <div class="cards">
@@ -223,7 +213,6 @@
         </div>
       </div>
 
-      <!-- HMS -->
       <div class="prod-pane" id="pp-hms">
         <div class="prod-note">Hospital Management System &nbsp;·&nbsp; User Capacity up to 10 &nbsp;·&nbsp; Per Year / Per Care Center</div>
         <div class="cards" style="max-width:720px;margin:0 auto;">
@@ -252,7 +241,6 @@
         </div>
       </div>
 
-      <!-- FOOTNOTES -->
       <div class="footnotes">
         <div class="footnote-item">Taxes applicable as per the Local Laws</div>
         <div class="footnote-item">Plans have to be paid Annually</div>
@@ -266,7 +254,6 @@
     </div>
   </section>
 
-  <!-- FREE FOR ALL -->
   <section class="sec sec-alt">
     <div class="container">
       <div class="sec-head">
@@ -301,7 +288,6 @@
     </div>
   </section>
 
-  <!-- COMPARE FEATURES -->
   <section class="sec">
     <div class="container">
       <div class="sec-head">
@@ -2137,7 +2123,6 @@
     </div>
   </section>
 
-  <!-- PROFESSIONAL SERVICES -->
   <section class="sec sec-alt">
     <div class="container">
       <div class="sec-head">
@@ -2193,7 +2178,6 @@
     </div>
   </section>
 
-  <!-- FAQ -->
   <section class="sec">
     <div class="container">
       <div class="sec-head">
@@ -2266,7 +2250,6 @@
     </div>
   </section>
 
-  <!-- FINAL CTA: NEW LEAD FORM -->
   <section class="sec price-cta" id="get-quote">
     <div class="container">
       <div class="price-cta-grid">
@@ -2287,7 +2270,7 @@
       </div>
     </div>
   </section>
-</div><!-- /.hr-pricing -->
+</div>
 <script defer>
   function showProd(id, el) {
     document.querySelectorAll('.prod-pane').forEach(p => p.classList.remove('on'));

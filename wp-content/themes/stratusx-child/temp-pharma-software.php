@@ -5,12 +5,6 @@
  */
 defined('ABSPATH') || exit;
 
-/* =====================================================================
- * EDIT PAGE CONTENT HERE
- * The FAQ list feeds both the visible FAQ and the FAQ schema, so they always match.
- * Plain text only (no HTML). The first FAQ is shown open.
- * ===================================================================== */
-
 $hr_faq = array(
   array(
     'q' => 'What is pharmacy management software?',
@@ -50,7 +44,6 @@ $hr_faq = array(
   ),
 );
 
-// "How to choose the best pharmacy management software" (6 points).
 $hr_choose = array(
   array('title' => 'Fast billing at the counter.', 'text' => 'Turn a prescription into a bill in seconds: find medicines by name, salt or barcode, and sell loose tablets without doing the maths.'),
   array('title' => 'Batch-wise stock with FEFO.', 'text' => 'First expiry, first out: sell the batch that expires first, and see near-expiry stock early enough to return it to the party.'),
@@ -60,7 +53,6 @@ $hr_choose = array(
   array('title' => 'Free data transfer and support.', 'text' => 'Your old data moved free, and help on call when you get stuck.'),
 );
 
-// "What chemists say". Real quotes only, with the customer's permission. Logos are in /wp-content/uploads/2024/02/.
 $hr_logo_base    = 'https://healthray.com/wp-content/uploads/2024/02/';
 $hr_testimonials = array(
   array(
@@ -80,7 +72,6 @@ $hr_testimonials = array(
   ),
 );
 
-// Customer logos in the scrolling strip (file name => store name).
 $hr_logos = array(
   'Universal-Pharmacy-Healthray.webp'  => 'Universal Pharmacy',
   'Beladiya-Pharmacy-Healthray.webp'   => 'Beladiya Pharmacy',
@@ -92,19 +83,14 @@ $hr_logos = array(
   'Radient-Pharmacy-Healthray.webp'    => 'Radient Pharmacy',
 );
 
-// Plans shown in the SoftwareApplication schema (yearly price including 18% GST). Keep in line with the pricing section below.
 $hr_offers = array(
   array('name' => 'Free', 'price' => '0'),
   array('name' => 'Basic (yearly, incl. 18% GST)', 'price' => '5899'),
   array('name' => 'Advance (yearly, incl. 18% GST)', 'price' => '11799'),
 );
 
-// Media for the tour video and feature screenshots.
 $hr_media = 'https://healthray.com/wp-content/uploads/2026/10/';
 
-/* ===================================================================== */
-
-// Contact Form 7: one instance, shared between the hero and the popup.
 $hr_pharmacy_cf7 = '';
 if (shortcode_exists('contact-form-7')) {
   if (function_exists('wpcf7_enqueue_styles')) {
@@ -116,7 +102,6 @@ if (shortcode_exists('contact-form-7')) {
   $hr_pharmacy_cf7 = do_shortcode('[contact-form-7 id="63d0105" title="PPC - Pharmacy"]');
 }
 
-// Schema: SoftwareApplication + FAQPage (Yoast adds Organization, WebPage, Breadcrumb).
 $hr_url    = get_permalink();
 $hr_schema = array(
   '@context' => 'https://schema.org',
@@ -151,10 +136,6 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 <script type="application/ld+json"><?php echo wp_json_encode($hr_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG); ?></script>
 
 <style id="hr-pmo-css">
-/* ======================================================================
- * All rules are scoped to .hr-pmo (the <main> of this page), so the site
- * header and footer are never affected. The popup sits inside .hr-pmo too.
- * ====================================================================== */
 .hr-pmo {--navy:#1A5692; --navy-dark:#123E6B; --sky:#E3F2FD; --sky-2:#F4F9FE; --green:#2E7D32; --red:#C62828; --text:#3E3D3D; --muted:#5F6670; --line:#D9E3EE; --cta:#C2410C; --cta-hover:#9A3412; --white:#fff; --radius:12px; --shadow:0 10px 30px rgba(18,62,107,.12); --section:80px; --gap:56px;
   display:block;background:var(--white);color:var(--text);font:400 16px/1.6 var(--hr-font);-webkit-font-smoothing:antialiased;text-align:left}
 .hr-pmo *,.hr-pmo *::before,.hr-pmo *::after {box-sizing:border-box}
@@ -175,13 +156,11 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 .hr-pmo .lead {font-size:1.125rem;font-weight:400;color:var(--muted)}
 .hr-pmo .eyebrow {display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:.6rem}
 .hr-pmo :focus-visible {outline:3px solid var(--hr-warning);outline-offset:2px}
-/* Buttons */
 .hr-pmo .btn {display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:12px 24px;border-radius:var(--hr-radius-sm);border:2px solid transparent;box-shadow:none;font-family:inherit;font-weight:800;font-size:1.05rem;line-height:1.2;text-transform:none;letter-spacing:normal;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
 .hr-pmo .btn-cta,.hr-pmo .btn-cta:focus {background:var(--cta);color:#fff}
 .hr-pmo .btn-cta:hover {background:var(--cta-hover);color:#fff}
 .hr-pmo .btn-outline,.hr-pmo .btn-outline:focus {background:#fff;color:var(--navy);border-color:var(--navy)}
 .hr-pmo .btn-outline:hover {background:var(--sky-2);color:var(--navy);border-color:var(--navy)}
-/* Hero */
 .hr-pmo .hero {background:linear-gradient(0deg,var(--sky-2),#fff);padding:56px 0 48px}
 .hr-pmo .hero-grid {display:grid;grid-template-columns:1.15fr .85fr;gap:var(--gap);align-items:start}
 .hr-pmo .hero-grid>* {min-width:0}
@@ -194,13 +173,11 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 .hr-pmo .form-card {background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px}
 .hr-pmo .form-card h2,.hr-pmo .form-card .hr-h2 {font-size:1.4rem;margin-bottom:4px}
 .hr-pmo .form-card .hint {color:var(--muted);font-size:.95rem;margin-bottom:16px}
-/* Product tour video */
 .hr-pmo .tour {padding:16px 0 var(--section)}
 .hr-pmo .tour-frame {max-width:1040px;margin:0 auto;border-radius:16px;overflow:hidden;background:#0F2236;box-shadow:0 2px 0 rgba(18,62,107,.04),0 24px 60px rgba(18,62,107,.18);border:1px solid rgba(18,62,107,.10)}
 .hr-pmo .tour-frame video {display:block;width:100%;height:auto;aspect-ratio:1280/682;background:#0F2236}
 .hr-pmo .tour-cta {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin-top:28px}
 .hr-pmo .tour-cta p {margin:0;color:var(--muted);font-weight:600;text-align:center}
-/* Proof strip */
 .hr-pmo .proof {padding:44px 0 36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
 .hr-pmo .logos-title {margin:0 0 20px;text-align:center;font-weight:800;font-size:1.05rem;color:var(--muted)}
 .hr-pmo .logo-marquee {overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -212,14 +189,12 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 .hr-pmo .proof-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;margin-top:32px;padding-top:28px;border-top:1px solid #EEF2F6}
 .hr-pmo .proof-grid strong {display:block;font-size:1.6rem;color:var(--navy-dark);font-weight:800;line-height:1.2}
 .hr-pmo .proof-grid span {font-size:.92rem;color:var(--muted);font-weight:600}
-/* Problems + buying guide */
 .hr-pmo .problems {background:var(--sky-2)}
 .hr-pmo .pain-list {list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:12px}
 .hr-pmo .pain-list li {display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--hr-radius-sm);padding:14px 16px;margin:0;font-weight:600;text-align:left}
 .hr-pmo .pain-list svg {flex:none;width:22px;height:22px;fill:var(--red);margin-top:1px}
 .hr-pmo .pain-list.choose-list svg {fill:var(--green)}
 .hr-pmo .pain-list.choose-list b {color:var(--navy-dark)}
-/* Features: text and screenshot side by side, switching sides each row. */
 .hr-pmo .features {display:grid;gap:96px;background:none}
 .hr-pmo .feature {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:center}
 .hr-pmo .feature:nth-child(even) {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
@@ -238,7 +213,6 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 .hr-pmo .also-wrap h3 {text-align:center;margin-bottom:20px}
 .hr-pmo .also {display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .hr-pmo .also div {display:flex;align-items:center;justify-content:center;background:var(--sky-2);border:1px solid var(--line);border-radius:var(--hr-radius-sm);padding:14px 12px;font-weight:700;font-size:.95rem;line-height:1.35;text-align:center}
-/* Internet */
 .hr-pmo .internet {background:var(--navy-dark);color:#E8F1FB}
 .hr-pmo .internet h2 {color:#fff}
 .hr-pmo .internet .eyebrow {color:#9CC3EA}
@@ -247,13 +221,11 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 .hr-pmo .internet-points {list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .hr-pmo .internet-points li {background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:var(--hr-radius-sm);padding:14px 16px;margin:0}
 .hr-pmo .internet-points strong {color:#fff;display:block}
-/* Steps */
 .hr-pmo .steps {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
 .hr-pmo .step {background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
 .hr-pmo .step::before {counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:12px}
 .hr-pmo .step h3 {font-size:1.15rem}
 .hr-pmo .step p {color:var(--muted);margin:0}
-/* Testimonials */
 .hr-pmo .testi {background:var(--sky-2)}
 .hr-pmo .testi-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .hr-pmo .testi-card {position:relative;display:flex;flex-direction:column;margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 1px 0 rgba(18,62,107,.03)}
@@ -264,7 +236,6 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 .hr-pmo .avatar {width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none}
 .hr-pmo .avatar img {display:block;width:100%;height:100%;object-fit:contain}
 .hr-pmo .testi-card small {display:block;color:var(--muted)}
-/* Pricing */
 .hr-pmo .pricing-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;max-width:980px;margin:0 auto}
 .hr-pmo .plan {border:1px solid var(--line);border-radius:var(--hr-radius-soft);padding:22px 18px;display:flex;flex-direction:column;background:#fff}
 .hr-pmo .plan.popular {border:2px solid var(--navy);box-shadow:var(--shadow);position:relative}
@@ -283,7 +254,6 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 .hr-pmo .ent .btn {flex:none}
 .hr-pmo .pricing-foot {margin-top:28px;text-align:center;color:var(--muted);font-size:.95rem}
 .hr-pmo .pricing-foot p {margin:0 0 4px}
-/* FAQ */
 .hr-pmo .faq-sec {background:var(--sky-2)}
 .hr-pmo .faq {max-width:820px;margin:0 auto}
 .hr-pmo .faq details {border:1px solid var(--line);border-radius:var(--hr-radius-sm);margin-bottom:10px;background:#fff}
@@ -292,8 +262,6 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 .hr-pmo .faq summary::after {content:"+";position:absolute;right:16px;top:16px;width:24px;height:1.6rem;line-height:1.6rem;text-align:center;font-size:1.5rem;font-weight:700;color:var(--navy)}
 .hr-pmo .faq details[open] summary::after {content:"−"}
 .hr-pmo .faq details p {padding:0 18px 16px;margin:0;color:var(--muted)}
-/* Final CTA */
-/* A rounded card on white, so it stands apart from the dark site footer below instead of merging into it. */
 .hr-pmo .final {background:#fff;text-align:center}
 .hr-pmo .final-card {position:relative;overflow:hidden;max-width:1040px;margin:0 auto;padding:56px 32px;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--navy-dark));color:#E8F1FB;box-shadow:0 20px 50px rgba(18,62,107,.22)}
 .hr-pmo .final-card::before {content:"";position:absolute;inset:auto -80px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%);pointer-events:none}
@@ -301,7 +269,6 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
 .hr-pmo .final h2,.hr-pmo .final .hr-h2 {color:#fff}
 .hr-pmo .final p {margin:0 auto;max-width:36em;color:#D6E6F7}
 .hr-pmo .final .btns {display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0 0}
-/* Sticky mobile bar */
 .hr-pmo .sticky {position:fixed;left:0;right:0;bottom:0;display:none;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);z-index:999;transform:translateY(110%);transition:transform .2s}
 .hr-pmo .sticky.show {transform:none}
 .hr-pmo .sticky .btn {flex:1;min-height:48px;padding:10px}
@@ -342,7 +309,6 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
   .hr-pmo .pain-list {gap:10px}
   .hr-pmo .pain-list li {padding:12px 14px;font-size:.98rem;line-height:1.5}
   .hr-pmo .pain-list svg {width:20px;height:20px;margin-top:2px}
-  /* Each feature: label, heading and short text, then its picture, then the ticks. */
   .hr-pmo .features {gap:0}
   .hr-pmo .feature+.feature {margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
   .hr-pmo .feature,.hr-pmo .feature:nth-child(even) {gap:20px}
@@ -380,7 +346,6 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
   .hr-pmo .final-card {padding:40px 20px;border-radius:16px}
   .hr-pmo .final .btns .btn {width:100%;max-width:320px}
   .hr-pmo .sticky {display:flex}
-  /* Room for the sticky "Start free" bar, so it never covers the bottom of the site footer. */
   body:has(.hr-pmo .sticky) {padding-bottom:72px}
 }
 @media (prefers-reduced-motion:reduce) {
@@ -391,7 +356,6 @@ $hr_circle = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0
   .hr-pmo .sticky {transition:none}
 }
 
-/* ---------- Popup (shared by every button on the page) ---------- */
 dialog#hr-pharmacy-modal {box-sizing:border-box !important; position:fixed !important; inset:0 !important; width:calc(100% - 32px) !important; min-width:0 !important; max-width:500px !important; height:fit-content !important; min-height:0 !important; max-height:calc(100vh - 40px) !important; max-height:calc(100dvh - 40px) !important; margin:auto !important; padding:28px !important; border:1px solid #D9E3EE !important; border-radius:20px !important; background:#fff !important; color:#3E3D3D !important; box-shadow:0 24px 80px rgba(10,30,50,.25) !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain; font:400 16px/1.6 var(--hr-font) !important; text-align:left !important; transform:none !important; float:none !important; outline:none; z-index:100000}
 dialog#hr-pharmacy-modal:not([open]) {display:none !important}
 dialog#hr-pharmacy-modal[open] {display:block !important}
@@ -412,7 +376,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   dialog#hr-pharmacy-modal #hr-pharmacy-modal-title {font-size:21px !important}
 }
 
-/* ---------- CF7 two-step form (hero and popup) ---------- */
 #hr-pharmacy-cf7, #hr-pharmacy-cf7 .wpcf7, #hr-pharmacy-cf7 form, #hr-pharmacy-cf7 .hr-fstep {width:100%; min-width:0; max-width:100%; box-sizing:border-box}
 #hr-pharmacy-cf7 .wpcf7 {margin:0}
 #hr-pharmacy-cf7 .wpcf7-form>p {margin:0 0 16px}
@@ -455,8 +418,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
 #hr-pharmacy-cf7 .hr-optin .wpcf7-list-item {margin:0}
 #hr-pharmacy-cf7 .hr-optin label {display:flex !important; align-items:flex-start; gap:8px; cursor:pointer}
 #hr-pharmacy-cf7 .hr-optin input[type="checkbox"] {appearance:auto !important; flex:0 0 16px !important; width:16px !important; height:16px !important; min-height:0 !important; margin:3px 0 0 !important; padding:0 !important; accent-color:var(--navy)}
-/* Step 2: two fields in a row (name + email, mobile + city) so the form is shorter; one per row on phones.
-   Everything that is not a field (picked line, button, notes, errors) keeps the full width. */
 @media (min-width: 481px) {
 #hr-pharmacy-cf7 .hr-fstep-2:not([hidden]) {display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px}
 #hr-pharmacy-cf7 .hr-fstep-2 > * {grid-column: 1 / -1}
@@ -466,7 +427,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
 #hr-pharmacy-cf7 .wpcf7-not-valid-tip::before, #hr-pharmacy-cf7 .wpcf7-not-valid-tip::after {display:none !important}
 
 #hr-pharmacy-cf7 .wpcf7-response-output:empty {display:none !important}
-/* Billing choice buttons (value goes into the hidden bed_size field as a plain string). */
 #hr-pharmacy-cf7 .hr-bill-options {display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; width:100%}
 #hr-pharmacy-cf7 .hr-bill-options>br {display:none !important}
 #hr-pharmacy-cf7 .hr-bill-options>p {display:contents !important}
@@ -487,7 +447,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
 
 <main class="hr-pmo hr-pharmacy-landing" id="hr-pmo">
 
-<!-- ============ HERO ============ -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -505,7 +464,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
       </ul>
     </div>
 
-    <!-- ============ FORM (moves into the popup when a button is clicked, then back) ============ -->
     <div class="form-card" id="hr-pmo-start">
       <div class="hr-h2">Start free today</div>
       <p class="hint">Takes 30 seconds. We'll help you set up and move your old data free.</p>
@@ -522,7 +480,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ PRODUCT TOUR VIDEO ============ -->
 <section class="tour" aria-labelledby="hr-pmo-tour-title">
   <div class="wrap">
     <div class="sec-head">
@@ -531,7 +488,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
       <p class="lead">Watch a bill being made and sent on WhatsApp, a purchase being added, and the expiry list. This is the real software.</p>
     </div>
     <div class="tour-frame">
-      <!-- No audio track and no controls: plays by itself when scrolled into view, pauses when out of view. -->
       <video id="hr-pmo-tour-video" width="1280" height="682" muted playsinline loop disablepictureinpicture preload="metadata"
              poster="<?php echo esc_url($hr_media . 'tour-poster.jpg'); ?>" aria-label="1-minute tour of Healthray pharmacy software">
         <source src="<?php echo esc_url($hr_media . 'product-tour.mp4'); ?>" type="video/mp4">
@@ -544,11 +500,9 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ PROOF STRIP ============ -->
 <div class="proof">
   <div class="wrap">
     <p class="logos-title">2,000+ pharmacies use Healthray</p>
-    <!-- Scrolls right to left in a loop; the second set is a copy so the loop has no gap. Pauses on hover. -->
     <div class="logo-marquee">
       <div class="logo-track">
         <?php for ($hr_set = 0; $hr_set < 2; $hr_set++) : ?>
@@ -569,7 +523,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </div>
 
-<!-- ============ PROBLEMS ============ -->
 <section class="problems">
   <div class="wrap">
     <div class="sec-head"><h2>Does this happen at your counter?</h2></div>
@@ -583,13 +536,11 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ FEATURES ============ -->
 <section id="features">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Features</span><h2>One pharmacy management software for billing, stock, expiry and GST</h2></div>
 
     <div class="features">
-      <!-- 1 Billing -->
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -611,7 +562,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
         </div>
       </div>
 
-      <!-- 2 Expiry & stock alerts -->
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -635,7 +585,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
         </div>
       </div>
 
-      <!-- 3 Purchase -->
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -658,7 +607,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
         </div>
       </div>
 
-      <!-- 4 GST -->
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -680,7 +628,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
         </div>
       </div>
 
-      <!-- 5 Staff + owner view -->
       <div class="feature">
         <div class="feature-head">
           <div class="feature-copy">
@@ -719,7 +666,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ HOW TO CHOOSE (buying guide) ============ -->
 <section class="problems" id="choose">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Buying guide</span><h2>How to choose the best pharmacy management software</h2><p class="lead">Check these 6 things before you pick software for your medical store.</p></div>
@@ -736,7 +682,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ INTERNET QUESTION ============ -->
 <section class="internet" id="internet">
   <div class="wrap internet-grid">
     <div>
@@ -752,7 +697,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ HOW TO START ============ -->
 <section>
   <div class="wrap">
     <div class="sec-head"><h2>Start in 3 easy steps</h2></div>
@@ -764,7 +708,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
 <section class="testi">
   <div class="wrap">
     <div class="sec-head"><h2>What chemists say</h2></div>
@@ -779,11 +722,9 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ PRICING ============ -->
 <section id="pricing">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Pricing</span><h2>Pharmacy software price: simple plans for every medical store</h2><p class="lead">Start free. Upgrade only when you need more bills or users.</p></div>
-    <!-- Monthly price is the yearly price ÷ 12. The yearly amount and GST stay right under it. -->
     <div class="pricing-grid">
       <div class="plan">
         <h3>Free</h3>
@@ -823,7 +764,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
 <section class="faq-sec" id="faq">
   <div class="wrap">
     <div class="sec-head"><h2>Questions chemists ask us</h2></div>
@@ -835,7 +775,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- ============ FINAL CTA ============ -->
 <section class="final">
   <div class="wrap">
     <div class="final-card">
@@ -848,12 +787,10 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
   </div>
 </section>
 
-<!-- Sticky "Start free" bar on phones, shown once the hero form is off screen. -->
 <div class="sticky" id="hr-pmo-sticky" aria-hidden="true">
   <a class="btn btn-cta js-start" href="#hr-pmo-start" data-cta="sticky_start" tabindex="-1">Start free</a>
 </div>
 
-<!-- The one popup. Every .js-start / .js-demo button opens it with the same CF7 form. -->
 <dialog id="hr-pharmacy-modal" aria-labelledby="hr-pharmacy-modal-title" aria-describedby="hr-pharmacy-modal-hint">
   <button type="button" class="hr-pharmacy-modal-close" aria-label="Close form">×</button>
   <div class="hr-h2" id="hr-pharmacy-modal-title">Start free today</div>
@@ -877,7 +814,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
       window.dataLayer.push(Object.assign({event: event, segment: 'retail', channel: 'organic', variant: ''}, data || {}));
     }
 
-    /* ===== Popup: every .js-start / .js-demo button opens it; the one CF7 form moves in and back out ===== */
     var formHost = document.getElementById('hr-pharmacy-cf7');
     var formHome = document.getElementById('hr-pharmacy-form-home');
     var dialog = document.getElementById('hr-pharmacy-modal');
@@ -890,7 +826,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
     var previousFocus = null;
     var activeMode = 'start_free', activeLocation = 'hero';
 
-    // Fill the CF7 hidden fields (cta_type, cta_location, utm_*, gclid ...) that exist in the form.
     function setTracking(mode, loc) {
       activeMode = mode;
       activeLocation = loc || '';
@@ -949,7 +884,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
     });
     formHost.addEventListener('wpcf7mailsent', function () { track('form_success', {form: 'pharmacy_ppc'}); });
 
-    /* ===== Two-step CF7 form: billing choice (buttons -> hidden bed_size), then contact details ===== */
     var cf7Form = formHost.querySelector('form');
     var stepOne = formHost.querySelector('.hr-fstep-1');
     var stepTwo = formHost.querySelector('.hr-fstep-2');
@@ -980,13 +914,11 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
         if (digits.length === 11 && digits.charAt(0) === '0') return digits.slice(1);
         return digits.slice(0, 10);
       }
-      // Send the number as "+91 XXXXXXXXXX".
       cf7Form.addEventListener('formdata', function (event) {
         var digits = mobileField ? normalizeMobile(mobileField.value) : '';
         event.formData.set('your-number', /^\d{10}$/.test(digits) ? '+91 ' + digits : '');
       });
 
-      // Announce step changes to screen readers.
       var status = document.createElement('span');
       status.setAttribute('role', 'status');
       status.setAttribute('aria-live', 'polite');
@@ -1078,7 +1010,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
         });
       }
 
-      // Runs before CF7's own submit handler (capture phase); CF7 still does the sending.
       cf7Form.addEventListener('submit', function (e) {
         if (currentStep === 1 || !chosenSoftware()) {
           e.preventDefault();
@@ -1118,7 +1049,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
       showStep(1, false);
     }
 
-    /* ===== FAQ: only one open at a time (fallback for browsers without <details name>) ===== */
     var faqItems = root.querySelectorAll('#faq .faq details');
     faqItems.forEach(function (item) {
       item.addEventListener('toggle', function () {
@@ -1127,7 +1057,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
       });
     });
 
-    /* ===== Sticky mobile bar + tour video play/pause on scroll ===== */
     var sticky = document.getElementById('hr-pmo-sticky');
     var tour = document.getElementById('hr-pmo-tour-video');
     var stickyShown = false, ticking = false, tourStarted = false, tourDone = false;
@@ -1171,7 +1100,6 @@ html.hr-pharmacy-modal-open, html.hr-pharmacy-modal-open body {overflow:hidden !
     }
   }
 
-  // Wait for the whole page (CF7's script loads in the footer, after this).
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

@@ -3,8 +3,6 @@
 /**
  * Template Name: EMR Software PPC
  * Template Post Type: page
- *
- * @package Healthray_EMR_Software_Template
  */
 
 $hr_media = 'https://healthray.com/wp-content/uploads';
@@ -12,7 +10,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-software.js', array(), '1', true);
 ?>
 
-<!-- ============ BREADCRUMBS (matches BreadcrumbList schema) ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
   <div class="wrap">
     <ol>
@@ -22,7 +19,6 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </nav>
 
-<!-- ============ HERO: copy left, compact lead form right ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
   <div class="wrap hero-grid">
     <div>
@@ -57,7 +53,6 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
   <div class="wrap">
     <div class="section-head center">
@@ -79,7 +74,6 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </section>
 
-<!-- ============ WHAT IS EMR SOFTWARE ============ -->
 <section class="define" aria-labelledby="define-title">
   <div class="wrap define-grid">
     <div>
@@ -93,7 +87,6 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </section>
 
-<!-- ============ EMR vs EHR ============ -->
 <section aria-labelledby="versus-title">
   <div class="wrap">
     <div class="section-head">
@@ -137,7 +130,6 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </section>
 
-<!-- ============ FEATURES (12) ============ -->
 <section class="spec-hub" id="features" aria-labelledby="features-title">
   <div class="wrap">
     <div class="section-head">
@@ -236,7 +228,6 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </section>
 
-<!-- ============ SPECIALITY LINK HUB ============ -->
 <section id="specialities" aria-labelledby="spec-title">
   <div class="wrap">
     <div class="section-head">
@@ -284,7 +275,6 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </section>
 
-<!-- ============ IMPLEMENTATION STEPS ============ -->
 <section class="spec-hub steps" aria-labelledby="steps-title">
   <div class="wrap">
     <div class="section-head">
@@ -323,13 +313,9 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </section>
 
-<!-- ============ STATS ============ -->
 <?php echo do_shortcode('[hr_stats]'); ?>
 
-
-<!-- ============ CLIENTS (10) ============ -->
 <?php echo do_shortcode('[hr_clients eyebrow="Trusted across India"]'); ?>
-
 
 <section class="spec-hub" aria-labelledby="video-title">
   <div class="wrap">
@@ -380,7 +366,6 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </section>
 
-<!-- ============ FAQ (matches FAQPage schema word-for-word) ============ -->
 <section id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section-head center">
@@ -409,7 +394,6 @@ wp_enqueue_script('emr-software', get_stylesheet_directory_uri() . '/js/emr-soft
   </div>
 </section>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
   <div class="wrap">
     <div class="cta">

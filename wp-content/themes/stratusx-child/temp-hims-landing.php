@@ -1,12 +1,10 @@
 <?php
 /**
  * Template Name: HIMS Software (Hospital Information Management System)
- * Page ID: 81124
  */
 ?>
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
   <div class="wrap">
     <ol>
@@ -16,7 +14,6 @@
   </div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
   <div class="wrap hero-grid">
     <div>
@@ -44,7 +41,6 @@
   </div>
 </section>
 
-<!-- ============ COMPLIANCE ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
   <div class="wrap">
     <div class="section-head center">
@@ -68,7 +64,6 @@
   </div>
 </section>
 
-<!-- ============ WHAT IT DOES (commercial framing - definitional intent lives on the blog) ============ -->
 <section class="define" aria-labelledby="define-title">
   <div class="wrap define-grid">
     <div>
@@ -82,7 +77,6 @@
   </div>
 </section>
 
-<!-- ============ WHO IT'S FOR ============ -->
 <section aria-labelledby="serves-title">
   <div class="wrap">
     <div class="section-head">
@@ -125,7 +119,6 @@
   </div>
 </section>
 
-<!-- ============ PLATFORM MODULE MAP (visual signature + internal-link hub) ============ -->
 <section class="define" aria-labelledby="platform-title">
   <div class="wrap">
     <div class="section-head">
@@ -210,7 +203,6 @@
   </div>
 </section>
 
-<!-- ============ FEATURES (enterprise/administrative - deliberately NOT duplicating module pages) ============ -->
 <section id="features" aria-labelledby="features-title">
   <div class="wrap">
     <div class="section-head">
@@ -283,7 +275,6 @@
   </div>
 </section>
 
-<!-- ============ HMS vs HIMS vs HMIS (boundary - the ONLY place homepage terms appear) ============ -->
 <section class="define" id="hms-hims-hmis" aria-labelledby="versus-title">
   <div class="wrap">
     <div class="section-head">
@@ -307,7 +298,6 @@
   </div>
 </section>
 
-<!-- ============ OUTCOMES ============ -->
 <section class="outcomes" aria-labelledby="outcomes-title">
   <div class="wrap">
     <div class="section-head center">
@@ -327,7 +317,6 @@
   </div>
 </section>
 
-<!-- ============ ARCHITECTURE / IT BUYER SECTION ============ -->
 <section class="define" aria-labelledby="arch-title">
   <div class="wrap">
     <div class="section-head">
@@ -376,7 +365,6 @@
   </div>
 </section>
 
-<!-- ============ CLIENTS (hospital-weighted) ============ -->
 <section aria-labelledby="clients-title">
   <div class="wrap">
     <div class="section-head center">
@@ -400,7 +388,6 @@
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
 <section class="define" aria-labelledby="testi-title">
   <div class="wrap">
     <div class="section-head">
@@ -432,7 +419,6 @@
   </div>
 </section>
 
-<!-- ============ FAQ (commercial only - definitional Q&A belongs on the blog) ============ -->
 <section id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section-head center">
@@ -480,7 +466,6 @@
   </div>
 </section>
 
-<!-- ============ FINAL CTA ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
   <div class="wrap">
     <div class="cta">

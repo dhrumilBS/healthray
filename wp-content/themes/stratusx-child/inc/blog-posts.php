@@ -107,7 +107,11 @@ add_action('wp_head', function () {
     "Original analysis of aggregated operational data from hospitals and clinics using the Healthray platform (Healthray Research)"
   ],
   "temporalCoverage": "2014/2034",
-  "spatialCoverage": { "@type": "Country", "name": "India" },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "India",
+    "geo": { "@type": "GeoShape", "box": "6.4627 68.1097 35.6745 97.3953" }
+  },
   "variableMeasured": [
     { "@type": "PropertyValue", "name": "Market size", "description": "India AI in healthcare, generative AI in healthcare and AI in medical diagnostics market size and CAGR, by research firm and year", "unitText": "USD million; percent" },
     { "@type": "PropertyValue", "name": "Workforce and disease burden", "description": "Registered doctors, nurses and AYUSH practitioners, doctor-population ratio, medical colleges and seats, cancer cases, OPD patients per doctor and patient wait time", "unitText": "count; ratio; patients per day; minutes" },

@@ -2,16 +2,7 @@
 /**
  * Template Name: Why Healthray Landing
  * Template Post Type: page
- *
- * Page:       /why-healthray/ (page 30243). Organic page "Why Healthray" (design approved 9 Dec 2026).
- * Body class: landing-page why-healthray-landing (functions.php body_class map)
- * CSS:        css/why-healthray.css (inlined in wp_head). Every rule is scoped under .hr-why.
- * JS:         js/why-healthray.js (enqueued in functions.php for page 30243): logo strip, video tour, GTM events.
- * Images:     live media library (healthray.com/wp-content/uploads). WhatsApp, UPI, Razorpay, TallyPrime logos still to upload (TODO in section 4).
- * Form:       NEW LEAD FORM (Contact Form 7), same as the other pages.
- * FAQ:        healthray_why_faq_items() in functions.php - the same list feeds the FAQ (shared hr-fq-list design)
- *             and the FAQPage schema (hr_head_faqs filter).
- * SEO:        title, description and canonical are set in Yoast.
+ * TODO: upload the WhatsApp, UPI, Razorpay and TallyPrime logos to the Media Library and add them to the section 4 logo list.
  */
 
 $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_items() : array();
@@ -21,7 +12,6 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
 <div class="hr-why">
 <div class="hr-page">
 
-  <!-- ===== Section 1 · Top (approved 9 Dec 2026: Design 3, navy over Jabalpur Hospital) ===== -->
   <section class="d-hero sx ih ih-d wh">
     <img class="d-bg" src="https://healthray.com/wp-content/uploads/2025/11/Jabalpur-Hospital.webp" srcset="https://healthray.com/wp-content/uploads/2025/11/Jabalpur-Hospital-768x301.webp 768w, https://healthray.com/wp-content/uploads/2025/11/Jabalpur-Hospital-1024x402.webp 1024w, https://healthray.com/wp-content/uploads/2025/11/Jabalpur-Hospital-1536x602.webp 1536w, https://healthray.com/wp-content/uploads/2025/11/Jabalpur-Hospital.webp 1632w" sizes="(max-width: 600px) 860px, 100vw" alt="Jabalpur Hospital and Research Centre building" width="1632" height="640" fetchpriority="high">
     <div class="in">
@@ -53,7 +43,6 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
     <p class="d-cred">Jabalpur Hospital &amp; Research Centre · Jabalpur, Madhya Pradesh · 300+&nbsp;beds<span class="cr-x"> · uses Healthray</span></p>
   </section>
 
-  <!-- ===== Section 2 · Sliding logos (fixed, same as the Support page) ===== -->
   <section class="logos" aria-label="Hospitals using Healthray"><div class="in">
     <p class="lg-label">Hospitals and medical colleges that use Healthray</p>
     <div class="marquee"><div class="marquee-track" id="lgtrack">
@@ -77,7 +66,6 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
     </div></div>
   </div></section>
 
-  <!-- ===== Section 3 · Video tour (fixed design; words approved 9 Dec 2026) ===== -->
   <section class="sec tint" id="tour" aria-labelledby="tourTitle"><div class="in">
     <div class="sh c">
       <p class="eyebrow">1-minute video</p>
@@ -102,7 +90,6 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
       <a class="btn" href="#a-form">Book a free demo</a>
     </div>
   </div></section>
-  <!-- ===== Section 4 · MAIN · Questions owners ask (approved 9 Dec 2026: Design 2, tiles with proof) ===== -->
   <section class="sec q4 q4b" id="answers"><div class="in">
     <div class="sh"><h2>Questions owners ask <span class="hl">before they choose Healthray</span></h2><p class="lead">Short answers. Most come with proof you can check.</p></div>
     <div class="g2">
@@ -121,12 +108,7 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
       </article>
       <article class="t2 t-works">
         <div class="pr4 wk4"><img class="an4" src="https://healthray.com/wp-content/uploads/2026/12/photo-analyzer.webp" alt="A blood test machine in a lab" width="675" height="900" loading="lazy" decoding="async"><ul class="lg4" aria-label="Some of what Healthray works with">
-          <?php /* TODO: WhatsApp, UPI, Razorpay and TallyPrime logos are not in the media library yet. Upload them, then put these back with their media URLs:
-          <li><img src="MEDIA-URL/s4/whatsapp.svg" alt="WhatsApp" width="120" height="34"></li>
-          <li><img src="MEDIA-URL/s4/upi.svg" alt="UPI" width="96" height="34"></li>
-          <li><img src="MEDIA-URL/s4/razorpay.svg" alt="Razorpay" width="120" height="30"></li>
-          <li><img src="MEDIA-URL/s4/tallyprime.svg" alt="TallyPrime" width="120" height="30"></li>
-          */ ?>
+
           <li><img src="https://healthray.com/wp-content/uploads/2026/12/ayushman-bharat-digital-mission-150x140.webp" alt="ABDM badge of Healthray" width="60" height="56"></li>
         </ul></div>
         <div class="tx2"><h3>Will it work with our lab machines and other software?</h3><p>Yes. Healthray works with lab machines, ABDM and ABHA, WhatsApp and SMS, UPI, card machines, Razorpay and Tally.</p><a class="lk4" href="https://healthray.com/integrations/" target="_blank" rel="noopener">See all machines and software it works with&nbsp;<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -144,7 +126,6 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
       </article>
     </div>
   </div></section>
-  <!-- ===== Section 5 · What is free, and what you pay for (approved 9 Dec 2026: Design 1, two lists) ===== -->
   <section class="sec tint q5 q5a" id="free-and-paid"><div class="in">
     <div class="sh"><h2>What is free, <span class="hl">and what you pay for</span></h2><p class="lead">Other than the Healthray price, you pay for only two things.</p></div>
     <div class="w5a">
@@ -160,7 +141,6 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
         </ul></div>
     </div>
   </div></section>
-  <!-- ===== Section 6 · Certificates you can open and check yourself (approved 9 Dec 2026: Design 1, frames in a row) ===== -->
   <section class="sec q6 q6a" id="certificates"><div class="in">
     <div class="sh c"><h2>Certificates you can open <span class="hl">and check yourself</span></h2><p class="lead">Each one opens on the NABH or ABDM website, not on ours.</p></div>
     <div class="wl6">
@@ -174,7 +154,6 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
         <span class="pl6"><b>ABDM certificate</b><i>Since Aug 2023</i><em>Opens on the ABDM website&nbsp;<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 5h10v10M19 5L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a>
     </div>
   </div></section>
-  <!-- ===== Section 7 · Hospitals like yours (approved 9 Dec 2026: Design 2, one large, two beside) ===== -->
   <section class="sec tint q7 q7b" id="hospitals"><div class="in">
     <div class="sh"><h2>Hospitals like yours <span class="hl">that use Healthray</span></h2><p class="lead">120 to 250 beds. Read each hospital&#x27;s full story.</p></div>
     <div class="g7b">
@@ -193,13 +172,11 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
     </div>
     <p class="all7"><a class="lk7" href="https://healthray.com/customers/">See all our customers&nbsp;<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   </div></section>
-  <!-- ===== Section 8 · More questions about Healthray (FAQ) (approved 9 Dec 2026: Design 3, one centred column) ===== -->
   <section class="sec q8 q8c" id="faq"><div class="in">
     <div class="sh c"><h2>Other questions <span class="hl">hospitals ask us</span></h2></div>
     <?php hr_faq_list( $hr_why_faq, 'why-faq', 'c8' ); ?>
   </div>
   </section>
-  <!-- ===== Section 9 · Last call (approved 9 Dec 2026: Design 1, Budha Baba Hospital photo banner) ===== -->
   <section class="sec q9 q9a" id="book"><div class="in">
     <div class="ban9">
       <img class="bg9" src="https://healthray.com/wp-content/uploads/2025/12/Budha-Baba-Multispecialty-Hospital-1.webp" srcset="https://healthray.com/wp-content/uploads/2025/12/Budha-Baba-Multispecialty-Hospital-1-768x384.webp 768w, https://healthray.com/wp-content/uploads/2025/12/Budha-Baba-Multispecialty-Hospital-1.webp 1220w" sizes="(max-width: 820px) 100vw, 1160px" alt="Staff of Budha Baba Multispeciality Hospital, Cuttack, at the hospital entrance" width="1220" height="610" loading="lazy" decoding="async">
@@ -209,5 +186,5 @@ $hr_why_faq = function_exists( 'healthray_why_faq_items' ) ? healthray_why_faq_i
   </div></section>
 
 </div>
-</div><!-- /.hr-why -->
+</div>
 </main>

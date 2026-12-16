@@ -51,7 +51,6 @@ if (shortcode_exists('contact-form-7')) {
   $hr_partner_cf7 = do_shortcode('[contact-form-7 id="35724dc" title="Partner - PPC"]');
 }
 
-// The Stratus theme wrapper renders the site's default header and footer.
 ?>
 <div class="hr-partner-content">
   <style>
@@ -157,7 +156,6 @@ if (shortcode_exists('contact-form-7')) {
 
     #hr-partner-cf7 .hr-step-note, #hr-partner-cf7 .hr-consent { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
     #hr-partner-cf7 .hr-step-note b, #hr-partner-cf7 .hr-consent b { color: var(--ink-2); }
-
 
     #hr-partner-cf7 .wpcf7-response-output:empty { display: none; }
     #hr-partner-cf7 .hr-field { margin-bottom: 13px; }
@@ -862,7 +860,6 @@ if (shortcode_exists('contact-form-7')) {
         </div>
       </div>
     </section>
-
 
   <div class="sticky" id="sticky" aria-hidden="true">
     <a class="btn btn-cta js-start" href="#start" data-cta="sticky_apply" tabindex="-1">Apply now, it’s free</a>

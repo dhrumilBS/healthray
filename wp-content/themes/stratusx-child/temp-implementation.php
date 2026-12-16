@@ -2,22 +2,10 @@
 /**
  * Template Name: Healthray - Implementation
  * Template Post Type: page
- *
- * Page:   /implementation/ "How your hospital starts using Healthray" (menu: Build Trust > Implementation). Organic SEO page: indexed.
- * Source: marketing's package "healthray-implementation-wordpress" (2 Dec 2026). Words, pictures and spacing are approved: do not change.
- * CSS/JS: inline in this file (<style> at the top, <script> at the bottom) so the page is managed in one file.
- *         base.php prints <head> before this file runs, so the package's own get_header()/wp_enqueue_scripts/wp_head
- *         lines were removed. Mulish already loads site-wide.
- * Images: media library uploads/2026/12 for the step pictures made for this page; hospital photos from the case studies,
- *         existing faces, badges, Shraddha photo and Shraddha/Prabh logos in the media library; other hospital logos in assets/ppc-hims/.
- * Form:   NEW LEAD FORM (CF7 9a13f7a) shown as it is in the hero card, same as the home page and other landing pages.
- * FAQ:    one open at a time, first open. FAQPage schema: healthray_implementation_faq_items() in functions.php (hr_head_faqs).
- * SEO:    title and description are set in Yoast for this page.
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-// "Book my free demo" buttons (.hr-cta-btn) open the site popup (templates/lead-popup.php, js/script.js) with the hero's form.
 add_filter( 'hr_ppc_popup_args', static function () {
 	return array(
 		'form'  => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]',
@@ -32,10 +20,7 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
 ?>
 <style id="hr-impl-css">
 .hr-impl{--hr-sticky:127px}@media (max-width:1024px){.hr-impl{--hr-sticky:104px}}
-/* Healthray: Implementation page ("How your hospital starts using Healthray"). Every rule is scoped under .hr-impl so it does not touch the theme.
-   Built 2026.12.02 from the approved page. Do not edit by hand without telling marketing: the design was approved section by section. */
 
-/* theme guard: stop common theme / Bootstrap rules from leaking into the page */
 .hr-impl :where(h1,h2,h3,h4,h5,h6){font-family:inherit;text-transform:none;font-style:normal;text-shadow:none;margin:0}
 .hr-impl :where(p,li,span,small,b,strong,label,figcaption,blockquote,summary,details,i,em){font-family:inherit;text-transform:none}
 .hr-impl :where(h1,h2,h3,h4,h5,h6){color:inherit;line-height:inherit;letter-spacing:inherit;padding:0;border:0;background:none}
@@ -388,7 +373,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
 <div class="hr-impl">
 <div class="hr-page">
 
-  <!-- ===== Section 1 · Hero (approved 1 Dec 2026: Design 2, navy + real Lotus Hospital photo behind) ===== -->
   <section class="d-hero sx ih ih-d">
     <img class="d-bg" src="<?php echo esc_url( $hr_media ); ?>2026/10/Lotus-Hospital-1536x865.webp" srcset="<?php echo esc_url( $hr_media ); ?>2026/10/Lotus-Hospital-768x432.webp 768w, <?php echo esc_url( $hr_media ); ?>2026/10/Lotus-Hospital-1024x577.webp 1024w, <?php echo esc_url( $hr_media ); ?>2026/10/Lotus-Hospital-1536x865.webp 1536w, <?php echo esc_url( $hr_media ); ?>2026/10/Lotus-Hospital-2048x1153.webp 2048w, <?php echo esc_url( $hr_media ); ?>2026/10/Lotus-Hospital.webp 2508w" sizes="(max-width: 600px) 590px, 100vw" alt="" width="2508" height="1412" fetchpriority="high">
     <div class="in">
@@ -443,7 +427,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div></div>
   </div></section>
 
-<!-- ===== Section 3 · How your hospital switches (approved 1 Dec 2026: round 2, Design 2, tiles) ===== -->
   <section class="sec r2b">
     <div class="in">
       <div class="sh c"><h2>How your hospital starts using Healthray, step by step</h2><p class="lead">What happens from the day you buy to your first day on Healthray.</p></div>
@@ -469,7 +452,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div>
   </section>
 
-<!-- ===== Section 4 · Hospitals and clinics like yours (approved 1 Dec 2026: Design 2, mixed cards) ===== -->
   <section class="sec tint s4b">
     <div class="in">
       <div class="sh "><h2>Hospitals and clinics like yours that use Healthray</h2><p class="lead">In their own words.</p></div>
@@ -483,7 +465,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div>
   </section>
 
-<!-- ===== Section 5 · Who comes to your hospital (approved 2 Dec 2026: Design 2, dark band) ===== -->
   <section class="sec s5b">
     <div class="in">
       <div class="sh "><h2>Who comes to your hospital, and when they leave</h2><p class="lead">Our team comes right away. Hospitals, labs and pharmacies each have their own team.</p></div>
@@ -491,7 +472,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div>
   </section>
 
-<!-- ===== Section 6 · Help after you start, and what you pay for (approved 2 Dec 2026: Design 1, help card + rate list) ===== -->
   <section class="sec s6a">
     <div class="in">
       <div class="sh "><h2>Help after you start, and what you pay for</h2><p class="lead">What happens after our team leaves.</p></div>
@@ -509,7 +489,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div>
   </section>
 
-<!-- ===== Section 7 · Questions owners ask us (approved 2 Dec 2026: Design 1, tap to open) ===== -->
   <section class="sec tint s7a">
     <div class="in">
       <div class="sh c"><h2>Questions owners ask us</h2></div>
@@ -517,7 +496,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div>
   </section>
 
-<!-- ===== Section 8 · Last call (approved 2 Dec 2026: round 3, Design 7, photo banner) ===== -->
   <section class="sec s8g" id="book"><div class="in">
     <div class="pb">
       <img src="<?php echo esc_url( $hr_media ); ?>2025/11/Lilavati-Clinic-Wellness.webp" alt="" loading="lazy" width="1472" height="704">
@@ -526,22 +504,19 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
   </div></section>
 
 </div>
-</div><!-- /.hr-impl -->
+</div>
 
 <script id="hr-impl-js">
-/* Healthray: Implementation page (temp-implementation.php). No jQuery. The lead form is the normal CF7 NEW LEAD FORM. */
 (function(){
   window.dataLayer=window.dataLayer||[];
   function pushEvent(name,extra){var d={event:name,form:'implementation_demo'};for(var k in (extra||{}))d[k]=extra[k];window.dataLayer.push(d);}
 
-  /* ---- which questions people open (one open at a time), and the last-call button */
   var faqs=document.querySelectorAll('.s7a details');
   [].forEach.call(faqs,function(d){d.addEventListener('toggle',function(){
     if(d.open){[].forEach.call(faqs,function(o){if(o!==d&&o.open)o.open=false;});var q=d.querySelector('summary');pushEvent('implementation_faq_open',{question:q?q.textContent.trim():''});}});});
   var lc=document.querySelector('.s8g a[href="#a-form"]');
   if(lc)lc.addEventListener('click',function(){pushEvent('implementation_lastcall_click');});
 
-  // logo strip: bed icon on every chip, then a hidden copy so the strip loops without a gap
   var bed='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>';
   document.querySelectorAll('#lglist .lg-badge').forEach(function(b){ b.insertAdjacentHTML('afterbegin',bed); });
   var copy=document.getElementById('lglist').cloneNode(true); copy.removeAttribute('id'); copy.setAttribute('aria-hidden','true');

@@ -2,13 +2,11 @@
 
 /**
  * Template Name: Healthray Kenya Meta Ads - Hospital Software
- * Kenya page for Facebook and Instagram ads (page 83287). Key "ke-meta" (hr_ppc_page_key() in inc/helpers.php):
- * css/ppc-ke-meta.css + css/ppc-popup.css printed inline, js/ppc-ke-meta.js and the lead popup by inc/ppc-pages.php.
+ * TODO: replace the sample testimonials (photos, names, quotes) and the Nigerian client logos with real, consented Kenyan ones; confirm the set-up time and the "What does SHA see?" answer.
  */
 
 defined('ABSPATH') || exit;
 
-// Lead form shown in the hero card and in the popup opened by every .hr-cta-btn (same CF7 form as Nigeria, India and the Kenya Google page).
 $ppc_form = '[contact-form-7 id="11eec7d" title="PPC Form"]';
 add_filter('hr_ppc_popup_args', function () use ($ppc_form) {
   return array(
@@ -18,20 +16,15 @@ add_filter('hr_ppc_popup_args', function () use ($ppc_form) {
   );
 });
 
-// Settings for js/ppc-ke-meta.js. The page is form only (no WhatsApp). The JS fires fbq('track', 'Lead') itself when the Meta Pixel is on the page.
 $ppc_ke_meta = array(
   'deadline' => '2027-01-04T00:00:00+03:00', // after this, the "deadline" lines disappear and the default headline becomes "claims"
 );
 wp_add_inline_script('ppc-ke-meta', 'var hrPpcKeMeta = ' . wp_json_encode($ppc_ke_meta) . ';', 'before');
 
-// Icons (Google Material Symbols, only the 7 icons used).
 wp_enqueue_style('ppc-ke-meta-icons', 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=bed,biotech,how_to_reg,info,medication,stethoscope,swap_horiz&display=block', array(), null);
 
-// Sample photos and dashboard images (Media Library, December 2026).
-// REPLACE the sample photos (and the names and quotes in the markup) with real, consented Kenyan clients before ads go live.
 $ke_img = 'https://healthray.com/wp-content/uploads/2026/12/';
 
-// Logos. These load from the official sites for now; upload them to the Media Library and swap the URLs before launch.
 $ke_logo = array(
   'dha'       => 'https://www.dha.go.ke/DHA-LOGO-FA-02.png',   // dark text, for light backgrounds
   'dha_white' => 'https://www.dha.go.ke/DHA-LOGO-FA-04.png',   // white text, for the hero
@@ -46,19 +39,10 @@ $ke_logo = array(
   </symbol>
 </svg>
 
-<header class="top">
-  <div class="wrap">
-    <?php // Logo not linked on purpose: no exits from an ads page. ?>
-    <div class="brand"><img src="https://healthray.com/wp-content/uploads/2024/02/Healthray-Logo.svg" alt="Healthray"
-        width="150" height="34"><span class="fb">Healthray</span></div>
-    <div class="top-right">
-      <a class="btn btn-primary btn-sm hr-cta-btn" href="#demo">Book a free demo</a>
-    </div>
-  </div>
-</header>
+<?php get_template_part('templates/ppc/header', null, array('class' => 'hr-cta-btn')); ?>
 
 <main>
-<!-- HERO: headline follows the Meta ad (?angle=), form on the first screen -->
+
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -105,7 +89,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- CLIENT LOGOS: Nigerian logos for now. REPLACE with Kenyan clients (with permission) and change the label back to "Facilities in Kenya already using Healthray" -->
 <section class="logos" aria-label="Hospitals using Healthray">
   <div class="wrap">
     <p>Hospitals and clinics already using Healthray</p>
@@ -136,7 +119,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- DOES THIS APPLY TO ME? (whole section disappears on 4 January 2027) -->
 <section class="apply" aria-labelledby="applyTitle" data-until="2027-01-04">
   <div class="wrap">
     <div class="apply-head">
@@ -153,7 +135,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- ONE KENYAN VOICE EARLY: cold readers need proof before detail. SAMPLE (no tag shown): replace with a real, consented quote -->
 <section class="quote-band" aria-label="What a facility owner says">
   <div class="wrap">
     <figure class="q-main">
@@ -163,7 +144,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- SHA CLAIMS: connected to SHA, portal switchers, rejected claims fixed -->
 <section class="section" aria-labelledby="shaTitle">
   <div class="wrap sha">
     <div>
@@ -205,7 +185,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- WHERE MONEY IS LOST: one patient's journey -->
 <section class="section tint" aria-labelledby="leakTitle">
   <div class="wrap">
     <div class="sec-head center">
@@ -257,7 +236,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- DASHBOARD IMAGE: computers get the enterprise image, phones (up to 600px) the phone image -->
 <section class="section" aria-labelledby="appTitle">
   <div class="wrap">
     <div class="sec-head center">
@@ -281,7 +259,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- HOW WE GET YOU STARTED. CONFIRM: real set-up time in days -->
 <section class="section tint" aria-labelledby="planTitle">
   <div class="wrap">
     <div class="sec-head">
@@ -302,7 +279,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- IS THIS A REAL COMPANY? Answers the scam fear with DHA and SHA's own advice -->
 <section class="section real" aria-labelledby="realTitle">
   <div class="wrap real-grid">
     <div>
@@ -326,7 +302,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- TESTIMONIALS: SAMPLE photos, quotes, names and facilities for internal review only. REPLACE with real Kenyan quotes (with permission) before ads go live -->
 <section class="section" aria-labelledby="wallTitle">
   <div class="wrap">
     <div class="sec-head">
@@ -354,7 +329,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- YOUR RECORDS (4 questions). CONFIRM the "What does SHA see?" answer with the product team -->
 <section class="cloud3" aria-labelledby="cloudTitle">
   <div class="wrap grid">
     <div class="intro">
@@ -372,7 +346,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- ALL IN ONE SYSTEM (one line) + CERTIFICATIONS -->
 <section class="section" aria-labelledby="modTitle">
   <div class="wrap">
     <h2 class="h2 small" id="modTitle">One system for your whole facility</h2>
@@ -393,21 +366,24 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- QUESTIONS -->
 <section class="section tint" aria-labelledby="faqTitle">
   <div class="wrap faq-grid">
     <div class="faq" id="faq">
       <div class="sec-head">
         <h2 class="h2" id="faqTitle">Questions facility owners ask us</h2>
       </div>
-      <details name="ppc-faq" open><summary>Is this real? How do I check?</summary><p>Yes. Healthray is a DHA-certified HMIS. You can check it yourself on the official DHA registry. We never ask for money to speed up SHA or DHA approval.</p></details>
-      <details name="ppc-faq" data-until="2027-01-04"><summary>Do we really have to switch? Won't they extend the date again?</summary><p>The date has moved before, but the rule has not: SHA claims now go through a DHA-certified HMIS. For Level 3 facilities, DHA has said Provider Portal access ends on 4 January 2027. If you switch now, your SHA claims won't stop if the date doesn't move again.</p></details>
-      <details name="ppc-faq" data-until="2027-01-04"><summary>Can we be ready before 4 January?</summary><p>Yes. Most clinics are live in about two weeks. We set it up, move your records and train your staff, one department at a time.</p></details>
-      <details name="ppc-faq"><summary>How much does it cost?</summary><p>It depends on your facility type, the departments you need and how many staff use it. After the demo, we send you a clear written quote in KES.</p></details>
-      <details name="ppc-faq" class="more"><summary>Is it for small clinics too?</summary><p>Yes. Clinics, medical centres, nursing homes and hospitals use Healthray. We only turn on the departments you need.</p></details>
-      <details name="ppc-faq" class="more"><summary>My staff are not good with computers. Will they manage?</summary><p>Yes. Each person only sees the screens for their own job, so it's easy to learn. We train every team before you start.</p></details>
-      <details name="ppc-faq" class="more"><summary>Will we lose our records when we switch?</summary><p>No. We move your patient records from your current system and help you enter key records from paper files. If you ever leave, you get a full copy.</p></details>
-      <details name="ppc-faq" class="more"><summary>What happens after I book?</summary><p>Our team calls you within a few hours to agree a time. The demo is a free 30-minute online call, set up for a facility like yours. It helps to bring the person who handles your SHA claims.</p></details>
+      <?php
+      hr_faq_list(array(
+        array('q' => 'Is this real? How do I check?', 'a' => 'Yes. Healthray is a DHA-certified HMIS. You can check it yourself on the official DHA registry. We never ask for money to speed up SHA or DHA approval.'),
+        array('q' => 'Do we really have to switch? Won\'t they extend the date again?', 'a' => 'The date has moved before, but the rule has not: SHA claims now go through a DHA-certified HMIS. For Level 3 facilities, DHA has said Provider Portal access ends on 4 January 2027. If you switch now, your SHA claims won\'t stop if the date doesn\'t move again.', 'attrs' => array('data-until' => '2027-01-04')),
+        array('q' => 'Can we be ready before 4 January?', 'a' => 'Yes. Most clinics are live in about two weeks. We set it up, move your records and train your staff, one department at a time.', 'attrs' => array('data-until' => '2027-01-04')),
+        array('q' => 'How much does it cost?', 'a' => 'It depends on your facility type, the departments you need and how many staff use it. After the demo, we send you a clear written quote in KES.'),
+        array('q' => 'Is it for small clinics too?', 'a' => 'Yes. Clinics, medical centres, nursing homes and hospitals use Healthray. We only turn on the departments you need.', 'attrs' => array('class' => 'more')),
+        array('q' => 'My staff are not good with computers. Will they manage?', 'a' => 'Yes. Each person only sees the screens for their own job, so it\'s easy to learn. We train every team before you start.', 'attrs' => array('class' => 'more')),
+        array('q' => 'Will we lose our records when we switch?', 'a' => 'No. We move your patient records from your current system and help you enter key records from paper files. If you ever leave, you get a full copy.', 'attrs' => array('class' => 'more')),
+        array('q' => 'What happens after I book?', 'a' => 'Our team calls you within a few hours to agree a time. The demo is a free 30-minute online call, set up for a facility like yours. It helps to bring the person who handles your SHA claims.', 'attrs' => array('class' => 'more')),
+      ), 'ppc-faq');
+      ?>
       <button type="button" class="btn btn-line faq-more" id="faqMore">More questions</button>
     </div>
     <aside class="ask">
@@ -418,7 +394,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- FINAL CTA -->
 <section class="final">
   <div class="wrap">
     <div>
@@ -432,7 +407,7 @@ $ke_logo = array(
 </section>
 </main>
 
-<?php include __DIR__ . '/templates/ppc-hims/footer.php'; ?>
+<?php get_template_part('templates/ppc/footer'); ?>
 
 <nav class="mbar" id="mbar" aria-label="Quick actions">
   <a class="go hr-cta-btn" href="#demo">Book a free demo</a>

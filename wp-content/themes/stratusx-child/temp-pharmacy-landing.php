@@ -2,29 +2,6 @@
 /**
  * Template Name: Pharmacy Software Landing
  * Template Post Type: page
- *
- * Page ID: 79928 | body class: pharmacy-landing | CSS file: pharmacy-software.css
- *
- * No get_header()/get_footer() - matches every other template on this
- * site. The site header and footer come from the theme (lib/header.php, templates/footer.php).
- *
- * CSS inlining, schema, and body_class additions for this page are
- * in inc/landing-pages.php and inc/body-classes.php (is_page_template('temp-pharmacy-landing.php') blocks).
- *
- * FAQ content is inlined directly in this file (below) AND separately
- * inlined again in functions.php's schema block, per explicit
- * instruction - NOT pulled from a shared helper function. If the FAQ
- * copy is ever edited, both places need updating by hand.
- *
- * All visible text below is unchanged from the approved HTML mockup.
- *
- * ⚠️ ACTION NEEDED BEFORE GOING LIVE
- * - Verify aggregateRating ratingCount (180) against live
- *   Capterra/SoftwareSuggest before launch.
- * - Verify each compliance certification (esp. ISO 27001) is current.
- * - The compliance section's fixed 8-column layout intentionally
- *   overrides common-landing.css's auto-fit version for this page -
- *   confirm that's the intended design, not accidental drift.
  */
 
 $hr_media = 'https://healthray.com/wp-content/uploads';
@@ -32,7 +9,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
 	<div class="wrap">
 		<ol>
@@ -42,7 +18,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
@@ -71,7 +46,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -79,7 +53,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			<h2 id="compliance-title">One Pharmacy Platform, Every Compliance Standard</h2>
 			<p>Healthray is <strong>NABH-certified healthcare software</strong> - listed on the official NABH portal - and ABDM compliant by design. Built for Indian pharmacy regulation - <strong>GST invoicing, Schedule H/H1/X registers under the Drugs &amp; Cosmetics Rules</strong> - with HIPAA-aligned security for pharmacies serving international markets. Compliance lives at the platform level, so it's never your counter's extra work.</p>
 		</div>
-		<!-- NOTE: verify each certification (esp. ISO 27001) is current before deploy. -->
 		<div class="comp-grid">
 			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal">
 				<img src="<?php echo esc_url( $hr_media . '/2026/07/NABH-ehr-certified-150x150.webp' ); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span>
@@ -96,7 +69,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ WHAT IS PHARMACY SOFTWARE (+ medical store absorption) ============ -->
 <section class="define" aria-labelledby="define-title">
 	<div class="wrap define-grid">
 		<div>
@@ -111,7 +83,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ WHO IT SERVES (6 pharmacy types, India-tuned) ============ -->
 <section aria-labelledby="serves-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -154,7 +125,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ FEATURES (12 consolidated modules, India-anchored) ============ -->
 <section class="define" id="features" aria-labelledby="features-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -227,7 +197,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ RETAIL vs HOSPITAL PHARMACY (boundary section) ============ -->
 <section id="retail-vs-hospital" aria-labelledby="versus-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -251,7 +220,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ OUTCOMES BAND (attributed) ============ -->
 <section class="outcomes" aria-labelledby="outcomes-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -271,7 +239,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ ARCHITECTURE, SECURITY & SUPPORT ============ -->
 <section class="define" aria-labelledby="arch-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -320,7 +287,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ CLIENTS (10, single instance, PHARMACY-weighted) ============ -->
 <section aria-labelledby="clients-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -355,7 +321,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ TESTIMONIALS (9, carousel: 3 per view on desktop) ============ -->
 <section class="define" aria-labelledby="testi-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -401,9 +366,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ FAQ (matches FAQPage schema in functions.php word-for-word -
-     inlined here directly, NOT pulled from a shared function; if this copy
-     changes, the schema block in functions.php must be updated by hand too) ============ -->
 <section id="faq" aria-labelledby="faq-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -461,7 +423,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta">

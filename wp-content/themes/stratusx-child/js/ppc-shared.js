@@ -1,12 +1,15 @@
-/* Shared PPC behaviour for Nigeria and Kenya; retains per-page settings and script handles. */
+/* Shared PPC behaviour for Nigeria (temp-ppc-ng.php), Kenya (temp-ppc-ke.php) and Kenya Meta (temp-ppc-ke-meta.php).
+   Each page keeps its own script handle and settings object (hrPpcNg, hrPpcKe, hrPpcKeMeta). Kenya Meta differs in: deadline blocks,
+   ad match by Meta angle (not search term), Meta Pixel lead event (not Google Ads conversion). */
 (function () {
 	'use strict';
 
-	var root = document.querySelector('body.ppc-ke, body.ppc-ng');
+	var root = document.querySelector('body.ppc-ke, body.ppc-ke-meta, body.ppc-ng');
 	if (!root || root.dataset.hrPpcReady === '1') { return; }
 	root.dataset.hrPpcReady = '1';
-	var isKenya = root.classList.contains('ppc-ke');
-	var HR = (isKenya ? window.hrPpcKe : window.hrPpcNg) || {};
+	var isMeta = root.classList.contains('ppc-ke-meta'); // Kenya Meta ads page
+	var isKenya = isMeta || root.classList.contains('ppc-ke');
+	var HR = (isMeta ? window.hrPpcKeMeta : isKenya ? window.hrPpcKe : window.hrPpcNg) || {};
 	var q;
 	try {
 		q = new URLSearchParams(location.search);
@@ -48,9 +51,24 @@
 		}
 	});
 
-	// Ad match: country-specific variants and utm_term rules.
-	// Defaults: software for Kenya, hms for Nigeria.
-	var V = isKenya ? {
+	// Kenya Meta deadline: after it, remove every [data-until] block (the "What changes on 4 January" section, deadline lines and FAQs).
+	var afterDeadline = isMeta && Date.now() >= Date.parse(HR.deadline || '2027-01-04T00:00:00+03:00');
+	if (afterDeadline) {
+		root.querySelectorAll('[data-until]').forEach(function (el) {
+			el.remove();
+		});
+	}
+
+	// Ad match: page-specific headline variants.
+	// Google pages: ?kw= or utm_term (defaults: software for Kenya, hms for Nigeria).
+	// Kenya Meta: ?angle=deadline|claims|mpesa|check|owner or the same word in utm_content ("deadline" until the deadline, then "claims").
+	var V = isMeta ? {
+		deadline: {},
+		claims: { h: 'Send SHA claims from the patient’s bill, and <span>see what SHA owes you</span>', s: 'Check cover, request pre‑authorisation and follow every claim in one system. For clinics, medical centres, nursing homes and hospitals.' },
+		mpesa: { h: 'Every M‑Pesa, cash and card payment <span>on the patient’s bill</span>', s: 'No more searching for payments at the end of the day. SHA claims and eTIMS invoices come from the same bill. For clinics, medical centres, nursing homes and hospitals.' },
+		check: { h: 'Choosing a DHA-certified system? <span>Check us on the registry first</span>', s: 'Check us on the official DHA registry, then book a free demo set up for your facility.' },
+		owner: { h: 'Your whole clinic on your phone: <span>patients, cash and SHA claims</span>', s: 'See today’s patients, M‑Pesa collections and what SHA owes you, from anywhere. We set it up and train your staff.' }
+	} : isKenya ? {
 		software: {},
 		hms: { h: 'Hospital management system that gets your <span>SHA claims through</span>' },
 		hmis: { h: 'A DHA-certified HMIS that gets your <span>SHA claims through</span>' },
@@ -63,10 +81,17 @@
 		clinic: { e: 'Clinic management software in Nigeria', h: 'Run your clinic from one screen. <span>Get your HMO claims paid.</span>', s: 'Appointments, patient records, prescriptions, billing and HMO claims in one simple system. It runs online, so there’s no server to buy. Most clinics start in under two weeks.' },
 		billing: { e: 'Hospital billing software in Nigeria', h: 'Bill every service. <span>Get your HMO claims paid.</span>', s: 'Everything the doctor orders goes on the bill. See what each cashier collected by cash, POS and transfer, and what each HMO still owes you.' }
 	};
-	var kw = (q && q.get('kw') || '').toLowerCase();
-	var term = (q && q.get('utm_term') || '').toLowerCase();
+	var kw = (q && q.get(isMeta ? 'angle' : 'kw') || '').toLowerCase();
+	var term = (q && q.get(isMeta ? 'utm_content' : 'utm_term') || '').toLowerCase();
 	if (!V[kw]) {
-		if (isKenya) {
+		if (isMeta) {
+			kw = /deadline|portal|january/.test(term) ? 'deadline'
+			: /claim/.test(term) ? 'claims'
+				: /mpesa|m-pesa|cash/.test(term) ? 'mpesa'
+					: /check|registry|scam/.test(term) ? 'check'
+						: /owner|phone|dashboard/.test(term) ? 'owner'
+							: 'deadline';
+		} else if (isKenya) {
 			kw = /\bsha\b|provider portal|dha|certif/.test(term) ? 'sha'
 			: /hmis/.test(term) ? 'hmis'
 				: /emr|ehr|electronic|medical record|health record/.test(term) ? 'emr'
@@ -80,6 +105,9 @@
 					: 'hms';
 		}
 	}
+	if (kw === 'deadline' && afterDeadline) {
+		kw = 'claims';
+	}
 	var v = V[kw];
 	var eyebrow = document.getElementById('kwEyebrow');
 	if (!isKenya && kw !== 'hms' && eyebrow) { eyebrow.textContent = v.e; }
@@ -91,10 +119,22 @@
 	if (v.s && sub) {
 		sub.textContent = v.s;
 	}
+	// Kenya Meta: avoid the same headline twice when the ad is about claims.
+	var shaTitle = kw === 'claims' && document.getElementById('shaTitle');
+	if (shaTitle) {
+		shaTitle.textContent = 'How an SHA claim goes through Healthray';
+	}
 
 	// Lead conversion when CF7 sends (hero card or popup).
 	document.addEventListener('wpcf7mailsent', function () {
-		track('hr_lead_submit', HR.adsConversion, { kw_variant: kw });
+		if (isMeta) {
+			track('hr_lead_submit', null, { ad_angle: kw });
+			if (typeof window.fbq === 'function') {
+				window.fbq('track', 'Lead');
+			}
+		} else {
+			track('hr_lead_submit', HR.adsConversion, { kw_variant: kw });
+		}
 	});
 
 	// Mobile bar: hidden while the hero form, final CTA or footer is on screen.
@@ -147,20 +187,7 @@
 		});
 	}
 
-	// FAQ: one answer open at a time (fallback for browsers without <details name>).
-	var faqs = Array.prototype.slice.call(root.querySelectorAll('.faq details'));
-	faqs.forEach(function (d) {
-		d.addEventListener('toggle', function () {
-			if (d.open) {
-				faqs.forEach(function (other) {
-					if (other !== d) {
-						other.open = false;
-					}
-				});
-			}
-		});
-	});
-
+	// FAQ: shared component (lib/faq.php, script.js initFaqLists: first open, one at a time).
 	// FAQ: phones show 4 questions; "More questions" shows the rest.
 	var faqMore = document.getElementById('faqMore');
 	if (isKenya && faqMore) {

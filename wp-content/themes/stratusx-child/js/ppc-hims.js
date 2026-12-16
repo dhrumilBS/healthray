@@ -435,22 +435,7 @@
 		applyMode();
 	})();
 
-	/* 5. FAQ: one answer open at a time. Native via <details name>; this covers older browsers. */
-	(function () {
-		var items = Array.prototype.slice.call(document.querySelectorAll('.ppc-hims .faq details'));
-		items.forEach(function (d) {
-			d.addEventListener('toggle', function () {
-				if (!d.open) {
-					return;
-				}
-				items.forEach(function (other) {
-					if (other !== d) {
-						other.open = false;
-					}
-				});
-			});
-		});
-	})();
+	/* 5. FAQ: shared component (lib/faq.php, script.js initFaqLists) */
 })();
 
 document.addEventListener('DOMContentLoaded', function () {

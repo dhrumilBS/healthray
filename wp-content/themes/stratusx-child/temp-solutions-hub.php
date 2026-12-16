@@ -2,22 +2,12 @@
 /**
  * Template Name: Solutions Hub
  * Template Post Type: page
- *
- * /solutions/ (page 82549): the hub for the solution pages under it (small hospitals & nursing homes,
- * multispeciality hospitals, hospital chains & groups). Card text comes from those pages.
- * Everything for this page is in this ONE file: cards, schema, CSS (<style>) and JS (<script>).
- * The Roots wrapper prints <head>, the site header and footer, so no wp_head / enqueue hooks here.
- * CSS is scoped to .sxh, and to #myPopup for the popup. Yoast handles title, meta, canonical and base schema.
- *
- * Lead form: the PPC Form (CF7 11eec7d), in the hero card and in the site popup (#myPopup), as on the solution
- * pages. Every "Book a demo" button has .hr-cta-btn, so js/script.js opens that popup (hr_ppc_popup_args).
  */
 defined('ABSPATH') || exit;
 
 $sxh_up   = 'https://healthray.com/wp-content/uploads/';
 $sxh_form = '[contact-form-7 id="11eec7d" title="PPC Form"]';
 
-// Site popup: same form, heading and line as the hero card.
 add_filter('hr_ppc_popup_args', static function () use ($sxh_form) {
 	return array(
 		'form'  => $sxh_form,
@@ -26,7 +16,6 @@ add_filter('hr_ppc_popup_args', static function () use ($sxh_form) {
 	);
 });
 
-// One card per solution page (text from each page's own hero and sections)
 $sxh_cards = array(
 	array(
 		'size'  => '10 to 50 beds',
@@ -63,7 +52,6 @@ $sxh_cards = array(
 	),
 );
 
-// Other kinds of healthcare business
 $sxh_more = array(
 	array('Clinics', 'One doctor or many', home_url('/clinic-management-software/')),
 	array('Labs', 'Pathology and diagnostic centres', home_url('/laboratory-information-management-system/')),
@@ -89,7 +77,6 @@ $sxh_schema = array(
 <script type="application/ld+json"><?php echo wp_json_encode($sxh_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG); ?></script>
 
 <style id="sxh-css">
-/* Solutions hub. Every rule is scoped to .sxh (and #myPopup for the popup). Same look as the solution pages. */
 .sxh, #myPopup{--navy:var(--hr-hero-bg); --navy2:var(--hr-primary-color); --blue:var(--hr-blue); --ink:#14284F; --body:#4A5D73; --muted:#6C8093;
   --tint:var(--brand-tint); --line:var(--hr-line-strong); --white:#FFFFFF; --sky:var(--hr-hero-accent); --soft:#C8D5E3; --green:#157A4A;
   --peach:#FDF1E7; --mint:#E7F6F1; --lilac:#EFEBFC;
@@ -119,7 +106,6 @@ $sxh_schema = array(
 .sxh .ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#E3F4EC}
 .sxh .ticks li::after{content:"";position:absolute;left:6px;top:8px;width:8px;height:4px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
 
-/* hero */
 .sxh .hero{background:linear-gradient(135deg,var(--hr-hero-bg) 0%,var(--hr-primary-color) 58%,var(--hr-blue) 135%);color:var(--soft)}
 .sxh .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;padding-block:60px 72px;align-items:center}
 .sxh .hero-l{display:flex;flex-direction:column;gap:20px}
@@ -147,7 +133,6 @@ $sxh_schema = array(
 .sxh .form .sub{font-size:14.5px;margin-top:-6px}
 .sxh .form .wpcf7, .sxh .form .wpcf7 form{width:100%;max-width:100%;min-width:0;margin:0}
 
-/* the three solutions */
 .sxh .cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .sxh .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:0;transition:box-shadow .2s,transform .2s}
 .sxh .card:hover{box-shadow:0 22px 50px -24px rgba(13,27,62,.35);transform:translateY(-2px)}
@@ -166,13 +151,11 @@ $sxh_schema = array(
 .sxh .card .go .btn{width:100%}
 .sxh .card .demo{text-align:center;font-weight:800;font-size:15px;text-decoration:none}
 
-/* same for every hospital */
 .sxh .same{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .sxh .same li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0}
 .sxh .same b{display:block;color:var(--ink);font-size:17px;font-weight:900;line-height:1.3}
 .sxh .same span{display:block;margin-top:6px;font-size:15px}
 
-/* other kinds of business */
 .sxh .more{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .sxh .more li{margin:0}
 .sxh .more a{display:flex;flex-direction:column;gap:4px;height:100%;padding:20px 22px;border:1.5px solid var(--line);border-radius:16px;background:#fff;text-decoration:none}
@@ -181,13 +164,11 @@ $sxh_schema = array(
 .sxh .more b::after{content:" →";color:var(--blue)}
 .sxh .more span{color:var(--body);font-size:14.5px}
 
-/* last call */
 .sxh .final{background:var(--tint);text-align:center;border-top:1px solid var(--line)}
 .sxh .final .in{display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:84px}
 .sxh .final h2{max-width:24ch}
 .sxh .final p{font-size:18px;max-width:60ch}
 
-/* PPC Form (CF7 11eec7d) in the hero card and in the site popup (same rules as the small-hospitals page) */
 :is(.sxh, #myPopup) .lead-form.hr-demo-form{display:block;color:var(--body);font-size:16px;line-height:1.6}
 :is(.sxh, #myPopup) .hr-form-step{display:flex;flex-direction:column;gap:12px}
 :is(.sxh, #myPopup) .hr-progress{display:flex;flex-direction:column;gap:6px;margin:0 0 2px}
@@ -212,7 +193,6 @@ $sxh_schema = array(
 :is(.sxh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control{width:100%;min-width:0;height:auto;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;box-shadow:none;color:var(--body);font-family:var(--font);font-size:15px;line-height:normal;transition:none}
 :is(.sxh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus{border-color:var(--line);outline:0}
 :is(.sxh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-/* Mobile number: "+91" box in front of the field (built by the script below) */
 :is(.sxh, #myPopup) .hr-phone{display:flex;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;overflow:hidden}
 :is(.sxh, #myPopup) .hr-phone:focus-within{outline:3px solid var(--sky);outline-offset:2px}
 
@@ -224,7 +204,6 @@ $sxh_schema = array(
 :is(.sxh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:hover{background:var(--hr-blue-dark);box-shadow:none}
 :is(.sxh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 :is(.sxh, #myPopup) .hr-demo-form .form-note{margin:0;color:var(--muted);font-size:13.5px;line-height:inherit;text-align:center}
-/* Site popup (#myPopup, templates/lead-popup.php) on this page: drawn like the hero form card */
 body #myPopup{max-width:480px;padding:28px;border-radius:20px;color:var(--body);font-family:var(--font)}
 body #myPopup .widget-heading{margin:0 0 14px;padding-right:32px;text-align:left}
 body #myPopup .widget-heading .heading-title{margin:0;color:var(--ink);font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.015em}
@@ -358,14 +337,9 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
 </div>
 
 <script id="sxh-js">
-/* Solutions hub: the PPC Form steps and mobile box (same as the solution pages). */
 (function(){
   if(!document.querySelector('.sxh')) return;
-  /* PPC Form steps and mobile box (as on the small-hospitals page). The popup is printed in the footer, after
-     this script, so this runs once the page has loaded. */
   function hrForm(){
-  /* PPC Form, hero card and popup. Its own script (js/ppc-hims.js) loads only on the PPC templates, so its steps
-     run here: a bed button fills the hidden bed_size field and opens step 2, "change" goes back to step 1. */
   document.querySelectorAll('.sxh .hr-demo-form, #myPopup .hr-demo-form').forEach(function(box){
     var s1=box.querySelector('.hr-step-1'),s2=box.querySelector('.hr-step-2'),wrap=box.closest('.wpcf7');
     if(!s1||!s2) return;
@@ -379,18 +353,13 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     box.querySelectorAll('.hr-back-step, .hr-change-bed').forEach(function(b){b.addEventListener('click',function(){
       step(1); var opt=s1.querySelector('.hr-bed-option'); if(opt) opt.focus();
     });});
-    /* the form's labels are not tied to their fields: give each field its label as its name */
     box.querySelectorAll('.field').forEach(function(f){
       var l=f.querySelector('label'),i=f.querySelector('input:not([type="hidden"])');
       if(l&&i&&!i.hasAttribute('aria-label')) i.setAttribute('aria-label',l.textContent.replace('*','').trim());
     });
-    /* CF7 empties the fields after a sent form: start again at step 1. The form reset leaves a hidden field's
-       value as set by script, so bed_size is cleared here. */
     if(wrap) wrap.addEventListener('wpcf7reset',function(){if(bed) bed.value='';if(pick) pick.textContent='';step(1);});
   });
 
-  /* Mobile number, as in js/ppc-hims.js: "+91" in its own box, the field takes the 10-digit number, and "+91 " is
-     added to the value CF7 sends (the server check needs the country code). Pasted numbers keep their last 10 digits. */
   var CODE='+91',MAX=10;
   function digits(val){var d=val.replace(/\D/g,'').replace(/^0+/,'');return d.length>MAX?d.slice(-MAX):d;}
   document.querySelectorAll('.sxh .hr-demo-form input[name="your-number"], #myPopup .hr-demo-form input[name="your-number"]').forEach(function(input){

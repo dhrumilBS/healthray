@@ -28,7 +28,7 @@ add_action('init', function () {
 // Admin CSS
 // =----------------------------------------------------------------------------= //
 add_action('admin_enqueue_scripts', function () {
-    wp_enqueue_style('custom-admin-css', get_stylesheet_directory_uri() . '/css/admin.css', array(), '1.0.0');
+    wp_enqueue_style('custom-admin-css', get_stylesheet_directory_uri() . '/css/admin.css', array(), function_exists('hr_asset_version') ? hr_asset_version('/css/admin.css') : null);
 });
 
 // =----------------------------------------------------------------------------= //

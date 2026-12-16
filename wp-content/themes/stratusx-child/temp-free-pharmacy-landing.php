@@ -2,21 +2,6 @@
 /**
  * Template Name: Free Pharmacy Software
  * Template Post Type: page
- *
- * Page:       /free-pharmacy-software/ (page 45963)
- * Body class: free-software-landing free-pharmacy-landing (no shared landing-page class)
- * CSS:        css/free-software.css, shared with the free pathology lab page (inlined in wp_head, inc/landing-pages.php)
- * JS:         js/free-software.js (testimonial slider, shared; enqueued in inc/assets.php). FAQ: shared hr_faq_list() (lib/faq.php).
- * FAQ:        healthray_free_pharmacy_faq_items() in inc/landing-pages.php (page accordion + FAQPage schema)
- *
- * Rebuilt in code from the Elementor page. Copy edited 11 Dec 2026 (grammar, facts, free plan FAQ); keep
- * the keywords (free pharmacy software, free pharmacy billing software) when editing. Free plan facts
- * (10 bills a month, 1 user, prices) match temp-pharma-software.php. Forms unchanged:
- *   - hero: CF7 "Phama Page Form" (b040b32)
- *   - CTA:  CF7 "CTA Form - CTA section" (3de5d32)
- * Hero: text left, lead form right (lead-card lab-form-wrapper label-none); no hero image.
- * Testimonials and the data protection + CTA band were the Elementor templates 45948 and 26869;
- * their copy is now in this file. The templates stay in use elsewhere.
  */
 $fpl_media = 'https://healthray.com/wp-content/uploads';
 $fpl_tick  = $fpl_media . '/2024/03/tick.svg';
@@ -67,8 +52,6 @@ $fpl_benefits = array(
 	)),
 );
 
-// Testimonials: logo, name, location, quote, stars. Quotes are the customers' own words (Elementor template 45948),
-// with look-alike Cyrillic letters replaced by plain ones. Dropped 11 Dec 2026: Shushrusha (same quote as Universal Pharmacy).
 $fpl_testimonials = array(
 	array('2024/02/Universal-Pharmacy-Healthray.webp', 'Universal Pharmacy', '', 'The customizable features of Healthray\'s Pharmacy Management System allow us to tailor it to fit the specific needs of our pharmacy.', 5),
 	array('2024/02/Beladiya-Pharmacy-Healthray.webp', 'Beladiya Pharmacy', '', 'I am very satisfied with Healthray\'s software. It is a user-friendly and secure system that simplifies pharmacy operations and enhances quality control.', 5),
@@ -83,7 +66,6 @@ $fpl_testimonials = array(
 ?>
 <main class="fpl-page">
 
-	<!-- Hero -->
 	<section class="fpl-hero">
 		<div class="fpl-wrap fpl-hero-row">
 			<div class="fpl-hero-text">
@@ -96,7 +78,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Stats -->
 	<section class="fpl-stats-sec">
 		<div class="fpl-wrap fpl-wrap-wide">
 			<div class="fpl-stats">
@@ -111,7 +92,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- 8 reasons -->
 	<section class="fpl-features-sec">
 		<div class="fpl-wrap fpl-wrap-wide">
 			<div class="fpl-panel">
@@ -130,7 +110,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Benefits -->
 	<section class="fpl-benefits-sec">
 		<div class="fpl-wrap">
 			<h2 class="fpl-sec-title">Cut Pharmacy Costs With <span>These Benefits</span></h2>
@@ -151,7 +130,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Testimonials (copy from the PMS Testimonials Elementor template 45948) -->
 	<section class="fpl-testi-sec" aria-labelledby="fpl-testi-title">
 		<div class="fpl-wrap">
 			<h2 id="fpl-testi-title" class="fpl-sec-title">What <span>Our Customers</span> Say About Our <span>Pharmacy Management System</span></h2>
@@ -181,7 +159,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- FAQ -->
 	<section class="fpl-faq-sec" aria-labelledby="fpl-faq-title">
 		<div class="fpl-wrap fpl-wrap-faq">
 			<div class="fpl-pre">GET ANSWERS</div>
@@ -190,7 +167,6 @@ $fpl_testimonials = array(
 		</div>
 	</section>
 
-	<!-- Data protection + CTA (copy from the CTA footer Elementor template 26869) -->
 	<section class="fpl-dp-sec">
 		<div class="fpl-wrap fpl-dp">
 			<div class="fpl-dp-text">

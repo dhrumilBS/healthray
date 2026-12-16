@@ -3,7 +3,6 @@
 /**
  * Template Name: Healthray Home Landing
  * Template Post Type: page
- * @package Healthray_Home_Template
  */
 
 $hr_media = 'https://healthray.com/wp-content/uploads';
@@ -12,7 +11,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 
 <div id="hr-home">
 	<main id="main">
-		<!-- ============ HERO: copy left, compact lead form right ============ -->
 		<section class="hero" aria-labelledby="hero-title">
 			<div class="wrap hero-grid">
 				<div>
@@ -47,7 +45,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			</div>
 		</section>
 
-		<!-- ============ COMPLIANCE STRIP ============ -->
 		<div class="strip" aria-label="Healthcare standards and compliance">
 			<div class="wrap">
 				<small>Certified &amp; compliant with Indian and global health standards</small>
@@ -61,7 +58,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			</div>
 		</div>
 
-		<!-- ============ PRODUCT PREVIEW ============ -->
 		<section class="hr-section preview" aria-labelledby="preview-title">
 			<div class="wrap preview-grid">
 				<div>
@@ -97,13 +93,10 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			</div>
 		</section>
 
-		<!-- ============ STATS ============ -->
 		<?php echo do_shortcode('[hr_stats]'); ?>
 
-		<!-- ============ CLIENTS (5 x 2) ============ -->
 		<?php echo do_shortcode('[hr_clients]'); ?>
 
-		<!-- ============ MODULES ============ -->
 		<section class="hr-section modules" id="modules" aria-labelledby="modules-title">
 			<div class="wrap">
 				<div class="section-head">
@@ -170,7 +163,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			</div>
 		</section>
 
-		<!-- ============ WHY ============ -->
 		<section class="hr-section" id="why" aria-labelledby="why-title">
 			<div class="wrap">
 				<div class="section-head">
@@ -228,7 +220,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			</div>
 		</section>
 
-		<!-- ============ SECURITY ============ -->
 		<section class="hr-section security" id="security" aria-labelledby="security-title">
 			<div class="wrap">
 				<div class="section-head">
@@ -302,10 +293,8 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			</div>
 		</section>
 
-		<!-- ============ TESTIMONIALS (4-up with photos) ============ -->
 		<?php echo do_shortcode('[hr_testimonials]'); ?>
 
-		<!-- ============ FAQ ============ -->
 		<section class="hr-section" id="faq" aria-labelledby="faq-title">
 			<div class="wrap">
 				<div class="section-head center">
@@ -355,7 +344,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			</div>
 		</section>
 
-		<!-- ============ FINAL CTA with form ============ -->
 		<section class="hr-section" aria-labelledby="cta-title" style="padding-top:0">
 			<div class="wrap">
 				<div class="cta">
@@ -388,4 +376,4 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 			</div>
 		</section>
 	</main>
-</div><!-- #hr-home -->
+</div>

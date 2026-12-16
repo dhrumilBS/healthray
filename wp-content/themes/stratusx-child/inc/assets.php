@@ -210,3 +210,25 @@ add_filter('wp_resource_hints', function ($hints, $relation) {
 
 // No Elementor Google Fonts
 add_filter('elementor/frontend/print_google_fonts', '__return_false');
+
+// Elementor's frontend script without Elementor content: drop it.
+// On pages built in code, the header/footer plugin still makes Elementor queue frontend.min.js, but Elementor only
+// prints its config (elementorFrontendConfig) when it rendered content on the page, so the script throws an error.
+// Runs after Elementor's own wp_footer (10) and before footer scripts print (20); Elementor pages are left alone.
+add_action('wp_footer', function () {
+	if (!class_exists('\\Elementor\\Plugin') || !wp_script_is('elementor-frontend', 'enqueued')) {
+		return;
+	}
+	$frontend = \Elementor\Plugin::$instance->frontend;
+	if (!$frontend || $frontend->has_elementor_in_page()) {
+		return;
+	}
+	$scripts = wp_scripts();
+	foreach ($scripts->queue as $handle) {
+		$script = $scripts->query($handle, 'registered');
+		if ($script && in_array('elementor-frontend', (array) $script->deps, true)) {
+			return; // another script needs it
+		}
+	}
+	wp_dequeue_script('elementor-frontend');
+}, 15);

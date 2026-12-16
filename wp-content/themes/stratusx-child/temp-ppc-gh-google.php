@@ -2,20 +2,16 @@
 
 /**
  * Template Name: PPC - HMS Google Ghana
- * Ghana Google Ads page (page 83289, /ppc/hms-google-ghana/). Key "gh" (hr_ppc_page_key()): css/ppc-gh.css printed
- * inline and js/ppc-gh.js by inc/ppc-pages.php. Every button opens the lead popup (.hr-cta-btn), with the same form as the hero.
- * Pictures from the Media Library (same logos and badges as the other PPC pages). SAMPLE: the two doctor photos (sample-doctor-*.webp); product pictures use example numbers.
+ * TODO: replace the sample doctor photos (sample-doctor-1/2) with real ones.
  */
 
 defined('ABSPATH') || exit;
 
-// Settings for js/ppc-gh.js: Google Ads conversion as AW-XXX/label (fired when the form is sent).
 $ppc_gh = array(
   'adsConversion' => '',
 );
 wp_add_inline_script('ppc-gh', 'var hrPpcGh = ' . wp_json_encode($ppc_gh) . ';', 'before');
 
-// Lead popup opened by every .hr-cta-btn: same "PPC Form" as the hero card.
 add_filter('hr_ppc_popup_args', function () {
   return array(
     'form'  => '[contact-form-7 id="11eec7d" title="PPC Form"]',
@@ -37,11 +33,7 @@ $gh_logos = array(
 ?>
 <div class="page">
 
-  <!-- Section 1 · Hero -->
-  <header class="top"><div class="wrap">
-    <span class="brand"><img src="https://healthray.com/wp-content/uploads/2024/02/Healthray-Logo.svg" alt="Healthray" width="150" height="34"><span class="fb">Healthray</span></span>
-    <div class="top-right"><a class="btn btn-sm hr-cta-btn" href="#a-form">Book a free demo</a></div>
-  </div></header>
+  <?php get_template_part('templates/ppc/header', null, array('href' => '#a-form', 'class' => 'hr-cta-btn')); ?>
 
   <main>
   <div class="d2">
@@ -71,7 +63,6 @@ $gh_logos = array(
   </div></section>
   </div>
 
-  <!-- Section 3 · Logo strip -->
   <section class="logos" aria-label="Hospitals using Healthray"><div class="wrap">
     <p>Hospitals and clinics already using Healthray hospital software</p>
     <div class="marquee"><div class="marquee-track">
@@ -87,7 +78,6 @@ $gh_logos = array(
     </div></div>
   </div></section>
 
-  <!-- Section 4 · Where money goes missing -->
   <section class="s4 c1"><div class="wrap">
     <div class="s4-hd"><h2>Six places where your hospital <span>loses money</span></h2><p>Most hospitals and clinics lose money in the same six places.</p></div>
     <div class="c1-t">
@@ -102,7 +92,6 @@ $gh_logos = array(
     <div class="s4-end"><p>Which one costs you the most? We show you how to stop it on the demo.</p><a class="btn hr-cta-btn" href="#a-form">Book a free demo</a></div>
   </div></section>
 
-  <!-- Section 5 · Your records -->
   <section class="s5 r3"><div class="wrap">
     <div class="r3-hd"><h2>Your patient records <span>belong to you. Always.</span></h2><p class="lead">Four things we promise about your records.</p></div>
     <div class="r3-g">
@@ -114,7 +103,6 @@ $gh_logos = array(
     <div class="r3-b"><span><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001" width="150" height="150" loading="lazy"></span>ISO 27001 certified · 5 million+ patient records · none ever leaked</div>
   </div></section>
 
-  <!-- Section 6 · NHIS and insurance claims -->
   <section class="s6 k1"><div class="wrap">
     <div class="s6-hd"><h2>Get all the NHIS money <span>you worked for</span></h2><p class="lead">Fewer cut claims. Nothing forgotten.</p></div>
     <ol class="k1-g">
@@ -126,7 +114,6 @@ $gh_logos = array(
     <p class="s6-x"><strong>Company and private insurance</strong> work the same way.</p>
   </div></section>
 
-  <!-- Section 7 · The owner's screen -->
   <section class="s7 v1"><div class="wrap">
     <div class="s7-hd"><h2>See your whole hospital <span>from your phone</span></h2><p class="lead">Patients, money and NHIS claims, wherever you are.</p></div>
     <figure class="s7-pic"><div class="s7-fr"><img src="<?php echo esc_url($gh_img . 'owner-dashboard-v5.webp'); ?>" alt="Healthray hospital management software, owner screens: the hospital today, money collected by cash, MoMo and NHIS, what each cashier collected, and what NHIS still owes" width="1568" height="880" loading="lazy" decoding="async"></div><figcaption>These numbers are examples. Your screen shows your own numbers.</figcaption></figure>
@@ -139,7 +126,6 @@ $gh_logos = array(
     <div class="s7-cta"><a class="btn hr-cta-btn" href="#a-form">Book a free demo</a></div>
   </div></section>
 
-  <!-- Section 8 · How we get you started -->
   <section class="s8 w3"><div class="wrap">
     <div class="s8-hd"><h2>Start without closing <span>for even one day</span></h2><p class="lead">We move you from paper or another system, one department at a time.</p></div>
     <ol>
@@ -151,7 +137,6 @@ $gh_logos = array(
     <p class="s8-x">How long for your hospital? <a class="hr-cta-btn" href="#a-form">Ask us on the demo →</a></p>
   </div></section>
 
-  <!-- Section 9 · What doctors say. SAMPLE PHOTOS: people/sample-doctor-1/2 are placeholders, replace with the real doctors' photos before launch -->
   <section class="s9 y2"><div class="wrap">
     <div class="s9-hd"><h2>What doctors in <span>West Africa say</span></h2><p class="lead">Three doctors in Nigeria who use Healthray every day.</p></div>
     <div class="y2-g">
@@ -164,7 +149,6 @@ $gh_logos = array(
     <p class="s9-x">Used by 2,500+ hospitals and clinics · 4.8 <em>★★★★★</em> on Google</p>
   </div></section>
 
-  <!-- Section 10 · Everything in one system (click a department, screen on the right; js/ppc-gh.js) -->
   <section class="s10 p1"><div class="wrap">
     <div class="tb">
       <div>
@@ -186,7 +170,6 @@ $gh_logos = array(
     <p class="s10-it"><b>For your IT person:</b> cloud hospital management software with patient records (EMR), ISO 27001 certified, connects to lab machines, works for many branches.</p>
   </div></section>
 
-  <!-- Section 11 · Standards -->
   <section class="s11 g3"><div class="wrap">
     <h2>Built to the rules hospitals trust</h2>
     <ul>
@@ -196,22 +179,22 @@ $gh_logos = array(
     </ul>
   </div></section>
 
-  <!-- Section 12 · FAQ -->
   <section class="s12 f2"><div class="wrap">
     <h2>Questions owners ask us</h2>
-    <div>
-      <details open><summary>How much does it cost?</summary><p>It depends on your size and departments. After the demo we send you a written price in Ghana cedis.</p></details>
-      <details><summary>What if the light or internet goes off?</summary><p>Your records are saved online, not on one computer. A laptop on battery and a phone hotspot keep you working.</p></details>
-      <details><summary>My staff are new to computers. Will they manage?</summary><p>Yes. Each person sees only the screens for their own job, and we train every team before you start.</p></details>
-      <details><summary>Does it work with NHIS claims?</summary><p>Yes. The claim is made from the patient's bill, with the codes NHIS asks for (ICD-10).</p></details>
-      <details><summary>Is Healthray also an EMR?</summary><p>Yes. Patient records (EMR), bills, lab, dispensary and wards are all in one hospital management system.</p></details>
-      <details><summary>Who owns our patient records?</summary><p>You do. We keep them safe and follow Ghana's law on patient records (Data Protection Act). You can take a copy any time.</p></details>
-      <details><summary>What happens in the demo?</summary><p>A free online call of about 30 minutes. We show you the Healthray hospital management software, made ready for a hospital like yours.</p></details>
-    </div>
+    <?php
+      hr_faq_list(array(
+        array('q' => 'How much does it cost?', 'a' => 'It depends on your size and departments. After the demo we send you a written price in Ghana cedis.'),
+        array('q' => 'What if the light or internet goes off?', 'a' => 'Your records are saved online, not on one computer. A laptop on battery and a phone hotspot keep you working.'),
+        array('q' => 'My staff are new to computers. Will they manage?', 'a' => 'Yes. Each person sees only the screens for their own job, and we train every team before you start.'),
+        array('q' => 'Does it work with NHIS claims?', 'a' => 'Yes. The claim is made from the patient\'s bill, with the codes NHIS asks for (ICD-10).'),
+        array('q' => 'Is Healthray also an EMR?', 'a' => 'Yes. Patient records (EMR), bills, lab, dispensary and wards are all in one hospital management system.'),
+        array('q' => 'Who owns our patient records?', 'a' => 'You do. We keep them safe and follow Ghana\'s law on patient records (Data Protection Act). You can take a copy any time.'),
+        array('q' => 'What happens in the demo?', 'a' => 'A free online call of about 30 minutes. We show you the Healthray hospital management software, made ready for a hospital like yours.'),
+      ), 'gh-faq');
+      ?>
     <p class="s12-x">Another question? <a class="hr-cta-btn" href="#a-form">Ask us on the demo →</a></p>
   </div></section>
 
-  <!-- Section 13 · Last call -->
   <section class="s13 z1"><div class="wrap">
     <h2><span>See it first.</span><span>Decide after.</span></h2>
     <p class="ln">A free 30-minute call. You pay nothing to look.</p>
@@ -220,8 +203,7 @@ $gh_logos = array(
   </div></section>
   </main>
 
-  <footer class="ft"><div class="wrap"><span>© 2026 Healthray Technologies Pvt. Ltd.</span><a href="https://healthray.com/privacy-policy/">Privacy policy</a></div></footer>
+  <?php get_template_part('templates/ppc/footer'); ?>
 
 </div>
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Healthray", "legalName": "Healthray Technologies Pvt. Ltd.", "url": "https://healthray.com/"}, {"@type": "SoftwareApplication", "name": "Healthray Hospital Management System", "alternateName": "Healthray Hospital Management Software", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": "Hospital management system and hospital management software for hospitals and clinics in Ghana. Bills, MoMo and NHIS claims in one system.", "areaServed": {"@type": "Country", "name": "Ghana"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your size and departments. After the demo we send you a written price in Ghana cedis."}}, {"@type": "Question", "name": "What if the light or internet goes off?", "acceptedAnswer": {"@type": "Answer", "text": "Your records are saved online, not on one computer. A laptop on battery and a phone hotspot keep you working."}}, {"@type": "Question", "name": "My staff are new to computers. Will they manage?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each person sees only the screens for their own job, and we train every team before you start."}}, {"@type": "Question", "name": "Does it work with NHIS claims?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The claim is made from the patient's bill, with the codes NHIS asks for (ICD-10)."}}, {"@type": "Question", "name": "Is Healthray also an EMR?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Patient records (EMR), bills, lab, dispensary and wards are all in one hospital management system."}}, {"@type": "Question", "name": "Who owns our patient records?", "acceptedAnswer": {"@type": "Answer", "text": "You do. We keep them safe and follow Ghana's law on patient records (Data Protection Act). You can take a copy any time."}}, {"@type": "Question", "name": "What happens in the demo?", "acceptedAnswer": {"@type": "Answer", "text": "A free online call of about 30 minutes. We show you the Healthray hospital management software, made ready for a hospital like yours."}}]}]}</script>

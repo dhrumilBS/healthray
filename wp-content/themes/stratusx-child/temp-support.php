@@ -2,23 +2,10 @@
 /**
  * Template Name: Healthray - Support
  * Template Post Type: page
- *
- * Page:   /support/ (page 82968) "Healthray support" (menu: Build Trust > Support). Organic SEO page: indexed.
- * Source: marketing's package "healthray-support-wordpress" (3 Dec 2026). Words, pictures and spacing are approved: do not change.
- * CSS/JS: inline in this file (<style> at the top, <script> at the bottom) so the page is managed in one file.
- *         base.php prints <head> before this file runs, so the package's own get_header()/wp_enqueue_scripts/wp_head
- *         lines (font, preload, SEO tags) were removed. Mulish already loads site-wide.
- * Images: hospital photos from the case studies, doctor photos from the reviews page, existing faces, badges and
- *         Shraddha/Prabh logos in the media library; other hospital logos in assets/ppc-hims/.
- * Form:   NEW LEAD FORM (CF7 9a13f7a) shown as it is in the hero card, same as the home page and other landing pages.
- * Schema: Organization contactPoint inline below; FAQPage from healthray_support_faq_items() in functions.php (hr_head_faqs).
- * FAQ:    one open at a time, first open.
- * SEO:    title, description and share image are set in Yoast for this page.
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-// "Book my free demo" buttons (.hr-cta-btn) open the site popup (templates/lead-popup.php, js/script.js) with the hero's form.
 add_filter( 'hr_ppc_popup_args', static function () {
 	return array(
 		'form'  => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]',
@@ -32,10 +19,7 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
 ?>
 <style id="hr-sup-css">
 .hr-sup{--hr-sticky:127px}@media (max-width:1024px){.hr-sup{--hr-sticky:104px}}
-/* Healthray: Support page ("Healthray support"). Every rule is scoped under .hr-sup so it does not touch the theme.
-   Built 2026.12.03 from the approved page. Do not edit by hand without telling marketing: the design was approved section by section. */
 
-/* theme guard: stop common theme / Bootstrap rules from leaking into the page */
 .hr-sup :where(h1,h2,h3,h4,h5,h6){font-family:inherit;text-transform:none;font-style:normal;text-shadow:none;margin:0}
 .hr-sup :where(p,li,span,small,b,strong,label,figcaption,blockquote,summary,details,i,em,mark){font-family:inherit;text-transform:none}
 .hr-sup :where(h1,h2,h3,h4,h5,h6){color:inherit;line-height:inherit;letter-spacing:inherit;padding:0;border:0;background:none}
@@ -53,7 +37,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
 .hr-sup .btn{letter-spacing:normal;text-transform:none;box-shadow:none;border:0;white-space:normal;height:auto}
 .hr-sup .btn,.hr-sup .btn:hover,.hr-sup .btn:focus,.hr-sup .btn:visited{color:#fff}
 .hr-sup .in{opacity:1}
-/* "Book a demo" buttons jump to the form: leave room for the theme's sticky header (set --hr-sticky, see README) */
 .hr-sup section[id],.hr-sup #a-form{scroll-margin-top:var(--hr-sticky,100px)}
 .hr-sup .err{background:#fdecec;color:#9b1c1c;border-radius:var(--hr-radius-sm);padding:10px 14px;font-size:14.5px;font-weight:700;margin-bottom:12px}
 
@@ -403,7 +386,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
 <div class="hr-sup">
 <div class="hr-page">
 
-  <!-- ===== Section 1 · Top (approved 3 Dec 2026: Design 3, navy + real Lilavati front desk behind, darkened to night) ===== -->
   <section class="d-hero sx ih ih-d">
     <img class="d-bg" src="<?php echo esc_url( $hr_media ); ?>2025/11/Lilavati-Clinic-Wellness.webp" srcset="<?php echo esc_url( $hr_media ); ?>2025/11/Lilavati-Clinic-Wellness-768x367.webp 768w, <?php echo esc_url( $hr_media ); ?>2025/11/Lilavati-Clinic-Wellness-1024x490.webp 1024w, <?php echo esc_url( $hr_media ); ?>2025/11/Lilavati-Clinic-Wellness.webp 1472w" sizes="(max-width: 600px) 860px, 100vw" alt="Front desk at Lilavati Clinic &amp; Wellness" width="1472" height="704" fetchpriority="high">
     <div class="in">
@@ -458,7 +440,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div></div>
   </div></section>
 
-  <!-- ===== Section 3 · Ways to reach our help team (approved 3 Dec 2026: round 2 Design 4, the number as a poster) ===== -->
   <section class="sec r2 p4" id="ways">
     <div class="in">
       <div class="p4-head"><h2>How to contact our help team</h2><p class="lead">Pick the way that is easiest for you.</p></div>
@@ -470,7 +451,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div>
   </section>
 
-  <!-- ===== Section 4 · What happens after you ask for help (approved 3 Dec 2026: Design 3, Jabalpur photo band + one sheet) ===== -->
   <section class="s4 m3" id="after">
     <div class="m3-photo">
       <img src="<?php echo esc_url( $hr_media ); ?>2025/11/Jabalpur-Hospital.webp" srcset="<?php echo esc_url( $hr_media ); ?>2025/11/Jabalpur-Hospital-768x301.webp 768w, <?php echo esc_url( $hr_media ); ?>2025/11/Jabalpur-Hospital-1024x402.webp 1024w, <?php echo esc_url( $hr_media ); ?>2025/11/Jabalpur-Hospital-1536x602.webp 1536w, <?php echo esc_url( $hr_media ); ?>2025/11/Jabalpur-Hospital.webp 1632w" sizes="(max-width: 600px) 900px, 100vw" alt="Jabalpur Hospital &amp; Research Centre building" width="1632" height="640" loading="lazy" decoding="async">
@@ -480,7 +460,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     <div class="in"><ol class="m3-sheet"><li><b>Easy questions get an answer at once</b><span>In the chat, our help guide and AI answer them right away.</span></li><li><b>A person from our help team helps you</b><span>When you call, or when the chat can't answer, a person from our team solves it with you.</span></li><li><b>If needed, they talk to our other teams for you</b><span>You don't have to call anyone else.</span></li><li><b>Someone comes to your hospital</b><span>If phone or online help can't fix it, someone from our team comes to you.</span></li></ol></div>
   </section>
 
-  <!-- ===== Section 5 · No extra charge for help (approved 3 Dec 2026: Design 3, big rupee zero on navy) ===== -->
   <section class="s5 f3" id="no-extra-charge">
     <div class="in f3-grid">
       <div class="f3-left">
@@ -496,7 +475,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div>
   </section>
 
-  <!-- ===== Section 7 · What doctors say about our help (approved 3 Dec 2026: Design 2, one big voice; quotes word for word from healthray.com/reviews/) ===== -->
   <section class="sec s7 v2 tint" id="doctors">
     <div class="in">
       <div class="sh"><h2>What doctors say about our help</h2></div>
@@ -511,7 +489,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div>
   </section>
 
-  <!-- ===== Section 6 · Common questions (approved 3 Dec 2026: Design 1, one narrow tap-to-open list; visit question waits for answer C) ===== -->
   <section class="sec s6 q1" id="questions">
     <div class="in">
       <h2 class="q1-h">Common questions</h2>
@@ -519,9 +496,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
     </div>
   </section>
 
-
-
-  <!-- ===== Section 8 · Last call (approved 3 Dec 2026: Design 2, Vibrant hospital photo banner; heading choice 2) ===== -->
   <section class="sec s8 l2" id="book">
     <div class="in">
       <div class="l2-ban">
@@ -575,15 +549,13 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
 </script>
 
 </div>
-</div><!-- /.hr-sup -->
+</div>
 
 <script id="hr-sup-js">
-/* Healthray: Support page (temp-support.php). No jQuery. The lead form is the normal CF7 NEW LEAD FORM. */
 (function(){
   window.dataLayer=window.dataLayer||[];
   function pushEvent(name,extra){var d={event:name,page_type:'support'};for(var k in (extra||{}))d[k]=extra[k];window.dataLayer.push(d);}
 
-  /* ---- help links (current users), questions opened, last-call button, reviews link */
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('.hr-sup a'); if(!a)return;
     var h=a.getAttribute('href')||'', where=(a.closest('section[id]')||{}).id||'top';
@@ -597,7 +569,6 @@ $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // h
   [].forEach.call(faqs,function(d){d.addEventListener('toggle',function(){
     if(d.open){[].forEach.call(faqs,function(o){if(o!==d&&o.open)o.open=false;});var q=d.querySelector('summary');pushEvent('support_faq_open',{question:q?q.textContent.trim():''});}});});
 
-  // logo strip: bed icon on every chip, then a hidden copy so the strip loops without a gap
   var bed='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>';
   document.querySelectorAll('#lglist .lg-badge').forEach(function(b){ b.insertAdjacentHTML('afterbegin',bed); });
   var copy=document.getElementById('lglist').cloneNode(true); copy.removeAttribute('id'); copy.setAttribute('aria-hidden','true');

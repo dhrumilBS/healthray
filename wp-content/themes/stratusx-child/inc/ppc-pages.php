@@ -34,8 +34,8 @@ add_action('wp_enqueue_scripts', function () {
 function hr_ppc_inline_css($key)
 {
 	$dir = get_stylesheet_directory() . '/css/';
-	// KE/NG share one CSS file
-	$files = in_array($key, array('ke', 'ng'), true)
+	// KE, KE Meta and NG share one CSS file (it includes the popup base)
+	$files = in_array($key, array('ke', 'ng', 'ke-meta'), true)
 		? array($dir . 'ppc-shared.css')
 		: array($dir . 'ppc-' . $key . '.css', $dir . 'ppc-popup.css');
 	$stamp = '';
@@ -207,12 +207,12 @@ add_action('wp_footer', function () {
 	}
 }, 5);
 
-// PPC: dequeue unused assets
+// PPC: dequeue unused assets (every temp-ppc-* page, pharmacy and partner included)
 add_action('wp_enqueue_scripts', function () {
-	$key = hr_ppc_page_key();
-	if ('' === $key) {
+	if (!hr_is_ppc_page()) {
 		return;
 	}
+	$key = hr_ppc_page_key();
 
 	$dead_styles = array(
 		'bootstrap',
@@ -262,16 +262,16 @@ add_action('wp_enqueue_scripts', function () {
 		$child->deps = array_values(array_diff($child->deps, array('jquery')));
 	}
 
-	// Keep handle for inline settings
-	$js = in_array($key, array('ke', 'ng'), true) ? '/js/ppc-shared.js' : '/js/ppc-' . $key . '.js';
-	if (file_exists(get_stylesheet_directory() . $js)) {
+	// Page JS (pages with a PPC key; pharmacy and partner enqueue their own). Keep handle for inline settings
+	$js = in_array($key, array('ke', 'ng', 'ke-meta'), true) ? '/js/ppc-shared.js' : '/js/ppc-' . $key . '.js';
+	if ('' !== $key && file_exists(get_stylesheet_directory() . $js)) {
 		wp_enqueue_script('ppc-' . $key, get_stylesheet_directory_uri() . $js, array(), hr_asset_version($js), array('in_footer' => true, 'strategy' => 'defer'));
 	}
 }, 1000);
 
 // PPC: scripts to footer
 add_action('wp_enqueue_scripts', function () {
-	if ('' === hr_ppc_page_key()) {
+	if (!hr_is_ppc_page()) {
 		return;
 	}
 	$scripts = wp_scripts();
@@ -293,7 +293,7 @@ add_action('wp_enqueue_scripts', function () {
 
 // PPC: inline CF7 CSS
 add_action('wp_head', function () {
-	if ('' === hr_ppc_page_key() || !defined('WPCF7_PLUGIN_DIR')) {
+	if (!hr_is_ppc_page() || !defined('WPCF7_PLUGIN_DIR')) {
 		return;
 	}
 	$css = hr_get_inline_css(WPCF7_PLUGIN_DIR . '/includes/css/styles.css');
@@ -301,3 +301,51 @@ add_action('wp_head', function () {
 		echo '<style id="contact-form-7-inline-css">' . hr_minify_css($css) . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 }, 51);
+
+// Pharmacy and partner pages: their own CSS (printed last in <head>) and JS (deferred). Their templates add the JS settings.
+function hr_ppc_own_assets()
+{
+	if (is_page_template(array('temp-ppc-pharma-google.php', 'temp-ppc-pharma-meta.php', 'temp-ppc-pharma-chatgpt.php'))) {
+		return array('css' => '/css/pharma-ppc.css', 'js' => '/js/pharma-ppc.js', 'handle' => 'hr-pharma-ppc');
+	}
+	if (is_page_template('temp-ppc-partner-meta.php')) {
+		return array('css' => '/css/ppc-partner.css', 'js' => '/js/ppc-partner.js', 'handle' => 'hr-partner-ppc');
+	}
+	return array();
+}
+
+add_action('wp_enqueue_scripts', function () {
+	$assets = hr_ppc_own_assets();
+	if ($assets && file_exists(get_stylesheet_directory() . $assets['js'])) {
+		wp_enqueue_script($assets['handle'], get_stylesheet_directory_uri() . $assets['js'], array(), hr_asset_version($assets['js']), array('in_footer' => true, 'strategy' => 'defer'));
+	}
+}, 1000);
+
+add_action('wp_head', function () {
+	$assets = hr_ppc_own_assets();
+	$css = $assets ? hr_get_inline_css(get_stylesheet_directory() . $assets['css']) : '';
+	if ('' !== $css) {
+		echo '<style id="' . esc_attr($assets['handle']) . '-css">' . $css . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- theme file
+	}
+}, 9999);
+ 
+// PPC: the small shared stylesheets are printed inline instead of <link> (no render-blocking request each),
+// in the same place and order, so the cascade does not change. Their only url() values are data: URIs.
+add_filter('style_loader_tag', function ($tag, $handle) {
+	$inline = array(
+		'hr-popup'       => '/css/popup.css',
+		'hr-brand'       => '/css/brand.css',
+		'hr-buttons'     => '/css/buttons.css',
+		'hr-forms'       => '/css/forms.css',
+		'hr-font-family' => '/css/font-family.css',
+		'hr-faq'         => '/css/faq.css',
+	);
+	if (!isset($inline[$handle]) || !hr_is_ppc_page()) {
+		return $tag;
+	}
+	$css = hr_get_inline_css(get_stylesheet_directory() . $inline[$handle]);
+	if ('' === $css) {
+		return $tag;
+	}
+	return '<style id="' . esc_attr($handle) . '-css">' . hr_minify_css($css) . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- theme file
+}, 10, 2);

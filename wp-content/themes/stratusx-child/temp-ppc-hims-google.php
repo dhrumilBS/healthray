@@ -7,10 +7,6 @@ defined('ABSPATH') || exit;
 
 $ppc_assets = get_stylesheet_directory_uri() . '/assets/ppc-hims';
 
-/*
- * Lead form: the same stepper form in the hero card and in the popup that every
- * "Book a free demo" button opens (instead of the site-wide popup form).
- */
 $ppc_form = '[contact-form-7 id="11eec7d" title="PPC Form"]';
 add_filter('hr_ppc_popup_args', function () use ($ppc_form) {
 	return array(
@@ -49,14 +45,13 @@ $ppc_hospitals = array(
 	array( 'name' => 'Jupiter Hospital Group', 'place' => 'Vadodara', 'beds' => '100 beds', 'logo' => $ppc_assets . '/jupiter-hospital-group.webp' ),
 );
 
-// Small inline icons (static markup, printed as is).
 $ppc_icon_bed = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>';
 $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>';
 ?>
 <?php get_template_part('templates/ppc/header', null, array('class' => 'hr-cta-btn')); ?>
 
 <main>
-  <!-- 1. HERO: keyword match + the #1 fear answered + form without scrolling -->
+
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -117,7 +112,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 2. HOSPITALS + SIZE: "a hospital like mine uses this". Bed badge on each tile (confirmed numbers only). -->
   <section class="logos" aria-label="Hospitals using Healthray">
     <div class="wrap">
       <p class="lg-label">Hospitals that moved to Healthray</p>
@@ -151,7 +145,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 3. PRODUCT WALKTHROUGH: "what does it look like, is it easy?" - shown right after peer proof. -->
   <section class="section tint walk" aria-labelledby="walkTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -194,7 +187,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 3. THE REAL FEAR: "will my staff use it / will switching break things?" answered by customers, not by us -->
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
@@ -258,7 +250,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 3b. HOW THE SWITCH HAPPENS: placed right after the staff worry, so the "how" answers the fear (real sequence, so it is numbered) + real certification badges -->
   <section class="section sw-sec">
     <div class="wrap">
       <div class="sec-head">
@@ -317,7 +308,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 4. RESULTS from named hospitals (specific beats vague) -->
   <section class="section tint">
     <div class="wrap">
       <div class="sec-head">
@@ -382,9 +372,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-
-
-  <!-- 5. THE PRODUCT: doctor consultation screen (real screenshot) -->
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
@@ -427,7 +414,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 5b. MODULES: shown as the real Healthray menu, so visitors instantly read them as modules -->
   <section class="section mm-sec" aria-labelledby="mmTitle">
     <div class="wrap mm-in">
       <div class="mm-copy">
@@ -527,7 +513,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 5b.1 ONE SYSTEM, MANY NAMES: HMS / HIS / HMIS / hospital ERP in the words buyers search with (landing-page relevance for those keywords) -->
   <section class="section tint hms-types-sec" aria-labelledby="hmsTypesTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -563,7 +548,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 5b.2 HOSPITAL BILLING: the billing searches see billing named and answered (all facts are from this page) -->
   <section class="section hb-sec" aria-labelledby="hospitalBillingTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -589,7 +573,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 5c. PRICE: answers "what will it cost?" where the reader starts asking it, with a matching CTA -->
   <section class="price-band" aria-labelledby="priceTitle">
     <div class="wrap">
       <div class="pb-card">
@@ -611,7 +594,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 6. DOCTOR WALL: each quote answers one objection (support, customisation, visibility, no IT staff) -->
   <section class="section tint">
     <div class="wrap">
       <div class="sec-head">
@@ -699,7 +681,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 8. OBJECTIONS -->
   <section class="section faq-sec">
     <div class="wrap faq-grid">
       <div class="faq">
@@ -707,84 +688,24 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
           <p class="eyebrow">Before you book</p>
           <h2 class="h2">Questions hospital owners ask us</h2>
         </div>
-        <div class="hr-fq-list">
-<details name="ppc-faq" open>
-          <summary>How much does Healthray cost?</summary>
-          <p>The price depends on three things: how many beds you have, which departments you want to use (OPD, IPD,
-            pharmacy, lab and so on), and whether you want it on the cloud or on your own server. So a 40-bed hospital
-            pays less than a 300-bed hospital. Tell us your bed count in the form, and after the demo we'll send you a
-            written price for your hospital within 24 hours.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>What happens to billing if the internet goes down?</summary>
-          <p>Healthray can run on-premise or in a hybrid setup inside your hospital network, so OPD, billing and
-            pharmacy keep working during an outage.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>We already use another software. Will we lose our data?</summary>
-          <p>No. Moving your data is included in every setup. Patient, billing and stock records come over from your
-            current system before you go live. At BBMH Hospital in Cuttack, this took one day with zero downtime.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Is our patient data safe? Can we take it with us if we leave?</summary>
-          <p>Your hospital owns its data. You can export your records at any time, so you are never locked in. Data is
-            encrypted when stored and when sent, with automatic backups and disaster recovery. Healthray is ISO 27001
-            certified.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Our staff isn't good with computers. Will they manage?</summary>
-          <p>Every role is trained on its own screens before go-live, and departments switch one at a time. Doctors get
-            templates set up for their speciality, so a consultation does not take longer than writing on paper.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Our hospital works differently. Can the software be changed for us?</summary>
-          <p>Yes. Workflows, forms, bill formats and packages are configured for your departments and speciality during
-            setup.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>What support do we get after go-live?</summary>
-          <p>24×7 support in English, Hindi, Gujarati and more, from a team that understands hospital workflows.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Does it handle Ayushman Bharat (PMJAY) and TPA claims?</summary>
-          <p>Yes. PMJAY and other government scheme workflows are built into billing and claims, along with TPA and
-            insurance claims.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Is Healthray ABDM compliant and NABH ready?</summary>
-          <p>Yes. Healthray is ABDM compliant and NHA approved, with ABHA creation and linking at registration, and is
-            NABH certified as healthcare software. Over 1 million ABHA IDs have been created through Healthray.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>We have more than one branch. Can all of them use Healthray?</summary>
-          <p>Yes. All branches run on one system with shared patient records. Each branch keeps its own tariffs,
-            medicine list, departments and reports.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Is Healthray an HMS, HIS, HMIS or hospital ERP?</summary>
-          <p>All of them. Hospital management system (HMS), hospital information system (HIS or HIMS), HMIS and
-            hospital ERP are different names for the same hospital management software: it runs OPD, IPD, billing,
-            pharmacy, lab, stores and reports. Healthray covers all of it in one system, on the cloud or on your own
-            server.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Does Healthray include hospital billing software?</summary>
-          <p>Yes. OPD and IPD billing, treatment packages, payments, and TPA, insurance and PMJAY claims are built in.
-            Tests and medicines are added to the bill automatically, and billing syncs with Tally.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>Can Healthray manage patients from registration to discharge?</summary>
-          <p>Yes. Healthray's patient management system starts at registration with ABHA linking and covers
-            appointments, OPD, admission, ward, OT, lab, pharmacy and the discharge bill, all on one patient record
-            that every department can see.</p>
-        </details>
-        <details name="ppc-faq">
-          <summary>What happens in the demo?</summary>
-          <p>A free, no-obligation 30-minute demo with a Healthray product specialist, using your own workflows. You'll
-            see registration to discharge, billing, TPA claims and reports, set up for a hospital of your size. It helps
-            to bring your administrator or billing head.</p>
-        </details>
-</div>
+        <?php
+	hr_faq_list(array(
+		array('q' => 'How much does Healthray cost?', 'a' => 'The price depends on three things: how many beds you have, which departments you want to use (OPD, IPD, pharmacy, lab and so on), and whether you want it on the cloud or on your own server. So a 40-bed hospital pays less than a 300-bed hospital. Tell us your bed count in the form, and after the demo we\'ll send you a written price for your hospital within 24 hours.'),
+		array('q' => 'What happens to billing if the internet goes down?', 'a' => 'Healthray can run on-premise or in a hybrid setup inside your hospital network, so OPD, billing and pharmacy keep working during an outage.'),
+		array('q' => 'We already use another software. Will we lose our data?', 'a' => 'No. Moving your data is included in every setup. Patient, billing and stock records come over from your current system before you go live. At BBMH Hospital in Cuttack, this took one day with zero downtime.'),
+		array('q' => 'Is our patient data safe? Can we take it with us if we leave?', 'a' => 'Your hospital owns its data. You can export your records at any time, so you are never locked in. Data is encrypted when stored and when sent, with automatic backups and disaster recovery. Healthray is ISO 27001 certified.'),
+		array('q' => 'Our staff isn\'t good with computers. Will they manage?', 'a' => 'Every role is trained on its own screens before go-live, and departments switch one at a time. Doctors get templates set up for their speciality, so a consultation does not take longer than writing on paper.'),
+		array('q' => 'Our hospital works differently. Can the software be changed for us?', 'a' => 'Yes. Workflows, forms, bill formats and packages are configured for your departments and speciality during setup.'),
+		array('q' => 'What support do we get after go-live?', 'a' => '24×7 support in English, Hindi, Gujarati and more, from a team that understands hospital workflows.'),
+		array('q' => 'Does it handle Ayushman Bharat (PMJAY) and TPA claims?', 'a' => 'Yes. PMJAY and other government scheme workflows are built into billing and claims, along with TPA and insurance claims.'),
+		array('q' => 'Is Healthray ABDM compliant and NABH ready?', 'a' => 'Yes. Healthray is ABDM compliant and NHA approved, with ABHA creation and linking at registration, and is NABH certified as healthcare software. Over 1 million ABHA IDs have been created through Healthray.'),
+		array('q' => 'We have more than one branch. Can all of them use Healthray?', 'a' => 'Yes. All branches run on one system with shared patient records. Each branch keeps its own tariffs, medicine list, departments and reports.'),
+		array('q' => 'Is Healthray an HMS, HIS, HMIS or hospital ERP?', 'a' => 'All of them. Hospital management system (HMS), hospital information system (HIS or HIMS), HMIS and hospital ERP are different names for the same hospital management software: it runs OPD, IPD, billing, pharmacy, lab, stores and reports. Healthray covers all of it in one system, on the cloud or on your own server.'),
+		array('q' => 'Does Healthray include hospital billing software?', 'a' => 'Yes. OPD and IPD billing, treatment packages, payments, and TPA, insurance and PMJAY claims are built in. Tests and medicines are added to the bill automatically, and billing syncs with Tally.'),
+		array('q' => 'Can Healthray manage patients from registration to discharge?', 'a' => 'Yes. Healthray\'s patient management system starts at registration with ABHA linking and covers appointments, OPD, admission, ward, OT, lab, pharmacy and the discharge bill, all on one patient record that every department can see.'),
+		array('q' => 'What happens in the demo?', 'a' => 'A free, no-obligation 30-minute demo with a Healthray product specialist, using your own workflows. You\'ll see registration to discharge, billing, TPA claims and reports, set up for a hospital of your size. It helps to bring your administrator or billing head.'),
+	), 'ppc-faq');
+	?>
       </div>
       <aside class="ask">
         <h3>Still have questions?</h3>
@@ -794,7 +715,6 @@ $ppc_icon_cap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     </div>
   </section>
 
-  <!-- 9. FINAL CTA -->
   <section class="final">
     <div class="wrap">
       <div>

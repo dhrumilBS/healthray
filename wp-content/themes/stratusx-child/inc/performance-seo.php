@@ -55,9 +55,43 @@ add_filter('wpseo_canonical', function ($canonical) {
 	return $canonical;
 });
 
-// Landing pages as og:website
+// og:type "website" for landing, product, module, solution, speciality, alternative and PPC pages and their hubs.
+// Everything else keeps Yoast's type (blog posts and legal pages: article; archives and the front page: website).
 add_filter('wpseo_opengraph_type', function ($type) {
-	if (is_page_template(HR_LANDING_TEMPLATES) || is_page('sitemap') || is_page_template(array('temp-pharma-software.php', 'temp-ppc-hims-google.php')) || hr_is_login_portal_page() || hr_is_modules_hub()) {
+	$website_templates = array(
+		'temp-pharma-software.php',                // /best-pharmacy-management-software-india/
+		'temp-solutions-hub.php',                  // /solutions/
+		'temp-small-hospitals-nursing-homes.php',  // /solutions/small-hospitals-nursing-homes/
+		'temp-multispeciality-hospitals.php',      // /solutions/multispeciality-hospitals/
+		'temp-hospital-chains.php',                // /solutions/hospital-chains/
+		'temp-medical-college.php',                // /solutions/medical-college/
+		'temp-hospital-billing.php',               // /modules/hospital-billing/
+		'temp-tpa-insurance.php',                  // /modules/tpa-insurance-claims/
+		'temp-pricing.php',                        // /pricing/
+		'temp-customers.php',                      // /customers/
+		'temp-implementation.php',                 // /implementation/
+		'temp-integrations.php',                   // /integrations/
+		'temp-security.php',                       // /security/
+		'temp-support.php',                        // /support/
+		'temp-become-a-partner.php',               // /become-a-partner/
+		'temp-dpa.php',                            // /dpa/
+		'temp-free-pathology-landing.php',         // /free-pathology-lab-software/
+		'temp-free-pharmacy-landing.php',          // /free-pharmacy-software/
+		'temp-emr-software-ppc.php',               // /emr-software-ppc/
+		'temp-hims-ppc.php',                       // /hospital-information-management-system-ppc/
+		'temp-cta.php',                            // /cta-template-library/
+		'temp-specialities.php',                   // /specialities/ hub
+		'temp-speciality-landing.php',             // every /emr-software-for-{speciality}/ page
+		'templates/alternative.php',               // /{product}-alternative/ pages built on the template
+	); // landing pages, the /modules/ hub, IPD and OPD are in HR_LANDING_TEMPLATES (functions.php)
+
+	// Pages matched by slug: hubs and Elementor-built comparison pages (best-..., ...-alternative)
+	$slug = is_page() ? (string) get_post_field('post_name', get_queried_object_id()) : '';
+	$by_slug = in_array($slug, array('sitemap', 'reviews'), true)
+		|| 0 === strpos($slug, 'best-')
+		|| '-alternative' === substr($slug, -12);
+
+	if (is_page_template(HR_LANDING_TEMPLATES) || is_page_template($website_templates) || hr_is_ppc_page() || hr_is_login_portal_page() || hr_is_modules_hub() || is_home() || $by_slug) {
 		return 'website';
 	}
 	return $type;

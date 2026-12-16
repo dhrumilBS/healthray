@@ -253,15 +253,7 @@
     });
   })();
 
-  /* 4e. FAQ: one open at a time */
-  (function () {
-    var qs = [].slice.call(document.querySelectorAll('details[name="lab-faq"]'));
-    qs.forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        if (d.open) qs.forEach(function (o) { if (o !== d && o.open) o.open = false; });
-      });
-    });
-  })();
+  /* 4e. FAQ: shared component (lib/faq.php, script.js initFaqLists) */
 
   /* 5. video */
   (function () {

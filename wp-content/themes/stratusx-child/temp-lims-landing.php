@@ -1,22 +1,11 @@
 <?php
-/* Template Name: LIMS Landing
- *
- * Page ID:      79924
- * Body class:   lims-landing
- *                 ⚠️ ASSUMED, not explicitly given - follows the established
- *                 [abc]-landing pattern (emr-landing, ehr-landing) and matches
- *                 the "lims" prefix already used throughout this mockup's own
- *                 form field IDs (lims-hero-name, lims-footer-cta-phone, etc).
- *                 Confirm before deploy.
- * CSS file:     css/lims-software.css (enqueued/inlined via functions.php)
- * JS file:      js/lims-software.js (empty placeholder - no page-specific
- *                 interactivity found on this page; see file for why)
+/**
+ * Template Name: LIMS Landing
  */
 ?>
 
 <main>
 
-<!-- ============ BREADCRUMBS (matches BreadcrumbList schema) ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
   <div class="wrap">
     <ol>
@@ -26,7 +15,6 @@
   </div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
   <div class="wrap hero-grid">
     <div>
@@ -47,7 +35,6 @@
       <p class="hero-proof"><strong>500+ active labs</strong> <span class="dot"></span> <strong>4M+ reports printed</strong> <span class="dot"></span> <strong>5+ countries</strong> <span class="dot"></span> Rated <strong>4.8/5</strong> on Capterra &amp; SoftwareSuggest</p>
     </div>
 
-    <!-- Compact demo form (same component as other product pages) -->
     <div class="lead-card" id="demo-form">
       <h2>Book a free LIMS demo</h2>
       <p>See a sample travel from collection to signed report. <strong>10% off premium plans</strong> is currently available.</p>
@@ -56,7 +43,6 @@
   </div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
   <div class="wrap">
     <div class="section-head center">
@@ -64,7 +50,6 @@
       <h2 id="compliance-title">One Lab Platform, Every Compliance Standard</h2>
       <p>Healthray is <strong>NABH-certified healthcare software</strong> - listed on the official NABH portal - HIPAA and ABDM compliant by design, and built to support <strong>NABL (ISO 15189)</strong> accreditation workflows: QC rules, document control, audit trails and inspection-ready reports live at the platform level, so compliance is never your lab's extra work.</p>
     </div>
-    <!-- NOTE: verify each certification (esp. ISO 27001) is current before deploy. -->
     <div class="comp-grid">
       <a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal">
         <img src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span>
@@ -81,7 +66,6 @@
   </div>
 </section>
 
-<!-- ============ WHAT IS LIMS SOFTWARE (+ LIS distinction + pathology absorption) ============ -->
 <section class="define" aria-labelledby="define-title">
   <div class="wrap define-grid">
     <div>
@@ -95,7 +79,6 @@
   </div>
 </section>
 
-<!-- ============ WHO IT SERVES (preserved 6 lab types) ============ -->
 <section aria-labelledby="serves-title">
   <div class="wrap">
     <div class="section-head">
@@ -138,7 +121,6 @@
   </div>
 </section>
 
-<!-- ============ FEATURES (12 consolidated modules, corrected copy) ============ -->
 <section class="define" id="features" aria-labelledby="features-title">
   <div class="wrap">
     <div class="section-head">
@@ -211,7 +193,6 @@
   </div>
 </section>
 
-<!-- ============ STANDALONE LAB vs HOSPITAL LAB (boundary section) ============ -->
 <section id="lab-vs-hospital" aria-labelledby="versus-title">
   <div class="wrap">
     <div class="section-head">
@@ -235,7 +216,6 @@
   </div>
 </section>
 
-<!-- ============ OUTCOMES BAND (attributed) ============ -->
 <section class="outcomes" aria-labelledby="outcomes-title">
   <div class="wrap">
     <div class="section-head center">
@@ -255,7 +235,6 @@
   </div>
 </section>
 
-<!-- ============ ARCHITECTURE, SECURITY & SUPPORT (preserved content, cleaned) ============ -->
 <section class="define" aria-labelledby="arch-title">
   <div class="wrap">
     <div class="section-head">
@@ -304,7 +283,6 @@
   </div>
 </section>
 
-<!-- ============ CLIENTS (10, single instance, LAB-weighted) ============ -->
 <?php
 $hr_media       = 'https://healthray.com/wp-content/uploads';
 $hr_lims_clients = array(
@@ -340,7 +318,6 @@ $hr_lims_clients = array(
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
 <section class="define" aria-labelledby="testi-title">
   <div class="wrap">
     <div class="section-head">
@@ -436,7 +413,6 @@ $hr_lims_faq = array(
   </div>
 </section>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
   <div class="wrap">
     <div class="cta">

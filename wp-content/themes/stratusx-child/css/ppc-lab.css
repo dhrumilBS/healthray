@@ -19,7 +19,7 @@ button{font:inherit;color:inherit}
 h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .bt{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--hr-radius-md);background:var(--blue);color:#fff;font:800 17px var(--font);padding:16px 28px;white-space:nowrap;text-decoration:none;cursor:pointer}
 .bt:hover{background:var(--hr-blue-dark)}
-.bt:focus-visible,.opt:focus-visible,.arrows button:focus-visible,summary:focus-visible,.player:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
+.bt:focus-visible,.opt:focus-visible,.arrows button:focus-visible,.player:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
 .bt.sm{padding:10px 16px;font-size:14.5px;border-radius:var(--hr-radius-sm)}
 .call{font-weight:700;color:var(--slate);font-size:16px}
 .call a{color:var(--ink);font-weight:900;white-space:nowrap;text-decoration:none}
@@ -217,13 +217,6 @@ h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .faq{background:var(--tint);padding-block:96px}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:72px;align-items:start}
 .faq h2{font-size:50px}
-details{border-top:1px solid #cfd8e6}
-details:last-child{border-bottom:1px solid #cfd8e6}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-size:22px;font-weight:800;letter-spacing:-.015em}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .2s}
-details[open] summary::after{transform:rotate(-135deg);margin-top:6px}
-details p{color:var(--slate);padding:0 40px 24px 0;max-width:38em}
 .last{background:var(--ink);color:var(--pale)}
 .last .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px;align-items:center;padding-block:100px}
 .last h2.big{color:#fff}
@@ -357,8 +350,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .faq{padding-block:52px}
   .faq .wrap{grid-template-columns:1fr;gap:20px}
   .faq h2{font-size:34px}
-  summary{font-size:19px;padding:18px 0}
-  details p{padding:0 8px 20px 0}
   .last .wrap{grid-template-columns:1fr;gap:30px;padding-block:56px}
   .last .sub{font-size:17.5px;margin-top:12px}
   footer .wrap{padding-block:18px 96px}
@@ -474,8 +465,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
   .faq{padding-block:80px}
   .faq .wrap{gap:64px}
-  summary{font-size:20px;padding:20px 0}
-  details p{font-size:16px}
   .faq-note{font-size:18px;color:var(--slate);margin-top:12px}
 
   .last .wrap{padding-block:80px;gap:64px}
@@ -491,8 +480,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
   .eb,.prog,.safe,.lab span,.dur small,.todo{font-size:13px}
   .tb-r,.sealtext,.stars,.mini,.count,.labs-h p,.lab b,.fm .fs,.picked,.fm label,.err,.sealtext b,.stars b,.rv-who span{font-size:15px}
-  .opt,.call,.pn p,.tab span,.p-list span,.after p,.nums div > span,.rv p,.details p,details p,.q{font-size:16px}
-  .train,.summary,summary{font-size:18px}
+  .opt,.call,.pn p,.tab span,.p-list span,.after p,.nums div > span,.rv p,.details p,.q{font-size:16px}
+  .train,.summary{font-size:18px}
   .fm h2,.fm h3,.pn h3,.tab b,.p-list b,.nums strong{font-size:22px}
   .nums strong{font-size:18px}
   .zero small{font-size:20px}

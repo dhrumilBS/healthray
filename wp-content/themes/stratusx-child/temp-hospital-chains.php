@@ -2,19 +2,6 @@
 /**
  * Template Name: Hospital Chains & Groups
  * Template Post Type: page
- *
- * Solutions page for groups with two or more hospitals (/solutions/hospital-chains/).
- *
- * Built from the design files template-hospital-chains.php / chains.css / chains.js: same content, markup, CSS and
- * JS. The Roots wrapper prints <head>, the site header and the site footer around this file, so there are no
- * get_header/get_footer, wp_head or enqueue hooks here. CSS is scoped to #hr-chains, and to #myPopup for the popup.
- * Yoast handles the title, meta description, canonical and base schema; this file adds FAQPage.
- *
- * Lead form: the PPC Form (CF7 11eec7d), in the hero card and in the site popup (#myPopup). Every "Book a demo"
- * button has .hr-cta-btn, so js/script.js opens that popup; the popup gets this form and heading through the
- * hr_ppc_popup_args filter (templates/footer.php -> templates/lead-popup.php). On this page only, step 1 of the
- * form asks "How many hospitals are in your group?" (wpcf7_form_elements filter below); the answer is sent in the
- * form's hidden bed_size field, so the form, its mail and its lead hooks stay the same.
  */
 defined('ABSPATH') || exit;
 
@@ -22,7 +9,6 @@ $hr_chn_form = '[contact-form-7 id="11eec7d" title="PPC Form"]';
 $hr_chn_up   = 'https://healthray.com/wp-content/uploads/';
 $hr_chn_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
 
-// Images and videos (media library + theme logos)
 $hr_chn_img = array(
 	'badges/nabh'             => $hr_chn_up . '2026/07/NABH-ehr-certified-150x150.webp',
 	'badges/abdm'             => $hr_chn_up . '2026/12/ayushman-bharat-digital-mission-150x150.webp',
@@ -70,7 +56,6 @@ $hr_chn_img = array(
 	'video/poster'            => $hr_chn_up . '2026/11/chains-tour-v2-poster.webp',
 );
 
-// Hospitals in the sliding logo strip: image key, alt text, beds
 $hr_chn_logos = array(
 	array('logos/jupiter', 'Jupiter Hospital Group, Vadodara', '100 beds'),
 	array('logos/universal', 'Universal Hospital, Surat', '200 beds'),
@@ -87,7 +72,6 @@ $hr_chn_logos = array(
 	array('logos/heritage-hospital', 'Heritage Hospital, Noida', '100 beds'),
 );
 
-// Quote wall: two rows, each card is image key, name, hospital, quote
 $hr_chn_quotes = array(
 	array(
 		array('people/vimal-dhaduk', 'Dr. Vimal Dhaduk', 'VR Group of Hospitals', '“A surgical patient passes through many teams before going home. With Healthray, these departments are connected on the same patient record, which has made the overall workflow smoother and reduced confusion for our team.”'),
@@ -104,7 +88,6 @@ $hr_chn_quotes = array(
 	),
 );
 
-// FAQs: visible list and schema
 $hr_chn_faq = array(
 	array('q' => 'Can each hospital keep its own rates and medicine list?', 'a' => 'Yes. Each hospital keeps its own rates, medicine list, departments and reports, while the group sees everything together.'),
 	array('q' => 'Does a patient have one file across our hospitals?', 'a' => 'Yes. Your hospitals share patient records, so a patient who visits two of them has one history, not two.'),
@@ -125,7 +108,6 @@ $hr_chn_schema = array(
 	}, $hr_chn_faq),
 );
 
-// Site popup: same form, heading and line as the hero card.
 add_filter('hr_ppc_popup_args', static function () use ($hr_chn_form) {
 	return array(
 		'form'  => $hr_chn_form,
@@ -134,10 +116,7 @@ add_filter('hr_ppc_popup_args', static function () use ($hr_chn_form) {
 	);
 });
 
-// PPC Form step 1 on this page: number of hospitals instead of number of beds (hero card and popup copy).
-// The chosen answer still goes into the hidden bed_size field, which the form's script below fills.
 add_filter('wpcf7_form_elements', static function ($html) {
-	// Only the shared PPC Form (bed question) is rewritten; a form that already asks about hospitals is left alone.
 	if (false === strpos($html, 'hr-bed-options') || false === strpos($html, 'How many beds')) {
 		return $html;
 	}
@@ -167,17 +146,12 @@ $hr_chn_badge = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 <script type="application/ld+json"><?php echo wp_json_encode($hr_chn_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG); ?></script>
 
 <style id="hr-chains-css">
-/* Hospital chains & groups page (design files: template-hospital-chains.php, chains.css).
-   Every rule is scoped to #hr-chains, or #myPopup for the popup, so nothing reaches the site header and footer. */
 #hr-chains, #myPopup{--navy:var(--hr-hero-bg); --navy2:var(--hr-primary-color); --blue:var(--hr-blue); --ink:#14284F; --body:#4A5D73; --muted:#6C8093;
   --tint:var(--brand-tint); --line:var(--hr-line-strong); --white:#FFFFFF; --sky:var(--hr-hero-accent); --soft:#C8D5E3; --green:#157A4A;
   --font: var(--hr-font);
   color-scheme:light;}
 #hr-chains, #hr-chains *{box-sizing:border-box}
 #hr-chains [hidden]{display:none!important}
-/* Base rules from the design file. The additions undo site-wide rules inside #hr-chains: style.css capitalises
-   headings, sets p/li line-height, removes link underlines and adds link transitions; the Elementor kit sets
-   link size/line-height and button padding/hover colours; Bootstrap sets .lead to weight 300 and .btn shadows. */
 html{scroll-behavior:smooth}
 #hr-chains :where(h1,h2,h3,h4,h5,h6){font-family:inherit;text-transform:none;font-style:normal;text-shadow:none}
 #hr-chains :where(p,li,span,small,b,strong,label,figcaption,blockquote,summary,details){font-family:inherit;text-transform:none}
@@ -206,7 +180,6 @@ html{scroll-behavior:smooth}
 #hr-chains .btn.line:hover{border-color:var(--blue);background:#F7FAFF;color:var(--ink)}
 #hr-chains .small{font-size:13.5px;color:var(--muted)}
 #hr-chains .stars{color:#F6B73C;letter-spacing:1px}
-/* 1 hero: solid navy + real hospital band */
 #hr-chains .hx h1{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
 #hr-chains .hB{background:var(--navy);color:var(--soft)}
 #hr-chains .hB .hB-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:60px 56px}
@@ -234,11 +207,9 @@ html{scroll-behavior:smooth}
 #hr-chains .hB .band figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(180deg,rgba(13,27,62,0),rgba(13,27,62,.85));color:#fff;font-size:14px;font-weight:700;line-height:1.35}
 #hr-chains .hB .band figcaption span{display:block;font-weight:600;color:#C8D5E3;font-size:12.5px}
 #hr-chains .hB .band-l{padding-block:14px;font-size:13px;color:#9FB2CC;font-weight:600}
-/* form card */
 #hr-chains .form{color:var(--body);background:#fff;border-radius:20px;padding:28px;box-shadow:0 30px 70px rgba(3,10,30,.45);display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px}
 #hr-chains .form h2{font-size:24px}
 #hr-chains .form .sub{font-size:14.5px;margin-top:-6px}
-/* 2 logos: sliding strip */
 #hr-chains .logos{border-bottom:1px solid var(--line)}
 #hr-chains .logos .in{padding-block:30px 26px}
 #hr-chains .logos h2{font-size:13px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:8px;letter-spacing:0}
@@ -253,7 +224,6 @@ html{scroll-behavior:smooth}
 #hr-chains .lg-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;background:rgba(239,244,255,.92);border:1px solid #BBD2FA;color:var(--ink);font-size:12px;font-weight:700;border-radius:30px;padding:4px 9px 4px 7px;white-space:nowrap;line-height:1}
 #hr-chains .lg-badge svg{width:13px;height:13px;color:var(--blue);flex:none}
 @keyframes hr-chn-logoscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-/* 3 group view */
 #hr-chains .gv3{padding-top:112px;background:#fff;overflow:hidden}
 #hr-chains .gv3-head{max-width:820px}
 #hr-chains .gv3-eyebrow{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.02em}
@@ -267,7 +237,6 @@ html{scroll-behavior:smooth}
 #hr-chains .gv3-points b{display:block;color:var(--ink);font-size:17px;font-weight:800;margin-bottom:6px}
 #hr-chains .gv3-points p{font-size:15px;line-height:1.55}
 #hr-chains .gv3-src{font-size:12.5px;color:var(--muted);padding-top:28px;padding-bottom:104px}
-/* 3b modules tour */
 #hr-chains .mx{padding-block:88px;border-top:1px solid var(--line)}
 #hr-chains .mx h2{margin:0;color:var(--ink);font-size:clamp(28px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
 #hr-chains .mx .mx-sub{margin-top:12px;font-size:17px;max-width:52ch}
@@ -290,7 +259,6 @@ html{scroll-behavior:smooth}
 #hr-chains .mA .a-tabs small{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
 #hr-chains .mA .a-panel p{margin-top:18px;font-size:16.5px;color:var(--ink);font-weight:600}
 #hr-chains .mA .a-links{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 24px}
-/* 4 shared vs own */
 #hr-chains .sh2{background:var(--tint)}
 #hr-chains .sh2 .in{padding-block:64px}
 #hr-chains .sh2-head{max-width:720px}
@@ -309,7 +277,6 @@ html{scroll-behavior:smooth}
 #hr-chains .sh2-own li{background:var(--tint);color:var(--ink)}
 #hr-chains .sh2-next{margin-top:18px;font-size:15.5px;color:var(--body)}
 #hr-chains .sh2-next b{color:var(--blue)}
-/* 5 video */
 #hr-chains .vid-wrap{max-width:980px;margin:0 auto}
 #hr-chains .frame{position:relative;border-radius:var(--hr-radius-card);overflow:hidden;background:var(--hr-hero-bg);box-shadow:0 30px 70px rgba(27,60,116,.25);border:1px solid var(--line)}
 #hr-chains .frame-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
@@ -322,7 +289,6 @@ html{scroll-behavior:smooth}
 #hr-chains .frame.paused .vplay{display:flex}
 #hr-chains .vid-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:22px}
 #hr-chains .vid-line{font-size:17px;color:var(--ink);font-weight:600;max-width:60ch;flex:1;min-width:240px}
-/* 6 adding a hospital */
 #hr-chains .gl-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
 #hr-chains .zero{display:flex;flex-direction:column;gap:14px;position:sticky;top:96px}
 #hr-chains .z-big{font-size:clamp(96px,12vw,150px);font-weight:900;color:var(--green);line-height:.85;letter-spacing:-.04em}
@@ -335,7 +301,6 @@ html{scroll-behavior:smooth}
 #hr-chains .steps li::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--line)}
 #hr-chains .steps li:last-child::after{display:none}
 #hr-chains .steps b{display:block;color:var(--ink);font-size:17px}
-/* 7 voices: sliding quote wall */
 #hr-chains .s7x h2{font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0;color:var(--ink)}
 #hr-chains .s7x .s7eye{display:block;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:12px}
 #hr-chains .s7x .s7src{font-size:12.5px;color:var(--muted)}
@@ -359,7 +324,6 @@ html{scroll-behavior:smooth}
 #hr-chains .s7c .c7-res b{color:var(--ink)}
 #hr-chains .s7c .c7-res i{font-style:normal;color:var(--line);padding:0 10px}
 #hr-chains .s7c .s7src{margin-top:10px;text-align:center}
-/* 8 price */
 #hr-chains .price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 #hr-chains .price ol{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:16px}
 #hr-chains .price ol li{counter-increment:p;position:relative;padding-left:46px;color:var(--ink);font-weight:800;font-size:17px;margin:0}
@@ -367,7 +331,6 @@ html{scroll-behavior:smooth}
 #hr-chains .price ol li span{display:block;font-weight:500;color:var(--body);font-size:15px}
 #hr-chains .incl{background:#fff;border:1px solid var(--line);border-radius:var(--hr-radius-card);padding:24px;display:flex;flex-direction:column;gap:12px}
 #hr-chains .incl ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink);font-weight:700}
-/* 9 faq */
 #hr-chains .faq{max-width:860px;border-top:2px solid var(--ink)}
 #hr-chains .faq details{border-bottom:1px solid var(--line)}
 #hr-chains .faq summary{cursor:pointer;padding:20px 0;font-weight:800;color:var(--ink);font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:14px}
@@ -375,16 +338,12 @@ html{scroll-behavior:smooth}
 #hr-chains .faq summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}
 #hr-chains .faq details[open] summary::after{content:"–"}
 #hr-chains .faq details p{padding:0 0 20px;max-width:70ch}
-/* 10 final */
 #hr-chains .final{background:var(--tint);text-align:center;border-top:1px solid var(--line)}
 #hr-chains .final .in{display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:84px}
 #hr-chains .final h2{max-width:24ch}
 #hr-chains .final p{font-size:18px;max-width:60ch}
 #hr-chains .final .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
 #hr-chains .final .alt{font-size:14.5px;color:var(--muted);line-height:2.2}
-/* PPC Form (CF7 11eec7d) in the hero card and in the site popup, drawn like the design file's form.
-   The form's own styles (css/ppc-hims.css) load only on the PPC templates. These rules replace them here and
-   override the site-wide CF7 rules in style.css (hidden labels, 44px fields, smaller popup fields). */
 #hr-chains .form .wpcf7, #hr-chains .form .wpcf7 form{width:100%;min-width:0;margin:0}
 :is(#hr-chains, #myPopup) .lead-form.hr-demo-form{display:block;color:var(--body);font-size:16px;line-height:1.6}
 :is(#hr-chains, #myPopup) .hr-form-step{display:flex;flex-direction:column;gap:12px}
@@ -411,7 +370,6 @@ html{scroll-behavior:smooth}
 :is(#hr-chains, #myPopup) .lead-form .row-2 .field .wpcf7-form-control{width:100%;min-width:0;height:auto;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;box-shadow:none;color:var(--body);font-family:var(--font);font-size:15px;line-height:normal;transition:none}
 :is(#hr-chains, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus{border-color:var(--line);outline:0}
 :is(#hr-chains, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-/* Mobile number: "+91" box in front of the field (built by the script below) */
 :is(#hr-chains, #myPopup) .hr-phone{display:flex;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;overflow:hidden}
 :is(#hr-chains, #myPopup) .hr-phone:focus-within{outline:3px solid var(--sky);outline-offset:2px}
 
@@ -423,12 +381,10 @@ html{scroll-behavior:smooth}
 :is(#hr-chains, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:hover{background:var(--hr-blue-dark);box-shadow:none}
 :is(#hr-chains, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 :is(#hr-chains, #myPopup) .hr-demo-form .form-note{margin:0;color:var(--muted);font-size:13.5px;line-height:inherit;text-align:center}
-/* Site popup (#myPopup, templates/lead-popup.php) on this page: drawn like the hero form card */
 body #myPopup{max-width:480px;padding:28px;border-radius:20px;color:var(--body);font-family:var(--font)}
 body #myPopup .widget-heading{margin:0 0 14px;padding-right:32px;text-align:left}
 body #myPopup .widget-heading .heading-title{margin:0;color:var(--ink);font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.015em}
 body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body);font-size:14.5px;line-height:1.6}
-/* responsive */
 @media (max-width:1020px){
   #hr-chains .price{grid-template-columns:1fr}
   #hr-chains .gl-grid{grid-template-columns:1fr;gap:28px}
@@ -491,7 +447,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
 
 <main class="hr-chains" id="hr-chains">
 
-<!-- 1. HERO -->
 <section class="hx hB">
   <div class="in hB-top">
     <div>
@@ -520,7 +475,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   <div class="in"><p class="band-l">Some of the hospitals that run on Healthray.</p></div>
 </section>
 
-<!-- 2. HOSPITALS ON HEALTHRAY -->
 <section class="logos" aria-labelledby="lg-h">
   <div class="in">
     <h2 id="lg-h">Hospitals and groups that run on Healthray</h2>
@@ -536,7 +490,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 3. THE GROUP VIEW -->
 <section class="gv3" aria-labelledby="gv3-h">
   <div class="in">
     <div class="gv3-head">
@@ -554,7 +507,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 3b. WHAT EACH HOSPITAL GETS -->
 <section class="mx mA" aria-labelledby="mA-h"><div class="in"><div class="a-grid">
   <div>
     <h2 id="mA-h">Every hospital in the group gets the full system</h2>
@@ -574,7 +526,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </div></div></section>
 
-<!-- 4. SHARED AND LOCAL -->
 <section class="sh2">
   <div class="in">
     <div class="sh2-head">
@@ -589,7 +540,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 5. VIDEO -->
 <section class="sec" id="video">
   <div class="in">
     <div class="head c">
@@ -611,7 +561,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 6. ADDING A HOSPITAL -->
 <section class="sec tint" id="golive">
   <div class="in">
     <div class="gl-grid">
@@ -635,7 +584,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 7. VOICES AND RESULTS -->
 <section class="s7x s7c" aria-label="What doctors say about Healthray">
   <div class="in">
     <div class="c7-top">
@@ -658,7 +606,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 8. PRICE -->
 <section class="sec tint" id="price">
   <div class="in">
     <div class="price">
@@ -682,7 +629,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 9. FAQ -->
 <section class="sec">
   <div class="in">
     <div class="head"><h2>Questions Hospital Groups Ask Us</h2></div>
@@ -694,7 +640,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 10. FINAL CTA -->
 <section class="final">
   <div class="in">
     <h2>See Your Whole Group on One Screen</h2>
@@ -704,23 +649,18 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-
 </main>
 
 <script id="hr-chains-js">
-/* Design file JS (chains.js), plus the steps of the PPC Form. The site popup (second copy of the form) is printed
-   after this script, so everything starts on DOMContentLoaded. */
 (function(){
   function init(){
   var root=document.getElementById('hr-chains'); if(!root) return;
   window.dataLayer=window.dataLayer||[];
   function push(ev,extra){var o={event:ev,form_name:'hospital_chains_demo'};for(var k in (extra||{}))o[k]=extra[k];window.dataLayer.push(o);}
 
-  /* logo strip: a second copy makes the slide loop without a gap */
   var ll=document.getElementById('logoList');
   if(ll){var cp=ll.cloneNode(true);cp.removeAttribute('id');cp.setAttribute('aria-hidden','true');cp.querySelectorAll('img').forEach(function(i){i.alt='';});ll.parentNode.appendChild(cp);}
 
-  /* modules tour: pick a desk, show its screen (arrow keys move between tabs) */
   var tabs=[].slice.call(root.querySelectorAll('.mA .a-tabs button'));
   function pickTab(t,focus){
     tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;var p=document.getElementById('mp-'+x.getAttribute('data-k'));if(p)p.hidden=!on;});
@@ -737,7 +677,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     });
   });
 
-  /* product video: no controls, plays when on screen, click to pause */
   var v=document.getElementById('walk');
   if(v){
     var fr=v.closest('.frame'),pb=document.getElementById('vplay');
@@ -756,11 +695,9 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     }else{fr.classList.add('paused');}
   }
 
-  /* FAQ: first one open by default, only one open at a time */
   var fq=root.querySelectorAll('.faq details');
   fq.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)fq.forEach(function(o){if(o!==d)o.open=false;});});});
 
-  /* WhatsApp share for the whole page */
   var sa=document.getElementById('shareAll');
   if(sa){
     var base=location.href.split('#')[0];
@@ -769,8 +706,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     sa.addEventListener('click',function(){push('whatsapp_share',{place:'final_section'});});
   }
 
-  /* PPC Form, hero card and popup. Its own script (js/ppc-hims.js) loads only on the PPC templates, so its steps
-     run here: a "how many hospitals" button fills the hidden bed_size field and opens step 2, "change" goes back. */
   document.querySelectorAll('#hr-chains .hr-demo-form, #myPopup .hr-demo-form').forEach(function(box){
     var s1=box.querySelector('.hr-step-1'),s2=box.querySelector('.hr-step-2'),wrap=box.closest('.wpcf7');
     if(!s1||!s2) return;
@@ -785,22 +720,16 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     box.querySelectorAll('.hr-back-step, .hr-change-bed').forEach(function(b){b.addEventListener('click',function(){
       step(1); var opt=s1.querySelector('.hr-bed-option'); if(opt) opt.focus();
     });});
-    /* the form's labels are not tied to their fields: give each field its label as its name */
     box.querySelectorAll('.field').forEach(function(f){
       var l=f.querySelector('label'),i=f.querySelector('input:not([type="hidden"])');
       if(l&&i&&!i.hasAttribute('aria-label')) i.setAttribute('aria-label',l.textContent.replace('*','').trim());
     });
     if(wrap){
-      /* a server-side error on a step-1 answer (e.g. bed_size missing) would be hidden on step 1: show step 2 */
       wrap.addEventListener('wpcf7invalid',function(){step(2);});
-      /* CF7 empties the fields after a sent form: start again at step 1. The form reset leaves a hidden field's
-         value as set by script, so bed_size is cleared here. */
       wrap.addEventListener('wpcf7reset',function(){if(bed) bed.value='';if(pick) pick.textContent='';step(1);});
     }
   });
 
-  /* Mobile number, as in js/ppc-hims.js: "+91" in its own box, the field takes the 10-digit number, and "+91 " is
-     added to the value CF7 sends (the server check needs the country code). Pasted numbers keep their last 10 digits. */
   var CODE='+91',MAX=10;
   function digits(val){var d=val.replace(/\D/g,'').replace(/^0+/,'');return d.length>MAX?d.slice(-MAX):d;}
   document.querySelectorAll('#hr-chains .hr-demo-form input[name="your-number"], #myPopup .hr-demo-form input[name="your-number"]').forEach(function(input){

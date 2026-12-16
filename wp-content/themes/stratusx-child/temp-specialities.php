@@ -2,15 +2,6 @@
 /**
  * Template Name: Healthray - Specialities
  * Template Post Type: page
- *
- * Page:   /specialities/ (create a page with the slug "specialities" and pick this template). Lists every published
- *         page on the Speciality Landing template, grouped (Specialists, Primary care, Ayurveda & Homeopathy), with a
- *         search box. New speciality pages appear here on their own once published (lib/specialities.php).
- * Header: once this page is published, the header shows "All N specialities →" under Solutions > By speciality.
- * CSS/JS: inline in this file, every rule scoped under .hr-spl. Mulish loads site-wide.
- * Popup:  "Book a free demo" buttons (.hr-cta-btn) open the site popup with the NEW LEAD FORM (CF7 9a13f7a).
- * Schema: CollectionPage + ItemList of the speciality pages, inline below.
- * SEO:    set the title and description in Yoast, e.g. "EMR Software for Every Speciality | Healthray".
  */
 
 if (! defined('ABSPATH')) {
@@ -38,7 +29,6 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 }
 ?>
 <style id="hr-spl-css">
-/* Specialities list page. Every rule is scoped under .hr-spl so it does not touch the theme. */
 .hr-spl{--ink:var(--hr-hero-bg);--navy:var(--hr-primary-color);--blue:var(--hr-blue);--blue-d:var(--hr-blue-dark);--tint:var(--brand-tint);--soft:#f6f8fc;--slate:var(--hr-ink-soft);--muted:#5a6b7e;--line:#dde5f2;
   color:var(--slate);font-size:16px;line-height:1.55;background:#fff}
 .hr-spl *,.hr-spl *::before,.hr-spl *::after{box-sizing:border-box}
@@ -51,7 +41,6 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 .hr-spl .btn:hover,.hr-spl .btn:focus-visible{background:var(--blue-d);color:#fff}
 .hr-spl :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:var(--hr-radius-sm)}
 
-/* hero */
 .hr-spl .hero{padding:56px 0 66px;background:var(--hr-hero-gradient,linear-gradient(to bottom,#fff 0%,#fff 30%,var(--brand-tint) 65%,var(--brand-tint) 100%))}
 .hr-spl .eb{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--blue);font-size:13.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .hr-spl .eb::before{content:"";width:28px;height:2px;background:currentColor}
@@ -68,7 +57,6 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 .hr-spl .jump a:hover{border-color:var(--blue);color:var(--blue)}
 .hr-spl .jump b{color:var(--muted);font-weight:700}
 
-/* groups and cards */
 .hr-spl .grp{padding:28px 0 12px;scroll-margin-top:120px}
 .hr-spl .grp h2{display:flex;align-items:baseline;gap:10px;margin-bottom:18px;color:var(--ink);font-size:clamp(22px,2.4vw,28px);line-height:1.25;font-weight:800}
 .hr-spl .grp h2 small{color:var(--muted);font-size:15px;font-weight:700}
@@ -84,7 +72,6 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 .hr-spl .none{padding:24px 0;color:var(--slate);font-size:17px}
 .hr-spl [hidden]{display:none!important}
 
-/* last call */
 .hr-spl .end{padding:48px 0 64px}
 .hr-spl .end .box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:36px 40px;border-radius:22px;background:linear-gradient(120deg,var(--hr-hero-bg) 0%,#122652 60%,#1a4aa0 100%);color:#c8d5e3}
 .hr-spl .end h2{color:#fff;font-size:clamp(22px,2.6vw,30px);line-height:1.25;font-weight:800}
@@ -160,7 +147,6 @@ foreach (hr_speciality_groups() as $hr_key => $hr_label) {
 </main>
 
 <?php
-// Schema: this page lists the speciality pages.
 $hr_spl_schema = array(
 	'@context'   => 'https://schema.org',
 	'@type'      => 'CollectionPage',
@@ -178,7 +164,6 @@ $hr_spl_schema = array(
 <script type="application/ld+json"><?php echo wp_json_encode($hr_spl_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
 
 <script>
-/* Search: hide cards that do not match, then hide empty groups. */
 (function () {
 	var q = document.getElementById('hr-spl-q');
 	if (!q) return;

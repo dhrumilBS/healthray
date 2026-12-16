@@ -2,21 +2,16 @@
 
 /**
  * Template Name: PPC - HMS Meta Ghana
- * Ghana Facebook and Instagram ads page (page 83298, /ppc/hms-meta-ghana/). Same key, CSS and JS as the Google page
- * (key "gh": css/ppc-gh.css, js/ppc-gh.js); copy written for a reader who was not searching. Meta-only styles sit under .gh-meta.
- * Every button opens the lead popup (.hr-cta-btn), with the same form as the hero. Same shared "PPC Form" as the Kenya pages, +233 numbers.
- * SAMPLE: the two doctor photos (sample-doctor-*.webp); product pictures use example numbers.
+ * TODO: replace the sample doctor photos (sample-doctor-1/2) with real ones.
  */
 
 defined('ABSPATH') || exit;
 
-// Settings for js/ppc-gh.js: fire the Meta Pixel "Lead" event when the form is sent.
 $ppc_gh = array(
   'metaLead' => true,
 );
 wp_add_inline_script('ppc-gh', 'var hrPpcGh = ' . wp_json_encode($ppc_gh) . ';', 'before');
 
-// Lead popup opened by every .hr-cta-btn: same "PPC Form" as the hero card.
 add_filter('hr_ppc_popup_args', function () {
   return array(
     'form'  => '[contact-form-7 id="11eec7d" title="PPC Form"]',
@@ -38,11 +33,7 @@ $gh_logos = array(
 ?>
 <div class="page gh-meta">
 
-  <!-- Section 1 · Hero -->
-  <header class="top"><div class="wrap">
-    <span class="brand"><img src="https://healthray.com/wp-content/uploads/2024/02/Healthray-Logo.svg" alt="Healthray" width="150" height="34"><span class="fb">Healthray</span></span>
-    <div class="top-right"><a class="btn btn-sm hr-cta-btn" href="#a-form">Book a free call</a></div>
-  </div></header>
+  <?php get_template_part('templates/ppc/header', null, array('href' => '#a-form', 'class' => 'hr-cta-btn')); ?>
 
   <main>
   <div class="d2">
@@ -72,7 +63,6 @@ $gh_logos = array(
   </div></section>
   </div>
 
-  <!-- Section 3 · Logo strip -->
   <section class="logos" aria-label="Hospitals using Healthray"><div class="wrap">
     <p>Hospitals and clinics already using Healthray</p>
     <div class="marquee"><div class="marquee-track">
@@ -88,7 +78,6 @@ $gh_logos = array(
     </div></div>
   </div></section>
 
-  <!-- Section 4 · Where money goes missing -->
   <section class="s4 c1"><div class="wrap">
     <div class="s4-hd"><h2>Six places where your hospital <span>loses money</span></h2><p>You do not have to blame anyone. The screen shows you what happened.</p></div>
     <div class="c1-t">
@@ -103,7 +92,6 @@ $gh_logos = array(
     <div class="s4-end"><p>How many of these happen in your hospital? We show you how to stop them.</p><a class="btn hr-cta-btn" href="#a-form">Book a free call</a></div>
   </div></section>
 
-  <!-- Section 7 · The owner's screen -->
   <section class="s7 v1"><div class="wrap">
     <div class="s7-hd"><h2>See your whole hospital <span>from your phone</span></h2><p class="lead">Patients, money and NHIS claims, even when you are not there.</p></div>
     <figure class="s7-pic"><div class="s7-fr"><img src="<?php echo esc_url($gh_img . 'owner-dashboard-v5.webp'); ?>" alt="Healthray hospital management software, owner screens: the hospital today, money collected by cash, MoMo and NHIS, what each cashier collected, and what NHIS still owes" width="1568" height="880" loading="lazy" decoding="async"></div><figcaption>These numbers are examples. Your screen shows your own numbers.</figcaption></figure>
@@ -116,7 +104,6 @@ $gh_logos = array(
     <div class="s7-cta"><a class="btn hr-cta-btn" href="#a-form">Book a free call</a></div>
   </div></section>
 
-  <!-- Section 5 · Your records -->
   <section class="s5 r3"><div class="wrap">
     <div class="r3-hd"><h2>Your patient records <span>belong to you. Always.</span></h2><p class="lead">Worried about putting your records online? Four things we promise.</p></div>
     <div class="r3-g">
@@ -128,7 +115,6 @@ $gh_logos = array(
     <div class="r3-b"><span><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001" width="150" height="150" loading="lazy"></span>We keep 5 million+ patient records. None has ever got out. (ISO 27001)</div>
   </div></section>
 
-  <!-- Section 6 · NHIS and insurance claims -->
   <section class="s6 k1"><div class="wrap">
     <div class="s6-hd"><h2>Is NHIS rejecting <span>your claims?</span></h2><p class="lead">A wrong card or a wrong price can cut your claim. Healthray checks them for you.</p></div>
     <ol class="k1-g">
@@ -140,7 +126,6 @@ $gh_logos = array(
     <p class="s6-x"><strong>Company and private insurance</strong> work the same way.</p>
   </div></section>
 
-  <!-- Section 8 · How we get you started -->
   <section class="s8 w3"><div class="wrap">
     <div class="s8-hd"><h2>Tried software before? <span>This time we stay with you</span></h2><p class="lead">Software fails when nobody helps your staff. We start one department at a time. You do not close for even one day.</p></div>
     <ol>
@@ -152,7 +137,6 @@ $gh_logos = array(
     <p class="s8-x">How long will it take for your hospital? <a class="hr-cta-btn" href="#a-form">Ask us on the call →</a></p>
   </div></section>
 
-  <!-- Section 9 · What doctors say. SAMPLE PHOTOS: sample-doctor-1/2 are placeholders, replace with the real doctors' photos before launch -->
   <section class="s9 y2"><div class="wrap">
     <div class="s9-hd"><h2>What doctors in <span>West Africa say</span></h2><p class="lead">Three doctors in Nigeria who use Healthray every day.</p></div>
     <div class="y2-g">
@@ -165,7 +149,6 @@ $gh_logos = array(
     <p class="s9-x">Used by 2,500+ hospitals and clinics · 4.8 <em>★★★★★</em> on Google</p>
   </div></section>
 
-  <!-- Section 10 · Everything in one system (click a department, screen on the right; js/ppc-gh.js) -->
   <section class="s10 p1"><div class="wrap">
     <div class="tb">
       <div>
@@ -186,7 +169,6 @@ $gh_logos = array(
     </div>
   </div></section>
 
-  <!-- Price (Meta page only) -->
   <section class="sp"><div class="wrap sp-g">
     <div>
       <h2>A small clinic pays less <span>than a big hospital</span></h2>
@@ -203,20 +185,20 @@ $gh_logos = array(
     </div>
   </div></section>
 
-  <!-- Section 12 · FAQ -->
   <section class="s12 f2"><div class="wrap">
     <h2>Questions owners ask us</h2>
-    <div>
-      <details open><summary>Who is Healthray?</summary><p>A hospital software company from India. More than 2,500 hospitals and clinics use Healthray, some of them in Nigeria. It has the ISO 27001 certificate for keeping records safe.</p></details>
-      <details><summary>What if the light or internet goes off?</summary><p>Your records are saved online, not on one computer. A laptop on battery and a phone hotspot keep you working.</p></details>
-      <details><summary>My staff are new to computers. Will they manage?</summary><p>Yes. Each person sees only the screens for their own job, and we train every team before you start.</p></details>
-      <details><summary>Who owns our patient records?</summary><p>You do. We keep them safe and follow Ghana's law on patient records (Data Protection Act). You can take a copy any time.</p></details>
-      <details><summary>What happens on the call?</summary><p>A free online call of about 30 minutes. We show you how Healthray would work in a hospital like yours. You decide after.</p></details>
-    </div>
+    <?php
+      hr_faq_list(array(
+        array('q' => 'Who is Healthray?', 'a' => 'A hospital software company from India. More than 2,500 hospitals and clinics use Healthray, some of them in Nigeria. It has the ISO 27001 certificate for keeping records safe.'),
+        array('q' => 'What if the light or internet goes off?', 'a' => 'Your records are saved online, not on one computer. A laptop on battery and a phone hotspot keep you working.'),
+        array('q' => 'My staff are new to computers. Will they manage?', 'a' => 'Yes. Each person sees only the screens for their own job, and we train every team before you start.'),
+        array('q' => 'Who owns our patient records?', 'a' => 'You do. We keep them safe and follow Ghana\'s law on patient records (Data Protection Act). You can take a copy any time.'),
+        array('q' => 'What happens on the call?', 'a' => 'A free online call of about 30 minutes. We show you how Healthray would work in a hospital like yours. You decide after.'),
+      ), 'gh-faq');
+      ?>
     <p class="s12-x">Another question? <a class="hr-cta-btn" href="#a-form">Ask us on the call →</a></p>
   </div></section>
 
-  <!-- Section 13 · Last call -->
   <section class="s13 z1"><div class="wrap">
     <h2><span>Stop guessing.</span><span>Start seeing.</span></h2>
     <p class="ln">Every day on paper, you are guessing where the money went. See it on a free 30-minute call.</p>
@@ -225,6 +207,6 @@ $gh_logos = array(
   </div></section>
   </main>
 
-  <footer class="ft"><div class="wrap"><span>© 2026 Healthray Technologies Pvt. Ltd.</span><a href="https://healthray.com/privacy-policy/">Privacy policy</a></div></footer>
+  <?php get_template_part('templates/ppc/footer'); ?>
 
 </div>

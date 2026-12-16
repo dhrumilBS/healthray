@@ -171,15 +171,7 @@
     });
   })();
 
-  /* 3. FAQ: one open at a time */
-  (function () {
-    var qs = [].slice.call(document.querySelectorAll('details[name="clinic-faq"]'));
-    qs.forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        if (d.open) qs.forEach(function (o) { if (o !== d && o.open) o.open = false; });
-      });
-    });
-  })();
+  /* 3. FAQ: shared component (lib/faq.php, script.js initFaqLists) */
 
 
   /* 4. desks (pinned scroll, like the home page departments section) */

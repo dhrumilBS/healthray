@@ -2,13 +2,6 @@
 /**
  * Template Name: Multispeciality Hospitals
  * Template Post Type: page
- *
- * /solutions/multispeciality-hospitals/ (page 82553).
- * Everything for this page is in this ONE file: images, FAQs, schema, CSS (<style>) and JS (<script>).
- * The Roots wrapper prints <head>, the site header and footer, so no wp_head / enqueue hooks here.
- * CSS is scoped to .msh, and to #myPopup for the popup. Yoast handles title, meta, canonical and base schema; this adds FAQPage.
- * Lead form: the PPC Form (CF7 11eec7d), in the hero card and in the site popup (#myPopup). Every "Book a demo"
- * button has .hr-cta-btn, so js/script.js opens that popup; the popup gets this form through hr_ppc_popup_args.
  */
 defined('ABSPATH') || exit;
 
@@ -16,7 +9,6 @@ $msh_up   = 'https://healthray.com/wp-content/uploads/';
 $msh_logo = get_stylesheet_directory_uri() . '/assets/ppc-hims/';
 $msh_form = '[contact-form-7 id="11eec7d" title="PPC Form"]';
 
-// Site popup: same form, heading and line as the hero card.
 add_filter('hr_ppc_popup_args', static function () use ($msh_form) {
 	return array(
 		'form'  => $msh_form,
@@ -25,7 +17,6 @@ add_filter('hr_ppc_popup_args', static function () use ($msh_form) {
 	);
 });
 
-// Images (media library + theme logos)
 $msh_img = array(
 	'badges/nabh'             => $msh_up . '2026/07/NABH-ehr-certified-150x150.webp',
 	'badges/abdm'             => $msh_up . '2026/12/ayushman-bharat-digital-mission-150x150.webp',
@@ -60,7 +51,6 @@ $msh_img = array(
 	'photos/t-universal'      => $msh_up . '2025/10/Universal-Hospital.webp',
 );
 
-// FAQs: visible list and schema
 $msh_faq = array(
 	array('q' => 'We already use separate software for lab and pharmacy. Do we keep it?', 'a' => 'You can move everything to Healthray, which has its own lab, pharmacy, radiology and billing. Your old data is moved before you start, so nothing is lost. Vibrant replaced separate software in each department with Healthray.'),
 	array('q' => 'Do TPA, insurance and Ayushman patients work in the same software?', 'a' => 'Yes. Charges from the ward, OT, lab and pharmacy reach the bill as they happen, and TPA, insurance and Ayushman claims are billed in the same software, connected to NHCX. Bills sync with Tally. Insurers must give final cashless approval within 3 hours of your request (IRDAI, May 2024), so the bill needs to be ready when you ask. At Rainbow Hospital, getting a TPA claim ready went from 3 days to 1.'),
@@ -85,8 +75,6 @@ $msh_schema = array(
 <script type="application/ld+json"><?php echo wp_json_encode($msh_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG); ?></script>
 
 <style id="msh-css">
-/* Healthray solutions page: multispeciality hospitals.
-   Every rule is scoped to .msh so nothing leaks into the theme. Light theme only, like healthray.com. */
 .msh, #myPopup{--navy:var(--hr-hero-bg); --navy2:var(--hr-primary-color); --blue:var(--hr-blue); --ink:#14284F; --body:#4A5D73; --muted:#6C8093;
   --tint:var(--brand-tint); --line:var(--hr-line-strong); --white:#FFFFFF; --sky:var(--hr-hero-accent); --soft:#C8D5E3;
   --peach:#FDF1E7; --mint:#E7F6F1; --lilac:#EFEBFC; --sun:#FFF6DF; --green:#157A4A;
@@ -338,7 +326,6 @@ $msh_schema = array(
 .msh .marquee-track{animation:none}
 .msh .marquee ul[aria-hidden]{display:none}
 }
-/* PPC Form (CF7 11eec7d) in the hero card and in the site popup (same rules as the small-hospitals page) */
 :is(.msh, #myPopup) .lead-form.hr-demo-form{display:block;color:var(--body);font-size:16px;line-height:1.6}
 :is(.msh, #myPopup) .hr-form-step{display:flex;flex-direction:column;gap:12px}
 :is(.msh, #myPopup) .hr-progress{display:flex;flex-direction:column;gap:6px;margin:0 0 2px}
@@ -363,7 +350,6 @@ $msh_schema = array(
 :is(.msh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control{width:100%;min-width:0;height:auto;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;box-shadow:none;color:var(--body);font-family:var(--font);font-size:15px;line-height:normal;transition:none}
 :is(.msh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus{border-color:var(--line);outline:0}
 :is(.msh, #myPopup) .lead-form .row-2 .field .wpcf7-form-control:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-/* Mobile number: "+91" box in front of the field (built by the script below) */
 :is(.msh, #myPopup) .hr-phone{display:flex;border:1px solid var(--line);border-radius:var(--hr-radius-sm);background:#fff;overflow:hidden}
 :is(.msh, #myPopup) .hr-phone:focus-within{outline:3px solid var(--sky);outline-offset:2px}
 
@@ -375,7 +361,6 @@ $msh_schema = array(
 :is(.msh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:hover{background:var(--hr-blue-dark);box-shadow:none}
 :is(.msh, #myPopup) .hr-demo-form .form-submit-btn .wpcf7-submit:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 :is(.msh, #myPopup) .hr-demo-form .form-note{margin:0;color:var(--muted);font-size:13.5px;line-height:inherit;text-align:center}
-/* Site popup (#myPopup, templates/lead-popup.php) on this page: drawn like the hero form card */
 body #myPopup{max-width:480px;padding:28px;border-radius:20px;color:var(--body);font-family:var(--font)}
 body #myPopup .widget-heading{margin:0 0 14px;padding-right:32px;text-align:left}
 body #myPopup .widget-heading .heading-title{margin:0;color:var(--ink);font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.015em}
@@ -387,8 +372,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
 <div class="msh">
 <div class="msh-main">
 
-
-<!-- 1. HERO -->
 <section class="hero">
   <div class="in">
     <div class="hero-l">
@@ -416,7 +399,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 2. HOSPITALS LIKE YOURS -->
 <section class="logos" aria-labelledby="lg-h">
   <div class="in">
     <h2 id="lg-h">Multispeciality hospitals that run on Healthray</h2>
@@ -441,7 +423,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 3. VIDEO -->
 <section class="sec tint" id="video">
   <div class="in">
     <div class="head c">
@@ -463,7 +444,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 4. HANDOVERS BETWEEN DEPARTMENTS -->
 <section class="sec">
   <div class="in">
     <div class="head">
@@ -499,7 +479,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 5. CUSTOMER STORY -->
 <section class="sec story">
   <div class="in">
     <div class="rs-head"><span class="label">Customer story · Universal Hospital, Surat · 200 beds · on Healthray for 2+ years</span><h2>"We Have Found Exceptional Results From Every Department"</h2></div>
@@ -518,7 +497,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     <p class="rs-foot">Divyesh Gandhi, Head of Operations · <a href="https://healthray.com/case-studies/universal-hospital/">Read Universal Hospital's story →</a></p>
   </div>
 </section>
-<!-- 6. MORE RESULTS -->
 <section class="sec tint">
   <div class="in">
     <div class="rd-head">
@@ -539,7 +517,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     </div>
   </div>
 </section>
-<!-- 8. GO-LIVE -->
 <section class="sec" id="golive">
   <div class="in">
     <div class="gl-grid">
@@ -567,7 +544,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     </div>
   </div>
 </section>
-<!-- 9. PRICE -->
 <section class="sec tint" id="price">
   <div class="in">
     <div class="price">
@@ -590,7 +566,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 10. FAQ -->
 <section class="sec">
   <div class="in">
     <div class="head"><h2>Questions Hospital Teams Ask Us</h2></div>
@@ -602,7 +577,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-<!-- 11. FINAL CTA -->
 <section class="final">
   <div class="in">
     <h2>See Your Departments Working on One Patient File</h2>
@@ -612,21 +586,17 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   </div>
 </section>
 
-
 </div>
 </div>
 
 <script id="msh-js">
-/* Healthray solutions page: multispeciality hospitals. Loaded only on this page template. */
 (function(){
   var ROOT=document.querySelector('.msh'); if(!ROOT) return;
   var BASE=ROOT.getAttribute('data-base')||'';
   window.dataLayer=window.dataLayer||[];
   function push(ev,extra){var o={event:ev,form_name:'multispeciality_demo'};for(var k in (extra||{}))o[k]=extra[k];window.dataLayer.push(o);}
-  /* logo strip: a second copy makes the slide loop without a gap */
   var ll=document.getElementById('logoList'),cp=ll.cloneNode(true);cp.removeAttribute('id');cp.setAttribute('aria-hidden','true');cp.querySelectorAll('img').forEach(function(i){i.alt='';});ll.parentNode.appendChild(cp);
 
-  /* scroll story: the screen on the right follows the step in the middle of the screen */
   var sImgs=document.querySelectorAll('#screens img'),sCnt=document.getElementById('count'),sSteps=document.querySelectorAll('.step'),sCur=-1,sTick=false;
   function sPick(){
     sTick=false;
@@ -640,11 +610,9 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   addEventListener('scroll',function(){if(!sTick){sTick=true;requestAnimationFrame(sPick);}},{passive:true});
   addEventListener('resize',sPick); sPick();
 
-  /* results deck: arrows move one card */
   var dk=document.getElementById('deck');function dStep(d){var c=dk.querySelector('.dc');dk.scrollBy({left:d*(c.getBoundingClientRect().width+18),behavior:'smooth'});}
   document.getElementById('rdPrev').addEventListener('click',function(){dStep(-1);});document.getElementById('rdNext').addEventListener('click',function(){dStep(1);});
 
-  /* product video: no controls, plays when on screen */
   var v=document.getElementById('walk'),fr=v.closest('.frame'),pb=document.getElementById('vplay');
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, userPaused=false;
   function go(){v.preload='auto';v.play().catch(function(){fr.classList.add('paused');});}
@@ -658,23 +626,17 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     });},{threshold:.45}).observe(v);
   }
 
-  /* customer interview: plays in place with sound and controls */
   document.getElementById('playStory').addEventListener('click',function(){push('video_play',{video:'universal_interview'});
     var c=document.getElementById('vstory'), r=document.createElement('video');
     r.src=c.getAttribute('data-src')||(BASE+'video/universal-review-web.mp4');r.controls=true;r.autoplay=true;r.playsInline=true;r.setAttribute('aria-label','Video interview with Divyesh Gandhi, Universal Hospital');
     c.querySelectorAll('img,.play').forEach(function(n){n.remove();});c.appendChild(r);r.play().catch(function(){});
   });
 
-  /* WhatsApp share for each role card, and for the whole page */
   var base=location.href.split('#')[0];
   function wa(text,hash){return 'https://wa.me/?text='+encodeURIComponent(text+'\n'+base+(hash?'#'+hash:''));}
   var sa=document.getElementById('shareAll'); sa.addEventListener('click',function(){push('whatsapp_share',{place:'final_section'});}); sa.href=wa('Have a look: Healthray for multispeciality hospitals. Every department on one patient file.');sa.target='_blank';sa.rel='noopener';
 
-  /* PPC Form steps and mobile box (as on the small-hospitals page). The popup is printed in the footer, after
-     this script, so this runs once the page has loaded. */
   function hrForm(){
-  /* PPC Form, hero card and popup. Its own script (js/ppc-hims.js) loads only on the PPC templates, so its steps
-     run here: a bed button fills the hidden bed_size field and opens step 2, "change" goes back to step 1. */
   document.querySelectorAll('.msh .hr-demo-form, #myPopup .hr-demo-form').forEach(function(box){
     var s1=box.querySelector('.hr-step-1'),s2=box.querySelector('.hr-step-2'),wrap=box.closest('.wpcf7');
     if(!s1||!s2) return;
@@ -688,18 +650,13 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
     box.querySelectorAll('.hr-back-step, .hr-change-bed').forEach(function(b){b.addEventListener('click',function(){
       step(1); var opt=s1.querySelector('.hr-bed-option'); if(opt) opt.focus();
     });});
-    /* the form's labels are not tied to their fields: give each field its label as its name */
     box.querySelectorAll('.field').forEach(function(f){
       var l=f.querySelector('label'),i=f.querySelector('input:not([type="hidden"])');
       if(l&&i&&!i.hasAttribute('aria-label')) i.setAttribute('aria-label',l.textContent.replace('*','').trim());
     });
-    /* CF7 empties the fields after a sent form: start again at step 1. The form reset leaves a hidden field's
-       value as set by script, so bed_size is cleared here. */
     if(wrap) wrap.addEventListener('wpcf7reset',function(){if(bed) bed.value='';if(pick) pick.textContent='';step(1);});
   });
 
-  /* Mobile number, as in js/ppc-hims.js: "+91" in its own box, the field takes the 10-digit number, and "+91 " is
-     added to the value CF7 sends (the server check needs the country code). Pasted numbers keep their last 10 digits. */
   var CODE='+91',MAX=10;
   function digits(val){var d=val.replace(/\D/g,'').replace(/^0+/,'');return d.length>MAX?d.slice(-MAX):d;}
   document.querySelectorAll('.msh .hr-demo-form input[name="your-number"], #myPopup .hr-demo-form input[name="your-number"]').forEach(function(input){
@@ -717,7 +674,6 @@ body #myPopup .widget-heading .description-text{margin:8px 0 0;color:var(--body)
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',hrForm); else hrForm();
 
-  /* FAQ: first one open by default, only one open at a time */
   var fq=document.querySelectorAll('.msh .faq details');
   fq.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)fq.forEach(function(o){if(o!==d)o.open=false;});});});
 })();

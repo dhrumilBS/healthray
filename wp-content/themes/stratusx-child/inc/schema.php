@@ -8,11 +8,19 @@ defined('ABSPATH') || exit;
 // == 8. SITE SCHEMA (FAQ, ORG, YOAST EXTRA)
 // =============================================================================
 
+// PPC ads pages are noindex, nofollow: no schema at all (theme or Yoast)
+add_filter('wpseo_json_ld_output', function ($output) {
+	return hr_is_ppc_page() ? false : $output;
+});
+
 // FAQ and Organization schema
 add_action('wp_head', 'healthray_head', 5);
 
 function healthray_head()
 {
+	if (hr_is_ppc_page()) {
+		return;
+	}
 	$page_url = home_url('/');
 	$faqs = array();
 

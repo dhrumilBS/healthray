@@ -2,14 +2,6 @@
 /**
  * Template Name: DHIS Landing
  * Template Post Type: page
- *
- * Page:       /dhis/ (page 26844) - replaces the Elementor layout.
- * Body class: landing-page dhis-landing (functions.php body_class map)
- * CSS:        css/common-landing.css + css/dhis-software.css (inlined in wp_head)
- * JS:         none - reveal-on-scroll and the form handlers live in script.js
- * FAQ:        healthray_dhis_faq_items() in functions.php (page accordion + FAQPage schema)
- * Rates:      NHA DHIS Corrigendum 7 (9 April 2026), valid for April-September 2026.
- *             Re-check abdm.gov.in/dhis for a newer corrigendum before each update.
  */
 $hr_media    = 'https://healthray.com/wp-content/uploads';
 $hr_dhis_faq = function_exists( 'healthray_dhis_faq_items' ) ? healthray_dhis_faq_items() : array();
@@ -22,7 +14,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
 	<div class="wrap">
 		<ol>
@@ -32,7 +23,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
@@ -61,7 +51,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </section>
 
-<!-- ============ WHAT IS DHIS ============ -->
 <section class="define" aria-labelledby="define-title">
 	<div class="wrap define-grid">
 		<div>
@@ -75,7 +64,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </section>
 
-<!-- ============ WHO CAN CLAIM ============ -->
 <section aria-labelledby="who-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -103,7 +91,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </section>
 
-<!-- ============ INCENTIVE RATES ============ -->
 <section class="define" aria-labelledby="rates-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -129,7 +116,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </section>
 
-<!-- ============ WORKED EXAMPLE ============ -->
 <section aria-labelledby="example-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -160,7 +146,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </section>
 
-<!-- ============ HOW TO REGISTER AND CLAIM ============ -->
 <section class="define" aria-labelledby="steps-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -190,7 +175,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </section>
 
-<!-- ============ WITH HEALTHRAY ============ -->
 <section aria-labelledby="healthray-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -219,7 +203,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </section>
 
-<!-- ============ RELATED ============ -->
 <section class="define" aria-labelledby="related-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -234,7 +217,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -254,13 +236,10 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 	</div>
 </section>
 
-<!-- ============ STATS ============ -->
 <?php echo do_shortcode( '[hr_stats]' ); ?>
 
-<!-- ============ CLIENTS ============ -->
 <?php echo do_shortcode( '[hr_clients eyebrow="Trusted across India" title="Hospitals linking records to ABHA with Healthray"]' ); ?>
 
-<!-- ============ FAQ ============ -->
 <?php if ( $hr_dhis_faq ) : ?>
 <section id="faq" aria-labelledby="faq-title">
 	<div class="wrap">
@@ -269,7 +248,7 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 			<h2 id="faq-title">DHIS FAQs</h2>
 		</div>
 		<div class="faq-list hr-fq-list">
-			<?php // Shared name = one open at a time (native + script.js fallback); first item starts open. ?>
+
 			<?php foreach ( $hr_dhis_faq as $hr_i => $hr_faq ) : ?>
 				<details name="dhis-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>>
 					<summary><?php echo esc_html( $hr_faq['q'] ); ?></summary>
@@ -281,7 +260,6 @@ $hr_c7_pdf   = 'https://abdm.gov.in/strapicms/uploads/Corrigendum_7_f456cb207a.p
 </section>
 <?php endif; ?>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta">

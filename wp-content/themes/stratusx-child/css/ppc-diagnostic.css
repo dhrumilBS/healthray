@@ -20,7 +20,7 @@ button{font:inherit;color:inherit}
 h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .bt{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--hr-radius-md);background:var(--blue);color:#fff;font:800 17px var(--font);padding:16px 28px;white-space:nowrap;text-decoration:none;cursor:pointer}
 .bt:hover{background:var(--hr-blue-dark)}
-.bt:focus-visible,.opt:focus-visible,summary:focus-visible,.player:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
+.bt:focus-visible,.opt:focus-visible,.player:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
 .bt.sm{padding:10px 16px;font-size:14.5px;border-radius:var(--hr-radius-sm)}
 .head2{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .head2 p{color:var(--slate);font-size:19px;max-width:17em;text-align:right;padding-bottom:6px}
@@ -156,13 +156,6 @@ h2.big{font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:72px;align-items:start}
 .faq h2{font-size:50px}
 .faq-note a{color:var(--ink);font-weight:800;text-decoration:none;white-space:nowrap;padding-block:12px}
-details{border-top:1px solid #cfd8e6}
-details:last-child{border-bottom:1px solid #cfd8e6}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-size:22px;font-weight:800;letter-spacing:-.015em}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .2s}
-details[open] summary::after{transform:rotate(-135deg);margin-top:6px}
-details p{color:var(--slate);padding:0 40px 24px 0;max-width:38em}
 
 /* footer: one small line, no site links (same as the other Google Ads pages) */
 footer{background:#fff;color:#56697c;font-size:13px}
@@ -299,9 +292,9 @@ footer a{color:inherit;padding-block:12px}
 .go1:hover svg{transform:translateX(4px)}
 
 /* no single word alone on the last line */
-h1,h2,h3,summary,.bt,.go,.opt{text-wrap:balance}
+h1,h2,h3,.bt,.go,.opt{text-wrap:balance}
 p,li{text-wrap:pretty}
-.sh-sub,.head2 p,.p7dep,.s8 .ln,.r6 .txt,details p,.lc10 .sub,.lc10 .promise,.safe{text-wrap:balance}
+.sh-sub,.head2 p,.p7dep,.s8 .ln,.r6 .txt,.lc10 .sub,.lc10 .promise,.safe{text-wrap:balance}
 
 /* desktop (one size and spacing system) */
 @media (min-width:821px){
@@ -334,8 +327,6 @@ p,li{text-wrap:pretty}
   .rv-who span{font-size:15px}
   .faq{padding-block:80px}
   .faq .wrap{gap:64px}
-  summary{font-size:20px;padding:20px 0}
-  details p{font-size:16px}
   .faq-note{font-size:18px;color:var(--slate);margin-top:12px}
   .r6 .c6grid{margin-top:40px}
   .s8 .f8{margin-top:40px}
@@ -379,7 +370,7 @@ p,li{text-wrap:pretty}
   .seals{gap:8px}
   .eb,.prog,.safe,.lab span,.dur small{font-size:13px}
   .sealtext,.stars,.count,.lab b,.fm .fs,.picked,.fm label,.err,.sealtext b,.stars b,.rv-who span{font-size:15px}
-  .opt,.q,.rv p,details p{font-size:16px}
+  .opt,.q,.rv p{font-size:16px}
   .stars{gap:6px 16px;margin-top:16px}
   .stars i{display:none}
   .stars b::before{content:"\2605  ";color:var(--star)}
@@ -477,8 +468,6 @@ p,li{text-wrap:pretty}
 
   .faq{padding-block:44px}
   .faq .wrap{grid-template-columns:1fr;gap:20px}
-  summary{font-size:18px;padding:18px 0}
-  details p{padding:0 8px 20px 0}
 
   .lc10{padding-block:44px}
   .lc10 .sub,section.lc10 .sub{font-size:16px}

@@ -2,21 +2,9 @@
 /**
  * Template Name: Healthray - Security
  * Template Post Type: page
- *
- * Page:   /security/ "How Healthray keeps patient data safe" (menu: Build Trust > Security). Organic SEO page: indexed.
- * Source: marketing's package "healthray-security" (1 Dec 2026). Words, pictures and spacing are approved: do not change.
- * CSS/JS:  inline in this file (<style> at the top, <script> at the bottom) so the page is managed in one file.
- *         base.php prints <head> before this file runs, so the package's own get_header()/wp_enqueue_scripts/wp_head
- *         lines were removed. Mulish already loads site-wide.
- * Images: media library uploads/2026/12 for this page's own pictures; existing faces, badges and Shraddha/Prabh logos
- *         in the media library; other hospital logos in assets/ppc-hims/.
- * Form:   NEW LEAD FORM (CF7 9a13f7a) shown as it is in the hero card, same as the home page and other landing pages.
- * FAQ:    healthray_security_faq_items() in functions.php (page accordion + FAQPage schema via hr_head_faqs).
- * SEO:    title and description are set in Yoast for this page.
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-
 
 $hr_up    = 'https://healthray.com/wp-content/uploads/2026/12/';           // pictures made for this page
 $hr_media = 'https://healthray.com/wp-content/uploads/';                   // existing faces, badges, logos
@@ -25,10 +13,7 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 ?>
 <style id="hr-sec-css">
 .hr-sec{--hr-sticky:127px}@media (max-width:1024px){.hr-sec{--hr-sticky:104px}}
-/* Healthray: Security page ("How Healthray keeps patient data safe"). Every rule is scoped under .hr-sec so it does not touch the theme.
-   Built 2026.12.01 from the approved page. Do not edit by hand without telling marketing: the design was approved section by section. */
 
-/* theme guard: stop common theme / Bootstrap rules from leaking into the page */
 .hr-sec :where(h1,h2,h3,h4,h5,h6){font-family:inherit;text-transform:none;font-style:normal;text-shadow:none;margin:0}
 .hr-sec :where(p,li,span,small,b,strong,label,figcaption,blockquote,summary,details,i,em){font-family:inherit;text-transform:none}
 .hr-sec :where(h1,h2,h3,h4,h5,h6){color:inherit;line-height:inherit;letter-spacing:inherit;padding:0;border:0;background:none}
@@ -506,7 +491,6 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
 <div class="hr-sec">
 <div class="hr-page">
 
-  <!-- ===== Section 1 · Hero ===== -->
   <section class="l-hero sx">
     <div class="in">
       <div class="l-l">
@@ -542,7 +526,6 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
     </div></div>
   </section>
 
-  <!-- ===== Section 2 · Logo strip (same as home page) ===== -->
   <section class="logos" aria-label="Hospitals using Healthray"><div class="in">
     <p class="lg-label">Hospitals and medical colleges that use Healthray</p>
     <div class="marquee"><div class="marquee-track" id="lgtrack">
@@ -566,7 +549,6 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
     </div></div>
   </div></section>
 
-  <!-- ===== Section 8 · Our certificates ===== -->
   <section class="sec tint q8 w8" id="proof"><div class="in">
     <div class="sh c"><h2>Our certificates. <span class="hl">Open them and check.</span></h2><p class="lead">Checked by NABH, ABDM and an outside security company, not just by us.</p></div>
     <div class="wall"><span class="rail" aria-hidden="true"></span><a class="fr fr-his" href="https://nabh-portal-live.s3.ap-south-1.amazonaws.com/wp-content/uploads/2026/07/14171618/Healthray-HIS.pdf" target="_blank" rel="noopener"><span class="mat"><img src="<?php echo esc_url( $hr_up ); ?>cert-nabh-his.webp" alt="NABH - Hospital software (HIS) certificate: Advanced · valid till 16 Jun 2028" width="1000" height="1414" loading="lazy"></span>
@@ -578,7 +560,6 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
     <div class="cta8"><p>Your IT person can check all of this with us, live.</p><a class="btn" href="#a-form">Book a free demo</a></div>
   </div></section>
 
-  <!-- ===== Section 4 · If something goes wrong ===== -->
   <section class="sec q4 r3a" id="bad"><div class="in">
     <div class="sh"><h2>If something goes wrong, <span class="hl">your counters keep working</span></h2><p class="lead">Four things that can go wrong, and what happens next.</p></div>
     <div class="r3a-grid">
@@ -588,7 +569,6 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
     <div class="f4"><a class="go4" href="#a-form">See it in your demo</a></div>
   </div></section>
 
-  <!-- ===== Section 5 · Where your data is kept ===== -->
   <section class="sec tint q5 s5b" id="data"><div class="in">
     <div class="sh"><h2>Where your data is kept, and <span class="hl">who can open it</span></h2><p class="lead">Four things we promise about your patients' data.</p></div>
     <div class="s5b-grid">
@@ -604,7 +584,6 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
       <figcaption><b>Shraddha Arogya Mandir, Vapi</b><span>Moved 25 years of paper records into Healthray.</span><a href="https://healthray.com/case-studies/">Read their story</a></figcaption></figure>
   </div></section>
 
-  <!-- ===== Section 6 · Each person sees only their part ===== -->
   <section class="sec s6n s6c" id="staff"><div class="in">
     <div class="sh"><h2>Each person on your staff sees <span class="hl">only their own work</span></h2><p class="lead">And you can always see who did what.</p></div>
     <figure class="desk2"><picture><source media="(max-width: 900px)" srcset="<?php echo esc_url( $hr_up ); ?>s6s-v1-m.webp"><img src="<?php echo esc_url( $hr_up ); ?>s6s-v1.webp" alt="One staff member, Imran Shaikh, in three Healthray screens: his own mobile login, the Billing role that opens only billing, and the activity log of his changes" width="1120" height="614" loading="lazy"></picture></figure>
@@ -612,7 +591,6 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
     <p class="fn6">Pictures: real Healthray screens. Names are examples.</p>
   </div></section>
 
-  <!-- ===== Section 7 · Get ready for the DPDP Act ===== -->
   <section class="sec q7 g7c" id="law"><div class="in">
     <div class="ntc">
       <div class="nd"><b>13</b><span>May 2027</span></div>
@@ -625,40 +603,33 @@ $hr_faq   = function_exists( 'healthray_security_faq_items' ) ? healthray_securi
     </div>
   </div></section>
 
-  <!-- ===== Section 9 · Questions hospital owners ask us (same list as the FAQPage schema) ===== -->
   <section class="sec tint q9 a9" id="faq"><div class="in">
     <div class="sh c"><h2>Questions <span class="hl">hospital owners ask us</span></h2><p class="lead">Short answers. Ask anything else in your free demo.</p></div>
     <div class="acc9 one hr-fq-list"><?php foreach ( $hr_faq as $i => $item ) : ?><details name="hr-sec-faq"<?php echo 0 === $i ? ' open' : ''; ?>><summary><?php echo esc_html( $item['q'] ); ?></summary><p><?php echo esc_html( $item['a'] ); ?></p></details><?php endforeach; ?></div>
   </div></section>
 
-  <!-- ===== Section 10 · Last call ===== -->
   <section class="sec l10s z1" id="book"><div class="in">
     <div class="sh c"><h2>Bring your IT person <span class="hl">to the demo</span></h2><p class="lead">Ask every question you have about your patients' data. We answer them on screen.</p></div>
     <div class="zc"><a class="btn big" href="#a-form">Book my free demo</a></div>
   </div></section>
 
 </div>
-</div><!-- /.hr-sec -->
+</div>
 
 <script id="hr-sec-js">
-/* Healthray: Security page (temp-security.php). No jQuery. The lead form is the normal CF7 NEW LEAD FORM. */
 (function(){
   window.dataLayer=window.dataLayer||[];
   function pushEvent(name,extra){var d={event:name,form:'security_demo'};for(var k in (extra||{}))d[k]=extra[k];window.dataLayer.push(d);}
 
-  /* ---- DPDP checklist download */
   var ck=document.getElementById('s7-checklist');
   if(ck)ck.addEventListener('click',function(){pushEvent('security_checklist_download');});
-  /* ---- certificate opened (NABH / security test / ABDM) */
   [].forEach.call(document.querySelectorAll('.wall .fr'),function(a){a.addEventListener('click',function(){
     var t=a.querySelector('.plate b');pushEvent('security_certificate_open',{certificate:t?t.textContent.replace(/\s+/g,' ').trim():''});});});
 
-  /* ---- FAQ: only one answer open at a time (first one open on load). name="" does this in new browsers; this covers older ones */
   var faqs=document.querySelectorAll('.acc9 details');
   [].forEach.call(faqs,function(d){d.addEventListener('toggle',function(){
     if(d.open)[].forEach.call(faqs,function(o){if(o!==d&&o.open)o.open=false;});});});
 
-  // logo strip: bed icon on every chip, then a hidden copy so the strip loops without a gap
   var bed='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>';
   var list=document.getElementById('lglist');
   if(list){

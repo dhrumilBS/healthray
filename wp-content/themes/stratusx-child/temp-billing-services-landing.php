@@ -2,16 +2,6 @@
 /**
  * Template Name: Billing Services Landing
  * Template Post Type: page
- *
- * Page:       /medical-billing-services/ (page 28530) - replaces the Elementor layout.
- * Body class: landing-page billing-services-landing (functions.php body_class map)
- * CSS:        css/common-landing.css (inlined in wp_head); no page-only CSS needed
- * JS:         none - reveal-on-scroll and the form handlers live in script.js
- * FAQ:        healthray_billing_services_faq_items() in functions.php (page accordion + FAQPage schema)
- * Focus kw:   "Medical Billing Services" (Yoast). INFORMATION page - no SoftwareApplication schema (handled in functions.php).
- * Note:       Revenue-cycle/outcomes angle. Billing stays your own team's work inside Healthray's
- *             software (not outsourced); the product page is /medical-billing-software/ and the
- *             module is /modules/hospital-billing/. Only claims the site already makes.
  */
 $hr_media = 'https://healthray.com/wp-content/uploads';
 $hr_bsv_faq = function_exists('healthray_billing_services_faq_items') ? healthray_billing_services_faq_items() : array();
@@ -23,7 +13,6 @@ $hr_icon = static function ($paths) {
 
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
 	<div class="wrap">
 		<ol>
@@ -33,7 +22,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
@@ -62,7 +50,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -83,7 +70,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ WHAT BILLING SERVICES MEANS ============ -->
 <section class="define" aria-labelledby="define-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -96,7 +82,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ FEATURES ============ -->
 <section aria-labelledby="features-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -138,7 +123,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ BENEFITS ============ -->
 <section class="define" aria-labelledby="benefits-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -168,7 +152,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ RELATED ============ -->
 <section aria-labelledby="related-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -195,16 +178,12 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ STATS ============ -->
 <?php echo do_shortcode('[hr_stats]'); ?>
 
-<!-- ============ CLIENTS ============ -->
 <?php echo do_shortcode('[hr_clients eyebrow="Trusted across India" title="Hospitals that run billing on Healthray"]'); ?>
 
-<!-- ============ TESTIMONIALS ============ -->
 <?php echo do_shortcode('[hr_testimonials eyebrow="Customer stories" title="What doctors say about Healthray"]'); ?>
 
-<!-- ============ FAQ ============ -->
 <?php if ($hr_bsv_faq) : ?>
 <section id="faq" aria-labelledby="faq-title">
 	<div class="wrap">
@@ -213,7 +192,7 @@ $hr_icon = static function ($paths) {
 			<h2 id="faq-title">Medical billing services FAQs</h2>
 		</div>
 		<div class="faq-list hr-fq-list">
-			<?php // Shared name = one open at a time (native + script.js fallback); first item starts open. ?>
+
 			<?php foreach ($hr_bsv_faq as $hr_i => $hr_faq) : ?>
 				<details name="billing-services-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>>
 					<summary><?php echo esc_html($hr_faq['q']); ?></summary>
@@ -225,7 +204,6 @@ $hr_icon = static function ($paths) {
 </section>
 <?php endif; ?>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta">

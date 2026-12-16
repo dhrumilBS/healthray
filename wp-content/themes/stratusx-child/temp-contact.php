@@ -3,15 +3,6 @@
 /**
  * Template Name: Contact Us
  * Template Post Type: page
- *
- * Page:   /contact/ (page 167). Body class: landing-page contact-page hr-contact-lp.
- * Design: approved section by section, 9 and 10 Dec 2026 (kit "healthray-contact-wordpress-2026-12-10"): top with the form,
- *         hospital logos, what happens after the form, office, questions. Marketing rule "no way out": on this page the
- *         header menu, footer and footer pop-up are hidden (hr-contact-lp rules at the top of css/contact.css).
- * CSS/JS: css/contact.css (inlined by inc/landing-pages.php, scoped to .hr-contact), js/contact.js (enqueued by inc/assets.php).
- * Form:   Contact Page CTA (CF7 da67515), the same form as before, shown in the card.
- * FAQ:    healthray_contact_faq_items() in inc/landing-pages.php feeds this list and the FAQPage schema (inc/schema.php).
- * Images: logos from assets/ppc-hims (as on the home page), faces and NABH from uploads and ABDM badge from uploads.
  */
 
 if (! defined('ABSPATH')) {
@@ -21,7 +12,6 @@ if (! defined('ABSPATH')) {
 $hr_up = 'https://healthray.com/wp-content/uploads';
 $hr_th = get_stylesheet_directory_uri() . '/assets';
 
-// Logo strip: file, alt text, badge. Badges with "Medical college" get the blue style.
 $hr_ct_logos = array(
 	array($hr_th . '/ppc-hims/hzb-arogyam-multispeciality-hospital.webp', 'HZB Arogyam Multispeciality Hospital, Hazaribagh, Jharkhand', 310, 124, '150 beds'),
 	array($hr_th . '/ppc-hims/vibrant-hospital.webp', 'Vibrant Multispecialty Hospital, Vapi', 336, 103, '120 beds'),

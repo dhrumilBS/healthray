@@ -8,7 +8,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
 	<div class="wrap">
 		<ol>
@@ -18,7 +17,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
@@ -47,7 +45,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -69,7 +66,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ WHAT IS EHR SOFTWARE ============ -->
 <section class="define" aria-labelledby="define-title">
 	<div class="wrap define-grid">
 		<div>
@@ -83,7 +79,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ EHR vs EMR ============ -->
 <section id="ehr-vs-emr" aria-labelledby="versus-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -107,7 +102,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ FEATURES (12, interoperability-first) ============ -->
 <section class="define" id="features" aria-labelledby="features-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -180,7 +174,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ WHO IT'S FOR ============ -->
 <section aria-labelledby="whofor-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -205,7 +198,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ IMAGE-CENTRIC: INSIDE THE EHR (zigzag) ============ -->
 <section aria-labelledby="inside-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="section-head">
@@ -248,7 +240,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ HOW THE RECORD TRAVELS (animated timeline) ============ -->
 <section class="define" aria-labelledby="journey-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -287,14 +278,10 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ STATS ============ -->
 <?php echo do_shortcode('[hr_stats]'); ?>
 
-
-<!-- ============ CLIENTS (10) ============ -->
 <?php echo do_shortcode('[hr_clients eyebrow="Trusted across India" title="Hospitals running their records on Healthray"]'); ?>
 
-<!-- ============ TESTIMONIALS ============ -->
 <section class="define" aria-labelledby="testi-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -326,7 +313,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ FAQ ============ -->
 <section id="faq" aria-labelledby="faq-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -356,7 +342,6 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 	</div>
 </section>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta">

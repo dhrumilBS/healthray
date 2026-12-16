@@ -2,15 +2,6 @@
 /**
  * Template Name: Medical College Landing
  * Template Post Type: page
- *
- * Page:       /medical-college-software/ (page 59673) - replaces the Elementor layout.
- * Body class: landing-page medical-college-landing (functions.php body_class map)
- * CSS:        css/common-landing.css (inlined in wp_head); no page-only CSS needed
- * JS:         none - reveal-on-scroll and the form handlers live in script.js
- * FAQ:        healthray_medical_college_faq_items() in functions.php (page accordion + FAQPage schema)
- * Focus kw:   "Medical College Software" (Yoast). Product page: SoftwareApplication schema in functions.php.
- * Note:       Rewritten from the old features/modules copy, keeping the structure and
- *             only claims the site already makes. Dropped the [elementor-template] blocks.
  */
 $hr_media = 'https://healthray.com/wp-content/uploads';
 $hr_mc_faq = function_exists('healthray_medical_college_faq_items') ? healthray_medical_college_faq_items() : array();
@@ -22,7 +13,6 @@ $hr_icon = static function ($paths) {
 
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
 	<div class="wrap">
 		<ol>
@@ -32,7 +22,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
@@ -61,7 +50,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -82,7 +70,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ WHAT IS MEDICAL COLLEGE SOFTWARE ============ -->
 <section class="define" aria-labelledby="define-title">
 	<div class="wrap define-grid">
 		<div>
@@ -96,7 +83,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ FEATURES ============ -->
 <section aria-labelledby="features-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -138,7 +124,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ BENEFITS ============ -->
 <section class="define" aria-labelledby="benefits-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -168,7 +153,6 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ RELATED ============ -->
 <section aria-labelledby="related-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -195,16 +179,12 @@ $hr_icon = static function ($paths) {
 	</div>
 </section>
 
-<!-- ============ STATS ============ -->
 <?php echo do_shortcode('[hr_stats]'); ?>
 
-<!-- ============ CLIENTS ============ -->
 <?php echo do_shortcode('[hr_clients eyebrow="Trusted across India" title="Institutions that run on Healthray"]'); ?>
 
-<!-- ============ TESTIMONIALS ============ -->
 <?php echo do_shortcode('[hr_testimonials eyebrow="Customer stories" title="What doctors say about Healthray"]'); ?>
 
-<!-- ============ FAQ ============ -->
 <?php if ($hr_mc_faq) : ?>
 <section id="faq" aria-labelledby="faq-title">
 	<div class="wrap">
@@ -213,7 +193,7 @@ $hr_icon = static function ($paths) {
 			<h2 id="faq-title">Medical college software FAQs</h2>
 		</div>
 		<div class="faq-list hr-fq-list">
-			<?php // Shared name = one open at a time (native + script.js fallback); first item starts open. ?>
+
 			<?php foreach ($hr_mc_faq as $hr_i => $hr_faq) : ?>
 				<details name="medical-college-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>>
 					<summary><?php echo esc_html($hr_faq['q']); ?></summary>
@@ -225,7 +205,6 @@ $hr_icon = static function ($paths) {
 </section>
 <?php endif; ?>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta">

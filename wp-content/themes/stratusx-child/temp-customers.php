@@ -6,7 +6,6 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-// "Book my free demo" buttons (.hr-cta-btn) open the site popup (templates/lead-popup.php, js/script.js) with the hero's form.
 add_filter( 'hr_ppc_popup_args', static function () {
 	return array(
 		'form'  => '[contact-form-7 id="9a13f7a" title="NEW LEAD FORM"]',
@@ -18,12 +17,6 @@ add_filter( 'hr_ppc_popup_args', static function () {
 $hr_media = 'https://healthray.com/wp-content/uploads/';                    // existing photos, faces, badges, logos
 $hr_logo  = get_stylesheet_directory_uri() . '/assets/ppc-hims/';           // hospital logos used across the site
 
-/*
- * Customer list. Each entry: name, place, beds ('' if none) and the tile:
- *   'l' => array(url, width, height, display width)   logo
- *   'p' => array(url, width, height)                   photo filling the tile
- *   't' => 'SGL'                                       text tile
- */
 $hr_groups = array(
 	array('college', 'Medical colleges', 'and more', 'medical colleges', array(
 		array('Sri Manakula Vinayagar Medical College', 'Puducherry', '1,100', 'l' => array($hr_logo . 'shri-manakula-vinayak-medical-college.webp', 502, 170, 148)),
@@ -86,10 +79,6 @@ $hr_groups = array(
 	)),
 );
 
-/**
- * One customer tile (logo, photo or text) with name, place and beds.
- * @param array $c Customer entry from $hr_groups.
- */
 function hr_cus_entry($c)
 {
 	echo '<li class="ce">';
@@ -110,10 +99,7 @@ function hr_cus_entry($c)
 ?>
 <style id="hr-cus-css">
 .hr-cus{--hr-sticky:127px}@media (max-width:1024px){.hr-cus{--hr-sticky:104px}}
-/* Healthray: Our Customers page ("Healthray customers"). Every rule is scoped under .hr-cus so it does not touch the theme.
-   Built 2026.12.07 from the approved page. Do not edit by hand without telling marketing: the design was approved section by section. */
 
-/* theme guard: stop common theme / Bootstrap rules from leaking into the page */
 .hr-cus :where(h1,h2,h3,h4,h5,h6){font-family:inherit;text-transform:none;font-style:normal;text-shadow:none;margin:0}
 .hr-cus :where(p,li,span,small,b,strong,label,figcaption,blockquote,summary,details,i,em,mark){font-family:inherit;text-transform:none}
 .hr-cus :where(h1,h2,h3,h4,h5,h6){color:inherit;line-height:inherit;letter-spacing:inherit;padding:0;border:0;background:none}
@@ -133,7 +119,6 @@ function hr_cus_entry($c)
 .hr-cus .btn{letter-spacing:normal;text-transform:none;box-shadow:none;border:0;white-space:normal;height:auto}
 .hr-cus .btn,.hr-cus .btn:hover,.hr-cus .btn:focus,.hr-cus .btn:visited{color:#fff}
 .hr-cus .in{opacity:1}
-/* "Book a demo" buttons and the "See the customer list" link jump inside the page: leave room for the sticky header */
 .hr-cus section[id],.hr-cus #a-form{scroll-margin-top:var(--hr-sticky,100px)}
 
 .hr-cus{--ink:var(--hr-hero-bg); --navy:var(--hr-primary-color); --blue:var(--hr-blue); --blue-d:var(--hr-blue-dark); --sky:#8ec0ff;
@@ -464,7 +449,6 @@ function hr_cus_entry($c)
 <div class="hr-cus">
 <div class="hr-page">
 
-  <!-- ===== Section 1 · Top (approved 3 Dec 2026: Design 2, light, words + form, then 4 real customer photos with name, city and beds) ===== -->
   <section class="l-hero sx ih ch ch-t">
     <div class="in">
       <div class="l-copy">
@@ -500,7 +484,6 @@ function hr_cus_entry($c)
     </div>
   </section>
 
-  <!-- ===== Section 3 · the customer list (Design 1: logo tiles by type) ===== -->
   <section class="sec cl c1" id="customers">
     <div class="in">
       <div class="sh"><h2>Find a hospital, clinic or lab like yours</h2><p class="lead">This list shows only some of our 2,500+ customers. Tap a button to see only hospitals, only clinics or only labs.</p></div>
@@ -517,7 +500,6 @@ function hr_cus_entry($c)
     </div>
   </section>
 
-  <!-- ===== Section 4 · what changed for them (photo cards) ===== -->
   <section class="sec tint rs r1" id="results">
     <div class="in">
       <div class="sh"><h2>What changed for 5 customers after Healthray</h2><p class="lead">One number from each customer. Each number is from the customer's story on our website.</p></div>
@@ -547,7 +529,6 @@ function hr_cus_entry($c)
     </div>
   </section>
 
-  <!-- ===== Section 5 · customer videos (picture wall) ===== -->
   <section class="sec hv hv1" id="videos">
     <div class="in">
       <div class="sh"><h2>Six customers talk about Healthray on video</h2><p class="lead">Two hospital managers and four doctors. The longest video is 1 minute 17 seconds.</p></div>
@@ -568,7 +549,6 @@ function hr_cus_entry($c)
       <p class="er" hidden>This video did not load. <a href="#" target="_blank" rel="noopener">Open it on healthray.com →</a></p>
     </dialog>
 
-  <!-- ===== Section 7 · questions (narrow tap-to-open list). Same text as healthray_customers_faq_items() in functions.php ===== -->
   <section class="sec tint fq fq1" id="questions">
     <div class="in">
       <div class="sh"><h2>Questions people ask about our customers</h2></div>
@@ -576,7 +556,6 @@ function hr_cus_entry($c)
     </div>
   </section>
 
-  <!-- ===== Section 8 · last call (hospital photo banner) ===== -->
   <section class="sec end end2" id="book">
     <div class="in">
       <div class="end2-ban">
@@ -619,15 +598,13 @@ echo wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $hr_
 </script>
 
 </div>
-</div><!-- /.hr-cus -->
+</div>
 
 <script id="hr-cus-js">
-/* Healthray: Our Customers page (temp-customers.php). No jQuery. The lead form is the normal CF7 NEW LEAD FORM. */
 (function(){
   window.dataLayer=window.dataLayer||[];
   function pushEvent(name,extra){var d={event:name,page_type:'customers'};for(var k in (extra||{}))d[k]=extra[k];window.dataLayer.push(d);}
 
-  /* ---- GTM events: list buttons, videos, customer stories, questions, last-call button, reviews link */
   document.addEventListener('click',function(e){
     if(!e.target.closest)return;
     var b=e.target.closest('.hr-cus .cl-types button'); if(b){ pushEvent('customers_filter_click',{customer_type:b.dataset.type||''}); return; }
@@ -644,7 +621,6 @@ echo wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $hr_
   [].forEach.call(faqs,function(d){d.addEventListener('toggle',function(){
     if(d.open){[].forEach.call(faqs,function(o){if(o!==d&&o.open)o.open=false;});var q=d.querySelector('summary');pushEvent('customers_faq_open',{question:q?q.textContent.trim():''});}});});
 
-  // customer list: show only the picked type (every name stays in the page source)
   document.querySelectorAll('.hr-cus .cl').forEach(function(cl){
     var btns=cl.querySelectorAll('.cl-types button');
     btns.forEach(function(b){ b.addEventListener('click',function(){
@@ -654,7 +630,6 @@ echo wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $hr_
     }); });
   });
 
-  // section 5: the pop-up video player
   (function(){
     var dlg=document.getElementById('hv-d'); if(!dlg || !dlg.showModal){ return; }
     var vid=dlg.querySelector('video'), bx=dlg.querySelector('.bx'), er=dlg.querySelector('.er');

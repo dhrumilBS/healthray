@@ -2,10 +2,6 @@
 
 /**
  * Template Name: PPC - Lab Google
- *
- * Page 82606, /ppc/lab-google/. CSS/JS: css/ppc-lab.css, js/ppc-lab.js (loaded by functions.php, key "lab").
- * Form: CF7 "PPC - Lab", 2 steps; Odoo keys bed_size, name, mobile, email, city, ref.
- * Heading per ad group: ?k=diag|switch|lis.
  */
 
 defined('ABSPATH') || exit;
@@ -14,7 +10,6 @@ $hr_lab_form   = '[contact-form-7 id="4f8a16e" title="PPC - Lab"]';
 $hr_lab_up    = 'https://healthray.com/wp-content/uploads';
 $hr_lab_media  = 'https://healthray.com/wp-content/uploads/2026/11';
 
-// Label + heading per ad group (same list in js/ppc-lab.js)
 $hr_lab_heads = array(
   'diag'   => array('Diagnostic centre software', 'Bill, report and WhatsApp. One easy software for your diagnostic centre.'),
   'switch' => array('Pathology lab software', 'Changing your lab software? Bill, report and WhatsApp in one easy place.'),
@@ -274,36 +269,17 @@ $hr_lab_head = isset($hr_lab_heads[$hr_lab_k]) ? $hr_lab_heads[$hr_lab_k] : arra
         <h2 class="big"><span class="hl">Questions</span> lab owners ask.</h2>
         <p class="sh-sub faq-note">Did not find your question? <a href="#demo" data-lab-pop>Ask us in a free demo</a></p>
       </div>
-      <div class="hr-fq-list">
-        <details name="lab-faq" open>
-          <summary>What is the price of this lab software?</summary>
-          <p>The price depends on three things: how big your lab is, how many branches you have, and what you do. One small lab pays much less than a lab with many branches. You can start with a free trial. After the demo we send your price.</p>
-        </details>
-        <details name="lab-faq">
-          <summary>How many days does it take to start?</summary>
-          <p>You can make bills and reports in about 10 minutes. The test list is ready. To set up everything, most labs take a few days to two weeks.</p>
-        </details>
-        <details name="lab-faq">
-          <summary>What happens to my old data?</summary>
-          <p>Our team moves it for you, from registers or from your old lab software. There is no extra charge in any plan.</p>
-        </details>
-        <details name="lab-faq">
-          <summary>Will it work with my machines?</summary>
-          <p>Healthray connects with your lab machines. Results come into the report by themselves. No typing. Tell us your machine names in the demo and we will check each one.</p>
-        </details>
-        <details name="lab-faq">
-          <summary>Is it online? Do I need a special computer?</summary>
-          <p>Yes, it is online (cloud based) lab software. It runs on the internet, on any computer. You do not need a server or a special computer. Your data is saved by itself.</p>
-        </details>
-        <details name="lab-faq">
-          <summary>Can I make bills and reports both?</summary>
-          <p>Yes. It is pathology billing software and pathology report software in one place. One bill, one report, in your own report format.</p>
-        </details>
-        <details name="lab-faq">
-          <summary>Is there a free version?</summary>
-          <p>Yes. You can start with a free demo and a free trial in your own lab. Small pathology labs can also use the free plan.</p>
-        </details>
-      </div>
+      <?php
+        hr_faq_list(array(
+          array('q' => 'What is the price of this lab software?', 'a' => 'The price depends on three things: how big your lab is, how many branches you have, and what you do. One small lab pays much less than a lab with many branches. You can start with a free trial. After the demo we send your price.'),
+          array('q' => 'How many days does it take to start?', 'a' => 'You can make bills and reports in about 10 minutes. The test list is ready. To set up everything, most labs take a few days to two weeks.'),
+          array('q' => 'What happens to my old data?', 'a' => 'Our team moves it for you, from registers or from your old lab software. There is no extra charge in any plan.'),
+          array('q' => 'Will it work with my machines?', 'a' => 'Healthray connects with your lab machines. Results come into the report by themselves. No typing. Tell us your machine names in the demo and we will check each one.'),
+          array('q' => 'Is it online? Do I need a special computer?', 'a' => 'Yes, it is online (cloud based) lab software. It runs on the internet, on any computer. You do not need a server or a special computer. Your data is saved by itself.'),
+          array('q' => 'Can I make bills and reports both?', 'a' => 'Yes. It is pathology billing software and pathology report software in one place. One bill, one report, in your own report format.'),
+          array('q' => 'Is there a free version?', 'a' => 'Yes. You can start with a free demo and a free trial in your own lab. Small pathology labs can also use the free plan.'),
+        ), 'lab-faq');
+        ?>
     </div>
   </section>
 

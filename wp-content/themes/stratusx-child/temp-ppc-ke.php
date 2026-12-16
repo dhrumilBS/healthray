@@ -2,12 +2,11 @@
 
 /**
  * Template Name: PPC - HIMS Google Kenya
- * Kenya Google Ads page; CSS/JS/popup wiring in functions.php section 12 (key "ke", same as "ng").
+ * TODO: replace the sample testimonials (photos, names, quotes) and the Nigerian client logos with real, consented Kenyan ones; confirm the set-up time and the "What does SHA see?" answer.
  */
 
 defined('ABSPATH') || exit;
 
-// Lead form shown in the hero card and in the popup opened by every .hr-cta-btn (same CF7 form as Nigeria and India).
 $ppc_form = '[contact-form-7 id="11eec7d" title="PPC Form"]';
 add_filter('hr_ppc_popup_args', function () use ($ppc_form) {
   return array(
@@ -17,22 +16,15 @@ add_filter('hr_ppc_popup_args', function () use ($ppc_form) {
   );
 });
 
-// Settings for js/ppc-ke.js: Ads conversion ID as AW-XXX/label. The Kenya page is form only (no WhatsApp).
 $ppc_ke = array(
   'adsConversion' => '',
 );
 wp_add_inline_script('ppc-ke', 'var hrPpcKe = ' . wp_json_encode($ppc_ke) . ';', 'before');
 
-// Icons (Google Material Symbols, only the 7 icons used). Better: enqueue this in functions.php with the "ke" CSS.
 wp_enqueue_style('ppc-ke-icons', 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=bed,biotech,how_to_reg,info,medication,stethoscope,swap_horiz&display=block', array(), null);
 
-// REPLACE before ads go live: DHA certificate number (shown in the hero and the FAQ).
-$ke_cert_no = 'CERT-XXXX-XXXX';
-
-// Sample photos for internal review (theme folder images/ppc-ke/). REPLACE with real, consented Kenyan clients.
 $ke_img = trailingslashit(get_theme_file_uri('images/ppc-ke'));
 
-// Logos. These load from the official sites for now; upload them to the Media Library and swap the URLs before launch.
 $ke_logo = array(
   'dha'       => 'https://www.dha.go.ke/DHA-LOGO-FA-02.png',   // dark text, for light backgrounds
   'dha_white' => 'https://www.dha.go.ke/DHA-LOGO-FA-04.png',   // white text, for the hero
@@ -50,7 +42,7 @@ $ke_logo = array(
 <?php get_template_part('templates/ppc/header', null, array('class' => 'hr-cta-btn')); ?>
 
 <main>
-<!-- Hero -->
+
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -101,7 +93,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- CLIENT LOGOS: Nigerian logos for now. REPLACE with Kenyan clients (with permission) and change the label back to "Facilities in Kenya already using Healthray" -->
 <section class="logos" aria-label="Hospitals using Healthray">
   <div class="wrap">
     <p>Hospitals and clinics already using Healthray</p>
@@ -134,7 +125,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- SHA claims -->
 <section class="section" aria-labelledby="shaTitle">
   <div class="wrap sha">
     <div>
@@ -176,7 +166,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- Where money is lost -->
 <section class="section tint" aria-labelledby="leakTitle">
   <div class="wrap">
     <div class="sec-head center">
@@ -228,7 +217,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- Dashboard (Kenyan demo data) -->
 <section class="section" aria-labelledby="appTitle">
   <div class="wrap">
     <div class="sec-head center">
@@ -304,7 +292,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- HOW WE GET YOU STARTED (moved up for Kenya). CONFIRM: real set-up time -->
 <section class="section tint" aria-labelledby="planTitle">
   <div class="wrap">
     <div class="sec-head">
@@ -325,7 +312,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- TESTIMONIALS: SAMPLE photos, quotes, names and facilities for internal review only. REPLACE with real Kenyan quotes (with permission) before ads go live, then remove the "Sample quote" tags -->
 <section class="section" aria-labelledby="wallTitle">
   <div class="wrap">
     <div class="sec-head">
@@ -359,7 +345,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- YOUR RECORDS (4 questions). CONFIRM the "What does SHA see?" answer with the product team -->
 <section class="cloud3" aria-labelledby="cloudTitle">
   <div class="wrap grid">
     <div class="intro">
@@ -377,7 +362,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- Modules -->
 <section class="section" aria-labelledby="modTitle">
   <div class="wrap">
     <div class="sec-head">
@@ -406,26 +390,27 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- FAQ -->
 <section class="section tint" aria-labelledby="faqTitle">
   <div class="wrap faq-grid">
     <div class="faq" id="faq">
       <div class="sec-head">
         <h2 class="h2" id="faqTitle">Questions facility owners ask us</h2>
       </div>
-      <div class="hr-fq-list">
-<details name="ppc-faq" open><summary>Is Healthray DHA certified?</summary><p>Yes, Healthray is DHA certified and committed to meeting healthcare quality, security, and regulatory standards.</p></details>
-      <details name="ppc-faq"><summary>Can we submit SHA claims from Healthray?</summary><p>Yes. You check the patient's cover at registration, request pre-authorisation where it's needed, and send the claim from the patient's bill. You can see every claim: pending, paid or rejected.</p></details>
-      <details name="ppc-faq"><summary>We use the SHA Provider Portal now. How do we move?</summary><p>We set Healthray up for your facility, add your SHA rates and train your staff. Your team then does the same work in Healthray, with the bill and patient records in one place.</p></details>
-      <details name="ppc-faq"><summary>How much does it cost?</summary><p>It depends on your facility type, the departments you need and how many staff use it. After the demo, we send you a clear written quote in KES.</p></details>
-      <details name="ppc-faq" class="more"><summary>Does it work with M‑Pesa?</summary><p>Yes. M‑Pesa, cash, card and insurance payments are recorded on the patient's bill. At the end of the day you can see what each cashier collected.</p></details>
-      <details name="ppc-faq" class="more"><summary>Can it send eTIMS invoices?</summary><p>Yes. Invoices are sent through KRA eTIMS from the patient's bill, so your cash office doesn't type them again.</p></details>
-      <details name="ppc-faq" class="more"><summary>My staff are not good with computers. Will they manage?</summary><p>Yes. Each person only sees the screens for their own job, so it's easy to learn. We train every team before you start.</p></details>
-      <details name="ppc-faq" class="more"><summary>How long before we start using it?</summary><p>Most facilities start in about two weeks. We set it up, bring over your records and train your staff, one department at a time.</p></details>
-      <details name="ppc-faq" class="more"><summary>We have more than one branch. Can all of them use it?</summary><p>Yes. Each branch runs its own reception, pharmacy and cash office, and you see every branch on one screen.</p></details>
-      <details name="ppc-faq" class="more"><summary>Who helps us after we start?</summary><p>Our team sets everything up, trains your staff and stays with you afterwards. You can reach us by phone or email, and we train new staff when they join.</p></details>
-      <details name="ppc-faq" class="more"><summary>What happens in the demo?</summary><p>It's a free online call of about 30 minutes. We show you registration to discharge, M‑Pesa payments, SHA claims and owner reports, set up for a facility like yours. It helps to bring your administrator or the person who handles claims.</p></details>
-</div>
+      <?php
+	hr_faq_list(array(
+		array('q' => 'Is Healthray DHA certified?', 'a' => 'Yes, Healthray is DHA certified and committed to meeting healthcare quality, security, and regulatory standards.'),
+		array('q' => 'Can we submit SHA claims from Healthray?', 'a' => 'Yes. You check the patient\'s cover at registration, request pre-authorisation where it\'s needed, and send the claim from the patient\'s bill. You can see every claim: pending, paid or rejected.'),
+		array('q' => 'We use the SHA Provider Portal now. How do we move?', 'a' => 'We set Healthray up for your facility, add your SHA rates and train your staff. Your team then does the same work in Healthray, with the bill and patient records in one place.'),
+		array('q' => 'How much does it cost?', 'a' => 'It depends on your facility type, the departments you need and how many staff use it. After the demo, we send you a clear written quote in KES.'),
+		array('q' => 'Does it work with M‑Pesa?', 'a' => 'Yes. M‑Pesa, cash, card and insurance payments are recorded on the patient\'s bill. At the end of the day you can see what each cashier collected.', 'attrs' => array('class' => 'more')),
+		array('q' => 'Can it send eTIMS invoices?', 'a' => 'Yes. Invoices are sent through KRA eTIMS from the patient\'s bill, so your cash office doesn\'t type them again.', 'attrs' => array('class' => 'more')),
+		array('q' => 'My staff are not good with computers. Will they manage?', 'a' => 'Yes. Each person only sees the screens for their own job, so it\'s easy to learn. We train every team before you start.', 'attrs' => array('class' => 'more')),
+		array('q' => 'How long before we start using it?', 'a' => 'Most facilities start in about two weeks. We set it up, bring over your records and train your staff, one department at a time.', 'attrs' => array('class' => 'more')),
+		array('q' => 'We have more than one branch. Can all of them use it?', 'a' => 'Yes. Each branch runs its own reception, pharmacy and cash office, and you see every branch on one screen.', 'attrs' => array('class' => 'more')),
+		array('q' => 'Who helps us after we start?', 'a' => 'Our team sets everything up, trains your staff and stays with you afterwards. You can reach us by phone or email, and we train new staff when they join.', 'attrs' => array('class' => 'more')),
+		array('q' => 'What happens in the demo?', 'a' => 'It\'s a free online call of about 30 minutes. We show you registration to discharge, M‑Pesa payments, SHA claims and owner reports, set up for a facility like yours. It helps to bring your administrator or the person who handles claims.', 'attrs' => array('class' => 'more')),
+	), 'ppc-faq');
+	?>
       <button type="button" class="btn btn-line faq-more" id="faqMore">More questions</button>
     </div>
     <aside class="ask">
@@ -436,7 +421,6 @@ $ke_logo = array(
   </div>
 </section>
 
-<!-- Final CTA -->
 <section class="final">
   <div class="wrap">
     <div>

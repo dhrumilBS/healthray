@@ -339,7 +339,6 @@ $hr_opd_faqs = function_exists( 'healthray_opd_faq_items' ) ? healthray_opd_faq_
 </section>
 
 <?php
-// FAQ: shared section (templates/module-faq.php); the same items feed the FAQPage schema
 get_template_part( 'templates/module-faq', null, array(
   'section_class' => 'sec soft',
   'items'         => $hr_opd_faqs,

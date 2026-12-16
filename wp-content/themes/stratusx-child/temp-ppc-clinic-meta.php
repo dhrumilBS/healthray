@@ -2,11 +2,6 @@
 
 /**
  * Template Name: PPC - Clinic Meta
- *
- * /ppc/clinic-meta/ (Facebook and Instagram ads). Same design as "PPC - Clinic Google": the same css/ppc-clinic.css
- * and js/ppc-clinic.js (loaded by inc/ppc-pages.php, key "clinic"). Only the words are different (approved 10 Dec 2026).
- * Form: CF7 "PPC - Clinic" (e8978a5), shared with the Google page: 2 steps; step 1 speciality goes in bed_size.
- *       Odoo (CF7 to Any API): bed_size, name, mobile, email, city, ref.
  */
 
 defined('ABSPATH') || exit;
@@ -14,9 +9,6 @@ defined('ABSPATH') || exit;
 $hr_cl_form = '[contact-form-7 id="e8978a5" title="PPC - Clinic"]';
 $hr_cl_up   = 'https://healthray.com/wp-content/uploads';
 
-// Google Ads (India) rejects drug names in images. doctor-screen-desk.webp and doctor-screen-phone.webp were
-// exported again on 24 Nov 2026: they now show "Allergy: Dust" (no medicine name). Upload the new files first
-// (replace /2026/11/doctor-screen-desk.webp and /2026/11/doctor-screen-phone.webp), then keep this true.
 $hr_cl_rx_media = true;
 $hr_cl_n        = 0;
 
@@ -24,7 +16,7 @@ $hr_cl_n        = 0;
 <div class="hr-page" id="hr-page">
 
 <button type="button" class="ai-rib" data-ai-open aria-haspopup="dialog"><span class="ai-dot" aria-hidden="true"></span><span><b>New: AI Scribe</b> <span class="long">writes your notes while you talk to the patient.</span><span class="short">writes your notes as you talk.</span></span><span class="go">Watch 10 sec ▸</span></button>
-<div class="top"><div class="in"><img src="<?php echo esc_url($hr_cl_up . '/2024/02/Healthray-Logo.svg'); ?>" alt="Healthray"><a class="btn" href="#demo" data-hr-pop>Book a free demo</a></div></div>
+<?php get_template_part('templates/ppc/header', null, array('attrs' => array('data-hr-pop' => ''))); ?>
 
 <section class="a-hero" id="demo"><div class="in">
   <div class="a-l">
@@ -233,15 +225,19 @@ $hr_cl_n        = 0;
 
 <section class="sec tint"><div class="in">
   <div class="sh-wrap"><h2 class="sh">Questions doctors ask <em>before the demo.</em></h2></div>
-  <div class="faq hr-fq-list">
-    <details name="clinic-faq" open><summary>Will I get many sales calls after I fill this?</summary><p>Our team calls you in Hindi to choose a demo time with you. If you miss the call, we call again. You don’t have to buy anything on the call.</p></details>
-    <details name="clinic-faq"><summary>I have only one doctor. Is Healthray too big for my clinic?</summary><p>No. Single-doctor clinics use it. You start with appointments, prescriptions and bills, and add pharmacy or lab later in the same software.</p></details>
-    <details name="clinic-faq"><summary>Is it made for my speciality?</summary><p>Yes. Healthray has ready templates for 40+ specialities, like general physician, gynaec, child, bone, eye, ENT, skin and heart. Every doctor also makes their own prescription templates, so the medicines you write most are one click away.</p></details>
-    <details name="clinic-faq"><summary>My receptionist is not good with computers. Can they use it?</summary><p>Yes. Each person learns only their own screen, and a receptionist usually learns it in a day or two. Training is free.</p></details>
-    <details name="clinic-faq"><summary>Do I have to type every prescription?</summary><p>No. Repeat the last prescription in one click, pick from your own templates, or talk to your patient and let AI Scribe write the notes. You check and save.</p></details>
-    <details name="clinic-faq"><summary>Can I use it on my phone?</summary><p>Yes. It works in Chrome on a computer, tablet or mobile. Nothing to install. Doctors also use the Healthray DR app on Android and iPhone to see appointments and a patient's history, and to write prescriptions.</p></details>
-    <details name="clinic-faq"><summary>Is it free?</summary><p>No. Healthray is paid software. The demo, moving your old data and training your staff are free. Your price comes in writing within 24 hours of the demo.</p></details>
-    <details name="clinic-faq"><summary>I already use other software. Can you move my data?</summary><p>Yes. We move it for free from your old software, Excel or register. You don’t lose your old patient records.</p></details>
+  <div class="faq">
+    <?php
+    hr_faq_list(array(
+      array('q' => 'Will I get many sales calls after I fill this?', 'a' => 'Our team calls you in Hindi to choose a demo time with you. If you miss the call, we call again. You don’t have to buy anything on the call.'),
+      array('q' => 'I have only one doctor. Is Healthray too big for my clinic?', 'a' => 'No. Single-doctor clinics use it. You start with appointments, prescriptions and bills, and add pharmacy or lab later in the same software.'),
+      array('q' => 'Is it made for my speciality?', 'a' => 'Yes. Healthray has ready templates for 40+ specialities, like general physician, gynaec, child, bone, eye, ENT, skin and heart. Every doctor also makes their own prescription templates, so the medicines you write most are one click away.'),
+      array('q' => 'My receptionist is not good with computers. Can they use it?', 'a' => 'Yes. Each person learns only their own screen, and a receptionist usually learns it in a day or two. Training is free.'),
+      array('q' => 'Do I have to type every prescription?', 'a' => 'No. Repeat the last prescription in one click, pick from your own templates, or talk to your patient and let AI Scribe write the notes. You check and save.'),
+      array('q' => 'Can I use it on my phone?', 'a' => 'Yes. It works in Chrome on a computer, tablet or mobile. Nothing to install. Doctors also use the Healthray DR app on Android and iPhone to see appointments and a patient\'s history, and to write prescriptions.'),
+      array('q' => 'Is it free?', 'a' => 'No. Healthray is paid software. The demo, moving your old data and training your staff are free. Your price comes in writing within 24 hours of the demo.'),
+      array('q' => 'I already use other software. Can you move my data?', 'a' => 'Yes. We move it for free from your old software, Excel or register. You don’t lose your old patient records.'),
+    ), 'clinic-faq');
+    ?>
   </div>
   <p class="notfor"><b>Who Healthray is not for:</b> students looking for a project, and anyone looking for free software or source code.</p>
 </div></section>
@@ -253,7 +249,7 @@ $hr_cl_n        = 0;
   <div class="last-btns"><a class="btn" href="#demo" data-hr-pop>Book a free demo</a><a class="btn wa" href="#demo" data-hr-pop>Ask us a question</a></div>
 </div></section>
 
-<footer class="foot"><div class="in"><span class="fid"><b>© <?php echo esc_html(gmdate('Y')); ?> Healthray Technologies Pvt. Ltd.</b> · Since 2019<br>1st Floor, A-Millenium Point, opp. Gabani Kidney Hospital, Lal Darwaja, Surat, Gujarat 395003 · <span style="text-decoration:underline">contact@healthray.com</span></span><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>" target="_blank" rel="nofollow noopener">Privacy policy</a></div></footer>
+<?php get_template_part('templates/ppc/footer'); ?>
 
 </div>
 <div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="#demo" tabindex="-1">Book a free demo</a></div>

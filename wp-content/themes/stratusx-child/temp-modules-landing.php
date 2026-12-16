@@ -193,7 +193,6 @@ $hr_mod_faqs  = function_exists('healthray_modules_faq_items') ? healthray_modul
   </section>
 
   <?php
-  // FAQ: shared section (templates/module-faq.php); the same items feed the FAQPage schema
   get_template_part('templates/module-faq', null, array(
     'section_class' => 'sec',
     'items'         => $hr_mod_faqs,

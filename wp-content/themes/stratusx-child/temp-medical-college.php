@@ -2,16 +2,6 @@
 /**
  * Template Name: Healthray - Medical College Software
  * Template Post Type: page
- *
- * Page:   /solutions/medical-college/ (page 82836).
- * Source: marketing's package "healthray-medical-college-wordpress" (28 Nov 2026). Words, pictures and spacing are approved.
- * Files:  css/medical-college.css and js/medical-college.js (enqueued in inc/assets.php, is_page_template('temp-medical-college.php')).
- *         Page pictures and video: media library uploads/2026/11. Faces and badges: existing media library files.
- *         Hospital logos: assets/ppc-hims/ (same as the billing page).
- * Form:   CF7 8bc4c78 "Medical college software", in the hero card and in the site popup (#myPopup).
- *         Its 2 steps and the "+91" box run in js/medical-college.js. Every "Book a free demo" button has .hr-cta-btn.
- * SEO:    title and description in Yoast. FAQ schema: healthray_mc_solution_faq_items() in functions.php
- *         (the same list prints the FAQ below). Video schema and hero preload: functions.php section 7.
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -42,7 +32,7 @@ $hr_mc_faqs = function_exists( 'healthray_mc_solution_faq_items' ) ? healthray_m
         <h1 class="h1">Medical college software that makes an ABHA ID for <em>every patient in your teaching hospital</em>.</h1>
         <p class="lead"><span class="ld-full">NMC now checks your hospital's records on the ABDM dashboard. Healthray runs your whole teaching hospital, from registration to discharge, and makes the ABHA ID right at the registration counter.</span><span class="ld-short">NMC now checks your hospital's records on the ABDM dashboard. Healthray runs the whole hospital and makes the ABHA ID at registration.</span></p>
       </div>
-      
+
       <div class="a-trust">
         <div class="hrow">
           <div class="faces" aria-hidden="true"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Bhaumik-Rathore-150x150.webp" alt=""><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Monil-Parmar-150x150.webp" alt=""><img src="https://healthray.com/wp-content/uploads/2024/04/Dr.-Vimal-Dhaduk-150x150.webp" alt=""><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Arpit-gajjar-150x150.webp" alt=""></div>

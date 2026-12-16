@@ -2,14 +2,6 @@
 /**
  * Template Name: PMJAY Landing
  * Template Post Type: page
- *
- * Page:       /pmjay/ (page 26475) - replaces the Elementor layout.
- * Body class: landing-page pmjay-landing (functions.php body_class map)
- * CSS:        css/common-landing.css + css/pmjay-software.css (inlined in wp_head)
- * JS:         none - reveal-on-scroll and the form handlers live in script.js
- * FAQ:        healthray_pmjay_faq_items() in functions.php (page accordion + FAQPage schema)
- * Facts:      cover, launch date, family counts and the 70+ rule from MoHFW/NHA/PIB releases
- *             (checked 25 Nov 2026); eligibility lists are the SECC 2011 criteria.
  */
 $hr_media     = 'https://healthray.com/wp-content/uploads';
 $hr_pmjay_faq = function_exists( 'healthray_pmjay_faq_items' ) ? healthray_pmjay_faq_items() : array();
@@ -21,7 +13,6 @@ $hr_icon      = static function ( $paths ) {
 
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
 	<div class="wrap">
 		<ol>
@@ -31,7 +22,6 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
@@ -60,7 +50,6 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ AT A GLANCE ============ -->
 <section aria-labelledby="glance-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -83,7 +72,6 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ WHAT IS PMJAY ============ -->
 <section class="define" aria-labelledby="define-title">
 	<div class="wrap define-grid">
 		<div>
@@ -97,7 +85,6 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ ELIGIBILITY ============ -->
 <section aria-labelledby="eligibility-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -141,7 +128,6 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ BENEFITS ============ -->
 <section class="define" aria-labelledby="benefits-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -185,7 +171,6 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ HOW TO CHECK AND USE ============ -->
 <section aria-labelledby="steps-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -214,7 +199,6 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ AYUSHMAN CARD VS ABHA ============ -->
 <section class="define" aria-labelledby="vs-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -241,7 +225,6 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ FOR HOSPITALS ============ -->
 <section aria-labelledby="hospitals-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -269,7 +252,6 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ RELATED ============ -->
 <section class="define" aria-labelledby="related-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -284,13 +266,10 @@ $hr_icon      = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ STATS ============ -->
 <?php echo do_shortcode( '[hr_stats]' ); ?>
 
-<!-- ============ CLIENTS ============ -->
 <?php echo do_shortcode( '[hr_clients eyebrow="Trusted across India" title="Hospitals running government scheme workflows on Healthray"]' ); ?>
 
-<!-- ============ FAQ ============ -->
 <?php if ( $hr_pmjay_faq ) : ?>
 <section id="faq" aria-labelledby="faq-title">
 	<div class="wrap">
@@ -299,7 +278,7 @@ $hr_icon      = static function ( $paths ) {
 			<h2 id="faq-title">PMJAY FAQs</h2>
 		</div>
 		<div class="faq-list hr-fq-list">
-			<?php // Shared name = one open at a time (native + script.js fallback); first item starts open. ?>
+
 			<?php foreach ( $hr_pmjay_faq as $hr_i => $hr_faq ) : ?>
 				<details name="pmjay-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>>
 					<summary><?php echo esc_html( $hr_faq['q'] ); ?></summary>
@@ -311,7 +290,6 @@ $hr_icon      = static function ( $paths ) {
 </section>
 <?php endif; ?>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta">

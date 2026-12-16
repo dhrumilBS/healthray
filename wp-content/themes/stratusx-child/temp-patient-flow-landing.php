@@ -2,15 +2,6 @@
 /**
  * Template Name: Patient Flow Landing
  * Template Post Type: page
- *
- * Page:       /patient-flow/ (page 31079) - replaces the Elementor layout.
- * Body class: landing-page patient-flow-landing (functions.php body_class map)
- * CSS:        css/common-landing.css (inlined in wp_head); no page-only CSS needed
- * JS:         none - reveal-on-scroll and the form handlers live in script.js
- * FAQ:        healthray_patient_flow_faq_items() in functions.php (page accordion + FAQPage schema)
- * Focus kw:   "Patient Flow Management" (Yoast). Feature page: no SoftwareApplication schema.
- * Note:       Rewritten from the old pre-visit/visit/post-visit copy, keeping that structure and
- *             only claims the site already makes.
  */
 $hr_media    = 'https://healthray.com/wp-content/uploads';
 $hr_pf_faq   = function_exists( 'healthray_patient_flow_faq_items' ) ? healthray_patient_flow_faq_items() : array();
@@ -22,7 +13,6 @@ $hr_icon     = static function ( $paths ) {
 
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
 	<div class="wrap">
 		<ol>
@@ -32,7 +22,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
@@ -61,7 +50,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ WHAT IS PATIENT FLOW ============ -->
 <section class="define" aria-labelledby="define-title">
 	<div class="wrap define-grid">
 		<div>
@@ -75,7 +63,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ THE JOURNEY ============ -->
 <section aria-labelledby="journey-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -104,7 +91,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ CAPABILITIES ============ -->
 <section class="define" aria-labelledby="caps-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -146,7 +132,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ BENEFITS ============ -->
 <section aria-labelledby="benefits-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -176,7 +161,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ RELATED ============ -->
 <section class="define" aria-labelledby="related-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -191,7 +175,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -212,16 +195,12 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ STATS ============ -->
 <?php echo do_shortcode( '[hr_stats]' ); ?>
 
-<!-- ============ CLIENTS ============ -->
 <?php echo do_shortcode( '[hr_clients eyebrow="Trusted across India" title="Hospitals that moved their patient flow to Healthray"]' ); ?>
 
-<!-- ============ TESTIMONIALS ============ -->
 <?php echo do_shortcode( '[hr_testimonials eyebrow="Customer stories" title="What doctors say about Healthray"]' ); ?>
 
-<!-- ============ FAQ ============ -->
 <?php if ( $hr_pf_faq ) : ?>
 <section id="faq" aria-labelledby="faq-title">
 	<div class="wrap">
@@ -230,7 +209,7 @@ $hr_icon     = static function ( $paths ) {
 			<h2 id="faq-title">Patient flow FAQs</h2>
 		</div>
 		<div class="faq-list hr-fq-list">
-			<?php // Shared name = one open at a time (native + script.js fallback); first item starts open. ?>
+
 			<?php foreach ( $hr_pf_faq as $hr_i => $hr_faq ) : ?>
 				<details name="patient-flow-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>>
 					<summary><?php echo esc_html( $hr_faq['q'] ); ?></summary>
@@ -242,7 +221,6 @@ $hr_icon     = static function ( $paths ) {
 </section>
 <?php endif; ?>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta">

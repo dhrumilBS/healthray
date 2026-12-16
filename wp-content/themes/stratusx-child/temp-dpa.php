@@ -1,4 +1,6 @@
-<?php /* Template name: DPA */ ?>
+<?php /**
+ * Template name: DPA
+ */ ?>
 <style>
   .hr-dpa { 
      --dpa-navy: #1b2a7a;
@@ -108,7 +110,6 @@
       </ol>
     </nav>
 
-    <!-- 1 -->
     <section class="hr-sec" id="dpa-1">
       <h2 class="hr-sec-head"><span class="hr-num">1</span>Definitions</h2>
       <div class="hr-sec-body">
@@ -166,7 +167,6 @@
       </div>
     </section>
 
-    <!-- 2 -->
     <section class="hr-sec" id="dpa-2">
       <h2 class="hr-sec-head"><span class="hr-num">2</span>Scope and application</h2>
       <div class="hr-sec-body">
@@ -182,7 +182,6 @@
       </div>
     </section>
 
-    <!-- 3 -->
     <section class="hr-sec" id="dpa-3">
       <h2 class="hr-sec-head"><span class="hr-num">3</span>Roles of the Parties</h2>
       <div class="hr-sec-body">
@@ -198,7 +197,6 @@
       </div>
     </section>
 
-    <!-- 4 -->
     <section class="hr-sec" id="dpa-4">
       <h2 class="hr-sec-head"><span class="hr-num">4</span>Customer obligations</h2>
       <div class="hr-sec-body">
@@ -250,7 +248,6 @@
       </div>
     </section>
 
-    <!-- 5 -->
     <section class="hr-sec" id="dpa-5">
       <h2 class="hr-sec-head"><span class="hr-num">5</span>Healthray obligations</h2>
       <div class="hr-sec-body">
@@ -299,7 +296,6 @@
       </div>
     </section>
 
-    <!-- 6 -->
     <section class="hr-sec" id="dpa-6">
       <h2 class="hr-sec-head"><span class="hr-num">6</span>Security safeguards</h2>
       <div class="hr-sec-body">
@@ -345,7 +341,6 @@
       </div>
     </section>
 
-    <!-- 7 -->
     <section class="hr-sec" id="dpa-7">
       <h2 class="hr-sec-head"><span class="hr-num">7</span>Sub-processors</h2>
       <div class="hr-sec-body">
@@ -373,7 +368,6 @@
       </div>
     </section>
 
-    <!-- 8 -->
     <section class="hr-sec" id="dpa-8">
       <h2 class="hr-sec-head"><span class="hr-num">8</span>Data location and transfers outside India</h2>
       <div class="hr-sec-body">
@@ -392,7 +386,6 @@
       </div>
     </section>
 
-    <!-- 9 -->
     <section class="hr-sec" id="dpa-9">
       <h2 class="hr-sec-head"><span class="hr-num">9</span>Artificial intelligence features</h2>
       <div class="hr-sec-body">
@@ -408,7 +401,6 @@
       </div>
     </section>
 
-    <!-- 10 -->
     <section class="hr-sec" id="dpa-10">
       <h2 class="hr-sec-head"><span class="hr-num">10</span>Personal data breach</h2>
       <div class="hr-sec-body">
@@ -454,7 +446,6 @@
       </div>
     </section>
 
-    <!-- 11 -->
     <section class="hr-sec" id="dpa-11">
       <h2 class="hr-sec-head"><span class="hr-num">11</span>Assistance with Data Principal rights</h2>
       <div class="hr-sec-body">
@@ -491,7 +482,6 @@
       </div>
     </section>
 
-    <!-- 12 -->
     <section class="hr-sec" id="dpa-12">
       <h2 class="hr-sec-head"><span class="hr-num">12</span>Children and persons with disability</h2>
       <div class="hr-sec-body">
@@ -504,7 +494,6 @@
       </div>
     </section>
 
-    <!-- 13 -->
     <section class="hr-sec" id="dpa-13">
       <h2 class="hr-sec-head"><span class="hr-num">13</span>Impact assessments and Significant Data Fiduciaries</h2>
       <div class="hr-sec-body">
@@ -520,7 +509,6 @@
       </div>
     </section>
 
-    <!-- 14 -->
     <section class="hr-sec" id="dpa-14">
       <h2 class="hr-sec-head"><span class="hr-num">14</span>Audit and information</h2>
       <div class="hr-sec-body">
@@ -536,7 +524,6 @@
       </div>
     </section>
 
-    <!-- 15 -->
     <section class="hr-sec" id="dpa-15">
       <h2 class="hr-sec-head"><span class="hr-num">15</span>Retention, return and deletion</h2>
       <div class="hr-sec-body">
@@ -555,7 +542,6 @@
       </div>
     </section>
 
-    <!-- 16 -->
     <section class="hr-sec" id="dpa-16">
       <h2 class="hr-sec-head"><span class="hr-num">16</span>Liability and indemnity</h2>
       <div class="hr-sec-body">
@@ -583,7 +569,6 @@
       </div>
     </section>
 
-    <!-- 17 -->
     <section class="hr-sec" id="dpa-17">
       <h2 class="hr-sec-head"><span class="hr-num">17</span>Precedence, severability and changes</h2>
       <div class="hr-sec-body">
@@ -602,7 +587,6 @@
       </div>
     </section>
 
-    <!-- 18 -->
     <section class="hr-sec" id="dpa-18">
       <h2 class="hr-sec-head"><span class="hr-num">18</span>Governing law and disputes</h2>
       <div class="hr-sec-body">
@@ -615,7 +599,6 @@
       </div>
     </section>
 
-    <!-- 19 -->
     <section class="hr-sec" id="dpa-19">
       <h2 class="hr-sec-head"><span class="hr-num">19</span>Data Protection Officer and grievance contact</h2>
       <div class="hr-sec-body">
@@ -635,7 +618,6 @@
       </div>
     </section>
 
-    <!-- Annex 1 -->
     <section class="hr-sec" id="dpa-a1">
       <h2 class="hr-sec-head"><span class="hr-num">A1</span>Annex 1 &ndash; Details of processing</h2>
       <div class="hr-sec-body">
@@ -698,7 +680,6 @@
       </div>
     </section>
 
-    <!-- Annex 2 -->
     <section class="hr-sec" id="dpa-a2">
       <h2 class="hr-sec-head"><span class="hr-num">A2</span>Annex 2 &ndash; Sub-processors</h2>
       <div class="hr-sec-body">
@@ -726,7 +707,6 @@
       </div>
     </section>
 
-    <!-- Annex 3 -->
     <section class="hr-sec" id="dpa-a3">
       <h2 class="hr-sec-head"><span class="hr-num">A3</span>Annex 3 &ndash; Security measures and compliance features</h2>
       <div class="hr-sec-body">

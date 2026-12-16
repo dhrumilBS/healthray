@@ -313,17 +313,7 @@
 
       // CF7 owns submission, validation, mail delivery and response messages.
 
-      /* ===== FAQ accordion: first open, only one expanded at a time ===== */
-      var faqItems = document.querySelectorAll('.hr-pharmacy-landing #faq .faq details');
-      faqItems.forEach(function(item) {
-        // Fallback for browsers without exclusive details-name grouping.
-        item.addEventListener('toggle', function() {
-          if (!item.open) return;
-          faqItems.forEach(function(other) {
-            if (other !== item) other.open = false;
-          });
-        });
-      });
+      /* FAQ: shared component (lib/faq.php, script.js initFaqLists) */
 
       /* ===== Scroll-driven UI: sticky mobile bar + tour video ===== */
       var sticky = document.getElementById('sticky');

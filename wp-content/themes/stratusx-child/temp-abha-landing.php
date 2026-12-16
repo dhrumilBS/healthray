@@ -2,15 +2,6 @@
 /**
  * Template Name: ABHA Landing
  * Template Post Type: page
- *
- * Page:       /abha/ (page 26834) - replaces the Elementor layout.
- * Body class: landing-page abha-landing (functions.php body_class map)
- * CSS:        css/common-landing.css + css/abha-software.css (inlined in wp_head)
- * JS:         none of its own. The hero form is [adharAuthForm] from the ABHA Card plugin
- *             (plugins/abha-card), which brings its own CSS/JS (handle abha-card);
- *             functions.php section 4 keeps that handle on this page only.
- * FAQ:        healthray_abha_faq_items() in functions.php (page accordion + FAQPage schema)
- * Forms:      hero = ABHA creation form; final CTA = shared lead form (id="demo-form")
  */
 $hr_media    = 'https://healthray.com/wp-content/uploads';
 $hr_abha_faq = function_exists( 'healthray_abha_faq_items' ) ? healthray_abha_faq_items() : array();
@@ -22,7 +13,6 @@ $hr_icon     = static function ( $paths ) {
 
 <main>
 
-<!-- ============ BREADCRUMBS ============ -->
 <nav class="crumbs" aria-label="Breadcrumb">
 	<div class="wrap">
 		<ol>
@@ -32,7 +22,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </nav>
 
-<!-- ============ HERO: ABHA creation form ============ -->
 <section class="hero" aria-labelledby="hero-title" style="padding-top:42px">
 	<div class="wrap hero-grid">
 		<div>
@@ -60,7 +49,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ COMPLIANCE STANDARDS ============ -->
 <section class="compliance" aria-labelledby="compliance-title">
 	<div class="wrap">
 		<div class="section-head center">
@@ -80,7 +68,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ WHAT IS ABHA ============ -->
 <section class="define" aria-labelledby="define-title">
 	<div class="wrap define-grid">
 		<div>
@@ -94,7 +81,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ ABHA NUMBER VS ABHA ADDRESS ============ -->
 <section aria-labelledby="number-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -119,7 +105,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ HOW TO CREATE ============ -->
 <section class="define" aria-labelledby="steps-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -149,7 +134,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ DOCUMENTS AND ELIGIBILITY ============ -->
 <section aria-labelledby="docs-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -179,7 +163,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ BENEFITS ============ -->
 <section class="define" aria-labelledby="benefits-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -221,7 +204,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ ABHA VS AYUSHMAN CARD ============ -->
 <section aria-labelledby="vs-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -248,7 +230,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ FOR HOSPITALS ============ -->
 <section class="define" aria-labelledby="hospitals-title">
 	<div class="wrap define-grid">
 		<div>
@@ -262,7 +243,6 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ RELATED ============ -->
 <section aria-labelledby="related-title">
 	<div class="wrap">
 		<div class="section-head">
@@ -289,10 +269,8 @@ $hr_icon     = static function ( $paths ) {
 	</div>
 </section>
 
-<!-- ============ STATS ============ -->
 <?php echo do_shortcode( '[hr_stats]' ); ?>
 
-<!-- ============ FAQ ============ -->
 <?php if ( $hr_abha_faq ) : ?>
 <section id="faq" aria-labelledby="faq-title">
 	<div class="wrap">
@@ -301,7 +279,7 @@ $hr_icon     = static function ( $paths ) {
 			<h2 id="faq-title">ABHA card FAQs</h2>
 		</div>
 		<div class="faq-list hr-fq-list">
-			<?php // Shared name = one open at a time (native + script.js fallback); first item starts open. ?>
+
 			<?php foreach ( $hr_abha_faq as $hr_i => $hr_faq ) : ?>
 				<details name="abha-faq"<?php echo 0 === $hr_i ? ' open' : ''; ?>>
 					<summary><?php echo esc_html( $hr_faq['q'] ); ?></summary>
@@ -313,7 +291,6 @@ $hr_icon     = static function ( $paths ) {
 </section>
 <?php endif; ?>
 
-<!-- ============ FINAL CTA with form ============ -->
 <section aria-labelledby="cta-title" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta">

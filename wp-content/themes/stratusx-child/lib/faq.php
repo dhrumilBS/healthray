@@ -23,7 +23,8 @@ add_action('wp_enqueue_scripts', function () {
  * Print a FAQ list.
  *
  * @param array  $items Each: array('q' => question, 'a' => answer text) with optional
- *                      'html' (answer as HTML, replaces 'a') or 'more' (HTML added after the answer).
+ *                      'html' (answer as HTML, replaces 'a') or 'more' (HTML added after the answer),
+ *                      and 'attrs' (extra <details> attributes, e.g. array('class' => 'more', 'data-until' => '2027-01-04')).
  * @param string $name  Shared <details name> (native one-open-at-a-time). Unique per list on a page.
  * @param string $class Extra classes on the list, e.g. 'is-dark' on a dark section.
  */
@@ -44,10 +45,16 @@ function hr_faq_list($items, $name = 'hr-faq', $class = '')
 			$a      = isset($item['a']) ? $item['a'] : (isset($item['answer']) ? $item['answer'] : '');
 			$answer = '<p>' . esc_html($a) . (! empty($item['more']) ? ' ' . wp_kses_post($item['more']) : '') . '</p>';
 		}
+		$attrs = '';
+		if (! empty($item['attrs']) && is_array($item['attrs'])) {
+			foreach ($item['attrs'] as $attr => $value) {
+				$attrs .= ' ' . esc_attr($attr) . '="' . esc_attr($value) . '"';
+			}
+		}
 		printf(
 			'<details name="%1$s"%2$s><summary>%3$s</summary><div class="hr-fq-a">%4$s</div></details>',
 			esc_attr($name),
-			0 === $i ? ' open' : '',
+			(0 === $i ? ' open' : '') . $attrs,
 			esc_html($q),
 			$answer // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above
 		);

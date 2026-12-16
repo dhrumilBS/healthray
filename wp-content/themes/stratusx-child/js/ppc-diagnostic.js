@@ -167,15 +167,7 @@
     });
   })();
 
-  /* 5. FAQ: the first is open; only one open at a time */
-  (function () {
-    var qs = [].slice.call(document.querySelectorAll('details[name="dg-faq"]'));
-    qs.forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        if (d.open) qs.forEach(function (o) { if (o !== d && o.open) o.open = false; });
-      });
-    });
-  })();
+  /* 5. FAQ: shared component (lib/faq.php, script.js initFaqLists) */
 
   /* 6. phone bottom bar: shows only when the form card and the page's other demo buttons are off screen */
   (function () {

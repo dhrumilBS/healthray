@@ -3,15 +3,6 @@
 /**
  * Template Name: ABDM Landing
  * Template Post Type: page
- *
- * Page:       /abdm/ (page 27377). Organic page "ABDM software for hospitals, clinics and labs".
- * Body class: landing-page abdm-landing (functions.php body_class map)
- * CSS:        css/abdm-software.css (inlined in wp_head). Every rule is scoped under .hr-abdm.
- * JS:         js/abdm.js (enqueued in functions.php for page 27377).
- * Form:       NEW LEAD FORM (Contact Form 7), same as the other pages.
- * FAQ:        healthray_abdm_faq_items() in functions.php - the same list feeds this accordion
- *             and the FAQPage schema (hr_head_faqs filter).
- * SEO:        title, description and canonical are set in Yoast.
  */
 
 $hr_media    = 'https://healthray.com/wp-content/uploads/2026/12/';
@@ -24,7 +15,6 @@ $hr_ext      = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tru
 	<div class="hr-abdm">
 		<div class="hr-page">
 
-			<!-- ===== Section 1 · hero + demo form ===== -->
 			<section class="s1">
 				<img class="bg" src="https://healthray.com/wp-content/uploads/2026/10/Shraddha-Aarogya-Mandir-1536x865.webp" srcset="https://healthray.com/wp-content/uploads/2026/10/Shraddha-Aarogya-Mandir-768x433.webp 768w, https://healthray.com/wp-content/uploads/2026/10/Shraddha-Aarogya-Mandir-1024x577.webp 1024w, https://healthray.com/wp-content/uploads/2026/10/Shraddha-Aarogya-Mandir-1536x865.webp 1536w, https://healthray.com/wp-content/uploads/2026/10/Shraddha-Aarogya-Mandir-2048x1153.webp 2048w" sizes="(max-width: 820px) 100vw, 64vw" alt="" width="1536" height="865" fetchpriority="high" decoding="async">
 				<div class="in">
@@ -52,7 +42,6 @@ $hr_ext      = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tru
 				</div>
 			</section>
 
-			<!-- ===== Section 2 · is ABDM mandatory for you ===== -->
 			<section class="sec tint rule" id="mandatory">
 				<div class="in">
 					<div class="head">
@@ -86,7 +75,6 @@ $hr_ext      = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tru
 				</div>
 			</section>
 
-			<!-- ===== Section 3 · three things change in one patient visit ===== -->
 			<section class="sec visit" id="visit">
 				<div class="in">
 					<div class="head">
@@ -114,7 +102,6 @@ $hr_ext      = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tru
 				</div>
 			</section>
 
-			<!-- ===== Section 4 · your part, Healthray's part ===== -->
 			<section class="sec tint share" id="your-part">
 				<div class="in">
 					<div class="head">
@@ -144,7 +131,6 @@ $hr_ext      = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tru
 				</div>
 			</section>
 
-			<!-- ===== Section 5 · what you pay, what the government pays you ===== -->
 			<section class="sec money" id="cost">
 				<div class="in">
 					<div class="head">
@@ -172,7 +158,6 @@ $hr_ext      = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tru
 				</div>
 			</section>
 
-			<!-- ===== Section 7 · questions (section 6 is held until the team sends names) ===== -->
 			<?php if ($hr_abdm_faq) : ?>
 				<section class="sec tint ask" id="questions">
 					<div class="in">
@@ -196,7 +181,6 @@ $hr_ext      = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tru
 				</section>
 			<?php endif; ?>
 
-			<!-- ===== Section 8 · last call ===== -->
 			<section class="sec last" id="book-demo">
 				<div class="in">
 					<div class="blk">
@@ -210,5 +194,5 @@ $hr_ext      = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tru
 			</section>
 		</div>
 
-	</div><!-- /.hr-abdm -->
+	</div>
 </main>

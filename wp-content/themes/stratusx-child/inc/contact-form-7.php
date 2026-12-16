@@ -267,7 +267,7 @@ function cf7_validate_mobile_unified($result, $tag)
 /*
  * PPC pages: phone must be a real Indian mobile (10 digits, starts with 6-9, not a dummy like 9999999999).
  * The /ppc/ templates below. Not the older /emr-software-ppc/ and /hospital-information-management-system-ppc/
- * pages, and not Kenya (temp-ppc-ke.php, temp-ppc-ke-meta.php), Ghana (temp-ppc-gh-google.php, temp-ppc-gh-meta.php) or Nigeria (temp-ppc-ng.php), which share
+ * pages, and not Kenya (temp-ppc-ke.php, temp-ppc-ke-meta.php), Ghana (temp-ppc-gh-google.php, temp-ppc-gh-meta.php), Uganda (temp-ppc-ug-google.php) or Nigeria (temp-ppc-ng.php), which share
  * "PPC Form" with the HMS pages, so the rule goes by the page the form was sent from, not by the form.
  */
 function hr_ppc_india_phone_templates()
