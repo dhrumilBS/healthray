@@ -108,9 +108,12 @@
 		if (HR.adsConversion && typeof window.gtag === 'function') {
 			window.gtag('event', 'conversion', { send_to: HR.adsConversion });
 		}
+		if (HR.metaLead && typeof window.fbq === 'function') {
+			window.fbq('track', 'Lead');
+		}
 	});
 
-	// Section 8: the doctor quotes change by themselves once the section is on screen. A click on a face stops it.
+	// Section 8: the doctor quotes change by themselves once the section is on screen.
 	var u8 = document.getElementById('u8');
 	if (u8) {
 		var faces = u8.querySelectorAll('[data-f]');
@@ -119,7 +122,7 @@
 		var at = 0;
 		var timer = null;
 		var seen = false;
-		var stopped = false;
+		var hovered = false;
 
 		// Hold the panel at the tallest quote, so the page does not jump.
 		var fit = function () {
@@ -138,12 +141,13 @@
 			faces.forEach(function (f, k) { f.classList.toggle('on', k === n); });
 			quotes.forEach(function (q, k) { q.classList.toggle('on', k === n); });
 		};
+		// Auto slide, endless: each quote stays 2.5 seconds, then the next; after the last, the first again.
 		var wait = function () {
-			return Math.max(4000, quotes[at].textContent.length * 60);
+			return 2500;
 		};
 		var play = function () {
 			clearTimeout(timer);
-			if (stopped || !seen) {
+			if (!seen || hovered) {
 				return;
 			}
 			timer = setTimeout(function () {
@@ -155,31 +159,40 @@
 		fit();
 		window.addEventListener('load', fit);
 		window.addEventListener('resize', fit);
+		// A click on a face shows that doctor, then the slide carries on from there.
 		faces.forEach(function (f, k) {
 			f.addEventListener('click', function () {
-				stopped = true;
-				clearTimeout(timer);
 				show(k);
+				play();
 			});
 		});
-		u8.addEventListener('mouseenter', function () { clearTimeout(timer); });
-		u8.addEventListener('mouseleave', play);
-
-		var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (!reduce) {
-			if ('IntersectionObserver' in window) {
-				new IntersectionObserver(function (entries) {
-					seen = entries[0].isIntersecting;
-					if (seen) {
-						play();
-					} else {
-						clearTimeout(timer);
-					}
-				}, { threshold: 0.4 }).observe(u8);
-			} else {
-				seen = true;
+		// Pause only while a mouse is over the section (taps on phones do not pause it).
+		u8.addEventListener('pointerenter', function (e) {
+			if (e.pointerType === 'mouse') {
+				hovered = true;
+				clearTimeout(timer);
+			}
+		});
+		u8.addEventListener('pointerleave', function (e) {
+			if (e.pointerType === 'mouse') {
+				hovered = false;
 				play();
 			}
+		});
+
+		// Slide only while the section is on screen.
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) {
+				seen = entries[0].isIntersecting;
+				if (seen) {
+					play();
+				} else {
+					clearTimeout(timer);
+				}
+			}, { threshold: 0.4 }).observe(u8);
+		} else {
+			seen = true;
+			play();
 		}
 	}
 })();

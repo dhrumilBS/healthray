@@ -261,6 +261,17 @@ html { scroll-behavior: smooth; }
 	.ppc-ug .u10-x { font-size: 18px; margin-top: 16px; }
 }
 
+/* Meta page only (temp-ppc-ug-meta.php, .ug-meta) */
+.ppc-ug .ug-meta h1 .mq { display: block; color: #9EC0FF; font-weight: 700; font-size: .82em; letter-spacing: -.01em; margin-bottom: 6px; }
+.ppc-ug .ug-meta .u5 h2 span { display: block; }
+.ppc-ug .ug-meta .u9-x { padding-block: 12px; }
+@container (max-width:900px) {
+	.ppc-ug .ug-meta .uh .eyebrow { letter-spacing: .03em; font-size: 11.5px; }
+	.ppc-ug .ug-meta .u-stars { flex-wrap: nowrap; gap: 0; justify-content: space-between; font-size: 12.5px; }
+	.ppc-ug .ug-meta .u-stars span { gap: 3px; }
+	.ppc-ug .ug-meta .u-stars em { font-size: 10px; }
+}
+
 /* Lead popup (#myPopup, templates/lead-popup.php; base styles in css/ppc-popup.css) */
 .ppc-ug #myPopup { padding: 28px; }
 .ppc-ug #myPopup .widget-heading { text-align: left; margin-bottom: 0; padding-right: 32px; }

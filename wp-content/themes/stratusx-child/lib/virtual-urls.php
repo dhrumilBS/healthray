@@ -63,6 +63,7 @@ function hr_virtual_url_map()
 			83289, // Ghana Google ads (temp-ppc-gh-google.php)
 			83298, // Ghana Meta ads (temp-ppc-gh-meta.php)
 			83331, // Uganda Google ads (temp-ppc-ug-google.php)
+			83344, // Uganda Meta ads (temp-ppc-ug-meta.php)
 		),
 	);
 }
