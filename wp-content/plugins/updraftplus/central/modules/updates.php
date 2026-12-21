@@ -741,7 +741,8 @@ class UpdraftCentral_Updates_Commands extends UpdraftCentral_Commands {
 
 		if (is_null($is_compatible)) {
 			$is_compatible = false;
-			$message = esc_attr(sprintf(__('This % does not provide information to allow determining whether the latest version is compatible with your WordPress or PHP installation.', 'updraftplus'), $type).' '.__('If installing, then proceed with caution by first doing a backup.', 'updraftplus'));
+			// translators: %s: Plugin/theme type
+			$message = esc_attr(sprintf(__('This %s does not provide information to allow determining whether the latest version is compatible with your WordPress or PHP installation.', 'updraftplus'), $type).' '.__('If installing, then proceed with caution by first doing a backup.', 'updraftplus'));
 		}
 
 		return array(

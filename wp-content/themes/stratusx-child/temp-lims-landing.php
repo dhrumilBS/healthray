@@ -48,13 +48,13 @@
     <div class="section-head center">
       <p class="eyebrow">Compliance built in</p>
       <h2 id="compliance-title">One Lab Platform, Every Compliance Standard</h2>
-      <p>Healthray is <strong>NABH-certified healthcare software</strong> - listed on the official NABH portal - HIPAA and ABDM compliant by design, and built to support <strong>NABL (ISO 15189)</strong> accreditation workflows: QC rules, document control, audit trails and inspection-ready reports live at the platform level, so compliance is never your lab's extra work.</p>
+      <p>Healthray is <strong>NABH-certified healthcare software</strong> - listed on the official NABH portal - ABDM compliant by design, following India’s DPDP Act and aligned with HIPAA, and built to support <strong>NABL (ISO 15189)</strong> accreditation workflows: QC rules, document control, audit trails and inspection-ready reports live at the platform level, so compliance is never your lab's extra work.</p>
     </div>
     <div class="comp-grid">
       <a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal">
         <img src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span>
       </a>
-      <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2026/03/Hipaa-healthray-150x150.webp" alt="HIPAA compliant LIMS software" loading="lazy" decoding="async" width="56" height="56"><span>HIPAA</span></div>
+      <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2026/03/Hipaa-healthray-150x150.webp" alt="HIPAA-aligned LIMS software" loading="lazy" decoding="async" width="56" height="56"><span>HIPAA</span></div>
       <a class="comp-item comp-link reveal" href="<?php echo esc_url( HR_ABDM_CERT_URL ); ?>" target="_blank" rel="noopener" title="Official ABDM listing for Healthray (opens a PDF on abdm.gov.in)"><img src="https://healthray.com/wp-content/uploads/2026/12/ayushman-bharat-digital-mission-150x150.webp" alt="ABDM compliant lab software - Ayushman Bharat Digital Mission" loading="lazy" decoding="async" width="56" height="56"><span>ABDM</span></a>
       <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2026/12/abha-healthray-emblem-150x150.webp" alt="ABHA integrated laboratory information management system" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
       <div class="comp-item reveal"><img src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt="NHA approved LIMS software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>

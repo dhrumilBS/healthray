@@ -23,6 +23,7 @@ class Module extends Module_Base {
 			'Login',
 			'Site_Health',
 			'Wporg',
+			'Content',
 		];
 
 		$this->register_components( $components );

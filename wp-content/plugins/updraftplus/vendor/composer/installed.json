@@ -141,7 +141,7 @@
             "version_normalized": "dev-master",
             "source": {
                 "type": "git",
-                "url": "ssh://git@source.updraftplus.com:20022/team-updraft/mirrors/guzzle3.git",
+                "url": "ssh://git@source-int.updraftplus.com:20022/team-updraft/mirrors/guzzle3.git",
                 "reference": "33e727db47ca87262814f3ced23642261452c2f0"
             },
             "dist": {
@@ -707,17 +707,17 @@
         },
         {
             "name": "phpseclib/phpseclib",
-            "version": "3.0.58",
-            "version_normalized": "3.0.58.0",
+            "version": "3.0.59",
+            "version_normalized": "3.0.59.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpseclib/phpseclib.git",
-                "reference": "91f3a6436bb84040ac0cf49e761977f17d16a39b"
+                "reference": "527959f6f26591d532c07cf1c426585ef7279fa9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/91f3a6436bb84040ac0cf49e761977f17d16a39b",
-                "reference": "91f3a6436bb84040ac0cf49e761977f17d16a39b",
+                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/527959f6f26591d532c07cf1c426585ef7279fa9",
+                "reference": "527959f6f26591d532c07cf1c426585ef7279fa9",
                 "shasum": ""
             },
             "require": {
@@ -735,7 +735,7 @@
                 "ext-mcrypt": "Install the Mcrypt extension in order to speed up a few other cryptographic operations.",
                 "ext-openssl": "Install the OpenSSL extension in order to speed up a wide variety of cryptographic operations."
             },
-            "time": "2026-11-02T10:45:48+00:00",
+            "time": "2026-11-20T07:39:42+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -800,7 +800,7 @@
             ],
             "support": {
                 "issues": "https://github.com/phpseclib/phpseclib/issues",
-                "source": "https://github.com/phpseclib/phpseclib/tree/3.0.58"
+                "source": "https://github.com/phpseclib/phpseclib/tree/3.0.59"
             },
             "funding": [
                 {
@@ -820,29 +820,29 @@
         },
         {
             "name": "phpseclib/phpseclib2_compat",
-            "version": "1.0.11",
-            "version_normalized": "1.0.11.0",
+            "version": "1.0.12",
+            "version_normalized": "1.0.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpseclib/phpseclib2_compat.git",
-                "reference": "c43571344e6e11e757a8e9a046cb709e814b3356"
+                "reference": "1e36f3920a278ce191bc44c1db8a7e62fb44918f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpseclib/phpseclib2_compat/zipball/c43571344e6e11e757a8e9a046cb709e814b3356",
-                "reference": "c43571344e6e11e757a8e9a046cb709e814b3356",
+                "url": "https://api.github.com/repos/phpseclib/phpseclib2_compat/zipball/1e36f3920a278ce191bc44c1db8a7e62fb44918f",
+                "reference": "1e36f3920a278ce191bc44c1db8a7e62fb44918f",
                 "shasum": ""
             },
             "require": {
                 "phpseclib/phpseclib": "^3.0"
             },
             "provide": {
-                "phpseclib/phpseclib": "2.0.56"
+                "phpseclib/phpseclib": "2.0.57"
             },
             "require-dev": {
                 "phpunit/phpunit": "^5.7|^6.0|^9.4"
             },
-            "time": "2026-11-02T10:58:26+00:00",
+            "time": "2026-11-20T08:10:24+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -984,7 +984,7 @@
             "version_normalized": "dev-master",
             "source": {
                 "type": "git",
-                "url": "ssh://git@source.updraftplus.com:20022/team-updraft/mirrors/php-opencloud.git",
+                "url": "ssh://git@source-int.updraftplus.com:20022/team-updraft/mirrors/php-opencloud.git",
                 "reference": "062bf8bb3432c6e0f68e21a2f6dd5f02f2fc19d7"
             },
             "dist": {
@@ -1585,7 +1585,7 @@
             "version_normalized": "3.1.12.0",
             "source": {
                 "type": "git",
-                "url": "ssh://git@source.updraftplus.com:20022/team-updraft/common-libs.git",
+                "url": "ssh://git@source-int.updraftplus.com:20022/team-updraft/common-libs.git",
                 "reference": "ea50c7a4d6047349a1a425cda61a8aa8b756a0ac"
             },
             "dist": {
@@ -1621,7 +1621,7 @@
             "version_normalized": "2.0.1.0",
             "source": {
                 "type": "git",
-                "url": "ssh://git@source.updraftplus.com:20022/team-updraft/lib-onboarding-wizard.git",
+                "url": "ssh://git@source-int.updraftplus.com:20022/team-updraft/lib-onboarding-wizard.git",
                 "reference": "161279f403465318acf89c73d9f9c79a3ea61e64"
             },
             "dist": {

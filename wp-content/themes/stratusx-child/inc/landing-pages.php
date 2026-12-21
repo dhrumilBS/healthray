@@ -179,7 +179,7 @@ add_action('wp_head', function () {
 					'operatingSystem' => 'Web, Android, iOS',
 					'applicationCategory' => 'BusinessApplication',
 					'applicationSubCategory' => 'Electronic Medical Records Software',
-					'description' => 'Cloud-based EMR software for Indian hospitals and clinics. Digital patient records, speciality templates, e-prescriptions with drug-interaction checks, lab and pharmacy integration, ICD-10/11 billing and teleconsultation. ABDM and HIPAA compliant.',
+					'description' => 'Cloud-based EMR software for Indian hospitals and clinics. Digital patient records, speciality templates, e-prescriptions with drug-interaction checks, lab and pharmacy integration, ICD-10/11 billing and teleconsultation. ABDM compliant and HIPAA-aligned.',
 					'url' => $page_url,
 					'publisher' => array('@id' => home_url('/') . '#organization'),
 					'offers' => array(
@@ -1139,7 +1139,7 @@ function healthray_awards_faq_items()
 	return array(
 		array('q' => 'Is Healthray ABDM compliant?', 'a' => "Yes. Healthray is NHA approved and ABDM compliant. ABHA creation and verification, and linking records to the patient's ABHA, happen inside the normal OPD and IPD workflow, with no separate portal.",),
 		array('q' => 'Is Healthray NABH certified?', 'a' => 'Yes. Healthray is NABH-certified healthcare software, listed on the official portal of the National Accreditation Board for Hospitals & Healthcare Providers. For hospitals pursuing or maintaining NABH accreditation, it generates the documentation assessors look for as part of daily work.',),
-		array('q' => 'What security certifications does Healthray hold?', 'a' => 'Healthray is ISO 27001 certified for information security and is HIPAA compliant. Its application is security-audited by a CERT-In empanelled auditor, and it enforces role-based access control, encryption in transit and at rest, and complete audit logs.',),
+		array('q' => 'What security certifications does Healthray hold?', 'a' => 'Healthray is ISO 27001 certified for information security, follows India’s DPDP Act and is HIPAA-aligned. Its application is security-audited by a CERT-In empanelled auditor, and it enforces role-based access control, encryption in transit and at rest, and complete audit logs.',),
 		array('q' => 'Which health data standards does Healthray support?', 'a' => 'Healthray uses HL7 and FHIR for interoperability and SNOMED CT and ICD-10/11 for clinical terminology and coding, so records can be exchanged with laboratories, insurers and other ABDM-connected providers.',),
 		array('q' => 'Is Healthray approved by the National Health Authority?', 'a' => 'Yes. Healthray is NHA approved under the Ayushman Bharat Digital Mission, so hospitals can create ABHA numbers and link health records through the ABDM ecosystem.',),
 		array('q' => 'How is Healthray rated by its users?', 'a' => 'Healthray is rated 4.8 out of 5 on Capterra and SoftwareSuggest and is used by 2,500+ hospitals, clinics, laboratories and pharmacies across India.',),
@@ -1298,7 +1298,7 @@ function healthray_doctor_app_faq_items()
 		array('q' => 'Is the Healthray doctor mobile app free to download?', 'a' => 'Yes. The app is free to download on Android and iOS, and you sign in with your Healthray account. Book a free demo and our team will set you up.',),
 		array('q' => 'Which devices does the doctor mobile app support?', 'a' => 'The app works on Android phones from Google Play and on iPhones from the App Store, and it stays in sync with the web version you use at the hospital.',),
 		array('q' => 'Can I write e-prescriptions from the doctor mobile app?', 'a' => 'Yes. You can write and share e-prescriptions from your phone, and each one saves to the same patient record your front desk and pharmacy use.',),
-		array('q' => 'Is patient data on the doctor mobile app secure?', 'a' => 'Yes. Healthray is ISO 27001 certified and HIPAA compliant, and it is ABDM compliant and NHA approved, so patient data is protected to recognised standards.',),
+		array('q' => 'Is patient data on the doctor mobile app secure?', 'a' => 'Yes. Healthray is ISO 27001 certified, follows India’s DPDP Act and is HIPAA-aligned, and it is ABDM compliant and NHA approved, so patient data is protected to recognised standards.',),
 		array('q' => 'Does the doctor mobile app work with my existing Healthray system?', 'a' => 'Yes. The app shows the same records as your Healthray EMR and EHR, so what you see on your phone is what your team sees at the hospital. Data migration and staff training are included.',),
 		array('q' => 'How long does it take to get started with the doctor mobile app?', 'a' => 'Most hospitals start in 1 to 3 weeks. Data migration and staff training are included, and support is available 24x7 in English, Hindi and Gujarati.',),
 	);
@@ -1314,7 +1314,7 @@ function healthray_patient_app_faq_items()
 		array('q' => 'Can patients book appointments and get reminders?', 'a' => 'Yes. Patients book and reschedule appointments from the app and get a reminder before each visit, plus medicine reminders that help them stay on their treatment.',),
 		array('q' => 'Can patients see their prescriptions and lab reports?', 'a' => 'Yes. Prescriptions, lab reports, past visits and bills sit in one place on the patient\'s phone, ready to read or share whenever they need them.',),
 		array('q' => 'Can patients pay bills and consult a doctor online?', 'a' => 'Yes. Bills are raised digitally and paid online in a click, and patients can consult doctors by video, audio or chat, all linked to the same record.',),
-		array('q' => 'Is patient data in the app secure?', 'a' => 'Yes. Healthray is ISO 27001 certified and HIPAA compliant, ABDM compliant and NABH certified, and you get 24x7 support in English, Hindi and Gujarati.',),
+		array('q' => 'Is patient data in the app secure?', 'a' => 'Yes. Healthray is ISO 27001 certified, HIPAA-aligned, ABDM compliant and NABH certified, and you get 24x7 support in English, Hindi and Gujarati.',),
 	);
 }
 
@@ -1342,7 +1342,7 @@ function healthray_billing_services_faq_items()
 		array('q' => 'What billing can our team handle in Healthray?', 'a' => 'Your team can raise OPD, IPD, cashless TPA and Ayushman bills, apply rate lists and GST, record payments, manage discounts and refunds, and run collection, discount and revenue-leakage reports.',),
 		array('q' => 'How does Healthray help improve collections?', 'a' => 'Charges from every department are added to the bill as care happens, so fewer are missed. Claims are tracked to payment and the revenue-leakage report flags money that slipped through, so your finance team can act on it.',),
 		array('q' => 'Can we file insurance and government scheme claims?', 'a' => 'Yes. Your team can file cashless TPA, insurance and Ayushman Bharat claims from the bill and track each one to payment. Healthray is integrated with NHCX, the government\'s online claims system, and is ABDM compliant and NHA approved.',),
-		array('q' => 'Is our financial data secure and compliant?', 'a' => 'Yes. Healthray is ISO 27001 certified, HIPAA compliant and NABH certified, and it uses the HL7 and FHIR standards. Bills follow the required format with GST applied correctly.',),
+		array('q' => 'Is our financial data secure and compliant?', 'a' => 'Yes. Healthray is ISO 27001 certified, HIPAA-aligned and NABH certified, and it uses the HL7 and FHIR standards. Bills follow the required format with GST applied correctly.',),
 		array('q' => 'How long does it take to start, and what support do we get?', 'a' => 'Most hospitals start in 1 to 3 weeks, with data migration and staff training included. You get 24x7 support in English, Hindi and Gujarati, plus a free demo before you decide.',),
 	);
 }

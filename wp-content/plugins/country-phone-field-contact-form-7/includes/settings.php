@@ -11,19 +11,23 @@
 
     public function __construct(){
         
-        add_action('admin_menu', array($this, 'nb_cpf_setting_menu'));
+        add_action('admin_menu', array($this, 'nb_cpf_setting_menu'), 10);
         /**
 		 * register our tb_sub_box_settings_init to the admin_init action hook
 		*/
 		add_action( 'admin_init',  array($this, 'nb_cpf_settings_options'));
     }
 
-    public function nb_cpf_setting_menu(){
-
-        add_submenu_page( 'wpcf7', __('Country and Phone field settings', 'nb-cpf'), 
-    __('CPF Settings', 'nb-cpf'), 'manage_options', 'cpf-settings', array( $this, 'cpf_setting_tabs' ) );
-
-    }
+    public function nb_cpf_setting_menu() {
+		add_submenu_page(
+			'wpcf7-dashboard',
+			__( 'Country and Phone field settings', 'nb-cpf' ),
+			__( 'CPF Settings', 'nb-cpf' ),
+			'manage_options',
+			'cpf-settings',
+			array( $this, 'cpf_setting_tabs' )
+		);
+	}
 
     public function cpf_setting_tabs(){
         // check user capabilities

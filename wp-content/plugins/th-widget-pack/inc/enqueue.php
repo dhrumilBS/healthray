@@ -215,6 +215,7 @@ if (is_admin()) {
 
     function add_th_icons($types) {
         $types['th_room_icons'] = esc_html__('Icon List', 'bellevue');
+        return $types;
     }
 
     function ot_type_th_room_icons($args = array()) {

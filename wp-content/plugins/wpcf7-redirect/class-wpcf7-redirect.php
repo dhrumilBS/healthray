@@ -94,7 +94,7 @@ class Wpcf7_Redirect {
 			'has_upgrade_menu'     => false,
 			'premium_support_link' => $has_legacy ? 'https://users.freemius.com/login' : '',
 			'upgrade_link'         => tsdk_utmify( wpcf7_redirect_upgrade_url(), 'floatWidget' ),
-			'documentation_link'   => tsdk_utmify( 'https://docs.themeisle.com/collection/2014-redirection-for-contact-form-7', 'floatWidget' ),
+			'documentation_link'   => tsdk_utmify( 'https://docs.themeisle.com/redirection-for-contact-form-7/', 'floatWidget' ),
 		);
 	}
 
@@ -281,11 +281,15 @@ class Wpcf7_Redirect {
 	/**
 	 * Set the black friday data.
 	 *
-	 * @param array $configs The configuration array for the loaded products.
-	 * @return array
+	 * @param array<string, array<string, mixed>|null> $configs The configuration array for the loaded products.
+	 * @return array<string, array<string, mixed>|null>
 	 */
 	public function add_black_friday_data( $configs ) {
-		$config = $configs['default'];
+		if ( empty( $configs ) ) {
+			return $configs;
+		}
+
+		$config = $configs['default'] ?? array();
 
 		$message   = __( 'Conditional redirects, submission logging, Stripe & PayPal integration. Automate what you\'re doing with workarounds. Exclusively for existing RCF7 users.', 'wpcf7-redirect' );
 		$cta_label = __( 'Get RCF7 Pro', 'wpcf7-redirect' );
@@ -305,11 +309,13 @@ class Wpcf7_Redirect {
 			'wpcf7r-twilio'            => 'WPCF7R_TWILIO_BASENAME',
 			'wpcf7r-create-post'       => 'WPCF7R_CREATE_POST_BASENAME',
 		);
+		$expired_statuses = array( 'expired', 'active_expired', 'active-expired' );
 		$is_pro           = false;
 		$max_plan         = 0;
 		$license_key      = false;
 		$license_status   = false;
-		$has_expired      = false; // Track if any of the addons have expired. If yes, show it as priority.
+		$expired_plan     = 0; // An expired addon takes priority: its renewal is the promotion shown.
+		$expired_key      = false;
 		$pro_product_slug = '';
 
 		foreach ( $addons as $addon_slug => $addon_basefile_constant ) {
@@ -318,25 +324,39 @@ class Wpcf7_Redirect {
 			}
 
 			$plan = intval( apply_filters( 'product_' . $addon_slug . '_license_plan', 0 ) );
+			if ( $plan < 1 ) {
+				continue;
+			}
+
+			$key = apply_filters( 'product_' . $addon_slug . '_license_key', false );
+			// `true` asks the SDK to report a valid license past its expiry date as `active_expired`.
+			$status = apply_filters( 'product_' . $addon_slug . '_license_status', true );
+
+			if ( $plan > $expired_plan && in_array( $status, $expired_statuses, true ) ) {
+				$expired_plan = $plan;
+				$expired_key  = $key;
+			}
+
 			if ( $plan > $max_plan ) {
 				$is_pro         = true;
 				$max_plan       = $plan;
-				$license_key    = apply_filters( 'product_' . $addon_slug . '_license_key', false );
-				$license_status = apply_filters( 'product_' . $addon_slug . '_license_status', false );
-				$has_expired    = $has_expired || 'expired' === $license_status || 'active-expired' === $license_status;
+				$license_key    = $key;
+				$license_status = $status;
 			}
 		}
 
-		$is_valid   = 'valid' === $license_status;
-		$is_expired = 'expired' === $license_status || 'active-expired' === $license_status;
+		$is_expired = $expired_plan > 0;
+		$is_valid   = ! $is_expired && 'valid' === $license_status;
 
-		if ( $is_valid && ! $has_expired ) {
+		if ( $is_valid ) {
 			// translators: %s is the discount percentage.
 			$config['plugin_meta_message'] = sprintf( __( 'Black Friday Sale - up to %s off', 'wpcf7-redirect' ), '30%' );
 			// translators: %1$s - discount, %2$s - discount.
 			$message   = sprintf( __( 'Upgrade your RCF7 Pro plan: %1$s off this week. Already on the plan you need? Renew early and save up to %2$s.', 'wpcf7-redirect' ), '30%', '20%' );
 			$cta_label = __( 'See your options', 'wpcf7-redirect' );
 		} elseif ( $is_expired ) {
+			// translators: %s is the discount percentage.
+			$config['upgrade_menu_text'] = sprintf( __( 'BF Sale - %s off', 'wpcf7-redirect' ), '50%' );
 			// translators: %s is the discount percentage.
 			$config['plugin_meta_message'] = sprintf( __( 'Black Friday Sale - %s off', 'wpcf7-redirect' ), '50%' );
 			$message                       = __( 'Your RCF7 Pro features are still here, just locked. Renew at a reduced rate this week.', 'wpcf7-redirect' );
@@ -346,11 +366,14 @@ class Wpcf7_Redirect {
 			$config['plugin_meta_message'] = sprintf( __( 'Black Friday Sale - %s off', 'wpcf7-redirect' ), '60%' );
 			// translators: %s - discount.
 			$config['title'] = sprintf( __( 'RCF7 Pro: %s off this week', 'wpcf7-redirect' ), '60%' );
+			// translators: %s is the discount percentage.
+			$config['upgrade_menu_text'] = sprintf( __( 'BF Sale - %s off', 'wpcf7-redirect' ), '60%' );
 		}
 
 		$url_params = array(
 			'utm_term' => $is_pro ? 'plan-' . $max_plan : 'free',
-			'lkey'     => $license_key,
+			// The Plugins screen prints this link as is, so only a user who manages plugins gets the key.
+			'lkey'     => current_user_can( 'install_plugins' ) ? ( $is_expired ? $expired_key : $license_key ) : false,
 			'expired'  => $is_expired ? '1' : false,
 		);
 

@@ -45,6 +45,9 @@ abstract class Route {
 			return new \WP_Error( 'invalid_site_id', 'Invalid site ID in token.', [ 'status' => \WP_Http::FORBIDDEN ] );
 		}
 
+		// Authenticated Manage request: make sure the system user does not use the legacy login.
+		System_User::maybe_migrate_legacy_login();
+
 		$system_user = System_User::get_system_user();
 
 		if ( ! $system_user ) {

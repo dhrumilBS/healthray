@@ -3,9 +3,9 @@ Contributors: narinderbisht
 Donate link: https://www.paypal.com/paypalme/narinderbisht
 Tags: contact form 7, country dropdown plugin, international telephone input, Country & Phone Field, WordPress plugin
 Requires at least: 6.0
-Tested up to: 6.9.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable Tag: 2.6.4
+Stable Tag: 2.6.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -258,3 +258,6 @@ Please use contact form 7 standard featured minlength and maxlength option. It w
 
 2.6.5
 * IP address fetch API error fixed.
+
+2.6.6
+* Tested upto WP 7.2

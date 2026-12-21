@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: UpdraftPlus - Backup/Restore 1.26.16\n"
+"Project-Id-Version: UpdraftPlus - Backup/Restore 1.26.17\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/updraftplus\n"
 "Last-Translator: Team Updraft <mail@example.com>\n"
 "Language-Team: Team Updraft <mail@example.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T10:44:27+00:00\n"
+"POT-Creation-Date: 2026-12-08T11:54:43+00:00\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: updraftplus\n"
 
@@ -206,10 +206,10 @@ msgstr ""
 #: admin.php:1600
 #: admin.php:1628
 #: admin.php:1713
-#: class-updraftplus.php:724
-#: class-updraftplus.php:794
-#: class-updraftplus.php:799
-#: class-updraftplus.php:804
+#: class-updraftplus.php:725
+#: class-updraftplus.php:795
+#: class-updraftplus.php:800
+#: class-updraftplus.php:805
 msgid "UpdraftPlus notice:"
 msgstr ""
 
@@ -270,13 +270,13 @@ msgstr ""
 #: addons/webdav.php:847
 #: addons/webdav.php:867
 #: methods/addon-base-v2.php:275
-#: methods/openstack-base.php:475
+#: methods/openstack-base.php:489
 #, php-format
 msgid "%s Error"
 msgstr ""
 
 #: addons/azure.php:485
-#: class-updraftplus.php:5000
+#: class-updraftplus.php:5015
 #: methods/googledrive.php:1547
 #: methods/s3.php:410
 msgid "File not found"
@@ -321,8 +321,8 @@ msgstr ""
 #: admin.php:5067
 #: admin.php:5079
 #: admin.php:5084
-#: admin.php:7071
-#: admin.php:7426
+#: admin.php:7073
+#: admin.php:7428
 #: includes/migrator-lite.php:748
 #: methods/cloudfiles-new.php:333
 #: methods/cloudfiles-new.php:350
@@ -330,7 +330,7 @@ msgstr ""
 #: methods/dreamobjects.php:222
 #: methods/dreamobjects.php:241
 #: methods/ftp.php:137
-#: methods/openstack-base.php:601
+#: methods/openstack-base.php:615
 #: methods/openstack2.php:268
 #: methods/s3.php:997
 #: methods/s3.php:1006
@@ -361,7 +361,7 @@ msgid "Create Azure credentials in your Azure developer console."
 msgstr ""
 
 #: addons/azure.php:868
-#: addons/onedrive.php:1372
+#: addons/onedrive.php:1370
 #: methods/dreamobjects.php:269
 msgid "For more detailed instructions, follow this link."
 msgstr ""
@@ -438,7 +438,7 @@ msgstr ""
 #. translators: %s: Untranslated string "Google Drive".
 #: addons/azure.php:888
 #: addons/google-enhanced.php:140
-#: addons/onedrive.php:1387
+#: addons/onedrive.php:1385
 #, php-format
 msgid "If you leave it blank, then the backup will be placed in the root of your %s"
 msgstr ""
@@ -512,19 +512,19 @@ msgstr ""
 #: admin.php:111
 #: admin.php:982
 #: admin.php:1646
-#: class-updraftplus.php:5556
+#: class-updraftplus.php:5574
 #: includes/class-remote-send.php:362
 #: includes/class-remote-send.php:409
 #: includes/class-remote-send.php:415
 #: includes/class-remote-send.php:417
 #: includes/class-remote-send.php:421
-#: includes/class-remote-send.php:497
-#: includes/class-remote-send.php:555
-#: includes/class-remote-send.php:585
-#: includes/class-remote-send.php:629
-#: includes/class-remote-send.php:639
-#: includes/class-remote-send.php:644
-#: includes/class-remote-send.php:656
+#: includes/class-remote-send.php:501
+#: includes/class-remote-send.php:559
+#: includes/class-remote-send.php:589
+#: includes/class-remote-send.php:633
+#: includes/class-remote-send.php:643
+#: includes/class-remote-send.php:648
+#: includes/class-remote-send.php:660
 #: includes/class-search-replace.php:341
 #: includes/class-search-replace.php:591
 #: includes/migrator-lite.php:683
@@ -568,7 +568,7 @@ msgstr ""
 #: addons/backblaze.php:694
 #: methods/cloudfiles.php:229
 #: methods/dropbox2.php:403
-#: methods/openstack-base.php:121
+#: methods/openstack-base.php:135
 msgid "No settings were found"
 msgstr ""
 
@@ -749,9 +749,9 @@ msgstr ""
 #: addons/cloudfiles-enhanced.php:177
 #: addons/s3-enhanced.php:301
 #: methods/cloudfiles-new.php:84
-#: methods/openstack-base.php:504
-#: methods/openstack-base.php:506
-#: methods/openstack-base.php:529
+#: methods/openstack-base.php:518
+#: methods/openstack-base.php:520
+#: methods/openstack-base.php:543
 #: methods/openstack2.php:69
 msgid "Authorisation failed (check your credentials)"
 msgstr ""
@@ -884,7 +884,7 @@ msgstr ""
 #. translators: %s: Untranslated string "Google Drive".
 #: addons/google-enhanced.php:111
 #: addons/google-enhanced.php:135
-#: addons/onedrive.php:1387
+#: addons/onedrive.php:1385
 #, php-format
 msgid "Enter the path of the %s folder you wish to use here."
 msgstr ""
@@ -899,7 +899,7 @@ msgstr ""
 #: addons/google-enhanced.php:114
 #: addons/google-enhanced.php:138
 #: addons/googlecloud.php:1447
-#: addons/onedrive.php:1387
+#: addons/onedrive.php:1385
 #, php-format
 msgid "e.g. %s"
 msgstr ""
@@ -1143,7 +1143,7 @@ msgstr ""
 
 #. translators: %s: Authentication service name (e.g., Dropbox)
 #: addons/googlecloud.php:520
-#: addons/onedrive.php:1170
+#: addons/onedrive.php:1168
 #: addons/pcloud.php:691
 #: includes/Dropbox2/OAuth/Consumer/ConsumerAbstract.php:130
 #: methods/googledrive.php:536
@@ -1152,7 +1152,7 @@ msgstr ""
 
 #. translators: %s: Authentication service name (e.g., Dropbox)
 #: addons/googlecloud.php:520
-#: addons/onedrive.php:1170
+#: addons/onedrive.php:1168
 #: addons/pcloud.php:691
 #: includes/Dropbox2/OAuth/Consumer/ConsumerAbstract.php:130
 #: methods/googledrive.php:537
@@ -1160,7 +1160,7 @@ msgid "Specifically, you are looking for the component that sends output (most l
 msgstr ""
 
 #: addons/googlecloud.php:520
-#: addons/onedrive.php:1170
+#: addons/onedrive.php:1168
 #: addons/pcloud.php:691
 #: methods/googledrive.php:538
 msgid "Turning off any debugging settings may also help)."
@@ -1194,12 +1194,12 @@ msgstr ""
 #: admin.php:2945
 #: admin.php:2975
 #: admin.php:2991
-#: class-updraftplus.php:1278
-#: class-updraftplus.php:1285
-#: class-updraftplus.php:5215
-#: class-updraftplus.php:5221
-#: class-updraftplus.php:5450
-#: class-updraftplus.php:5533
+#: class-updraftplus.php:1279
+#: class-updraftplus.php:1286
+#: class-updraftplus.php:5230
+#: class-updraftplus.php:5236
+#: class-updraftplus.php:5465
+#: class-updraftplus.php:5551
 #: methods/googledrive.php:645
 #: methods/s3.php:409
 #, php-format
@@ -1259,7 +1259,7 @@ msgstr ""
 
 #: addons/googlecloud.php:957
 #: addons/onedrive.php:1040
-#: addons/onedrive.php:1051
+#: addons/onedrive.php:1049
 #: methods/googledrive.php:693
 #: methods/googledrive.php:706
 msgid "However, subsequent access attempts failed:"
@@ -1267,14 +1267,14 @@ msgstr ""
 
 #: addons/googlecloud.php:978
 #: addons/googlecloud.php:1111
-#: addons/onedrive.php:1072
+#: addons/onedrive.php:1070
 #: addons/sftp.php:816
 #: addons/sftp.php:821
 #: addons/wp-cli.php:510
 #: methods/addon-base-v2.php:392
 #: methods/cloudfiles.php:594
 #: methods/googledrive.php:729
-#: methods/openstack-base.php:557
+#: methods/openstack-base.php:571
 #: methods/s3.php:1630
 msgid "Success"
 msgstr ""
@@ -1282,7 +1282,7 @@ msgstr ""
 #. translators: %s: Translated string "Google Cloud".
 #. translators: %s: Storage provider name
 #: addons/googlecloud.php:981
-#: addons/onedrive.php:1072
+#: addons/onedrive.php:1070
 #: methods/googledrive.php:732
 #, php-format
 msgid "you have authenticated your %s account."
@@ -1395,7 +1395,7 @@ msgid "Do not confuse %1$s with %2$s - they are separate things."
 msgstr ""
 
 #: addons/googlecloud.php:1423
-#: addons/onedrive.php:1381
+#: addons/onedrive.php:1379
 #: methods/googledrive.php:1620
 msgid "Client ID"
 msgstr ""
@@ -1406,7 +1406,7 @@ msgid "If Google later shows you the message \"invalid_client\", then you did no
 msgstr ""
 
 #: addons/googlecloud.php:1425
-#: addons/onedrive.php:1383
+#: addons/onedrive.php:1381
 #: methods/googledrive.php:1622
 msgid "Client Secret"
 msgstr ""
@@ -1440,9 +1440,9 @@ msgstr ""
 #: admin.php:1500
 #: admin.php:1535
 #: admin.php:3252
-#: admin.php:6012
+#: admin.php:6014
 #: backup.php:4472
-#: class-updraftplus.php:5584
+#: class-updraftplus.php:5602
 #: templates/wp-admin/advanced/db-size.php:8
 #: updraftplus.php:251
 msgid "Go here for more information."
@@ -1531,7 +1531,7 @@ msgstr ""
 #. translators: %s: Service name
 #: addons/googlecloud.php:1470
 #: addons/googlecloud.php:1534
-#: includes/class-onboarding.php:410
+#: includes/class-onboarding.php:412
 #: methods/googledrive.php:1645
 #: methods/googledrive.php:1837
 #, php-format
@@ -1549,7 +1549,7 @@ msgstr ""
 #. translators: %s: Service name
 #. translators: %s: Storage provider name
 #: addons/googlecloud.php:1481
-#: addons/onedrive.php:1395
+#: addons/onedrive.php:1393
 #: addons/pcloud.php:582
 #: methods/backup-module.php:732
 #: methods/dropbox2.php:642
@@ -1561,7 +1561,7 @@ msgstr ""
 #. translators: %s: Owner Name.
 #. translators: %s: Account holder's name with email
 #: addons/googlecloud.php:1502
-#: addons/onedrive.php:1420
+#: addons/onedrive.php:1418
 #: addons/pcloud.php:601
 #: methods/dropbox2.php:786
 #, php-format
@@ -1723,7 +1723,7 @@ msgstr ""
 #: addons/webdav.php:468
 #: admin.php:1155
 #: admin.php:3690
-#: includes/class-onboarding.php:612
+#: includes/class-onboarding.php:614
 #: methods/openstack2.php:300
 #: methods/updraftvault.php:634
 #: templates/wp-admin/settings/updraftcentral-connect.php:50
@@ -1841,7 +1841,7 @@ msgid "other content from wp-content"
 msgstr ""
 
 #: addons/migrator.php:338
-#: class-updraftplus.php:2172
+#: class-updraftplus.php:2173
 msgid "Must-use plugins"
 msgstr ""
 
@@ -2056,7 +2056,7 @@ msgstr ""
 #: addons/sftp.php:754
 #: addons/webdav.php:524
 #: admin.php:1040
-#: includes/class-remote-send.php:616
+#: includes/class-remote-send.php:620
 #: includes/migrator-lite.php:265
 #: methods/addon-base-v2.php:370
 #: methods/cloudfiles-new.php:209
@@ -2203,10 +2203,10 @@ msgstr ""
 #: admin.php:5352
 #: admin.php:5375
 #: admin.php:5385
-#: admin.php:6032
-#: includes/class-remote-send.php:462
+#: admin.php:6034
+#: includes/class-remote-send.php:464
 #: includes/class-wpadmin-commands.php:161
-#: includes/class-wpadmin-commands.php:667
+#: includes/class-wpadmin-commands.php:673
 #: restorer.php:732
 #: templates/wp-admin/settings/delete-and-restore-modals.php:117
 #: templates/wp-admin/settings/delete-and-restore-modals.php:123
@@ -2330,7 +2330,7 @@ msgstr ""
 
 #: addons/morefiles.php:152
 #: addons/morefiles.php:622
-#: includes/class-wpadmin-commands.php:669
+#: includes/class-wpadmin-commands.php:675
 msgid "WordPress Core"
 msgstr ""
 
@@ -2570,7 +2570,7 @@ msgid "Multisite Install"
 msgstr ""
 
 #: addons/multisite.php:612
-#: class-updraftplus.php:2171
+#: class-updraftplus.php:2172
 msgid "Uploads"
 msgstr ""
 
@@ -2678,7 +2678,7 @@ msgstr ""
 #. translators: 1: Service name, 2: Error message with exception details
 #: addons/onedrive.php:981
 #: addons/pcloud.php:745
-#: class-updraftplus.php:677
+#: class-updraftplus.php:678
 #: methods/dropbox2.php:857
 #: methods/dropbox2.php:923
 #: methods/dropbox2.php:946
@@ -2713,15 +2713,15 @@ msgstr ""
 msgid "Your %1$s account name: %2$s"
 msgstr ""
 
-#: addons/onedrive.php:1072
+#: addons/onedrive.php:1070
+#: addons/onedrive.php:1379
 #: addons/onedrive.php:1381
-#: addons/onedrive.php:1383
 msgid "OneDrive"
 msgstr ""
 
 #. translators: %s: Authentication service name (e.g., Dropbox)
 #. translators: %s: Storage provider name
-#: addons/onedrive.php:1170
+#: addons/onedrive.php:1168
 #: addons/pcloud.php:691
 #: includes/Dropbox2/OAuth/Consumer/ConsumerAbstract.php:130
 #: methods/googledrive.php:533
@@ -2729,15 +2729,15 @@ msgstr ""
 msgid "The %s authentication could not go ahead, because something else on your site is breaking it."
 msgstr ""
 
+#: addons/onedrive.php:1235
 #: addons/onedrive.php:1237
-#: addons/onedrive.php:1239
 msgid "authorization failed:"
 msgstr ""
 
 #. translators: 1: Privacy policy link, 2: Service name
 #. translators: 1: Link to privacy policy, 2: Service name
 #. translators: 1: Privacy policy link, 2: Storage provider name
-#: addons/onedrive.php:1365
+#: addons/onedrive.php:1363
 #: addons/pcloud.php:574
 #: methods/dropbox2.php:623
 #: methods/googledrive.php:1636
@@ -2745,84 +2745,84 @@ msgstr ""
 msgid "Please read %1$s for use of our %2$s authorization app (none of your backup data is sent to us)."
 msgstr ""
 
-#: addons/onedrive.php:1366
+#: addons/onedrive.php:1364
 #: addons/pcloud.php:575
 #: methods/dropbox2.php:625
 #: methods/googledrive.php:1637
 msgid "this privacy policy"
 msgstr ""
 
-#: addons/onedrive.php:1371
+#: addons/onedrive.php:1369
 msgid "Create OneDrive credentials in your OneDrive developer console."
 msgstr ""
 
-#: addons/onedrive.php:1373
+#: addons/onedrive.php:1371
 msgid "This site uses a URL which is either non-HTTPS, or is localhost or 127.0.0.1 URL."
 msgstr ""
 
 #. translators: 1: Plugin name, 2: Service name
-#: addons/onedrive.php:1376
+#: addons/onedrive.php:1374
 #, php-format
 msgid "As such, you must use the main %1$s %2$s App to authenticate with your account."
 msgstr ""
 
-#: addons/onedrive.php:1380
+#: addons/onedrive.php:1378
 msgid "You must add the following as the authorized redirect URI in your OneDrive console (under \"API Settings\") when asked"
 msgstr ""
 
-#: addons/onedrive.php:1382
+#: addons/onedrive.php:1380
 msgid "If OneDrive later shows you the message \"unauthorized_client\", then you did not enter a valid client ID here."
 msgstr ""
 
-#: addons/onedrive.php:1385
+#: addons/onedrive.php:1383
 #: restorer.php:1616
 msgid "folder"
 msgstr ""
 
-#: addons/onedrive.php:1386
+#: addons/onedrive.php:1384
 #: methods/googledrive.php:1652
 msgid "Enter your folder name"
 msgstr ""
 
-#: addons/onedrive.php:1387
+#: addons/onedrive.php:1385
 #, php-format
 msgid "N.B. %s is not case-sensitive."
 msgstr ""
 
-#: addons/onedrive.php:1388
+#: addons/onedrive.php:1386
 msgid "Account type"
 msgstr ""
 
-#: addons/onedrive.php:1390
+#: addons/onedrive.php:1388
 msgid "OneDrive International"
 msgstr ""
 
-#: addons/onedrive.php:1391
+#: addons/onedrive.php:1389
 msgid "OneDrive Germany"
 msgstr ""
 
 #. translators: %s: Service name
-#: addons/onedrive.php:1393
+#: addons/onedrive.php:1391
 #: addons/pcloud.php:580
 #: methods/dropbox2.php:635
 #, php-format
 msgid "Authenticate with %s"
 msgstr ""
 
-#: addons/onedrive.php:1394
+#: addons/onedrive.php:1392
 #: addons/pcloud.php:581
 #: methods/dropbox2.php:638
 msgid "(You are already authenticated)."
 msgstr ""
 
-#: addons/onedrive.php:1397
+#: addons/onedrive.php:1395
 #: methods/backup-module.php:653
 #: methods/dropbox2.php:643
 msgid "Ensure you are logged into the correct account before continuing."
 msgstr ""
 
 #. translators: %s: Storage provider name
-#: addons/onedrive.php:1398
+#: addons/onedrive.php:1396
 #: methods/googledrive.php:1643
 #, php-format
 msgid "<strong>After</strong> you have saved your settings (by clicking 'Save Changes' below), then come back here once and follow this link to complete authentication with %s."
@@ -2891,8 +2891,8 @@ msgstr ""
 
 #: addons/reporting.php:97
 #: addons/reporting.php:209
-#: class-updraftplus.php:4012
-#: class-updraftplus.php:5315
+#: class-updraftplus.php:4027
+#: class-updraftplus.php:5330
 msgid "Backup of:"
 msgstr ""
 
@@ -2934,7 +2934,7 @@ msgid "Incremental backup began:"
 msgstr ""
 
 #: addons/reporting.php:210
-#: class-updraftplus.php:4015
+#: class-updraftplus.php:4030
 msgid "Latest status:"
 msgstr ""
 
@@ -2968,8 +2968,8 @@ msgid "Uploaded to:"
 msgstr ""
 
 #: addons/reporting.php:293
-#: class-updraftplus.php:3954
-#: class-updraftplus.php:4147
+#: class-updraftplus.php:3969
+#: class-updraftplus.php:4162
 msgid "The log file has been attached to this email."
 msgstr ""
 
@@ -3354,14 +3354,14 @@ msgstr ""
 #: addons/sftp.php:306
 #: methods/cloudfiles.php:142
 #: methods/cloudfiles.php:184
-#: methods/openstack-base.php:84
+#: methods/openstack-base.php:98
 msgid "Error: Failed to upload"
 msgstr ""
 
 #. translators: %s: Remote storage method
 #. translators: %s: Service name
 #: addons/sftp.php:320
-#: methods/openstack-base.php:321
+#: methods/openstack-base.php:335
 #: methods/s3.php:451
 #: methods/s3.php:464
 #: methods/s3.php:466
@@ -3386,7 +3386,7 @@ msgid "The key provided was not in a valid format, or was corrupt."
 msgstr ""
 
 #: addons/sftp.php:702
-msgid "MD5 (128-bit) fingerprint, in hex format - should have the same length and general appearance as this (colons optional): 73:51:43:b1:b5:fc:8b:b7:0a:3a:a9:b1:0f:69:73:a8."
+msgid "MD5 (128-bit) fingerprint, in hex format - should have the same length and general appearance as this: 73:51:43:b1:b5:fc:8b:b7:0a:3a:a9:b1:0f:69:73:a8."
 msgstr ""
 
 #: addons/sftp.php:702
@@ -3614,8 +3614,8 @@ msgstr ""
 #: addons/webdav.php:795
 #: addons/wp-cli.php:513
 #: admin.php:983
-#: class-updraftplus.php:1625
-#: class-updraftplus.php:1669
+#: class-updraftplus.php:1626
+#: class-updraftplus.php:1670
 #: includes/class-filesystem-functions.php:469
 #: includes/class-storage-methods-interface.php:338
 #: methods/addon-base-v2.php:102
@@ -3642,8 +3642,8 @@ msgid "Failed to upload to %s"
 msgstr ""
 
 #: addons/webdav.php:840
-#: class-updraftplus.php:1625
-#: class-updraftplus.php:1669
+#: class-updraftplus.php:1626
+#: class-updraftplus.php:1670
 #: methods/cloudfiles.php:384
 msgid "Error opening local file: Failed to download"
 msgstr ""
@@ -3824,7 +3824,7 @@ msgid "UpdraftPlus Restoration: Progress"
 msgstr ""
 
 #: addons/wp-cli.php:783
-#: admin.php:6042
+#: admin.php:6044
 msgid "Follow this link to download the log file for this restoration (needed for any support requests)."
 msgstr ""
 
@@ -3951,13 +3951,13 @@ msgid "At the same time as the files backup"
 msgstr ""
 
 #: admin.php:464
-#: admin.php:6887
+#: admin.php:6889
 #: templates/wp-admin/settings/take-backup.php:25
 msgid "Files"
 msgstr ""
 
 #: admin.php:464
-#: class-updraftplus.php:3900
+#: class-updraftplus.php:3915
 msgid "Files and database"
 msgstr ""
 
@@ -4002,7 +4002,7 @@ msgid "Dismiss notice"
 msgstr ""
 
 #: admin.php:778
-#: admin.php:6014
+#: admin.php:6016
 #: includes/updraftplus-notices.php:37
 msgid "Backup"
 msgstr ""
@@ -4132,9 +4132,9 @@ msgstr ""
 #: admin.php:987
 #: admin.php:3228
 #: admin.php:4487
-#: admin.php:5954
-#: admin.php:5966
-#: admin.php:5977
+#: admin.php:5956
+#: admin.php:5968
+#: admin.php:5979
 #: templates/wp-admin/settings/existing-backups-table.php:15
 #: templates/wp-admin/settings/existing-backups-table.php:137
 msgid "Actions"
@@ -4232,7 +4232,7 @@ msgstr ""
 #: admin.php:4532
 #: admin.php:4564
 #: admin.php:5622
-#: includes/class-remote-send.php:763
+#: includes/class-remote-send.php:767
 #: templates/wp-admin/settings/existing-backups-table.php:162
 #: templates/wp-admin/settings/file-backup-exclude.php:11
 msgid "Delete"
@@ -4257,7 +4257,7 @@ msgid "Please select at least one, and then try again."
 msgstr ""
 
 #: admin.php:1014
-#: admin.php:6045
+#: admin.php:6047
 msgid "Full-screen"
 msgstr ""
 
@@ -4331,7 +4331,7 @@ msgid "your PHP install lacks the openssl module; as a result, this can take min
 msgstr ""
 
 #: admin.php:1033
-#: includes/class-remote-send.php:705
+#: includes/class-remote-send.php:709
 msgid "Send to site:"
 msgstr ""
 
@@ -4371,8 +4371,8 @@ msgstr ""
 
 #: admin.php:1047
 #: includes/class-commands.php:1003
-#: includes/class-remote-send.php:493
-#: includes/class-remote-send.php:716
+#: includes/class-remote-send.php:497
+#: includes/class-remote-send.php:720
 msgid "Send"
 msgstr ""
 
@@ -4788,7 +4788,7 @@ msgid "Restoring stored routine: %s"
 msgstr ""
 
 #: admin.php:1166
-#: admin.php:6039
+#: admin.php:6041
 msgid "Finished"
 msgstr ""
 
@@ -4814,8 +4814,8 @@ msgstr ""
 
 #: admin.php:1172
 #: admin.php:3247
-#: class-updraftplus.php:5457
-#: class-updraftplus.php:5554
+#: class-updraftplus.php:5472
+#: class-updraftplus.php:5572
 #: restorer.php:3806
 #: restorer.php:4151
 msgid "Warning:"
@@ -4834,7 +4834,7 @@ msgid "Missing pages:"
 msgstr ""
 
 #: admin.php:1172
-#: admin.php:7074
+#: admin.php:7076
 #: methods/openstack2.php:293
 #: restorer.php:400
 #: restorer.php:402
@@ -4854,26 +4854,26 @@ msgstr ""
 
 #: admin.php:1176
 #: admin.php:1252
-#: class-updraftplus.php:3409
+#: class-updraftplus.php:3450
 msgid "You have reached the monthly limit for the number of backups you can create at this time."
 msgstr ""
 
 #: admin.php:1177
-#: class-updraftplus.php:3410
+#: class-updraftplus.php:3464
 msgid "Your hosting provider only allows you to take one backup per month."
 msgstr ""
 
 #. translators: %s: Hosting provider name
 #: admin.php:1179
 #: admin.php:1183
-#: class-updraftplus.php:3403
-#: class-updraftplus.php:3413
+#: class-updraftplus.php:3457
+#: class-updraftplus.php:3467
 #, php-format
 msgid "Please contact your hosting company (%s) if you require further support."
 msgstr ""
 
 #: admin.php:1180
-#: class-updraftplus.php:3399
+#: class-updraftplus.php:3453
 msgid "You have reached the daily limit for the number of incremental backups you can create at this time."
 msgstr ""
 
@@ -5079,7 +5079,7 @@ msgstr ""
 #. translators: 1: Max execution time, 2: Recommended value
 #. translators: 1: Execution time in seconds, 2: Recommended execution time in seconds
 #: admin.php:1494
-#: class-updraftplus.php:1071
+#: class-updraftplus.php:1072
 #, php-format
 msgid "The amount of time allowed for WordPress plugins to run is very low (%1$s seconds) - you should increase it to avoid backup failures due to time-outs (consult your web hosting company for more help - it is the max_execution_time PHP setting; the recommended value is %2$s seconds or more)"
 msgstr ""
@@ -5243,7 +5243,7 @@ msgid "Therefore, please download the attachment from the original backup email 
 msgstr ""
 
 #: admin.php:2209
-#: includes/class-wpadmin-commands.php:652
+#: includes/class-wpadmin-commands.php:658
 msgid "Backup set not found"
 msgstr ""
 
@@ -5293,7 +5293,7 @@ msgstr ""
 
 #: admin.php:2760
 #: admin.php:2764
-#: class-updraftplus.php:794
+#: class-updraftplus.php:795
 msgid "The log file could not be read."
 msgstr ""
 
@@ -5368,12 +5368,12 @@ msgstr ""
 
 #: admin.php:3228
 #: admin.php:4487
-#: admin.php:5954
-#: admin.php:5966
-#: admin.php:5977
-#: admin.php:6225
-#: admin.php:7293
-#: admin.php:7311
+#: admin.php:5956
+#: admin.php:5968
+#: admin.php:5979
+#: admin.php:6227
+#: admin.php:7295
+#: admin.php:7313
 #: includes/migrator-lite.php:243
 #: includes/migrator-lite.php:270
 msgid "Return to UpdraftPlus configuration"
@@ -5472,8 +5472,8 @@ msgid "Connect your TeamUpdraft.com account"
 msgstr ""
 
 #: admin.php:3678
-#: includes/class-onboarding.php:607
-#: includes/class-onboarding.php:722
+#: includes/class-onboarding.php:609
+#: includes/class-onboarding.php:724
 #: methods/updraftvault.php:631
 #: templates/wp-admin/settings/form-contents.php:271
 #: templates/wp-admin/settings/updraftcentral-connect.php:44
@@ -5575,8 +5575,8 @@ msgstr ""
 #: admin.php:4021
 #: admin.php:4049
 #: admin.php:4056
-#: admin.php:7106
-#: admin.php:7111
+#: admin.php:7108
+#: admin.php:7113
 #, php-format
 msgid "%s version:"
 msgstr ""
@@ -5953,7 +5953,7 @@ msgstr ""
 #: methods/cloudfiles-new.php:353
 #: methods/cloudfiles.php:445
 #: methods/dreamobjects.php:225
-#: methods/openstack-base.php:604
+#: methods/openstack-base.php:618
 #: methods/openstack2.php:271
 #: methods/s3.php:1009
 #: methods/s3.php:1216
@@ -5972,7 +5972,7 @@ msgstr ""
 #: methods/cloudfiles-new.php:356
 #: methods/cloudfiles.php:448
 #: methods/dreamobjects.php:228
-#: methods/openstack-base.php:607
+#: methods/openstack-base.php:621
 #: methods/openstack2.php:274
 #: methods/s3.php:1012
 #: methods/s3.php:1219
@@ -6059,251 +6059,251 @@ msgstr ""
 msgid "Sufficient information about the in-progress restoration operation could not be found."
 msgstr ""
 
-#: admin.php:6011
+#: admin.php:6013
 msgid "Warning: If you can still read these words after the page finishes loading, then there is a JavaScript or jQuery problem in the site."
 msgstr ""
 
-#: admin.php:6011
+#: admin.php:6013
 msgid "This may prevent the restore procedure from being able to proceed."
 msgstr ""
 
-#: admin.php:6014
+#: admin.php:6016
 #: templates/wp-admin/settings/delete-and-restore-modals.php:38
 msgid "UpdraftPlus Restoration"
 msgstr ""
 
 #. translators: %s: Operation nonce
-#: admin.php:6024
+#: admin.php:6026
 #, php-format
 msgid "The restore operation has begun (%s)."
 msgstr ""
 
-#: admin.php:6025
+#: admin.php:6027
 msgid "Do not close this page until it reports itself as having finished."
 msgstr ""
 
-#: admin.php:6026
+#: admin.php:6028
 msgid "Restoration progress:"
 msgstr ""
 
-#: admin.php:6029
+#: admin.php:6031
 msgid "Verifying"
 msgstr ""
 
-#: admin.php:6038
+#: admin.php:6040
 msgid "Cleaning"
 msgstr ""
 
-#: admin.php:6045
+#: admin.php:6047
 msgid "Activity log"
 msgstr ""
 
-#: admin.php:6051
+#: admin.php:6053
 #: templates/wp-admin/settings/delete-and-restore-modals.php:139
 msgid "Component selection"
 msgstr ""
 
-#: admin.php:6052
+#: admin.php:6054
 #: templates/wp-admin/settings/delete-and-restore-modals.php:140
 msgid "Verifications"
 msgstr ""
 
-#: admin.php:6053
+#: admin.php:6055
 #: templates/wp-admin/settings/delete-and-restore-modals.php:141
 msgid "Restoration"
 msgstr ""
 
-#: admin.php:6134
+#: admin.php:6136
 msgid "This backup does not exist in the backup history - restoration aborted."
 msgstr ""
 
-#: admin.php:6134
+#: admin.php:6136
 msgid "Timestamp:"
 msgstr ""
 
-#: admin.php:6135
+#: admin.php:6137
 msgid "Backup does not exist in the backup history"
 msgstr ""
 
-#: admin.php:6176
+#: admin.php:6178
 msgid "ABORT: Could not find the information on which entities to restore."
 msgstr ""
 
-#: admin.php:6176
+#: admin.php:6178
 msgid "If making a request for support, please include this information:"
 msgstr ""
 
 #. translators: %s: "settings" which is the name of a tab on which remote storage settings are configured
-#: admin.php:6416
+#: admin.php:6418
 #, php-format
 msgid "Backup won't be sent to any remote storage - none has been saved in the %s"
 msgstr ""
 
-#: admin.php:6417
+#: admin.php:6419
 msgid "settings"
 msgstr ""
 
-#: admin.php:6417
+#: admin.php:6419
 msgid "Not got any remote storage?"
 msgstr ""
 
-#: admin.php:6417
+#: admin.php:6419
 msgid "Check out UpdraftVault."
 msgstr ""
 
-#: admin.php:6421
+#: admin.php:6423
 msgid "No remote storage locations with valid options found."
 msgstr ""
 
-#: admin.php:6424
+#: admin.php:6426
 msgid "Send this backup to remote storage"
 msgstr ""
 
-#: admin.php:6424
+#: admin.php:6426
 msgid "The following remote storage options are configured."
 msgstr ""
 
 #. translators: %s: UpdraftPlus version
-#: admin.php:6567
+#: admin.php:6569
 #, php-format
 msgid "UpdraftPlus seems to have been updated to version (%s), which is different to the version running when this settings page was loaded."
 msgstr ""
 
-#: admin.php:6569
+#: admin.php:6571
 msgid "Please reload the settings page before trying to save settings."
 msgstr ""
 
-#: admin.php:6577
+#: admin.php:6579
 #: templates/wp-admin/settings/take-backup.php:49
 msgid "This button is disabled because your backup directory is not writable (see the settings)."
 msgstr ""
 
-#: admin.php:6606
+#: admin.php:6608
 msgid "Your settings have been saved."
 msgstr ""
 
-#: admin.php:6611
+#: admin.php:6613
 msgid "Your settings failed to save."
 msgstr ""
 
-#: admin.php:6611
+#: admin.php:6613
 msgid "Please refresh the settings page and try again"
 msgstr ""
 
-#: admin.php:6659
+#: admin.php:6661
 msgid "authentication error"
 msgstr ""
 
-#: admin.php:6663
+#: admin.php:6665
 msgid "Remote storage method and instance id are required for authentication."
 msgstr ""
 
-#: admin.php:6732
+#: admin.php:6734
 msgid "Your settings have been wiped."
 msgstr ""
 
-#: admin.php:6880
+#: admin.php:6882
 msgid "Known backups (raw)"
 msgstr ""
 
-#: admin.php:6915
+#: admin.php:6917
 msgid "Options (raw)"
 msgstr ""
 
 #. translators: %s: List of corrupted files
-#: admin.php:7073
+#: admin.php:7075
 #, php-format
 msgid "The file %s has a \"byte order mark\" (BOM) at its beginning."
 msgid_plural "The files %s have a \"byte order mark\" (BOM) at their beginning."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin.php:7115
+#: admin.php:7117
 msgid "Clone region:"
 msgstr ""
 
-#: admin.php:7129
+#: admin.php:7131
 msgid "Clone:"
 msgstr ""
 
-#: admin.php:7131
+#: admin.php:7133
 msgid "This current site"
 msgstr ""
 
-#: admin.php:7132
+#: admin.php:7134
 msgid "An empty WordPress install"
 msgstr ""
 
-#: admin.php:7145
+#: admin.php:7147
 msgid "Clone package"
 msgstr ""
 
-#: admin.php:7145
+#: admin.php:7147
 msgid "more info"
 msgstr ""
 
-#: admin.php:7151
-#: admin.php:7195
+#: admin.php:7153
+#: admin.php:7197
 msgid "(current version)"
 msgstr ""
 
-#: admin.php:7169
+#: admin.php:7171
 msgid "Forbid non-administrators to login to WordPress on your clone"
 msgstr ""
 
-#: admin.php:7215
+#: admin.php:7217
 msgid "Your clone has started and will be available at the following URLs once it is ready."
 msgstr ""
 
-#: admin.php:7216
+#: admin.php:7218
 msgid "Front page:"
 msgstr ""
 
-#: admin.php:7217
+#: admin.php:7219
 msgid "Dashboard:"
 msgstr ""
 
-#: admin.php:7219
-#: admin.php:7222
+#: admin.php:7221
+#: admin.php:7224
 msgid "You can find your temporary clone information in your teamupdraft.com account here."
 msgstr ""
 
-#: admin.php:7221
+#: admin.php:7223
 msgid "Your clone has started, network information is not yet available but will be displayed here and at your teamupdraft.com account once it is ready."
 msgstr ""
 
 #. translators: %s: Remote storage method
-#: admin.php:7284
+#: admin.php:7286
 #, php-format
 msgid "The following remote storage (%s) has only been partially configured, manual authorization is not supported with this remote storage, please try again and if the problem persists contact support."
 msgstr ""
 
 #. translators: %s: List of storage services
-#: admin.php:7292
+#: admin.php:7294
 #, php-format
 msgid "The following remote storage (%s) has only been partially configured, if you are having problems you can try to manually authorise at the UpdraftPlus settings page."
 msgstr ""
 
 #. translators: %s: List of storage services
-#: admin.php:7306
-#: admin.php:7310
+#: admin.php:7308
+#: admin.php:7312
 #, php-format
 msgid "You have requested saving to remote storage (%s), but without entering any settings for that storage."
 msgstr ""
 
-#: admin.php:7325
+#: admin.php:7327
 msgid "and"
 msgstr ""
 
-#: admin.php:7328
+#: admin.php:7330
 msgid "Some of your storage settings need UpdraftPlus Premium."
 msgstr ""
 
-#: admin.php:7330
+#: admin.php:7332
 msgid "This usually happens when your subscription has lapsed or was cancelled."
 msgstr ""
 
-#: admin.php:7332
+#: admin.php:7334
 msgid "Your setup includes a storage location that isn't available in the free version, so backups to it won't run until you upgrade."
 msgid_plural "Your setup includes storage locations that aren't available in the free version, so backups to them won't run until you upgrade."
 msgstr[0] ""
@@ -6311,14 +6311,14 @@ msgstr[1] ""
 
 #. translators: %s: premium storage service names
 #. translators: %s: Affected feature list
-#: admin.php:7336
-#: class-updraftplus.php:6836
+#: admin.php:7338
+#: class-updraftplus.php:6870
 #, php-format
 msgid "This affects: %s."
 msgstr ""
 
 #. translators: %s: UpdraftPlus Premium
-#: admin.php:7342
+#: admin.php:7344
 #, php-format
 msgid "To use it, upgrade to %s."
 msgid_plural "To use them, upgrade to %s."
@@ -6326,52 +6326,52 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: the opening <a> tag 2: the closing </a> tag
-#: admin.php:7348
+#: admin.php:7350
 #, php-format
 msgid "If you already have Premium, download it from your %1$saccount dashboard.%2$s"
 msgstr ""
 
-#: admin.php:7353
+#: admin.php:7355
 msgid "See where your backups are stored."
 msgstr ""
 
 #. translators: %s: UpdraftPlus
-#: admin.php:7356
+#: admin.php:7358
 #, php-format
 msgid "Return to %s configuration"
 msgstr ""
 
 #. translators: %s: Link to storage comparison
-#: admin.php:7360
+#: admin.php:7362
 #, php-format
 msgid "Not sure which locations come with free and Premium? %s"
 msgstr ""
 
 #. translators: 1: Hosting company name, 2: Website link
-#: admin.php:7420
+#: admin.php:7422
 #, php-format
 msgid "Your website is hosted with %1$s (%2$s)."
 msgstr ""
 
 #. translators: %s: Hosting company name
-#: admin.php:7422
+#: admin.php:7424
 #, php-format
 msgid "%s permits UpdraftPlus to perform only one backup per month."
 msgstr ""
 
-#: admin.php:7423
+#: admin.php:7425
 msgid "Thus, we recommend you choose a full backup when performing a manual backup and to use that option when creating a scheduled backup."
 msgstr ""
 
-#: admin.php:7424
+#: admin.php:7426
 msgid "Due to the restriction, some settings can be automatically adjusted, disabled or not available."
 msgstr ""
 
-#: admin.php:7445
+#: admin.php:7447
 msgid "The download link is broken, you may have clicked the link from untrusted source"
 msgstr ""
 
-#: admin.php:7447
+#: admin.php:7449
 msgid "The download link is broken or the backup file is no longer available"
 msgstr ""
 
@@ -6397,8 +6397,8 @@ msgstr ""
 #. translators: 1: Class name, 2: Exception message
 #: backup.php:623
 #: backup.php:2912
-#: class-updraftplus.php:2651
-#: class-updraftplus.php:2721
+#: class-updraftplus.php:2652
+#: class-updraftplus.php:2726
 #: includes/class-search-replace.php:299
 #: includes/class-storage-methods-interface.php:379
 #: restorer.php:757
@@ -6412,8 +6412,8 @@ msgstr ""
 #. translators: 1: Class name, 2: Exception message
 #: backup.php:629
 #: backup.php:2921
-#: class-updraftplus.php:2660
-#: class-updraftplus.php:2728
+#: class-updraftplus.php:2661
+#: class-updraftplus.php:2733
 #: includes/class-search-replace.php:306
 #: includes/class-storage-methods-interface.php:389
 #: restorer.php:768
@@ -6553,7 +6553,7 @@ msgstr ""
 #. translators: %s: Remaining free space in MB
 #. translators: %s: Available disk space in MB
 #: backup.php:4460
-#: class-updraftplus.php:1085
+#: class-updraftplus.php:1086
 #, php-format
 msgid "Your free space in your hosting account is very low - only %s Mb remain"
 msgstr ""
@@ -6710,11 +6710,14 @@ msgstr ""
 msgid "The latest update for this %s has not been tested with the WordPress version installed on the remote site and may have compatibility issues when used."
 msgstr ""
 
-#: central/modules/updates.php:744
-msgid "This % does not provide information to allow determining whether the latest version is compatible with your WordPress or PHP installation."
+#. translators: %s: Plugin/theme type
+#: central/modules/updates.php:745
+#, php-format
+msgid "This %s does not provide information to allow determining whether the latest version is compatible with your WordPress or PHP installation."
 msgstr ""
 
-#: central/modules/updates.php:744
+#. translators: %s: Plugin/theme type
+#: central/modules/updates.php:745
 msgid "If installing, then proceed with caution by first doing a backup."
 msgstr ""
 
@@ -6805,7 +6808,7 @@ msgid "For more information visit %s"
 msgstr ""
 
 #: central/translations-central.php:33
-#: includes/class-remote-send.php:572
+#: includes/class-remote-send.php:576
 msgid "Key created successfully."
 msgstr ""
 
@@ -7064,297 +7067,303 @@ msgstr ""
 msgid "The command can only be executed by a network admin."
 msgstr ""
 
-#: class-updraftplus.php:280
+#: class-updraftplus.php:281
 msgid "A version of UpdraftPlus is already installed."
 msgstr ""
 
-#: class-updraftplus.php:280
+#: class-updraftplus.php:281
 msgid "WordPress will only allow you to install your new version after first de-installing the existing one."
 msgstr ""
 
-#: class-updraftplus.php:280
+#: class-updraftplus.php:281
 msgid "That is safe - all your settings and backups will be retained."
 msgstr ""
 
-#: class-updraftplus.php:280
+#: class-updraftplus.php:281
 msgid "So, go to the \"Plugins\" page, de-activate and de-install UpdraftPlus, and then try again."
 msgstr ""
 
-#: class-updraftplus.php:724
-#: class-updraftplus.php:804
+#: class-updraftplus.php:725
+#: class-updraftplus.php:805
 msgid "The given file was not found, or could not be read."
 msgstr ""
 
-#: class-updraftplus.php:757
+#: class-updraftplus.php:758
 msgid "Under Maintenance"
 msgstr ""
 
-#: class-updraftplus.php:757
+#: class-updraftplus.php:758
 msgid "Briefly unavailable for scheduled maintenance."
 msgstr ""
 
-#: class-updraftplus.php:757
+#: class-updraftplus.php:758
 msgid "Check back in a minute."
 msgstr ""
 
-#: class-updraftplus.php:799
+#: class-updraftplus.php:800
 msgid "No log files were found."
 msgstr ""
 
 #. translators: %s: Memory limit in MB
-#: class-updraftplus.php:1067
+#: class-updraftplus.php:1068
 #, php-format
 msgid "The amount of memory (RAM) allowed for PHP is very low (%s Mb) - you should increase it to avoid failures due to insufficient memory (consult your web hosting company for more help)"
 msgstr ""
 
 #. translators: %s: Available disk space in MB
-#: class-updraftplus.php:1099
+#: class-updraftplus.php:1100
 #, php-format
 msgid "Your free disk space is very low - only %s Mb remain"
 msgstr ""
 
 #. translators: %s: Log name
-#: class-updraftplus.php:1466
+#: class-updraftplus.php:1467
 #, php-format
 msgid "%s Error: Failed to open local file"
 msgstr ""
 
 #. translators: %s: Log name
-#: class-updraftplus.php:1582
+#: class-updraftplus.php:1583
 #, php-format
 msgid "%s error - failed to re-assemble chunks"
 msgstr ""
 
-#: class-updraftplus.php:1693
+#: class-updraftplus.php:1694
 #: methods/cloudfiles.php:414
 msgid "Error - failed to download the file"
 msgstr ""
 
 #. translators: %s: Number of files
-#: class-updraftplus.php:2060
-#: class-updraftplus.php:2063
+#: class-updraftplus.php:2061
+#: class-updraftplus.php:2064
 #, php-format
 msgid "files: %s"
 msgstr ""
 
 #. translators: %s: Database connection details
-#: class-updraftplus.php:2122
+#: class-updraftplus.php:2123
 #, php-format
 msgid "External database (%s)"
 msgstr ""
 
 #. translators: %s: Database size in MB
-#: class-updraftplus.php:2126
+#: class-updraftplus.php:2127
 #, php-format
 msgid "Size: %s MB"
 msgstr ""
 
 #. translators: 1: Checksum type, 2: Checksum value
-#: class-updraftplus.php:2132
-#: class-updraftplus.php:2138
+#: class-updraftplus.php:2133
+#: class-updraftplus.php:2139
 #, php-format
 msgid "%1$s checksum: %2$s"
 msgstr ""
 
-#: class-updraftplus.php:2136
+#: class-updraftplus.php:2137
 msgid "(when decrypted)"
 msgstr ""
 
-#: class-updraftplus.php:2169
+#: class-updraftplus.php:2170
 msgid "Plugins"
 msgstr ""
 
-#: class-updraftplus.php:2169
+#: class-updraftplus.php:2170
 msgid "Plugin"
 msgstr ""
 
-#: class-updraftplus.php:2170
+#: class-updraftplus.php:2171
 msgid "Themes"
 msgstr ""
 
-#: class-updraftplus.php:2170
+#: class-updraftplus.php:2171
 msgid "Theme"
 msgstr ""
 
-#: class-updraftplus.php:2188
+#: class-updraftplus.php:2189
 msgid "Others"
 msgstr ""
 
-#: class-updraftplus.php:2482
+#: class-updraftplus.php:2483
 msgid "Your website is visited infrequently and UpdraftPlus is not getting the resources it hoped for; please read this page:"
 msgstr ""
 
-#: class-updraftplus.php:2595
+#: class-updraftplus.php:2596
 msgid "The backup is being aborted for a repeated failure to progress."
 msgstr ""
 
-#: class-updraftplus.php:3400
+#: class-updraftplus.php:3454
 msgid " Your hosting provider only allows you to take one incremental backup per day."
 msgstr ""
 
-#: class-updraftplus.php:3430
+#. translators: 1: Hosting provider name, 2: Maximum number of full backups allowed per month
+#: class-updraftplus.php:3475
+#, php-format
+msgid "For compatibility reasons, %1$s hosting limits the number of backups to %2$d per month"
+msgstr ""
+
+#: class-updraftplus.php:3491
 msgid "Could not create files in the backup directory."
 msgstr ""
 
-#: class-updraftplus.php:3430
+#: class-updraftplus.php:3491
 msgid "Backup aborted - check your UpdraftPlus settings."
 msgstr ""
 
-#: class-updraftplus.php:3433
+#: class-updraftplus.php:3494
 msgid "UpdraftPlus is unable to perform backups as your backup directory is not writable or the disk space is full."
 msgstr ""
 
-#: class-updraftplus.php:3433
+#: class-updraftplus.php:3494
 msgid "Please check the backup directory and ensure it is writable so that backups may continue."
 msgstr ""
 
-#: class-updraftplus.php:3784
-#: class-updraftplus.php:3897
+#: class-updraftplus.php:3799
+#: class-updraftplus.php:3912
 msgid "The backup was aborted by the user"
 msgstr ""
 
-#: class-updraftplus.php:3791
+#: class-updraftplus.php:3806
 msgid "The backup succeeded and is now complete"
 msgstr ""
 
-#: class-updraftplus.php:3797
+#: class-updraftplus.php:3812
 msgid "The backup succeeded (with warnings) and is now complete"
 msgstr ""
 
-#: class-updraftplus.php:3803
+#: class-updraftplus.php:3818
 msgid "To complete your migration/clone, you should now log in to the remote site and restore the backup set."
 msgstr ""
 
-#: class-updraftplus.php:3803
+#: class-updraftplus.php:3818
 msgid "Your clone will now deploy this data to re-create your site."
 msgstr ""
 
-#: class-updraftplus.php:3814
+#: class-updraftplus.php:3829
 msgid "The backup attempt has finished, apparently unsuccessfully"
 msgstr ""
 
-#: class-updraftplus.php:3818
+#: class-updraftplus.php:3833
 msgid "The backup has not finished; a resumption is scheduled"
 msgstr ""
 
-#: class-updraftplus.php:3891
+#: class-updraftplus.php:3906
 msgid "Full backup"
 msgstr ""
 
-#: class-updraftplus.php:3891
+#: class-updraftplus.php:3906
 msgid "Incremental"
 msgstr ""
 
-#: class-updraftplus.php:3892
+#: class-updraftplus.php:3907
 msgid "Successful"
 msgstr ""
 
-#: class-updraftplus.php:3898
+#: class-updraftplus.php:3913
 msgid "Aborted"
 msgstr ""
 
-#: class-updraftplus.php:3902
+#: class-updraftplus.php:3917
 msgid "Files (database backup has not completed)"
 msgstr ""
 
-#: class-updraftplus.php:3902
+#: class-updraftplus.php:3917
 msgid "Files only (database was not part of this particular schedule)"
 msgstr ""
 
-#: class-updraftplus.php:3905
+#: class-updraftplus.php:3920
 msgid "Database (files backup has not completed)"
 msgstr ""
 
-#: class-updraftplus.php:3905
+#: class-updraftplus.php:3920
 msgid "Database only (files were not part of this particular schedule)"
 msgstr ""
 
-#: class-updraftplus.php:3907
-#: class-updraftplus.php:3908
+#: class-updraftplus.php:3922
+#: class-updraftplus.php:3923
 msgid "Incomplete"
 msgstr ""
 
-#: class-updraftplus.php:3911
+#: class-updraftplus.php:3926
 msgid "Unknown/unexpected error - please raise a support request"
 msgstr ""
 
-#: class-updraftplus.php:3912
+#: class-updraftplus.php:3927
 msgid "Unsuccessful"
 msgstr ""
 
-#: class-updraftplus.php:3921
+#: class-updraftplus.php:3936
 msgid "Errors encountered:"
 msgstr ""
 
-#: class-updraftplus.php:3936
+#: class-updraftplus.php:3951
 msgid "Unsuccessful due to number of errors"
 msgstr ""
 
-#: class-updraftplus.php:3941
+#: class-updraftplus.php:3956
 msgid "Warnings encountered (note: this is for information; the backup has completed successfully)"
 msgstr ""
 
-#: class-updraftplus.php:3943
+#: class-updraftplus.php:3958
 msgid "Warnings encountered:"
 msgstr ""
 
-#: class-updraftplus.php:3950
+#: class-updraftplus.php:3965
 msgid "Successful with warnings"
 msgstr ""
 
 #. translators: %s: Blog name
-#: class-updraftplus.php:3961
+#: class-updraftplus.php:3976
 #, php-format
 msgid "Backed up: %s"
 msgstr ""
 
-#: class-updraftplus.php:3970
+#: class-updraftplus.php:3985
 msgid "Email reports created by UpdraftPlus (free edition) bring you the latest TeamUpdraft.com news"
 msgstr ""
 
 #. translators: %s: The TeamUpdraft news URL
-#: class-updraftplus.php:3972
+#: class-updraftplus.php:3987
 #, php-format
 msgid "read more at %s"
 msgstr ""
 
-#: class-updraftplus.php:4013
+#: class-updraftplus.php:4028
 msgid "WordPress backup is complete"
 msgstr ""
 
-#: class-updraftplus.php:4014
+#: class-updraftplus.php:4029
 msgid "Backup contains:"
 msgstr ""
 
 #. translators: %s: Site name
-#: class-updraftplus.php:4134
+#: class-updraftplus.php:4149
 #, php-format
 msgid "UpdraftPlus on %s"
 msgstr ""
 
-#: class-updraftplus.php:4175
+#: class-updraftplus.php:4190
 msgid "You can view the log by pressing the 'View log' button."
 msgstr ""
 
-#: class-updraftplus.php:4181
+#: class-updraftplus.php:4196
 msgid "View log"
 msgstr ""
 
-#: class-updraftplus.php:4694
+#: class-updraftplus.php:4709
 msgid "Could not read the directory"
 msgstr ""
 
-#: class-updraftplus.php:4710
+#: class-updraftplus.php:4725
 msgid "Could not save backup history because we have no backup array."
 msgstr ""
 
-#: class-updraftplus.php:4710
+#: class-updraftplus.php:4725
 msgid "Backup probably failed."
 msgstr ""
 
-#: class-updraftplus.php:5216
-#: class-updraftplus.php:5222
-#: class-updraftplus.php:5233
+#: class-updraftplus.php:5231
+#: class-updraftplus.php:5237
+#: class-updraftplus.php:5248
 #: includes/class-updraftplus-encryption.php:338
 #: includes/class-updraftplus-encryption.php:356
 #: restorer.php:1223
@@ -7362,70 +7371,70 @@ msgstr ""
 msgid "Decryption failed."
 msgstr ""
 
-#: class-updraftplus.php:5216
+#: class-updraftplus.php:5231
 #: includes/class-updraftplus-encryption.php:338
 #: restorer.php:1223
 msgid "The database file is encrypted, but you have no encryption key entered."
 msgstr ""
 
-#: class-updraftplus.php:5222
+#: class-updraftplus.php:5237
 msgid "The database file is encrypted."
 msgstr ""
 
-#: class-updraftplus.php:5233
+#: class-updraftplus.php:5248
 #: includes/class-updraftplus-encryption.php:356
 #: restorer.php:1236
 msgid "The most likely cause is that you used the wrong key."
 msgstr ""
 
 #. translators: %s: Database size in KB
-#: class-updraftplus.php:5241
+#: class-updraftplus.php:5256
 #, php-format
 msgid "The database is too small to be a valid WordPress database (size: %s Kb)."
 msgstr ""
 
-#: class-updraftplus.php:5255
+#: class-updraftplus.php:5270
 msgid "Failed to open database file."
 msgstr ""
 
 #. translators: %s: Old WP versions
-#: class-updraftplus.php:5317
+#: class-updraftplus.php:5332
 #, php-format
 msgid "(version: %s)"
 msgstr ""
 
 #. translators: 1: Old site URL, 2: Current site URL
-#: class-updraftplus.php:5332
+#: class-updraftplus.php:5347
 #, php-format
 msgid "The website address in the backup set (%1$s) is slightly different from that of the site now (%2$s)."
 msgstr ""
 
-#: class-updraftplus.php:5333
+#: class-updraftplus.php:5348
 msgid "This is not expected to be a problem for restoring the site, as long as visits to the former address still reach the site."
 msgstr ""
 
 #. translators: 1: Old scheme, 2: Current scheme
-#: class-updraftplus.php:5339
+#: class-updraftplus.php:5354
 #, php-format
 msgid "This backup set is of this site, but at the time of the backup you were using %1$s, whereas the site now uses %2$s."
 msgstr ""
 
 #. translators: %s: Old site URL
 #. translators: %s: Old home URL
-#: class-updraftplus.php:5358
-#: class-updraftplus.php:5386
+#: class-updraftplus.php:5373
+#: class-updraftplus.php:5401
 #, php-format
 msgid "This backup set is from a different site (%s) - this is not a restoration, but a migration."
 msgstr ""
 
-#: class-updraftplus.php:5360
-#: class-updraftplus.php:5388
+#: class-updraftplus.php:5375
+#: class-updraftplus.php:5403
 msgid "You need the Migrator add-on in order to make this work."
 msgstr ""
 
 #. translators: 1: Webserver type, 2: Missing module
 #. translators: 1: String 'Apache', 2: String 'mod_rewrite'
-#: class-updraftplus.php:5369
+#: class-updraftplus.php:5384
 #: restorer.php:1968
 #, php-format
 msgid "You are using the %1$s webserver, but do not seem to have the %2$s module loaded."
@@ -7433,254 +7442,254 @@ msgstr ""
 
 #. translators: 1: Module name, 2: Sample url
 #. translators: 1: String 'mod_rewrite', 2: String 'http://example.com/my-page/'
-#: class-updraftplus.php:5371
+#: class-updraftplus.php:5386
 #: restorer.php:1970
 #, php-format
 msgid "You should enable %1$s to make any pretty permalinks (e.g. %2$s) work"
 msgstr ""
 
 #. translators: 1: Old WP version, 2: Current WP version
-#: class-updraftplus.php:5400
+#: class-updraftplus.php:5415
 #, php-format
 msgid "You are importing from a newer version of WordPress (%1$s) into an older one (%2$s)."
 msgstr ""
 
-#: class-updraftplus.php:5403
+#: class-updraftplus.php:5418
 msgid "There are no guarantees that WordPress can handle this."
 msgstr ""
 
 #. translators: 1: Old PHP version, 2: PHP
 #. translators: 1: PHP version, 2: PHP
-#: class-updraftplus.php:5410
-#: class-updraftplus.php:5419
+#: class-updraftplus.php:5425
+#: class-updraftplus.php:5434
 #, php-format
 msgid "The site in this backup was running on a webserver with version %1$s of %2$s."
 msgstr ""
 
 #. translators: %s: Current PHP version
-#: class-updraftplus.php:5412
+#: class-updraftplus.php:5427
 #, php-format
 msgid "This is significantly newer than the server which you are now restoring onto (version %s)."
 msgstr ""
 
 #. translators: %s: PHP
-#: class-updraftplus.php:5414
+#: class-updraftplus.php:5429
 #, php-format
 msgid "You should only proceed if you cannot update the current server and are confident (or willing to risk) that your plugins/themes/etc are compatible with the older %s version."
 msgstr ""
 
 #. translators: %s: PHP
-#: class-updraftplus.php:5416
-#: class-updraftplus.php:5425
+#: class-updraftplus.php:5431
+#: class-updraftplus.php:5440
 #, php-format
 msgid "Any support requests to do with %s should be raised with your web hosting company."
 msgstr ""
 
 #. translators: %s: Current PHP version
-#: class-updraftplus.php:5421
+#: class-updraftplus.php:5436
 #, php-format
 msgid "This is older than the server which you are now restoring onto (version %s)."
 msgstr ""
 
 #. translators: %s: PHP
-#: class-updraftplus.php:5423
+#: class-updraftplus.php:5438
 #, php-format
 msgid "You should only proceed if you have checked and are confident (or willing to risk) that your plugins/themes/etc are compatible with the new %s version."
 msgstr ""
 
-#: class-updraftplus.php:5433
+#: class-updraftplus.php:5448
 msgid "Backup label:"
 msgstr ""
 
-#: class-updraftplus.php:5444
+#: class-updraftplus.php:5459
 #: restorer.php:923
 msgid "You are running on WordPress multisite - but your backup is not of a multisite site."
 msgstr ""
 
-#: class-updraftplus.php:5444
+#: class-updraftplus.php:5459
 msgid "It will be imported as a new site."
 msgstr ""
 
-#: class-updraftplus.php:5444
+#: class-updraftplus.php:5459
 msgid "Please read this link for important information on this process."
 msgstr ""
 
 #. translators: %s: UpdraftPlus Premium
 #. translators: %s: String 'UpdraftPlus Premium'
-#: class-updraftplus.php:5452
+#: class-updraftplus.php:5467
 #: restorer.php:3361
 #, php-format
 msgid "To import an ordinary WordPress site into a multisite installation requires %s."
 msgstr ""
 
-#: class-updraftplus.php:5457
+#: class-updraftplus.php:5472
 msgid "Your backup is of a WordPress multisite install; but this site is not."
 msgstr ""
 
-#: class-updraftplus.php:5457
+#: class-updraftplus.php:5472
 msgid "Only the first site of the network will be accessible."
 msgstr ""
 
-#: class-updraftplus.php:5457
+#: class-updraftplus.php:5472
 msgid "If you want to restore a multisite backup, you should first set up your WordPress installation as a multisite."
 msgstr ""
 
-#: class-updraftplus.php:5464
+#: class-updraftplus.php:5479
 #: restorer.php:3367
 msgid "Site information:"
 msgstr ""
 
 #. translators: %s: MySQL version
-#: class-updraftplus.php:5535
+#: class-updraftplus.php:5553
 #, php-format
 msgid "The database backup uses MySQL features not available in the old MySQL version (%s) that this site is running on."
 msgstr ""
 
-#: class-updraftplus.php:5536
+#: class-updraftplus.php:5554
 msgid "You must upgrade MySQL to be able to use this database."
 msgstr ""
 
 #. translators: %s: Character sets
-#: class-updraftplus.php:5551
+#: class-updraftplus.php:5569
 #, php-format
 msgid "The database uses disallowed connection character set(s): (%s)."
 msgstr ""
 
 #. translators: %s: Character sets
-#: class-updraftplus.php:5551
+#: class-updraftplus.php:5569
 msgid "If you wish to restore it, then you must set the constant UPDRAFTPLUS_ALLOW_ANY_SET_NAMES and then try again; this should only be done if the backup was created by a third-party tool which you know handles encoding correctly, to avoid corruption."
 msgstr ""
 
 #. translators: %s: Character sets
-#: class-updraftplus.php:5581
+#: class-updraftplus.php:5599
 #, php-format
 msgid "The database server that this WordPress site is running on doesn't support the character set (%s) which you are trying to import."
 msgid_plural "The database server that this WordPress site is running on doesn't support the character sets (%s) which you are trying to import."
 msgstr[0] ""
 msgstr[1] ""
 
-#: class-updraftplus.php:5584
+#: class-updraftplus.php:5602
 msgid "You can choose another suitable character set instead and continue with the restoration at your own risk."
 msgstr ""
 
-#: class-updraftplus.php:5594
+#: class-updraftplus.php:5612
 msgid "Your chosen character set to use instead:"
 msgstr ""
 
 #. translators: %s: Collations
-#: class-updraftplus.php:5621
+#: class-updraftplus.php:5639
 #, php-format
 msgid "The database server that this WordPress site is running on doesn't support the collation (%s) used in the database which you are trying to import."
 msgid_plural "The database server that this WordPress site is running on doesn't support multiple collations (%s) used in the database which you are trying to import."
 msgstr[0] ""
 msgstr[1] ""
 
-#: class-updraftplus.php:5624
+#: class-updraftplus.php:5642
 msgid "You can choose another suitable collation instead and continue with the restoration (at your own risk)."
 msgstr ""
 
-#: class-updraftplus.php:5647
+#: class-updraftplus.php:5665
 msgid "Your chosen replacement collation"
 msgstr ""
 
-#: class-updraftplus.php:5670
+#: class-updraftplus.php:5688
 msgid "Choose a default for each table"
 msgstr ""
 
-#: class-updraftplus.php:5711
+#: class-updraftplus.php:5729
 msgid "This backup is of a site with an empty table prefix, which WordPress does not officially support; the results may be unreliable."
 msgstr ""
 
 #. translators: %s: Missing WordPress tables
-#: class-updraftplus.php:5729
+#: class-updraftplus.php:5747
 #, php-format
 msgid "This database backup is missing core WordPress tables: %s"
 msgstr ""
 
 #. translators: %s: Excluded database tables
-#: class-updraftplus.php:5733
+#: class-updraftplus.php:5751
 #, php-format
 msgid "This database backup has the following non-core WordPress database tables excluded: %s"
 msgstr ""
 
-#: class-updraftplus.php:5738
+#: class-updraftplus.php:5756
 msgid "UpdraftPlus was unable to find the table prefix when scanning the database backup."
 msgstr ""
 
 #. translators: %s: UpdraftPlus version
-#: class-updraftplus.php:5766
-#: class-updraftplus.php:5773
+#: class-updraftplus.php:5784
+#: class-updraftplus.php:5791
 #, php-format
 msgid "This backup was created on a previous UpdraftPlus version (%s) which did not correctly backup tables with composite primary keys (such as the term_relationships table, which records tags and product attributes)."
 msgstr ""
 
-#: class-updraftplus.php:5767
+#: class-updraftplus.php:5785
 msgid "Therefore it is advised that you take a fresh backup on the source site, using a later version."
 msgstr ""
 
-#: class-updraftplus.php:5774
+#: class-updraftplus.php:5792
 msgid "Therefore, affected tables on the current site which already exist will not be replaced by default, to avoid corrupting them (you can review this in the list of tables below)."
 msgstr ""
 
-#: class-updraftplus.php:5781
+#: class-updraftplus.php:5799
 msgid "You are restoring a single site backup into a multisite installation."
 msgstr ""
 
-#: class-updraftplus.php:5781
+#: class-updraftplus.php:5799
 msgid "The users and usermeta tables will be excluded from the restore to prevent conflicts with the existing multisite user structure."
 msgstr ""
 
-#: class-updraftplus.php:5785
+#: class-updraftplus.php:5803
 msgid "UpdraftPlus was unable to find any tables when scanning the database backup; it maybe corrupt."
 msgstr ""
 
-#: class-updraftplus.php:5788
+#: class-updraftplus.php:5806
 msgid "If you do not want to restore all your database tables, then choose some to exclude here."
 msgstr ""
 
-#: class-updraftplus.php:5792
+#: class-updraftplus.php:5810
 msgid "Select All"
 msgstr ""
 
-#: class-updraftplus.php:5792
+#: class-updraftplus.php:5810
 msgid "Deselect All"
 msgstr ""
 
-#: class-updraftplus.php:5796
+#: class-updraftplus.php:5814
 msgid "The database scan was taking too long and consequently the list of all tables in the database could not be completed."
 msgstr ""
 
-#: class-updraftplus.php:5796
-#: class-updraftplus.php:5797
+#: class-updraftplus.php:5814
+#: class-updraftplus.php:5815
 msgid "This option will ensure all tables not found will be backed up."
 msgstr ""
 
-#: class-updraftplus.php:5797
+#: class-updraftplus.php:5815
 msgid "The amount of database tables scanned is near or over the php_max_input_vars value so some tables maybe truncated."
 msgstr ""
 
-#: class-updraftplus.php:5799
+#: class-updraftplus.php:5817
 msgid "Include all tables not listed below"
 msgstr ""
 
 #. translators: %s: PHP version
-#: class-updraftplus.php:6830
+#: class-updraftplus.php:6864
 #, php-format
 msgid "Your site is running PHP version %s."
 msgstr ""
 
-#: class-updraftplus.php:6833
+#: class-updraftplus.php:6867
 msgid "Some functionality you have enabled is deprecated on this PHP version, and future releases of UpdraftPlus will require a newer version of PHP to keep it working."
 msgstr ""
 
 #. translators: %s: Minimum recommended PHP version
-#: class-updraftplus.php:6841
+#: class-updraftplus.php:6875
 #, php-format
 msgid "We recommend asking your web host about updating PHP to version %s or higher."
 msgstr ""
 
 #. translators: %s: Backup method
-#: class-updraftplus.php:6932
+#: class-updraftplus.php:6966
 #, php-format
 msgid "Backup using %s?"
 msgstr ""
@@ -8394,316 +8403,316 @@ msgstr ""
 msgid "Premium"
 msgstr ""
 
-#: includes/class-onboarding.php:294
+#: includes/class-onboarding.php:296
 msgid "Email field cannot be empty."
 msgstr ""
 
-#: includes/class-onboarding.php:295
+#: includes/class-onboarding.php:297
 msgid "Password field cannot be empty."
 msgstr ""
 
-#: includes/class-onboarding.php:296
-msgid "Please enter a valid email address."
-msgstr ""
-
-#. translators: %s: Remote storage name
 #: includes/class-onboarding.php:298
-#, php-format
-msgid "Testing %s connection..."
+msgid "Please enter a valid email address."
 msgstr ""
 
 #. translators: %s: Remote storage name
 #: includes/class-onboarding.php:300
 #, php-format
-msgid "Initiating %s connection, please follow the prompts."
+msgid "Testing %s connection..."
 msgstr ""
 
 #. translators: %s: Remote storage name
 #: includes/class-onboarding.php:302
-#: includes/class-onboarding.php:515
+#, php-format
+msgid "Initiating %s connection, please follow the prompts."
+msgstr ""
+
+#. translators: %s: Remote storage name
+#: includes/class-onboarding.php:304
+#: includes/class-onboarding.php:517
 #, php-format
 msgid "%s connection established successfully."
 msgstr ""
 
 #. translators: %s: Remote storage name
-#: includes/class-onboarding.php:304
-#: includes/class-onboarding.php:521
+#: includes/class-onboarding.php:306
+#: includes/class-onboarding.php:523
 #, php-format
 msgid "Could not connect to %s, please check your details and try again."
 msgstr ""
 
 #. translators: %s: Remote storage name
-#: includes/class-onboarding.php:306
+#: includes/class-onboarding.php:308
 #, php-format
 msgid "Connecting to %s"
 msgstr ""
 
 #. translators: %s: Remote storage name
-#: includes/class-onboarding.php:308
+#: includes/class-onboarding.php:310
 #, php-format
 msgid "Refreshing %s quota"
 msgstr ""
 
 #. translators: %s: Remote storage name
-#: includes/class-onboarding.php:310
+#: includes/class-onboarding.php:312
 #, php-format
 msgid "Could not refresh %s quota, please try again."
 msgstr ""
 
 #. translators: %s: Remote storage name
-#: includes/class-onboarding.php:312
+#: includes/class-onboarding.php:314
 #: includes/updraft-onboarding.js:423
 #, php-format,js-format
 msgid "Error connecting to %s."
 msgstr ""
 
 #. translators: %s: Remote storage name
-#: includes/class-onboarding.php:314
+#: includes/class-onboarding.php:316
 #, php-format
 msgid "Error refreshing %s quota."
 msgstr ""
 
-#: includes/class-onboarding.php:367
+#: includes/class-onboarding.php:369
 msgid "Select destinations"
 msgstr ""
 
-#: includes/class-onboarding.php:368
+#: includes/class-onboarding.php:370
 msgid "Add backup destinations..."
 msgstr ""
 
-#: includes/class-onboarding.php:371
+#: includes/class-onboarding.php:373
 msgid "Choose one or more cloud storage providers for your backups."
 msgstr ""
 
-#: includes/class-onboarding.php:371
+#: includes/class-onboarding.php:373
 msgid "Choose one cloud storage provider for your backups."
 msgstr ""
 
-#: includes/class-onboarding.php:417
+#: includes/class-onboarding.php:419
 msgid "Connect to UpdraftVault"
 msgstr ""
 
-#: includes/class-onboarding.php:426
+#: includes/class-onboarding.php:428
 msgid "Test connection"
 msgstr ""
 
-#: includes/class-onboarding.php:490
+#: includes/class-onboarding.php:492
 msgid "Backup destination(s)"
 msgstr ""
 
 #. translators: %s: Remote storage name
-#: includes/class-onboarding.php:502
+#: includes/class-onboarding.php:504
 #, php-format
 msgid "Connect to %s"
 msgstr ""
 
-#: includes/class-onboarding.php:546
+#: includes/class-onboarding.php:548
 msgid "Manual"
 msgstr ""
 
-#: includes/class-onboarding.php:568
+#: includes/class-onboarding.php:570
 msgid "Let's get started"
 msgstr ""
 
-#: includes/class-onboarding.php:569
+#: includes/class-onboarding.php:571
 msgid "In a few moments, we'll run you through everything you need to backup, restore, or migrate your site."
 msgstr ""
 
-#: includes/class-onboarding.php:572
+#: includes/class-onboarding.php:574
 #: methods/updraftvault.php:652
 msgid "Start"
 msgstr ""
 
-#: includes/class-onboarding.php:575
+#: includes/class-onboarding.php:577
 msgid "Quick setup"
 msgstr ""
 
-#: includes/class-onboarding.php:575
+#: includes/class-onboarding.php:577
 msgid "No tech skills needed"
 msgstr ""
 
-#: includes/class-onboarding.php:589
+#: includes/class-onboarding.php:591
 msgid "Connect and activate your license"
 msgstr ""
 
-#: includes/class-onboarding.php:591
 #: includes/class-onboarding.php:593
+#: includes/class-onboarding.php:595
 msgid "Your license has been activated."
 msgstr ""
 
-#: includes/class-onboarding.php:592
+#: includes/class-onboarding.php:594
 msgid "Activating your premium license..."
 msgstr ""
 
-#: includes/class-onboarding.php:594
+#: includes/class-onboarding.php:596
 msgid "License validation failed"
 msgstr ""
 
-#: includes/class-onboarding.php:596
+#: includes/class-onboarding.php:598
 msgid "Please enter your TeamUpdraft credentials to start using premium features."
 msgstr ""
 
-#: includes/class-onboarding.php:601
+#: includes/class-onboarding.php:603
 msgid "Please check your details and try again."
 msgstr ""
 
-#: includes/class-onboarding.php:617
+#: includes/class-onboarding.php:619
 msgid "Confirm and activate"
 msgstr ""
 
-#: includes/class-onboarding.php:633
+#: includes/class-onboarding.php:635
 msgid "Automate your backups"
 msgstr ""
 
-#: includes/class-onboarding.php:634
+#: includes/class-onboarding.php:636
 msgid "Automatically backup your site's files and database on a regular schedule."
 msgstr ""
 
-#: includes/class-onboarding.php:634
+#: includes/class-onboarding.php:636
 msgid "You can change these anytime."
 msgstr ""
 
-#: includes/class-onboarding.php:639
+#: includes/class-onboarding.php:641
 msgid "Backup schedule"
 msgstr ""
 
-#: includes/class-onboarding.php:643
+#: includes/class-onboarding.php:645
 msgid "Choose how often your website backups should be performed."
 msgstr ""
 
-#: includes/class-onboarding.php:651
+#: includes/class-onboarding.php:653
 msgid "Number of backups to keep"
 msgstr ""
 
-#: includes/class-onboarding.php:655
+#: includes/class-onboarding.php:657
 msgid "How many most-recent backups to keep."
 msgstr ""
 
-#: includes/class-onboarding.php:655
+#: includes/class-onboarding.php:657
 msgid "When the limit is reached, the oldest backup is deleted automatically"
 msgstr ""
 
-#: includes/class-onboarding.php:663
-#: includes/class-onboarding.php:693
-#: includes/class-onboarding.php:736
+#: includes/class-onboarding.php:665
+#: includes/class-onboarding.php:695
+#: includes/class-onboarding.php:738
 msgid "Save and continue"
 msgstr ""
 
-#: includes/class-onboarding.php:675
+#: includes/class-onboarding.php:677
 msgid "Backups are stored locally by default."
 msgstr ""
 
-#: includes/class-onboarding.php:678
+#: includes/class-onboarding.php:680
 msgid "As a premium customer, you can store backups in multiple locations for added protection."
 msgstr ""
 
-#: includes/class-onboarding.php:678
+#: includes/class-onboarding.php:680
 msgid "Choose where they should be saved."
 msgstr ""
 
-#: includes/class-onboarding.php:680
+#: includes/class-onboarding.php:682
 msgid "Add remote storage for an offsite copy."
 msgstr ""
 
-#: includes/class-onboarding.php:680
+#: includes/class-onboarding.php:682
 msgid "You can change this anytime."
 msgstr ""
 
-#: includes/class-onboarding.php:680
+#: includes/class-onboarding.php:682
 msgid "Premium users can send backups to multiple locations"
 msgstr ""
 
-#: includes/class-onboarding.php:687
+#: includes/class-onboarding.php:689
 msgid "Set up your remote storage"
 msgstr ""
 
-#: includes/class-onboarding.php:699
+#: includes/class-onboarding.php:701
 msgid "You can configure remote storage later from the plugin settings."
 msgstr ""
 
-#: includes/class-onboarding.php:715
+#: includes/class-onboarding.php:717
 msgid "Stay in the loop"
 msgstr ""
 
-#: includes/class-onboarding.php:716
+#: includes/class-onboarding.php:718
 msgid "Join our newsletter for backup, restore and migrate tips and best practices."
 msgstr ""
 
-#: includes/class-onboarding.php:716
+#: includes/class-onboarding.php:718
 msgid "Delivered straight to your inbox."
 msgstr ""
 
-#: includes/class-onboarding.php:729
+#: includes/class-onboarding.php:731
 msgid "I agree to receive emails with tips, updates and marketing content."
 msgstr ""
 
-#: includes/class-onboarding.php:729
+#: includes/class-onboarding.php:731
 msgid "I understand I can unsubscribe at any time."
 msgstr ""
 
-#: includes/class-onboarding.php:753
+#: includes/class-onboarding.php:755
 msgid "Recommended for your setup"
 msgstr ""
 
-#: includes/class-onboarding.php:755
+#: includes/class-onboarding.php:757
 msgid "Best-practice plugins enabled"
 msgstr ""
 
-#: includes/class-onboarding.php:757
+#: includes/class-onboarding.php:759
 msgid "We've carefully handpicked these plugins to match your website's setup, so everything works just the way it should."
 msgstr ""
 
-#: includes/class-onboarding.php:759
+#: includes/class-onboarding.php:761
 msgid "Wow, your site already meets all our plugin recommendations, let's move on."
 msgstr ""
 
-#: includes/class-onboarding.php:769
+#: includes/class-onboarding.php:771
 msgid "Install and continue"
 msgstr ""
 
-#: includes/class-onboarding.php:784
+#: includes/class-onboarding.php:786
 msgid "Upgrade to premium"
 msgstr ""
 
-#: includes/class-onboarding.php:785
+#: includes/class-onboarding.php:787
 msgid "Unlock advanced backup, restore, and migration features for maximum control and peace of mind."
 msgstr ""
 
-#: includes/class-onboarding.php:801
+#: includes/class-onboarding.php:803
 msgid "You're all set"
 msgstr ""
 
-#: includes/class-onboarding.php:803
+#: includes/class-onboarding.php:805
 msgid "Almost done, finalizing..."
 msgstr ""
 
-#: includes/class-onboarding.php:805
+#: includes/class-onboarding.php:807
 msgid "UpdraftPlus is ready to protect your site."
 msgstr ""
 
-#: includes/class-onboarding.php:809
+#: includes/class-onboarding.php:811
 msgid "Go to settings"
 msgstr ""
 
-#: includes/class-onboarding.php:822
+#: includes/class-onboarding.php:824
 #: templates/wp-admin/settings/tab-addons.php:115
 #: templates/wp-admin/settings/tab-addons.php:116
 msgid "Incremental backups"
 msgstr ""
 
-#: includes/class-onboarding.php:825
+#: includes/class-onboarding.php:827
 msgid "Data anonymization"
 msgstr ""
 
-#: includes/class-onboarding.php:828
+#: includes/class-onboarding.php:830
 msgid "Multi-destination storage"
 msgstr ""
 
-#: includes/class-onboarding.php:831
+#: includes/class-onboarding.php:833
 msgid "Site-to-site migration"
 msgstr ""
 
-#: includes/class-onboarding.php:834
+#: includes/class-onboarding.php:836
 msgid "Priority support and more"
 msgstr ""
 
@@ -8740,92 +8749,92 @@ msgstr ""
 msgid "If sending directly from site to site does not work for you, then there are three other methods - please try one of these instead."
 msgstr ""
 
-#: includes/class-remote-send.php:480
+#: includes/class-remote-send.php:484
 msgid "Also send this backup to the active remote storage locations"
 msgstr ""
 
-#: includes/class-remote-send.php:555
+#: includes/class-remote-send.php:559
 msgid "A key with this name already exists; you must use a unique name."
 msgstr ""
 
-#: includes/class-remote-send.php:572
+#: includes/class-remote-send.php:576
 msgid "You must copy and paste this key on the sending site now - it cannot be shown again."
 msgstr ""
 
 #. translators: %s: PHP setting causing an issue.
-#: includes/class-remote-send.php:588
+#: includes/class-remote-send.php:592
 #, php-format
 msgid "The setting %s is turned on in your PHP settings."
 msgstr ""
 
-#: includes/class-remote-send.php:591
+#: includes/class-remote-send.php:595
 msgid "It is deprecated, causes encryption to malfunction, and should be turned off."
 msgstr ""
 
 #. translators: %s: Key.
-#: includes/class-remote-send.php:616
+#: includes/class-remote-send.php:620
 msgid "key"
 msgstr ""
 
-#: includes/class-remote-send.php:631
+#: includes/class-remote-send.php:635
 msgid "The entered key was the wrong length - please try again."
 msgstr ""
 
-#: includes/class-remote-send.php:633
-#: includes/class-remote-send.php:635
+#: includes/class-remote-send.php:637
 #: includes/class-remote-send.php:639
+#: includes/class-remote-send.php:643
 msgid "The entered key was corrupt - please try again."
 msgstr ""
 
-#: includes/class-remote-send.php:644
+#: includes/class-remote-send.php:648
 msgid "The entered key does not belong to a remote site (it belongs to this one)."
 msgstr ""
 
-#: includes/class-remote-send.php:668
+#: includes/class-remote-send.php:672
 msgid "The key was successfully added."
 msgstr ""
 
-#: includes/class-remote-send.php:668
+#: includes/class-remote-send.php:672
 msgid "It is for sending backups to the following site: "
 msgstr ""
 
-#: includes/class-remote-send.php:699
+#: includes/class-remote-send.php:703
 msgid "No receiving sites have yet been added."
 msgstr ""
 
-#: includes/class-remote-send.php:723
+#: includes/class-remote-send.php:727
 msgid "Add a site"
 msgstr ""
 
-#: includes/class-remote-send.php:725
+#: includes/class-remote-send.php:729
 msgid "You are about to permanently delete the list of existing sites."
 msgstr ""
 
-#: includes/class-remote-send.php:725
+#: includes/class-remote-send.php:729
 msgid "This action cannot be undone."
 msgstr ""
 
-#: includes/class-remote-send.php:725
+#: includes/class-remote-send.php:729
 msgid "'Cancel' to stop, 'OK' to delete."
 msgstr ""
 
-#: includes/class-remote-send.php:727
+#: includes/class-remote-send.php:731
 msgid "Clear list of existing sites"
 msgstr ""
 
-#: includes/class-remote-send.php:749
+#: includes/class-remote-send.php:753
 msgid "No keys to allow remote sites to send backup data here have yet been created."
 msgstr ""
 
-#: includes/class-remote-send.php:758
+#: includes/class-remote-send.php:762
 msgid "Existing keys"
 msgstr ""
 
-#: includes/class-remote-send.php:792
+#: includes/class-remote-send.php:796
 msgid "There was an error while trying to remove the list of existing sites."
 msgstr ""
 
-#: includes/class-remote-send.php:796
+#: includes/class-remote-send.php:800
 msgid "The list of existing sites has been removed"
 msgstr ""
 
@@ -9001,31 +9010,31 @@ msgid "Constants"
 msgstr ""
 
 #. translators: %s: Directory path
-#: includes/class-wpadmin-commands.php:623
+#: includes/class-wpadmin-commands.php:629
 #, php-format
 msgid "Failed to open directory: %s."
 msgstr ""
 
-#: includes/class-wpadmin-commands.php:624
+#: includes/class-wpadmin-commands.php:630
 msgid "This is normally caused by file permissions."
 msgstr ""
 
-#: includes/class-wpadmin-commands.php:666
+#: includes/class-wpadmin-commands.php:672
 msgid "Extra database"
 msgstr ""
 
-#: includes/class-wpadmin-commands.php:675
+#: includes/class-wpadmin-commands.php:681
 msgid "archive"
 msgstr ""
 
 #. translators: 1: Number of hours, 2: Number of minutes
-#: includes/class-wpadmin-commands.php:965
+#: includes/class-wpadmin-commands.php:971
 #, php-format
 msgid "%1$d hours and %2$d minutes ago"
 msgstr ""
 
 #. translators: 1: Number of hours, 2: Number of minutes
-#: includes/class-wpadmin-commands.php:968
+#: includes/class-wpadmin-commands.php:974
 #, php-format
 msgid "%1$d hours and %2$d minutes"
 msgstr ""
@@ -10182,7 +10191,7 @@ msgstr ""
 #: methods/cloudfiles-new.php:352
 #: methods/cloudfiles.php:444
 #: methods/dreamobjects.php:224
-#: methods/openstack-base.php:603
+#: methods/openstack-base.php:617
 #: methods/openstack2.php:270
 #: methods/s3.php:999
 #: methods/s3.php:1200
@@ -10201,7 +10210,7 @@ msgstr ""
 #: methods/cloudfiles-new.php:355
 #: methods/cloudfiles.php:447
 #: methods/dreamobjects.php:227
-#: methods/openstack-base.php:606
+#: methods/openstack-base.php:620
 #: methods/openstack2.php:273
 #: methods/s3.php:1011
 #: methods/s3.php:1218
@@ -10254,20 +10263,20 @@ msgstr ""
 #. translators: %s: Authentication method
 #. translators: %s: Remote storage method
 #: methods/cloudfiles.php:236
-#: methods/openstack-base.php:45
-#: methods/openstack-base.php:365
-#: methods/openstack-base.php:433
-#: methods/openstack-base.php:511
-#: methods/openstack-base.php:515
-#: methods/openstack-base.php:534
-#: methods/openstack-base.php:540
+#: methods/openstack-base.php:59
+#: methods/openstack-base.php:379
+#: methods/openstack-base.php:447
+#: methods/openstack-base.php:525
+#: methods/openstack-base.php:529
+#: methods/openstack-base.php:548
+#: methods/openstack-base.php:554
 #, php-format
 msgid "%s authentication failed"
 msgstr ""
 
 #. translators: %s: Remote storage method
 #: methods/cloudfiles.php:401
-#: methods/openstack-base.php:475
+#: methods/openstack-base.php:489
 msgid "Error downloading remote file: Failed to download"
 msgstr ""
 
@@ -10288,7 +10297,7 @@ msgid "Cloud Files"
 msgstr ""
 
 #: methods/cloudfiles.php:562
-#: methods/openstack-base.php:492
+#: methods/openstack-base.php:506
 msgid "Failure: No container details were given."
 msgstr ""
 
@@ -10297,7 +10306,7 @@ msgid "Cloud Files error - we accessed the container, but failed to create a fil
 msgstr ""
 
 #: methods/cloudfiles.php:594
-#: methods/openstack-base.php:557
+#: methods/openstack-base.php:571
 msgid "We accessed the container, and were able to create files within it."
 msgstr ""
 
@@ -10761,44 +10770,44 @@ msgid "Your %1$s version: %2$s."
 msgstr ""
 
 #. translators: %s: Remote storage method
-#: methods/openstack-base.php:50
-#: methods/openstack-base.php:127
-#: methods/openstack-base.php:135
-#: methods/openstack-base.php:370
-#: methods/openstack-base.php:438
+#: methods/openstack-base.php:64
+#: methods/openstack-base.php:141
+#: methods/openstack-base.php:149
+#: methods/openstack-base.php:384
+#: methods/openstack-base.php:452
 #, php-format
 msgid "%s error - failed to access the container"
 msgstr ""
 
 #. translators: %s: Remote storage method
-#: methods/openstack-base.php:59
-#: methods/openstack-base.php:379
-#: methods/openstack-base.php:451
+#: methods/openstack-base.php:73
+#: methods/openstack-base.php:393
+#: methods/openstack-base.php:465
 #, php-format
 msgid "Could not access %s container"
 msgstr ""
 
 #. translators: %s: Remote storage method
-#: methods/openstack-base.php:90
+#: methods/openstack-base.php:104
 #, php-format
 msgid "%s error - failed to upload file"
 msgstr ""
 
 #. translators: %s: Remote storage method
-#: methods/openstack-base.php:460
+#: methods/openstack-base.php:474
 #, php-format
 msgid "The %s object was not found"
 msgstr ""
 
 #. translators: %s: Remote storage method
-#: methods/openstack-base.php:550
+#: methods/openstack-base.php:564
 #, php-format
 msgid "%s error - we accessed the container, but failed to create a file within it"
 msgstr ""
 
 #. translators: %s: Region name
-#: methods/openstack-base.php:552
-#: methods/openstack-base.php:559
+#: methods/openstack-base.php:566
+#: methods/openstack-base.php:573
 #, php-format
 msgid "Region: %s"
 msgstr ""

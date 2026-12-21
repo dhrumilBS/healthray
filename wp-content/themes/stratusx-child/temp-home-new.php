@@ -48,7 +48,7 @@ $hr_media = 'https://healthray.com/wp-content/uploads';
 		<div class="strip" aria-label="Healthcare standards and compliance">
 			<div class="wrap">
 				<small>Certified &amp; compliant with Indian and global health standards</small>
-				<?php foreach (array('NHA Approved', 'ABDM Compliant', 'HIPAA compliant', 'FHIR', 'SNOMED CT', 'ICD-10/11', 'CERT-In') as $hr_badge): ?>
+				<?php foreach (array('NHA Approved', 'ABDM Compliant', 'HIPAA-aligned', 'FHIR', 'SNOMED CT', 'ICD-10/11', 'CERT-In') as $hr_badge): ?>
 					<span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round">
 							<path d="M20 6 9 17l-5-5" />
 						</svg>

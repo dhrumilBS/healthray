@@ -104,6 +104,17 @@ function healthray_head()
 			array('q' => 'How long does HIMS implementation take for a 200-bed hospital?', 'a' => 'A typical 200-bed hospital goes live in one to three weeks, phased department by department - registration and OPD first, then IPD and billing, then stores, HR and analytics. The timeline includes data migration from your existing system, tariff and formulary configuration, role-based staff training and a parallel-run period so patient care is never interrupted.',),
 			array('q' => 'Can you migrate data from our existing hospital information system?', 'a' => 'Yes. Migration from legacy systems, spreadsheets or paper records is included in every implementation. Our team maps your existing patient master, tariffs, formulary and outstanding balances, runs a validation pass with your staff, and keeps the old system readable during the parallel-run period.',),
 		);
+	} elseif (is_singular('faq')) {
+		// Single FAQ posts (/faqs/<slug>/): the questions shown on the page, from the Faqs Object field.
+		$items = function_exists('get_field') ? json_decode((string) get_field('faqs_object'), true) : null;
+		foreach (is_array($items) ? $items : array() as $item) {
+			if (! empty($item['question']) && ! empty($item['answer'])) {
+				$faqs[] = array(
+					'q' => wp_strip_all_tags($item['question']),
+					'a' => trim(wp_kses($item['answer'], array('p' => array(), 'a' => array('href' => array()), 'strong' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(), 'br' => array()))),
+				);
+			}
+		}
 	}
 
 	// Templates add FAQs via filter

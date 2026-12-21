@@ -991,7 +991,7 @@ $hr_cert_badge_icon = '<svg viewBox="0 0 24 24" width="26" height="26" fill="non
 $hr_certifications = array(
 	array( 'ISO 27001:2022', 'Information Security Management' ),
 	array( 'ISO 9001:2015', 'Quality Management System' ),
-	array( 'HIPAA Compliant', 'Health Information Privacy' ),
+	array( 'HIPAA-aligned', 'Health Information Privacy' ),
 	array( 'GDPR Compliant', 'Data Protection Regulation' ),
 	array( 'SOC 2 Type II', 'Security, Availability & Confidentiality' ),
 	array( 'MeitY Empanelled', 'Government of India Empanelled' ),

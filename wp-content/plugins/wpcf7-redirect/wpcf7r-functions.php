@@ -18,11 +18,11 @@ defined( 'ABSPATH' ) || exit;
 function wpcf7_get_extensions() {
 	$extensions = wpcf7_redirect_get_all_extensions_list();
 
-	$installed_extensions = wpcf7r_get_available_actions();
+	$installed_extensions = wpcf7r_get_available_actions_handlers();
 
 	foreach ( $extensions as $key => $extension ) {
 		foreach ( $installed_extensions as $installed_extension ) {
-			if ( class_exists( $extension['classname'] ) || $installed_extension['handler'] === $extension['classname'] || ( isset( $extension['type'] ) && 'affiliate' === $extension['type'] ) ) {
+			if ( class_exists( $extension['classname'] ) || $installed_extension === $extension['classname'] || ( isset( $extension['type'] ) && 'affiliate' === $extension['type'] ) ) {
 				$extensions[ $key ]['active'] = true;
 			}
 		}
@@ -198,6 +198,27 @@ function wpcf7_redirect_get_all_extensions_list() {
 }
 
 /**
+ * Get the status of a stored add-on license, with the expiration check of the ThemeIsle SDK.
+ *
+ * The license server can keep a lapsed license as `valid` with `is_expired = yes`, which the SDK reports as
+ * `active_expired` (`Licenser::get_license_status( true )`).
+ *
+ * @param object|false|array<mixed> $license_data The stored `{product_key}_license_data` option.
+ * @return string The license status, or an empty string when none is stored.
+ */
+function wpcf7r_get_stored_license_status( $license_data ) {
+	if ( ! is_object( $license_data ) || empty( $license_data->license ) ) {
+		return '';
+	}
+
+	if ( 'valid' === $license_data->license && isset( $license_data->is_expired ) && 'yes' === $license_data->is_expired ) {
+		return 'active_expired';
+	}
+
+	return $license_data->license;
+}
+
+/**
  * Get the slugs of the Pro plugins.
  *
  * @return string[] The slugs of the plugins.
@@ -220,9 +241,9 @@ function wpcf7_get_pro_plugin_slugs() {
 }
 
 /**
- * Check if at least one Pro product is active.
+ * Check if at least one Pro add-on has a license that is valid and not past its expiry date.
  *
- * @return boolean True if at least one Pro product is active.
+ * @return boolean True if at least one Pro add-on has such a license.
  */
 function wpcf7_has_pro() {
 	$basename_list = array_keys( wpcf7_get_plugins_namespace() );
@@ -230,7 +251,7 @@ function wpcf7_has_pro() {
 	foreach ( $basename_list as $basename ) {
 		if (
 			defined( $basename ) &&
-			'valid' === wpcf7r_get_license_status( constant( $basename ) )
+			'valid' === wpcf7r_get_license_status( constant( $basename ), true )
 		) {
 			return true;
 		}
@@ -926,4 +947,21 @@ function wpcf7r_safe_unserialize( $data ) {
 	}
 
 	return $data;
+}
+
+/**
+ * Prepare a value for use in a spreadsheet CSV cell.
+ *
+ * @param string $value Cell value.
+ * @return string
+ */
+function wpcf7r_prepare_csv_cell( $value ) {
+	$starts_with_control = 1 === preg_match( '/^[=+\-@\t\r]/', $value );
+	$is_negative_number  = $starts_with_control && '-' === $value[0] && is_numeric( $value );
+
+	if ( $starts_with_control && ! $is_negative_number ) {
+		return "'" . $value;
+	}
+
+	return $value;
 }

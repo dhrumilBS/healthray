@@ -52,6 +52,7 @@ class Page {
 		];
 
 		wp_enqueue_script( 'elementor-manage-settings', MANAGE_ASSETS_URL . 'build/manage.js', $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( 'elementor-manage-settings', 'manage' );
 		wp_enqueue_style( 'manage-settings-style', MANAGE_ASSETS_URL . 'build/style-manage.css', [], MANAGE_VERSION );
 
 		$site_id = Connect::get_connect()->data()->get_client_id();

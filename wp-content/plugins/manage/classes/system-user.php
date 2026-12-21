@@ -13,6 +13,71 @@ class System_User {
 
 	const STATUS_OK = 'ok';
 
+	const LEGACY_LOGIN = 'manage-system-user';
+
+	/**
+	 * Set to 'yes' once the legacy login check has been completed.
+	 *
+	 * @todo Remove this option, maybe_migrate_legacy_login() and its call in
+	 *       Route::token_authentication() once all sites have been migrated.
+	 */
+	const LOGIN_MIGRATED_OPTION = 'manage_system_user_login_migrated';
+
+	private static function generate_system_username(): string {
+		return self::LEGACY_LOGIN . '-' . substr( wp_hash( wp_generate_uuid4() ), 0, 8 );
+	}
+
+	/**
+	 * Renames a system user that still has the legacy static login to a hashed one.
+	 * The user ID, role and meta are preserved.
+	 *
+	 * @return true|\WP_Error
+	 */
+	private static function migrate_legacy_login( \WP_User $user ) {
+		if ( self::LEGACY_LOGIN !== $user->user_login ) {
+			return true;
+		}
+
+		global $wpdb;
+
+		$updated = $wpdb->update(
+			$wpdb->users,
+			[ 'user_login' => self::generate_system_username() ],
+			[ 'ID' => $user->ID ]
+		);
+
+		if ( false === $updated ) {
+			return new \WP_Error( 'system_user_migration_failed', esc_html__( 'Failed to update the system user login.', 'manage' ) );
+		}
+
+		clean_user_cache( $user->ID );
+
+		return true;
+	}
+
+	/**
+	 * Migrates a legacy system user login once per site. A site that has no
+	 * system user needs no migration, as new users are created with a hashed login.
+	 */
+	public static function maybe_migrate_legacy_login(): void {
+		if ( 'yes' === get_option( self::LOGIN_MIGRATED_OPTION ) ) {
+			return;
+		}
+
+		$system_user = self::get_system_user();
+
+		if ( $system_user ) {
+			$result = self::migrate_legacy_login( $system_user );
+
+			if ( is_wp_error( $result ) ) {
+				Logger::error( 'Failed to migrate system user login: ' . esc_html( $result->get_error_message() ) );
+				return;
+			}
+		}
+
+		update_option( self::LOGIN_MIGRATED_OPTION, 'yes', false );
+	}
+
 	public static function get_system_user(): ?\WP_User {
 		$users = get_users( [
 			'meta_key' => '_manage_system_user',
@@ -43,11 +108,10 @@ class System_User {
 	}
 
 	private static function create_system_user() {
-		$username = 'manage-system-user';
 		$password = wp_generate_password( 64, true, true );
 
 		$user_id = wp_insert_user( [
-			'user_login' => $username,
+			'user_login' => self::generate_system_username(),
 			'user_pass' => $password,
 			'role' => 'administrator',
 		] );
@@ -85,6 +149,17 @@ class System_User {
 
 	public static function autofix_system_user() {
 		$system_user = static::get_system_user();
+
+		if ( $system_user ) {
+			$migrated = static::migrate_legacy_login( $system_user );
+
+			if ( is_wp_error( $migrated ) ) {
+				return $migrated;
+			}
+
+			$system_user = static::get_system_user();
+		}
+
 		$user_status = static::get_user_status( $system_user );
 
 		if ( static::STATUS_OK === $user_status ) {

@@ -439,7 +439,13 @@ class UpdraftPlus_WPAdmin_Commands extends UpdraftPlus_Commands {
 		foreach ($opts as $key => $opt) {
 			// Administrators can already read these in other ways, but we err on the side of caution
 			if (is_string($opt) && false !== stripos($opt, 'api_key')) $opt = '***';
-			echo '<tr><td>'.esc_html($key).'</td><td>'.esc_html(print_r($opt, true)).'</td>';
+			// The NAN constant triggers a "value was coerced to string" warning when passed to print_r() on PHP 8.5+, so non-finite floats are formatted explicitly here.
+			if (is_float($opt) && !is_finite($opt)) {
+				$opt_string = is_nan($opt) ? 'NAN' : ($opt > 0 ? 'INF' : '-INF');
+			} else {
+				$opt_string = print_r($opt, true);
+			}
+			echo '<tr><td>'.esc_html($key).'</td><td>'.esc_html($opt_string).'</td>';
 		}
 		echo '</tbody></table>';
 		

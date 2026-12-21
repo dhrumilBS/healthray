@@ -5916,6 +5916,8 @@ class UpdraftPlus_Admin {
 		} elseif (isset($updraftplus_ajax_restore) && 'do_ajax_restore' == $updraftplus_ajax_restore) {
 			$backup_timestamp = $updraftplus->jobdata_get('backup_timestamp');
 			$continuation_data = array('updraftplus_ajax_restore' => 'do_ajax_restore');
+			$abort_restore_already = !UpdraftPlus_Options::user_can_manage();
+			if ($abort_restore_already) $updraftplus->log_e('Restoration initiation failed. You do not have sufficient permissions or capabilities to initiate the restoration process.');
 		} else {
 			$backup_timestamp = UpdraftPlus_Manipulation_Functions::fetch_superglobal('request', 'backup_timestamp', 0, false, 'integer', 'intval');
 			$continuation_data = null;

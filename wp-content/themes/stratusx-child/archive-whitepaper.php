@@ -65,7 +65,7 @@ if ( $is_search ) {
 			<div class="heading text-center">
 				<span class="wpaper-eyebrow"><?= hr_whitepaper_icon( 'file-text', 15 ); ?> Research &amp; Insights</span>
 				<h1>Whitepaper Library</h1>
-				<p>Want to explore advanced healthcare technologies? And, eager to know how it evolves the dynamics of the hospital environment? If yes, you will keep reading our analytical whitepaper information.</p>
+				<p>Free research reports and guides from the Healthray team on healthcare technology, hospital operations and digital health, ready to download as PDF.</p>
 			</div>
 
 			<div class="hr-blog-archive__search wpaper-hero__search">

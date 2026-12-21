@@ -64,6 +64,13 @@ $active_plugins = array_keys( wpcf7r_get_available_actions() );
 
 // Reorder options within each category: active first, then inactive (locked).
 foreach ( $actions_categories as &$category ) {
+	$category = wp_parse_args(
+		$category,
+		array(
+			'label'   => '',
+			'options' => array(),
+		)
+	);
 	if ( isset( $category['options'] ) && is_array( $category['options'] ) ) {
 		$available_options   = array();
 		$unavailable_options = array();

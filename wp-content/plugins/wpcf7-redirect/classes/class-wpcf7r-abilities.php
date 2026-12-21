@@ -382,9 +382,19 @@ class WPCF7R_Abilities {
 	 * @return bool
 	 */
 	public static function can_read_leads() {
-		$post_type = get_post_type_object( WPCF7R_Leads_Manager::get_post_type() );
+		return self::can_edit_posts_of_type( WPCF7R_Leads_Manager::get_post_type() );
+	}
 
-		return $post_type instanceof WP_Post_Type && current_user_can( $post_type->cap->edit_posts );
+	/**
+	 * Whether the current user has `edit_posts` of a post type.
+	 *
+	 * @param string $post_type The post type name.
+	 * @return bool
+	 */
+	private static function can_edit_posts_of_type( string $post_type ): bool {
+		$post_type_object = get_post_type_object( $post_type );
+
+		return $post_type_object instanceof WP_Post_Type && current_user_can( $post_type_object->cap->edit_posts );
 	}
 
 	/**
@@ -470,6 +480,9 @@ class WPCF7R_Abilities {
 			$type = (string) $action->get_type();
 		} elseif ( '' === $type ) {
 			return new WP_Error( 'cf7_actions_missing_type', __( 'The action type is required to create an action.', 'wpcf7-redirect' ), array( 'status' => 400 ) );
+		} elseif ( ! self::can_edit_posts_of_type( 'wpcf7r_action' ) ) {
+			// WPCF7R_Form::save_actions() skips actions the user cannot edit, so the new action would keep none of its config.
+			return new WP_Error( 'cf7_actions_forbidden', __( 'You are not allowed to edit this action.', 'wpcf7-redirect' ), array( 'status' => 403 ) );
 		}
 
 		// Edition gating: only the action types registered on this install (free ones, plus licensed add-ons).
@@ -765,7 +778,7 @@ class WPCF7R_Abilities {
 	}
 
 	/**
-	 * Get an action, making sure it belongs to the form.
+	 * Get an action the current user can edit, making sure it belongs to the form.
 	 *
 	 * @param int $action_id The action ID.
 	 * @param int $form_id   The form ID.
@@ -776,6 +789,10 @@ class WPCF7R_Abilities {
 
 		if ( ! $post instanceof WP_Post || 'wpcf7r_action' !== $post->post_type || 'trash' === $post->post_status ) {
 			return new WP_Error( 'cf7_actions_action_not_found', __( 'The action was not found.', 'wpcf7-redirect' ), array( 'status' => 404 ) );
+		}
+
+		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+			return new WP_Error( 'cf7_actions_forbidden', __( 'You are not allowed to edit this action.', 'wpcf7-redirect' ), array( 'status' => 403 ) );
 		}
 
 		$action = WPCF7R_Action::get_action( $post );

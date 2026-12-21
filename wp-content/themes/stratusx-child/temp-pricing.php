@@ -2188,7 +2188,7 @@
       <div class="faq-wrap hr-fq-list">
         <details name="hr-pricing-faq" open>
           <summary>Are you worried about your Patient's Data Security &amp; Privacy?</summary>
-          <div class="faq-a">Healthray is the first HIPAA compliant healthcare software with 8 levels of data security. We have strong access controls to make sure that no one in your hospital will able to do unauthorized activity. Data is stored in highly secure geographically dispersed data centers certified ISO 27001, ISO 27017 &amp; ISO 27018.</div>
+          <div class="faq-a">Healthray follows India’s DPDP Act, is HIPAA-aligned and has 8 levels of data security. We have strong access controls to make sure that no one in your hospital will able to do unauthorized activity. Data is stored in highly secure geographically dispersed data centers certified ISO 27001, ISO 27017 &amp; ISO 27018.</div>
         </details>
         <details name="hr-pricing-faq">
           <summary>I have a Chain of Hospitals/Clinics! Will I be able to manage centrally?</summary>

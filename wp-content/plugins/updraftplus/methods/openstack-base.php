@@ -18,6 +18,20 @@ class UpdraftPlus_BackupModule_openstack_base extends UpdraftPlus_BackupModule {
 
 	protected $img_url;
 
+	/**
+	 * The container name to store the uploaded file
+	 *
+	 * @var string
+	 */
+	protected $container;
+
+	/**
+	 * The OpenStack container object
+	 *
+	 * @var OpenCloud\ObjectStore\Resource\Container
+	 */
+	protected $container_object;
+
 	public function __construct($method, $desc, $long_desc = null, $img_url = '') {
 		$this->method = $method;
 		$this->desc = $desc;
@@ -301,9 +315,9 @@ class UpdraftPlus_BackupModule_openstack_base extends UpdraftPlus_BackupModule {
 						$bytes_used = memory_get_usage();
 						$bytes_free = $memory_limit_mb * 1048576 - $bytes_used;
 						
-						$new_chunk = max(min($upload_secs * $upload_rate * 0.9, 52428800, $bytes_free), 5242880);
+						$new_chunk = (int) max(min($upload_secs * $upload_rate * 0.9, 52428800, $bytes_free), 5242880);
 						$new_chunk = $new_chunk - ($new_chunk % 5242880);
-						$next_chunk_size = (int) $new_chunk;
+						$next_chunk_size = $new_chunk;
 						$updraftplus->jobdata_set('openstack_chunk_size', $next_chunk_size);
 					}
 				}

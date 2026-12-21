@@ -214,7 +214,7 @@ class UpdraftPlus_Notices extends Updraft_Notices_1_3 {
 				'button_text' => 'AIOS',
 				'dismiss_time' => 'dismiss_notice',
 				'supported_positions' => $this->anywhere,
-				'validity_function' => 'is_advertisement_allowed',
+				'validity_function' => 'maybe_show_aios_notice',
 			),
 			'wp-optimize' => array(
 				'prefix' => '',
@@ -343,6 +343,15 @@ class UpdraftPlus_Notices extends Updraft_Notices_1_3 {
 			}
 		}
 		return $this->is_advertisement_allowed();
+	}
+	
+	/**
+	 * Check whether the All-In-One Security notice should be shown. It is not shown when AIOS is already installed (active or not).
+	 *
+	 * @return Boolean False if All-In-One Security is installed or advertisements are not allowed, otherwise true
+	 */
+	protected function maybe_show_aios_notice() {
+		return $this->is_advertisement_allowed() && parent::is_plugin_installed('all-in-one-wp-security-and-firewall');
 	}
 	
 	protected function url_start($html_allowed, $url, $https = false, $website_home = 'updraftplus.com') {

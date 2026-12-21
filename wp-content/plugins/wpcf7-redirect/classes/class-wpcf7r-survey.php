@@ -119,7 +119,8 @@ class WPCF7r_Survey {
 
 			$attributes['pro_version']    = $this->get_plugin_version( WP_PLUGIN_DIR . '/' . $addon . '/init.php' );
 			$attributes['plan']           = $this->plan_category( $license_data );
-			$attributes['license_status'] = ! empty( $license_data->license ) ? $license_data->license : 'invalid';
+			$license_status               = wpcf7r_get_stored_license_status( $license_data );
+			$attributes['license_status'] = '' !== $license_status ? $license_status : 'invalid';
 
 			if ( isset( $license_data->key ) ) {
 				$attributes['license_key'] = apply_filters( 'themeisle_sdk_secret_masking', $license_data->key );

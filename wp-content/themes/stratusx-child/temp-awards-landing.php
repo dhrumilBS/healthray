@@ -33,11 +33,11 @@ $hr_icon       = static function ( $paths ) {
 					</svg>
 				</span>
 			</h1>
-			<p class="hero-sub">Healthray is built to meet India's health-data rules, not bolt them on afterwards. It is NHA approved and ABDM compliant, NABH certified, ISO 27001 certified, HIPAA compliant, and security-audited by a CERT-In empanelled auditor.</p>
+			<p class="hero-sub">Healthray is built to meet India's health-data rules, not bolt them on afterwards. It is NHA approved and ABDM compliant, NABH certified, ISO 27001 certified, HIPAA-aligned, and security-audited by a CERT-In empanelled auditor.</p>
 			<ul class="hero-points">
 				<li><?php echo $hr_check; ?> NHA approved and ABDM compliant: create ABHA and link records inside your workflow</li>
 				<li><?php echo $hr_check; ?> NABH-certified healthcare software, listed on the official NABH portal</li>
-				<li><?php echo $hr_check; ?> ISO 27001, HIPAA and a CERT-In empanelled security audit</li>
+				<li><?php echo $hr_check; ?> ISO 27001, HIPAA-aligned controls and a CERT-In empanelled security audit</li>
 			</ul>
 			<p class="hero-proof"><strong>2,500+ hospitals</strong> <span class="dot"></span> <strong>5M+ patient records</strong> <span class="dot"></span> Rated <strong>4.8/5</strong> on Capterra &amp; SoftwareSuggest</p>
 		</div>
@@ -61,7 +61,7 @@ $hr_icon       = static function ( $paths ) {
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/12/abha-healthray-emblem-150x150.webp' ); ?>" alt="ABHA integrated health records" loading="lazy" decoding="async" width="56" height="56"><span>ABHA</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/NHA.webp' ); ?>" alt="NHA approved software" loading="lazy" decoding="async" width="56" height="56"><span>NHA Approved</span></div>
 			<a class="comp-item reveal" href="https://nabh.co/software/healthray/" target="_blank" rel="noopener" title="View Healthray's listing on the official NABH portal"><img src="<?php echo esc_url( $hr_media . '/2026/07/NABH-ehr-certified-150x150.webp' ); ?>" alt="NABH certified healthcare software - Healthray listed on the official NABH portal" loading="lazy" decoding="async" width="56" height="56"><span>NABH Certified</span></a>
-			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/Hipaa-healthray-150x150.webp' ); ?>" alt="HIPAA compliant hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HIPAA</span></div>
+			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/Hipaa-healthray-150x150.webp' ); ?>" alt="HIPAA-aligned hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HIPAA</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/iso-27001-healthray-150x150.webp' ); ?>" alt="ISO 27001 certified information security" loading="lazy" decoding="async" width="56" height="56"><span>ISO 27001</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2026/03/hl7-healthray-150x150.webp' ); ?>" alt="HL7 interoperable hospital software" loading="lazy" decoding="async" width="56" height="56"><span>HL7</span></div>
 			<div class="comp-item reveal"><img src="<?php echo esc_url( $hr_media . '/2025/07/FHIR.webp' ); ?>" alt="FHIR compliant health record exchange" loading="lazy" decoding="async" width="56" height="56"><span>FHIR</span></div>
@@ -95,8 +95,8 @@ $hr_icon       = static function ( $paths ) {
 			</div>
 			<div class="card reveal">
 				<span class="icon"><?php echo $hr_icon( '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>' ); ?></span>
-				<h3>HIPAA compliant</h3>
-				<p>Patient data is handled to HIPAA privacy and security rules, with role-based access control and complete audit trails on every view and edit.</p>
+				<h3>HIPAA-aligned</h3>
+				<p>Patient data handling follows India’s DPDP Act and is aligned with HIPAA privacy and security rules, with role-based access control and complete audit trails on every view and edit.</p>
 			</div>
 			<div class="card reveal">
 				<span class="icon"><?php echo $hr_icon( '<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="3"/>' ); ?></span>

@@ -118,7 +118,7 @@ $healthray_faqs = [
             <li>Data encryption (AES-256 for rest, TLS 1.3 for transit)</li>
             <li>Role-based access or multi-factor authentication</li>
             <li>Detailed audit logs of every change</li>
-            <li>HIPAA, GDPR and industry best-practice compliance</li>
+            <li>India’s DPDP Act, with HIPAA- and GDPR-aligned practices</li>
             <li>Network segmentation or virtual private clouds for cloud users</li>
             <li>Continuous monitoring and incident response protocols</li>
         </ul>"
@@ -162,7 +162,7 @@ $healthray_faqs = [
         ],
         [
             "question" => "Which security layers are essential to keep the EHR system secure?",
-            "answer" => "<p>Use AES-256 encryption for data at rest and TLS 1.3 for data in transit, detailed audit logs, and continuous monitoring. Compliance with HIPAA, GDPR, and other regulations is mandatory to safeguard PHI.</p>"
+            "answer" => "<p>Use AES-256 encryption for data at rest and TLS 1.3 for data in transit, detailed audit logs, and continuous monitoring. Follow India’s DPDP Act and align with HIPAA and GDPR to safeguard patient data.</p>"
         ],
         [
             "question" => "How can EHR customization be balanced without hindering upgrade compatibility?",
@@ -196,7 +196,7 @@ $healthray_faqs = [
         ],
         [
             "question" => "How does HMS help in regulatory compliance?",
-            "answer" => "<p>The HMS system provides HIPAA, ICD codes, local authority standards compliance tools, and audit-ready reports, which makes the regulatory checks easy.</p>"
+            "answer" => "<p>The HMS system provides ICD coding, DPDP Act and local authority compliance tools, and audit-ready reports, which makes the regulatory checks easy.</p>"
         ],
         [
             "question" => "How does HMS manage user sessions for security?",
@@ -244,7 +244,7 @@ $healthray_faqs = [
         ],
         [
             "question" => "How does HMS ensure patient data security?",
-            "answer" => "<p>HMS uses strong encryption, access control, audit trails, and HIPAA-compliant security measures to keep patient information safe and away from cyberattacks.</p>"
+            "answer" => "<p>HMS uses strong encryption, access control, audit trails, and HIPAA-aligned security measures to keep patient information safe and away from cyberattacks.</p>"
         ],
         [
             "question" => "What are the steps a user needs to take for starting HMS implementation?",
@@ -346,7 +346,7 @@ $healthray_faqs = [
         ],
         [
             "question" => "Does the Healthray PMS system follow government or healthcare regulations?",
-            "answer" => "<p><strong>Yes</strong>, Healthray PMS adheres to <strong>HIPAA</strong> and <strong>Drug Control regulations</strong> to ensure legal compliance and secure operations.</p>"
+            "answer" => "<p><strong>Yes</strong>, Healthray PMS follows <strong>India’s DPDP Act</strong>, <strong>Drug Control regulations</strong> and HIPAA-aligned security practices to ensure legal compliance and secure operations.</p>"
         ],
         [
             "question" => "Does PMS allow multiple users to work on the same page?",
@@ -532,7 +532,7 @@ $healthray_faqs = [
         ],
         [
             "question" => "Does Healthray LMS keep the data secure?",
-            "answer" => "<p><strong>Yes</strong>, all patient records are <strong>encrypted and password-protected</strong>. The system is <strong>HIPAA-compliant</strong> for maximum data security.</p>"
+            "answer" => "<p><strong>Yes</strong>, all patient records are <strong>encrypted and password-protected</strong>. The system follows <strong>India’s DPDP Act</strong> and is HIPAA-aligned.</p>"
         ],
         [
             "question" => "Does the user need to share account details with the support team?",

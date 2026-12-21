@@ -24,10 +24,27 @@ class WPCF7R_Action_Send_To_Api extends WPCF7R_Action {
 	/**
 	 * The handler that will send the data to the api
 	 *
-	 * @param array $args Arguments for the API request.
+	 * @param array<string, mixed> $args Arguments for the API request, as returned by `process_api_xml_json`.
 	 * @return array Response and record data.
 	 */
 	public function qs_cf7_send_data_to_api( $args ) {
+		// A `process_api_xml_json` callback may return reduced args.
+		$args = wp_parse_args(
+			$args,
+			array(
+				'tags_defaults'    => array(),
+				'tags_functions'   => array(),
+				'api_headers'      => array(),
+				'files'            => array(),
+				'tags'             => array(),
+				'record_type'      => '',
+				'input_type'       => '',
+				'base_url'         => '',
+				'request_template' => '',
+			)
+		);
+		$response = null;
+
 		$this->defaults  = $args['tags_defaults'];
 		$this->functions = $args['tags_functions'];
 		$this->headers   = $args['api_headers'];
@@ -264,7 +281,7 @@ class WPCF7R_Action_Send_To_Api extends WPCF7R_Action {
 
 		if ( $this->defaults && array_values( $this->defaults ) ) {
 			foreach ( $this->defaults as $default_field_key => $default_value ) {
-				if ( $default_value ) {
+				if ( $default_value && isset( $tags_map[ $default_field_key ] ) ) {
 					$api_key                      = $tags_map[ $default_field_key ];
 					$record['fields'][ $api_key ] = isset( $record['fields'][ $api_key ] ) && $record['fields'][ $api_key ] ? $record['fields'][ $api_key ] : $default_value;
 				}
@@ -275,8 +292,11 @@ class WPCF7R_Action_Send_To_Api extends WPCF7R_Action {
 
 		if ( $this->functions && array_values( $this->functions ) ) {
 			foreach ( $this->functions as $field_key => $function ) {
+				if ( ! isset( $tags_map[ $field_key ] ) ) {
+					continue;
+				}
 				$api_key     = $tags_map[ $field_key ];
-				$field_value = $record['fields'][ $api_key ];
+				$field_value = $record['fields'][ $api_key ] ?? '';
 
 				if ( $function && $field_value ) {
 					$record['fields'][ $api_key ] = $this->run_function( $function, $field_value, $api_key );
@@ -299,10 +319,7 @@ class WPCF7R_Action_Send_To_Api extends WPCF7R_Action {
 
 		$function = WPCF7r_Utils::get_available_text_functions( $func_name, 'all' );
 
-		if ( $function ) {
-			$class  = $function[0];
-			$method = $function[1];
-
+		if ( is_callable( $function ) ) {
 			$file_path = $this->get_file_path( $key );
 
 			if ( $file_path ) {
@@ -310,7 +327,7 @@ class WPCF7R_Action_Send_To_Api extends WPCF7R_Action {
 			}
 			// Check if this is a file.
 
-			return call_user_func( array( $class, $method ), $field_value, $key );
+			return call_user_func( $function, $field_value, $key );
 		}
 
 		return $field_value;
@@ -345,7 +362,7 @@ class WPCF7R_Action_Send_To_Api extends WPCF7R_Action {
 
 		global $wp_version;
 
-		$lead = $record['fields'];
+		$lead = $record['fields'] ?? ( 'params' === $record_type ? array() : null );
 		$url  = $record['url'];
 
 		if ( ( 'get' === $method || 'GET' === $method ) && ( 'params' === $record_type || 'json' === $record_type ) ) {
@@ -381,7 +398,9 @@ class WPCF7R_Action_Send_To_Api extends WPCF7R_Action {
 				}
 			} else {
 				$lead_string = http_build_query( $lead );
-				$url         = strpos( '?', $url ) ? $url . '&' . $lead_string : $url . '?' . $lead_string;
+				if ( '' !== $lead_string ) {
+					$url .= ( false !== strpos( $url, '?' ) ? '&' : '?' ) . $lead_string;
+				}
 			}
 
 			$args = apply_filters( 'qs_cf7_api_get_args', $args );

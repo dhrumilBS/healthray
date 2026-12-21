@@ -955,13 +955,13 @@ class Updraft_Restorer {
 	 *
 	 * In the 'ordinary' case of unzipping a UD zip backup, this method basically does some preparation, and then calls UpdraftPlus_Filesystem_Functions::unzip_file() for the actual unzipping
 	 *
-	 * @param string         $package             - specify package - relative to UpdraftPlus::backups_dir_location()
-	 * @param string|boolean $type                - type of archive e.g. db.
-	 * @param boolean        $use_fast_extraction - whether or not to use the fast extraction. If this is true, then files will be directly extracted to the designated location. Otherwise, they will be extracted to the 'upgrade' directory first.
+	 * @param string         $package              - specify package - relative to UpdraftPlus::backups_dir_location()
+	 * @param string|boolean $type                 - type of archive e.g. db.
+	 * @param boolean        $use_temp_upgrade_dir - whether or not to use the fast extraction. If this is true, then extract to the temporary directory named "upgrade" first. Otherwise, the files will be directly extracted to the designated location.
 	 *
 	 * @return string|WP_Error If successful, then this indicates the working directory that the archive was unpacked in; a WP_Filesystem path
 	 */
-	private function unpack_package_archive($package, $type = false, $use_fast_extraction = false) {
+	private function unpack_package_archive($package, $type = false, $use_temp_upgrade_dir = true) {
 
 		global $wp_filesystem, $updraftplus;
 
@@ -987,7 +987,7 @@ class Updraft_Restorer {
 		// We need a working directory. This has a change from the WP core version - minimise path length
 		// N.B. It is deterministic; the same package file will get the same working directory
 		// $working_dir = $upgrade_folder . basename($package, '.zip');
-		$working_dir = ($use_fast_extraction) ? $wp_filesystem->wp_content_dir() : $upgrade_folder.substr(md5($package), 0, 8);
+		$working_dir = ($use_temp_upgrade_dir) ? $upgrade_folder.substr(md5($package), 0, 8) : $wp_filesystem->wp_content_dir();
 		
 		if (preg_match('#\.zip$#i', $package)) {
 		
@@ -1008,7 +1008,7 @@ class Updraft_Restorer {
 			
 		}
 
-		if (0 == $zip_starting_index && !$use_fast_extraction) {
+		if (0 == $zip_starting_index && $use_temp_upgrade_dir) {
 			// Clean up contents of upgrade directory beforehand.
 			$upgrade_files = $wp_filesystem->dirlist($upgrade_folder);
 			if (!empty($upgrade_files)) {
@@ -1098,7 +1098,7 @@ class Updraft_Restorer {
 		if ($delete_package) unlink($package);
 
 		if (is_wp_error($result)) {
-			$wp_filesystem->delete($working_dir, true);
+			if ($use_temp_upgrade_dir) $wp_filesystem->delete($working_dir, true);
 			if ('incompatible_archive' == $result->get_error_code()) {
 				return new WP_Error('incompatible_archive', $this->wp_upgrader->strings['incompatible_archive'], $result->get_error_data());
 			}
@@ -1709,7 +1709,7 @@ class Updraft_Restorer {
 
 		// Perform an improved restoration process for the 'uploads' entity which directly extracts the files to the 'wp-content/uploads' directory.
 		if (apply_filters('updraftplus_restore_uploads_in_one_go', !class_exists('UpdraftPlusAddOn_MultiSite')) && empty($this->ud_foreign) && 'uploads' == $type) {
-			$working_dir = $this->unpack_package_archive($backup_file, $type, true);
+			$working_dir = $this->unpack_package_archive($backup_file, $type, false);
 			return is_wp_error($working_dir) ? $working_dir : true;
 		}
 
@@ -3892,9 +3892,9 @@ class Updraft_Restorer {
 		foreach (array('utf8mb4', 'utf8') as $charset) {
 			
 			if ($this->use_wpdb()) {
-				$settings = $this->wpdb_obj->determine_charset($charset, '');
-			} else {
 				$settings = $wpdb->determine_charset($charset, '');
+			} else {
+				$settings = $this->wpdb_obj->determine_charset($charset, '');
 			}
 			
 			if (empty($settings['charset'])) continue;
@@ -3904,8 +3904,8 @@ class Updraft_Restorer {
 
 			if ($this->use_wpdb()) {
 				// dbh is protected, but available via the magic getter
-				$this->wpdb_obj->set_charset(
-					$this->wpdb_obj->dbh,
+				$wpdb->set_charset(
+					$wpdb->dbh,
 					$settings['charset'],
 					$settings['collate']
 				);
@@ -3920,8 +3920,8 @@ class Updraft_Restorer {
 		}
 		
 		if ($this->use_wpdb()) {
-			$actual_charset = $this->wpdb_obj->get_var('SELECT @@character_set_connection');
-			$actual_collate = $this->wpdb_obj->get_var('SELECT @@collation_connection');
+			$actual_charset = $wpdb->get_var('SELECT @@character_set_connection');
+			$actual_collate = $wpdb->get_var('SELECT @@collation_connection');
 		} elseif ($this->use_mysqli) {
 			$result = mysqli_query($this->mysql_dbh, 'SELECT @@character_set_connection, @@collation_connection'); // phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_query -- Direct mysql function used for low-level database operations outside of $wpdb.
 			

@@ -49,6 +49,9 @@ add_action('wp_enqueue_scripts', function () {
 		wp_enqueue_style('single-post', get_stylesheet_directory_uri() . '/css/single.css', array(), hr_asset_version('/css/single.css'));
 		wp_enqueue_style('custom', get_stylesheet_directory_uri() . '/css/custom.css', array(), hr_asset_version('/css/custom.css'));
 	}
+	if (is_singular('faq') || is_post_type_archive('faq')) {
+		wp_enqueue_style('hr-single-faq', get_stylesheet_directory_uri() . '/css/single-faq.css', array('main_style'), hr_asset_version('/css/single-faq.css'));
+	}
 	if (is_author()) {
 		wp_enqueue_style('author', get_stylesheet_directory_uri() . '/css/author.css', array(), hr_asset_version('/css/author.css'));
 	}

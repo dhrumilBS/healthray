@@ -78,6 +78,27 @@ class WPCF7R_Action {
 	private $action;
 
 	/**
+	 * Entity decoding passes accepted in a URL before it is treated as unsafe.
+	 *
+	 * @var int
+	 */
+	private const MAX_ENTITY_DECODE_PASSES = 3;
+
+	/**
+	 * Schemes a URL may get from a mail tag, which submitted data can fill.
+	 *
+	 * @var list<string>
+	 */
+	private const TAG_URL_SCHEMES = array( 'http', 'https' );
+
+	/**
+	 * Attributes whose value is a URL.
+	 *
+	 * @var string
+	 */
+	private const URL_ATTRIBUTES = '/^(?:href|src|action|formaction|xlink:href|data)$/';
+
+	/**
 	 * Hold the shortcode escape token of every masking pass currently running, innermost last.
 	 *
 	 * @var string[]
@@ -519,6 +540,231 @@ class WPCF7R_Action {
 	}
 
 	/**
+	 * Replace the mail tags in content, leaving a placeholder where each tag's value goes.
+	 *
+	 * @param string $content Content with mail tags.
+	 * @return array{content: string, pattern: non-empty-string, values: list<string>} The content with placeholders,
+	 *         a pattern whose first group is a placeholder's value index, and the values as Contact Form 7 replaced them.
+	 */
+	protected function replace_tags_keeping_values( string $content ): array {
+		$values      = array();
+		$placeholder = 'wpcf7rValue' . wp_generate_password( 12, false ) . 'n';
+
+		$capture = static function ( $replaced ) use ( &$values, $placeholder ) {
+			if ( ! is_string( $replaced ) ) {
+				return $replaced;
+			}
+
+			$values[] = trim( $replaced );
+
+			return $placeholder . ( count( $values ) - 1 ) . 'x';
+		};
+
+		// Runs before the bracket masking, so it keeps the value exactly as Contact Form 7 replaced the tag.
+		add_filter( 'wpcf7_mail_tag_replaced', $capture, PHP_INT_MAX - 1 );
+		add_filter( 'wpcf7_special_mail_tags', $capture, PHP_INT_MAX - 1 );
+
+		try {
+			$content = (string) $this->replace_tags( $content );
+		} finally {
+			remove_filter( 'wpcf7_mail_tag_replaced', $capture, PHP_INT_MAX - 1 );
+			remove_filter( 'wpcf7_special_mail_tags', $capture, PHP_INT_MAX - 1 );
+		}
+
+		return array(
+			'content' => $content,
+			'pattern' => '/' . $placeholder . '(\d+)x/',
+			'values'  => $values,
+		);
+	}
+
+	/**
+	 * Replace the mail tags in HTML, keeping each value only where the finished HTML reads all of it as text.
+	 *
+	 * That is element content, a comment, or a quoted text attribute (see WPCF7R_Html_Context). A tag anywhere
+	 * else, such as an event handler, a style, an unquoted value or a tag name, is replaced with nothing.
+	 *
+	 * @param string $html HTML with mail tags.
+	 * @return string
+	 */
+	protected function replace_tags_in_html( string $html ): string {
+		$replaced = $this->replace_tags_keeping_values( $html );
+		$parts    = preg_split( $replaced['pattern'], $replaced['content'], -1, PREG_SPLIT_DELIM_CAPTURE );
+		$texts    = array();
+
+		// No value is inserted without the split; the placeholders are letters and digits only.
+		if ( false === $parts ) {
+			return $replaced['content'];
+		}
+
+		foreach ( $parts as $index => $part ) {
+			if ( 1 === $index % 2 ) {
+				$texts[ $index ] = self::encode_html_text( $replaced['values'][ (int) $part ] ?? '' );
+			}
+		}
+
+		// Leaving a value out changes how the HTML after it reads, so only the first is left out before checking again.
+		do {
+			$joined  = self::join_html_parts( $parts, $texts );
+			$outside = WPCF7R_Html_Context::values_outside_text( $joined['html'], $joined['spans'] );
+
+			if ( $outside ) {
+				$texts[ min( $outside ) ] = '';
+			}
+		} while ( $outside );
+
+		// A left-out value can join "/" and ">" into a tag that older jQuery expands, so then no value is kept.
+		if ( WPCF7R_Html_Context::expand_self_closing_tags( $joined['html'] ) !== $joined['html'] ) {
+			$joined = self::join_html_parts( $parts, array_fill_keys( array_keys( $texts ), '' ) );
+
+			return WPCF7R_Html_Context::expand_self_closing_tags( $joined['html'] );
+		}
+
+		return $joined['html'];
+	}
+
+	/**
+	 * Join HTML parts, putting each inserted text in place of its placeholder.
+	 *
+	 * @param array<int, string> $parts HTML parts, with a value index at each odd key.
+	 * @param array<int, string> $texts Text to insert for each odd key.
+	 * @return array{html: string, spans: array<int, array{0: int, 1: int}>} The HTML, and the offset and length of
+	 *         each inserted text that is not empty.
+	 */
+	private static function join_html_parts( array $parts, array $texts ): array {
+		$html  = '';
+		$spans = array();
+
+		foreach ( $parts as $index => $part ) {
+			$text = 1 === $index % 2 ? ( $texts[ $index ] ?? '' ) : (string) $part;
+
+			if ( 1 === $index % 2 && '' !== $text ) {
+				$spans[ $index ] = array( strlen( $html ), strlen( $text ) );
+			}
+
+			$html .= $text;
+		}
+
+		return array(
+			'html'  => $html,
+			'spans' => $spans,
+		);
+	}
+
+	/**
+	 * Write every ASCII character but letters and digits as a character reference.
+	 *
+	 * The browser shows the same text, and no reference can end a value, open a tag or form a URL scheme
+	 * even where the context was read wrongly. Non-ASCII characters have no meaning in HTML syntax.
+	 *
+	 * @param string $text Text to insert.
+	 * @return string
+	 */
+	private static function encode_html_text( string $text ): string {
+		return (string) preg_replace_callback(
+			'/[\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f]/',
+			static function ( array $matches ): string {
+				return '&#' . ord( $matches[0] ) . ';';
+			},
+			$text
+		);
+	}
+
+	/**
+	 * Replace the mail tags in a URL, keeping the result only when its scheme is http, https or none.
+	 *
+	 * @param string $url URL setting, which may contain mail tags.
+	 * @return string The URL with its tags replaced, or an empty string when its scheme is not allowed.
+	 */
+	protected function replace_url_tags( string $url ): string {
+		$url = (string) $this->replace_tags( $url );
+
+		// Submitted values can set the scheme, e.g. a URL that starts with a form tag.
+		return $this->has_allowed_scheme( $url, self::TAG_URL_SCHEMES ) ? $url : '';
+	}
+
+	/**
+	 * Replace the mail tags in the URL attributes of HTML, emptying each URL whose scheme is not allowed.
+	 *
+	 * A scheme a tag can set must be http, https or none; one written in the attribute must be in
+	 * wp_allowed_protocols(). Attributes without tags are left as they are.
+	 *
+	 * @param string $html HTML whose URL attributes may contain mail tags.
+	 * @return string The HTML, with brackets in the replaced URLs encoded so a later replace_tags() pass skips them.
+	 */
+	protected function replace_url_attribute_tags( string $html ): string {
+		// From the last value back, so the offsets of the earlier ones stay valid.
+		foreach ( array_reverse( WPCF7R_Html_Context::attribute_values( $html ) ) as $value ) {
+			$url = substr( $html, $value['start'], $value['length'] );
+
+			if ( ! preg_match( self::URL_ATTRIBUTES, $value['attribute'] ) || false === strpos( $url, '[' ) ) {
+				continue;
+			}
+
+			$replaced = $this->replace_url_attribute( $url );
+			$html     = substr_replace( $html, $value['quoted'] ? $replaced : '"' . $replaced . '"', $value['start'], $value['length'] );
+		}
+
+		return $html;
+	}
+
+	/**
+	 * Replace the mail tags in one URL attribute value.
+	 *
+	 * @param string $url Attribute value as written, without quotes.
+	 * @return string The value escaped for a quoted attribute, or an empty string when its scheme is not allowed.
+	 */
+	private function replace_url_attribute( string $url ): string {
+		$prefix   = substr( $url, 0, strcspn( $url, '/?' ) );
+		$scheme   = strstr( $prefix, ':', true );
+		$schemes  = false !== strpos( false === $scheme ? $prefix : $scheme, '[' ) ? self::TAG_URL_SCHEMES : wp_allowed_protocols();
+		$replaced = (string) $this->replace_tags( $url );
+		$replaced = $this->has_allowed_scheme( $replaced, $schemes ) ? $replaced : '';
+
+		return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_attr( $replaced ) );
+	}
+
+	/**
+	 * Whether a URL is relative or its scheme, in any letter case, is one of the allowed schemes.
+	 *
+	 * @param string   $url     URL as it will be printed in a script or an HTML attribute.
+	 * @param string[] $schemes Allowed schemes, in lower case.
+	 * @return bool
+	 */
+	private function has_allowed_scheme( string $url, array $schemes ): bool {
+		// A scheme ends before the first "/" or "?", so entities in the path or query cannot change it ("#" also starts entities).
+		$prefix = substr( $url, 0, strcspn( $url, '/?' ) );
+
+		// The x-form-encoded action attribute decodes entities, and esc_attr() on WordPress < 7 turns "&amp;#97;" into "&#097;".
+		for ( $pass = 0; ; $pass++ ) {
+			$decoded = html_entity_decode( $prefix, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+			if ( $decoded === $prefix ) {
+				break;
+			}
+
+			// Bounded, so a deeply nested value cannot tie up the request; no real scheme is encoded this deep.
+			if ( self::MAX_ENTITY_DECODE_PASSES === $pass ) {
+				return false;
+			}
+
+			$prefix = $decoded;
+		}
+
+		$parts = explode( ':', $prefix, 2 );
+
+		if ( ! isset( $parts[1] ) ) {
+			return true;
+		}
+
+		// Browsers drop tabs and newlines inside a scheme and spaces around it.
+		$scheme = strtolower( (string) preg_replace( '/[\s\x00-\x1f]/', '', $parts[0] ) );
+
+		// Text with any other character before the colon is a relative URL, e.g. "/thanks?time=10:30".
+		return ! preg_match( '/^[a-z][a-z0-9+.\-]*$/', $scheme ) || in_array( $scheme, $schemes, true );
+	}
+
+	/**
 	 * Start hiding the brackets that Contact Form 7 pulls out of the submitted data.
 	 *
 	 * Everything mail tag replacement substitutes is masked, so a later do_shortcode() pass only
@@ -769,7 +1015,7 @@ class WPCF7R_Action {
 	 */
 	public function get_type_label() {
 		$actions = wpcf7r_get_available_actions();
-		$type    = $actions[ $this->get_type() ]['label'];
+		$type    = $actions[ $this->get_type() ]['label'] ?? WPCF7r_Utils::get_action_name( $this->get_type() );
 		return $type;
 	}
 
@@ -849,7 +1095,7 @@ class WPCF7R_Action {
 			'show_selector' => '.conditional-logic-blocks',
 			'value'         => $conditional_logic_enabled ? $this->get( 'conditional_logic' ) : 'on',
 			'disabled'      => ! $conditional_logic_enabled,
-			'tooltip'       => sprintf( '<a target="_blank" href="https://docs.themeisle.com/article/2018-using-conditional-logic-redirect-for-contact-form-7">%s</a>', esc_attr__( 'Check the documentation to learn more', 'wpcf7-redirect' ), __( 'Info', 'wpcf7-redirect' ) ),
+			'tooltip'       => sprintf( '<a target="_blank" href="%2$s">%1$s</a>', esc_attr__( 'Check the documentation to learn more', 'wpcf7-redirect' ), esc_url( tsdk_utmify( 'https://docs.themeisle.com/redirection-for-contact-form-7/using-conditional-logic-redirect-for-contact-form-7', 'conditional-logic', 'form-editor' ) ) ),
 		);
 
 		$args['blocks'] = array(

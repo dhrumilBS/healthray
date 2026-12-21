@@ -2,7 +2,7 @@
 /*
 Plugin Name: Country & Phone Field Contact Form 7
 Description: Add country drop down with flags and phone number with country phone extensions field in contact form 7.
-Version: 2.6.5
+Version: 2.6.6
 Author: Narinder Singh Bisht
 Author URI: http://narindersingh.in
 License: GPL3
@@ -15,18 +15,22 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
 class NB_CPF_Plugin{
 	
-	public function __construct(){
-		add_action( 'plugins_loaded', array( $this, 'nb_load_plugin_textdomain' ) );
-		if(class_exists('WPCF7')){
-			
+	// Main plugin class constructor
+	public function __construct() {
+		add_action( 'plugins_loaded', array( $this, 'nb_init_plugin' ) );
+	}
+
+	public function nb_init_plugin() {
+		$this->nb_load_plugin_textdomain();
+
+		if ( class_exists( 'WPCF7' ) ) {
 			$this->nb_plugin_constants();
 			require_once NB_CPF_PATH . 'includes/autoload.php';
 			add_action( 'admin_notices', array( $this, 'nb_affiliate_admin_notice' ) );
-			add_action( 'admin_init', array( $this,  'nb_affiliate_notice_dismissed') );
+			add_action( 'admin_init', array( $this, 'nb_affiliate_notice_dismissed' ) );
 		} else {
 			add_action( 'admin_notices', array( $this, 'nb_admin_error_notice' ) );
 		}
-		
 	}
 	
 	public function nb_load_plugin_textdomain() {

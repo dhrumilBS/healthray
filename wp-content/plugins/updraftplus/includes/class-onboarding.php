@@ -175,6 +175,8 @@ class UpdraftPlus_Onboarding {
 			
 			foreach ($settings['selected_destinations'] as $method) {
 				if (!array_key_exists($method, $updraftplus->backup_methods)) continue;
+				// Skip UpdraftVault: vault_connect() already saves its email/token on a successful connection. Saving the typed details here would store the password and make a failed connection look connected.
+				if ('updraftvault' == $method) continue;
 				$prefix = $method.'_';
 				if ('email' == $method) {
 					$option = isset($settings["{$prefix}email_address"]) ? array($settings["{$prefix}email_address"]) : array();
@@ -889,6 +891,7 @@ class UpdraftPlus_Onboarding {
 		$path = (string) filter_input(INPUT_SERVER, 'REQUEST_URI');
 		if (empty($path)) $path = UpdraftPlus_Manipulation_Functions::fetch_superglobal('server', 'REQUEST_URI', '');
 		$path = '' !== $path ? parse_url($path, PHP_URL_PATH) : '/';
+		if (!is_string($path)) $path = '/';
 		$query_string = (string) filter_input(INPUT_SERVER, 'QUERY_STRING');
 		if ('' === $query_string) $query_string = UpdraftPlus_Manipulation_Functions::fetch_superglobal('server', 'QUERY_STRING', '');
 		$path = 1 === UpdraftPlus_Manipulation_Functions::is_url_encoded($path) ? rawurldecode($path) : urldecode($path);

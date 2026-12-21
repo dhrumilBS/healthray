@@ -493,10 +493,22 @@ function initUtmFieldFallback() {
 
 		var fd = event.formData;
 		var query = new URLSearchParams(window.location.search);
+		// Some ad links put the UTMs after the anchor (/page/#start?utm_source=...): read those too
+		var hashQuery = window.location.hash.indexOf('?') > -1 ? new URLSearchParams(window.location.hash.split('?').slice(1).join('&')) : null;
+		var param = function (key) { return query.get(key) || (hashQuery && hashQuery.get(key)) || ''; };
 		KEYS.forEach(function (key) {
-			if (fd.has(key) && !fd.get(key) && query.get(key)) fd.set(key, query.get(key));
+			if (fd.has(key) && !fd.get(key) && param(key)) fd.set(key, param(key));
 		});
-		if (fd.has('utm_source') && !String(fd.get('utm_source')).trim()) fd.set('utm_source', 'Organic');
+		if (fd.has('utm_source') && !String(fd.get('utm_source')).trim()) {
+			// Ad click IDs mean a paid visit even when the UTMs are missing
+			var medium = String(fd.get('utm_medium') || param('utm_medium')).toLowerCase();
+			var source = (param('gclid') || param('gbraid') || param('wbraid') || param('gad_source')) ? 'GoogleAds'
+				: param('fbclid') ? 'Meta'
+					: param('msclkid') ? 'Bing'
+						: /^(cpc|ppc|paid)/.test(medium) ? 'Paid'
+							: 'Organic';
+			fd.set('utm_source', source);
+		}
 
 		// handl_url_cf7 = full address, handl_url_base_cf7 = address without the query
 		form.querySelectorAll('input.wpcf7-handl_url_cf7, input.wpcf7-handl_url_base_cf7').forEach(function (input) {

@@ -146,6 +146,19 @@ html { scroll-behavior: smooth; }
 @media (max-width: 420px) {
 	.ppc-hims .form-card { padding: 22px 18px; }
 }
+/* Phones: less padding and spacing around the hero form so the fields get more width */
+@media (max-width: 767px) {
+	.ppc-hims .hero .wrap { padding-inline: 8px; }
+	.ppc-hims .hero .form-card { padding: 16px 8px; }
+	.ppc-hims .hero .form-card .hr-cta-title { margin-bottom: 12px; }
+	.ppc-hims .hero .lead-form { gap: 10px; }
+	.ppc-hims .hero .lead-form .row-2 { gap: 8px; }
+	.ppc-hims .hero .field .wpcf7-form-control:not(.wpcf7-acceptance) { height: 42px; padding: 0 8px; font-size: 14px; text-overflow: ellipsis; }
+	.ppc-hims .hero .field select.wpcf7-form-control { padding: 0 4px 0 8px; }
+	.ppc-hims .hero .consent .wpcf7-acceptance label { font-size: 14px; gap: 6px; }
+	.ppc-hims .hero .consent .wpcf7-list-item-label::before { margin-right: 6px; }
+	.ppc-hims .hero .form-note { margin-top: 8px; }
+}
 
 /* Mini trust line */
 .ppc-hims .mini-trust { display: none; margin-top: 18px; font-size: 14px; color: #d3def3; align-items: center; flex-wrap: wrap; gap: 4px 6px; }

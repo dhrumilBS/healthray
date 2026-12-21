@@ -242,7 +242,7 @@ $hr_opd_faqs = function_exists( 'healthray_opd_faq_items' ) ? healthray_opd_faq_
         <figure><img src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt="National Health Authority (NHA) Approval" loading="lazy" width="56" height="56"><figcaption>NHA approved</figcaption></figure>
         <figure><img src="https://healthray.com/wp-content/uploads/2026/12/abha-healthray-emblem-150x150.webp" alt="Ayushman Bharat Health Account (ABHA) ID" loading="lazy" width="56" height="56"><figcaption>Makes ABHA IDs</figcaption></figure>
         <figure><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001 Information Security Certification" loading="lazy" width="56" height="56"><figcaption>ISO 27001 data security</figcaption></figure>
-        <figure><img src="https://healthray.com/wp-content/uploads/2026/03/Hipaa-healthray-150x150.webp" alt="HIPAA Compliance" loading="lazy" width="56" height="56"><figcaption>HIPAA-aligned</figcaption></figure>
+        <figure><img src="https://healthray.com/wp-content/uploads/2026/03/Hipaa-healthray-150x150.webp" alt="HIPAA-aligned" loading="lazy" width="56" height="56"><figcaption>HIPAA-aligned</figcaption></figure>
         <figure><img src="https://healthray.com/wp-content/uploads/2026/03/hl7-healthray-150x150.webp" alt="HL7 Healthcare Data Integration" loading="lazy" width="56" height="56"><figcaption>HL7, connects lab machines</figcaption></figure>
         <figure><img src="https://healthray.com/wp-content/uploads/2025/07/Certin.webp" alt="CERT-In Security Audit" loading="lazy" width="56" height="56"><figcaption>CERT-In security audit</figcaption></figure>
     </div>

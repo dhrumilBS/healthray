@@ -338,7 +338,7 @@ $schema = [
 		<div class="hr-author-container">
 			<p>Certified &amp; compliant with Indian and global health standards</p>
 			<div class="hr-author-trust__badges">
-				<span>NHA Approved</span><span>ABDM Compliant</span><span>HIPAA</span><span>FHIR</span><span>SNOMED CT</span><span>ICD-10/11</span><span>CERT-In</span>
+				<span>NHA Approved</span><span>ABDM Compliant</span><span>HIPAA-aligned</span><span>FHIR</span><span>SNOMED CT</span><span>ICD-10/11</span><span>CERT-In</span>
 			</div>
 		</div>
 	</section>

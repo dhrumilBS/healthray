@@ -38,7 +38,7 @@ $trust_items = array(
         'icon'  => '<path d="M2 7l3.5 3.5L12 3" stroke="#1d9e75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
     ),
     array(
-        'label' => 'HIPAA compliant',
+        'label' => 'HIPAA-aligned',
         'icon'  => '<rect x="2" y="4" width="10" height="7" rx="1.5" stroke="#1e6fff" stroke-width="1.2"/><path d="M5 4V3a2 2 0 014 0v1" stroke="#1e6fff" stroke-width="1.2"/>',
     ),
 );

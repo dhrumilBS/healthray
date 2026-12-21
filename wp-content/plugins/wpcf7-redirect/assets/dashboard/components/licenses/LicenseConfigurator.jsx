@@ -72,6 +72,11 @@ export const LicenseConfigurator = ( {
 		[ endpointURL ]
 	);
 
+	// A lapsed license stays activated on the site, so it is deactivated before another key is saved.
+	const isActivated = [ 'valid', 'active_expired' ].includes(
+		license.status
+	);
+
 	return (
 		<div className="rcf7-license-config rcf7-card">
 			<div className="rcf7-license-config__header">
@@ -117,9 +122,7 @@ export const LicenseConfigurator = ( {
 									setLicenseKey( e.currentTarget.value );
 								} }
 								className="rcf7-license-input"
-								disabled={
-									loading || 'valid' === license.status
-								}
+								disabled={ loading || isActivated }
 							/>
 							<button
 								onClick={ () => {
@@ -128,16 +131,15 @@ export const LicenseConfigurator = ( {
 									handleLicenseUpdate( {
 										slug,
 										key: licenseKey,
-										action:
-											'valid' === license.status
-												? 'deactivate'
-												: 'activate',
+										action: isActivated
+											? 'deactivate'
+											: 'activate',
 									} );
 								} }
 								className={ clsx(
 									'rcf7-btn',
 									'compact',
-									'valid' === license.status
+									isActivated
 										? 'rcf7-btn--red'
 										: 'rcf7-btn--purple'
 								) }
@@ -145,7 +147,7 @@ export const LicenseConfigurator = ( {
 							>
 								{ loading ? (
 									<LoaderPlaceholder />
-								) : 'valid' === license.status ? (
+								) : isActivated ? (
 									__( 'Deactivate', 'wpcf7-redirect' )
 								) : (
 									__( 'Save', 'wpcf7-redirect' )

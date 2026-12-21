@@ -34,6 +34,7 @@ class Dashboard_Widget {
 			$asset['version'],
 			true
 		);
+		wp_set_script_translations( 'elementor-manage-dashboard-widget', 'manage' );
 
 		wp_enqueue_style(
 			'elementor-manage-dashboard-widget',

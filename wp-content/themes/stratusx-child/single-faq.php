@@ -1,86 +1,97 @@
-<section class="sec-padded hero-section blog-hero">
+<?php
+/**
+ * Single FAQ (/faqs/<slug>/): hero, numbered question cards in two columns, CTA, related FAQs.
+ * Styles: css/single-faq.css (enqueued in inc/assets.php on is_singular('faq')).
+ *
+ * @package stratusx-child
+ */
+
+$faqs      = json_decode((string) get_field('faqs_object'), true);
+$faq_items = array();
+foreach (is_array($faqs) ? $faqs : array() as $f) {
+	if (! empty($f['question'])) {
+		$faq_items[] = array('q' => $f['question'], 'a' => isset($f['answer']) ? $f['answer'] : '');
+	}
+}
+$faq_total = count($faq_items);
+?>
+<section class="sfq-hero">
 	<div class="container">
-		<div class="heading text-center">
-			<h1> <?php the_title(); ?> FAQ </h1>
-			<?php if (get_the_content()) {
-				echo "<p>";
-				the_content();
-				echo "</p>";
-			} ?>
-		</div>
+		<span class="sfq-eyebrow">FAQ<?php if ($faq_total) { ?> &middot; <?php echo (int) $faq_total; ?> questions<?php } ?></span>
+		<h1><?php the_title(); ?> <span>FAQ</span></h1>
+		<?php if (get_the_content()) { ?>
+			<div class="sfq-lead"><?php the_content(); ?></div>
+		<?php } ?>
 	</div>
 </section>
 
-<section class="sec-padded faq-section ">
+<section class="sfq-main">
 	<div class="container">
-		<?php
-		$faq_json = get_field('faqs_object');
-		$faqs = json_decode($faq_json, true);
-		?>
-		<div class="faq-intro text-center mb-5">
-			<h2 class="section-title text-primary"> <?= get_field('faq_title'); ?> </h2>
-			<p class="faq-description"> <?= get_field('faq_text'); ?> </p>
-		</div>
+		<?php if (get_field('faq_title') || get_field('faq_text')) { ?>
+			<div class="sfq-intro">
+				<?php if (get_field('faq_title')) { ?><h2><?php echo wp_kses_post(get_field('faq_title')); ?></h2><?php } ?>
+				<?php if (get_field('faq_text')) { ?><p><?php echo wp_kses_post(get_field('faq_text')); ?></p><?php } ?>
+			</div>
+		<?php } ?>
 
-		<?php hr_faq_list(array_map(function ($f) { return array('q' => $f['question'], 'html' => $f['answer']); }, is_array($faqs) ? $faqs : array()), 'hr-faq-post'); ?>
+		<?php if ($faq_total) {
+			// Two balanced columns; one shared <details name> keeps one answer open on the page.
+			$cols = array_chunk($faq_items, (int) ceil($faq_total / 2), true);
+			echo '<div class="sfq-grid">';
+			foreach ($cols as $col) {
+				echo '<div class="sfq-col">';
+				foreach ($col as $i => $item) {
+					printf(
+						'<details class="sfq-item" name="sfq"%1$s><summary><span class="sfq-num">%2$02d</span><span class="sfq-q">%3$s</span><span class="sfq-icon" aria-hidden="true"></span></summary><div class="sfq-a">%4$s</div></details>',
+						0 === $i ? ' open' : '',
+						$i + 1,
+						esc_html($item['q']),
+						wpautop(wp_kses_post($item['a'])) // phpcs:ignore WordPress.Security.EscapeOutput -- kses above
+					);
+				}
+				echo '</div>';
+			}
+			echo '</div>';
+		} ?>
+
+		<div class="sfq-cta">
+			<div>
+				<h3>Still have questions?</h3>
+				<p>Talk to the Healthray team for a walkthrough matched to your hospital, clinic or lab.</p>
+			</div>
+			<div class="sfq-cta-actions">
+				<a class="sfq-btn" href="<?php echo esc_url(defined('HR_HEADER_DEMO_URL') ? HR_HEADER_DEMO_URL : '#demo'); ?>">Book a Demo</a>
+				<a class="sfq-btn is-ghost" href="tel:+919714874435">+91-971-487-4435</a>
+			</div>
+		</div>
 	</div>
 </section>
-
 
 <?php
-$current_id = get_the_ID();
-$terms = wp_get_post_terms($current_id, 'faq_category', ['fields' => 'ids']);
-
-$related_query = new WP_Query([
-	'post_type' => 'faq', // ← your CPT slug
+$related_query = new WP_Query(array(
+	'post_type'      => 'faq',
 	'posts_per_page' => 4,
-	'post_status' => 'publish',
-]);
-?>
-
-
-<?php if ($related_query->have_posts()): ?>
-	<style>
-		.sfaq-related { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
-		.bf-related-faq-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
-		.bf-related-faq-header h2 { font-size: 22px; font-weight: 700; }
-		.bf-related-faq-header a { font-size: 14px; color: #4f46e5; text-decoration: none; }
-		.sfaq-masonry { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 16px; }
-		.sfaq-masonry .sfaq { break-inside: avoid; background: #fff; border: 1px solid #e2e2ec; border-radius: var(--hr-radius-soft); margin-bottom: 16px; overflow: hidden; transition: .25s; }
-		.sfaq-masonry .sfaq:hover { border-color: #c7d2fe; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 0, 0, .08); }
-		.sfaq-masonry .sfaq-head { padding: 18px; display: flex; align-items: center; gap: 10px; }
-		.sfaq-masonry .sfaq-num { width: 28px; height: 28px; border-radius: var(--hr-radius-xs); background: #f2f2f7; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
-		.sfaq-masonry .sfaq-head .sfaq-q { flex: 1; font-size: 15px; margin: 0; }
-		.sfaq-masonry .sfaq-count { font-size: 11px; background: #f2f2f7; border: 1px solid #e2e2ec; padding: 2px 8px; border-radius: 100px; }
-		.sfaq-masonry .sfaq-body { padding: 0 18px 18px; font-size: 14px; color: #4a4a65; line-height: 1.6; }
-		.sfaq-masonry .sfaq-link { display: inline-block; font-size: 13px; color: #4f46e5; text-decoration: none; }
-		@media screen and (max-width: 1200px) {
-			.sfaq-masonry { grid-template-columns: repeat(2, 1fr); }		
-		}
-
-		@media screen and (max-width: 768px) {
-			.sfaq-masonry { grid-template-columns: repeat(1, 1fr); }		
-		}
-	</style>
-	<section class="sec-padded">
+	'post_status'    => 'publish',
+	'post__not_in'   => array(get_the_ID()),
+	'no_found_rows'  => true,
+));
+if ($related_query->have_posts()) : ?>
+	<section class="sfq-related">
 		<div class="container">
-			<div class="bf-related-faq-header">
+			<div class="sfq-related-head">
 				<h2>Related FAQs</h2>
-				<a href="/faqs/">View all FAQs</a>
+				<a href="/faqs/">View all FAQs <span aria-hidden="true">&rarr;</span></a>
 			</div>
-
-			<div class="sfaq-masonry">
-					<?php while ($related_query->have_posts()):
-						$related_query->the_post(); ?>
-					<div class="sfaq">
-						<div class="sfaq-head">
-							<h3 class="sfaq-q"><?php the_title(); ?></h3>
-						</div>
-						<div class="sfaq-body"> <?= wp_trim_words(get_the_excerpt(), 20); ?> <a class="sfaq-link" href="<?php the_permalink(); ?>"> View Q&A </a> </div>
-					</div>
-					<?php endwhile; ?>
+			<div class="sfq-related-grid">
+				<?php while ($related_query->have_posts()) : $related_query->the_post(); ?>
+					<a class="sfq-card" href="<?php the_permalink(); ?>">
+						<h3><?php the_title(); ?></h3>
+						<p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 18)); ?></p>
+						<span class="sfq-card-link">View Q&amp;A <span aria-hidden="true">&rarr;</span></span>
+					</a>
+				<?php endwhile; ?>
 			</div>
 		</div>
 	</section>
-		<?php wp_reset_postdata();
-endif; ?>
+<?php wp_reset_postdata();
+endif;

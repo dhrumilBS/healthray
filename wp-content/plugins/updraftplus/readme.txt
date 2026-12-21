@@ -3,8 +3,8 @@ Contributors: Backup with UpdraftPlus, DavidAnderson, pmbaldha, DNutbourne, apor
 Tags: backup, database backup, wordpress backup, cloud backup, migration
 Requires at least: 3.9
 Tested up to: 7.2
-Stable tag: 1.26.16
-Author URI: https://updraftplus.com
+Stable tag: 1.26.17
+Author URI: https://teamupdraft.com/updraftplus/
 Donate link: https://david.dw-perspective.org.uk/donate
 License: GPLv3 or later
 
@@ -12,7 +12,7 @@ Backup, restore or migrate your WordPress website to another host or domain. Sch
 
 == Description ==
 
-<a href="https://updraftplus.com">The UpdraftPlus Backup & Migration Plugin</a> is trusted by the WordPress community to backup, restore and migrate their WordPress websites. UpdraftPlus is actively installed on more than 4 million websites around the world.
+<a href="https://teamupdraft.com/updraftplus/">The UpdraftPlus Backup & Migration Plugin</a> is trusted by the WordPress community to backup, restore and migrate their WordPress websites. UpdraftPlus is actively installed on more than 4 million websites around the world.
 
 = Backup with UpdraftPlus =
 
@@ -87,31 +87,31 @@ Restore from other backup plugins including BackWPup, BackupWordPress, Simple Ba
 
 * Get Premium Support.
 
-Find out more <a href="https://updraftplus.com/comparison-updraftplus-free-updraftplus-premium/">on our comparison page</a>. UpdraftPlus Premium is available for purchase <a href="https://updraftplus.com/shop/">here</a>.
+Find out more <a href="https://teamupdraft.com/updraftplus/free-vs-premium/">on our comparison page</a>. UpdraftPlus Premium is available for purchase <a href="https://teamupdraft.com/updraftplus/pricing/">here</a>.
 
 = Managing multiple websites? =
 
 UpdraftCentral is a powerful remote control dashboard for WordPress that allows you to manage your backups, as well as updates, users, pages, posts, plugins and themes from one central location. Choose between:
 
 * <a href="https://wordpress.org/plugins/updraftcentral/#description/">UpdraftCentral</a> (free, self-hosted)
-* <a href="https://updraftplus.com/shop/updraftcentral-premium/">UpdraftCentral Premium</a> (paid-for, self-hosted)
-* <a href="https://updraftplus.com/shop/updraftcentral-dashboard/">UpdraftCentral Cloud</a> (paid-for, fully-hosted)
+* <a href="https://teamupdraft.com/updraftcentral/">UpdraftCentral Premium</a> (paid-for, self-hosted)
+* <a href="https://teamupdraft.com/updraftcentral/">UpdraftCentral Cloud</a> (paid-for, fully-hosted)
 
 Optimize your sites centrally by combining the power of WP-Optimize and UpdraftCentral or manage your backups centrally by combining the power of UpdraftPlus with UpdraftCentral.
 
 = Need to create a temporary clone of your site? =
 
-UpdraftClone makes it quick and easy to create a temporary sandbox for changes you want to try out. Simply select the versions of WordPress and PHP that you want, and we’ll do the rest. <a href="https://updraftplus.com/shop/updraftclone-tokens/">More about UpdraftClone</a>
+UpdraftClone makes it quick and easy to create a temporary sandbox for changes you want to try out. Simply select the versions of WordPress and PHP that you want, and we’ll do the rest. <a href="https://teamupdraft.com/updraftplus/updraftclone/">More about UpdraftClone</a>
 
 = The full suite of plugins from Team Updraft and friends =
 
-* <a href="https://updraftplus.com">UpdraftPlus</a>.
+* <a href="https://teamupdraft.com/updraftplus/">UpdraftPlus</a>.
  <b>Backup, migrate and restore.</b> Rated 5* on the plugin directory and trusted by more than 4 million WordPress website owner
 
-* <a href="https://getwpo.com">WP-Optimize</a>.
+* <a href="https://teamupdraft.com/wp-optimize/">WP-Optimize</a>.
  <b>Clean the database, compress images and caching.</b> Optimize your WordPress website. 5* user rating. 1 million + active installs.
 
-* <a href="https://aiosplugin.com">All-In-One Security (AIOS)</a>.
+* <a href="https://teamupdraft.com/all-in-one-security/">All-In-One Security (AIOS)</a>.
  <b>Secure your WordPress website.</b> Comprehensive, feature rich and easy to use. 5* user rating and 1 million + active installs.
 
 * <a href="https://wpovernight.com">WP Overnight</a>.
@@ -128,7 +128,7 @@ For other useful, free plugins see <a href="https://profiles.wordpress.org/david
 
 Do you want to help people that speak your language to backup, migrate and restore their WordPress websites?
 
-The UpdraftPlus backup, migration and restoration plugin is ready and waiting. The translation process is easy, and web-based – please go here for instructions: https://updraftplus.com/translate/.
+The UpdraftPlus backup, migration and restoration plugin is ready and waiting. The translation process is easy, and web-based – please go here for instructions: https://teamupdraft.com/translate-for-us/.
 
 Or, if you’re already an expert WordPress translator, just pick out the .pot file from the wp-content/plugins/updraftplus/languages/ directory – if you scan for translatable strings manually, then you need to get these functions: _x(), __(), _e(), _ex(), log_e().
 
@@ -141,7 +141,7 @@ Many thanks to our existing translators.
 
 = How do I install the UpdraftPlus backup & migration plugin? =
 
-Here are the installation guidelines from our [YouTube channel](https://www.youtube.com/watch?v=7ReY7Z19h2I) or from [our website](https://updraftplus.com/download/).
+Here are the installation guidelines from our [YouTube channel](https://www.youtube.com/watch?v=7ReY7Z19h2I) or from [our website](https://teamupdraft.com/docs/updraftplus/getting-started/).
 
 = What if I have a problem / need support ? =
 
@@ -149,9 +149,9 @@ If you’re struggling to backup, migrate or restore there’s help available.
 
 Search existing topics on the WordPress support forum or post a new one. Our support and development teams check and respond to queries everyday.
 
-UpdraftPlus Premium customers can log a ticket directly with our support and development teams via the [UpdraftPlus support hub](https://updraftplus.com/support/).
+UpdraftPlus Premium customers can log a ticket directly with our support and development teams via the [UpdraftPlus support hub](https://teamupdraft.com/support/).
 
-Before you get in touch, please ensure that you have read through our [FAQs](https://updraftplus.com/frequently-asked-questions) and that you’ve updated to the latest release of our plugin.
+Before you get in touch, please ensure that you have read through our [FAQs](https://teamupdraft.com/docs/updraftplus/intro/) and that you’ve updated to the latest release of our plugin.
 
 It helps greatly if you can include the backup log and as much other information as possible in your report, for example the PHP version, your website, the error description, how you got to the page that caused it, any other relevant plugins you have installed, plus any other information that might be of use.
 
@@ -178,6 +178,24 @@ This problem is probably caused by your account being starved of resources by yo
 The [UpdraftPlus backup blog](https://updraftplus.com/news/) is the best place to learn in more detail about any important changes.
 
 N.B. Paid versions of UpdraftPlus Backup / Restore have a version number which is 1 higher in the first digit, and has an extra component on the end, but the changelog below still applies. i.e. changes listed for 1.16.32.x of the free version correspond to changes made in 2.16.32.x of the paid version.
+
+= 1.26.17 - 08/Dec/2026 =
+
+* SECURITY: Fix a XSS vulnerability on the 'restore' screen that can be triggered if an administrator begins restoring a backup after a logged-in user with subscriber+ access stores a crafted blob of >1MB in the database. Thanks to HVTLabs for the responsible disclosure via Wordfence.
+* FIX: Make an explicit capability check when beginning a restore, not-relying upon administrator-level nonce only. (This could rise to the level of a vulnerability in the unlikely scenario of a site owner initiating a restore, and then being relegated to a non-administrator by another site owner; the relegated administrator retains the ability to initiate a restore for 12-24 hours afterwards). Thanks to Yannael for the report.
+* FIX: The onboarding wizard no longer stores an entered UpdraftVault password locally; any previously saved password is removed, and a failed connection no longer shows UpdraftVault as connected
+* FIX: Failed "uploads" entity restorations could carry out unwanted deletions in the wp-content directory
+* FIX: Use WordPress’s database connection for charset manipulations when the restore falls back to wpdb
+* TWEAK: After a database backup, the previous character set on the database connection is restored, aiding legacy sites which intentionally corrupt UTF-8 bytes at storage-time
+* TWEAK: Corrected the broken placeholder in the UpdraftCentral update compatibility message so that the plugin or theme type is shown
+* TWEAK: Ensure the "newer version of WordPress" warning is not incorrectly displayed when restoring backups made on a WordPress release candidate (RC)
+* TWEAK: Resolve PHP 8.2+ deprecation messages when using Rackspace Cloud Files remote storage
+* TWEAK: Improve the anonymisation UI for database migration when the anonymisation add-on is not installed.
+* TWEAK: Remove "colons optional" from the SFTP/SCP fingerprint help text, as an MD5 fingerprint without colons does not match
+* TWEAK: Resolved the PHP warning: Unexpected NAN value was coerced to string
+* TWEAK: The OneDrive authentication notice displayed HTML tags as plain text instead of rendering them, on PHP 8.0+
+* TWEAK: The All-In-One Security notice is no longer shown on sites that already have AIOS installed
+* TWEAK: Prevented PHP deprecation warnings caused by passing a null value to urldecode() in the onboarding wizard REST request handler (is_onboarding_rest_request())
 
 = 1.26.16 - 16/Nov/2026 =
 
@@ -2267,7 +2285,7 @@ Older changes are found <a href="https://plugins.svn.wordpress.org/updraftplus/t
 
 Non-English translators are provided by volunteers, and wordpress.org does not give plugin developers control over their translations; thus relying on them is at your own risk; UpdraftPlus cannot guarantee that translations from the original English are accurate.
 
-We recognise and thank those mentioned at https://updraftplus.com/acknowledgements/ for code and/or libraries used and/or modified under the terms of their open source licences.
+We recognise and thank those mentioned at https://teamupdraft.com/acknowledgements/ for code and/or libraries used and/or modified under the terms of their open source licences.
 
 == Upgrade Notice ==
-* 1.26.16: Improved backup compatibility, restoration, logging, and security, plus various fixes and small tweaks - see the changelog for details. A recommended update for all; please update immediately.
+* 1.26.17: Various fixes and small tweaks, including an XSS fix - see the changelog for details. A recommended update for all; please update immediately.

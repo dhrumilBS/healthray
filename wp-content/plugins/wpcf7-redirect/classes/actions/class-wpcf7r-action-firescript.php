@@ -105,11 +105,39 @@ class WPCF7R_Action_FireScript extends WPCF7R_Action {
 	 * @return string The processed JavaScript code.
 	 */
 	public function process( $submission ) {
+		$replaced = $this->replace_tags_keeping_values( (string) $this->get( 'script' ) );
 
-		$script = $this->get( 'script' );
+		return (string) preg_replace_callback(
+			$replaced['pattern'],
+			static function ( array $matches ) use ( $replaced ): string {
+				return self::encode_script_value( $replaced['values'][ (int) $matches[1] ] ?? '' );
+			},
+			$replaced['content']
+		);
+	}
 
-		$script = $this->replace_tags( $script, true );
+	/**
+	 * Encode a value as JavaScript data that stays inert wherever the script reads it.
+	 *
+	 * A plain number is kept as it is. Anything else has every character but ASCII letters and digits
+	 * written as a \u escape: inside a string, template, regular expression or comment that reads as
+	 * the character, and outside one it can form at most a single identifier, never other code.
+	 *
+	 * @param string $value Replaced tag value.
+	 * @return string
+	 */
+	private static function encode_script_value( string $value ): string {
+		if ( preg_match( '/^-?\d+(?:\.\d+)?$/', $value ) ) {
+			return $value;
+		}
 
-		return $script;
+		return (string) preg_replace_callback(
+			'/[^A-Za-z0-9]/u',
+			static function ( array $matches ): string {
+				// JSON writes non-ASCII characters, U+2028 and U+2029 included, as \u escapes.
+				return 1 === strlen( $matches[0] ) ? sprintf( '\\u%04x', ord( $matches[0] ) ) : substr( (string) wp_json_encode( $matches[0] ), 1, -1 );
+			},
+			$value
+		);
 	}
 }

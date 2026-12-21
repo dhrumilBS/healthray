@@ -55,6 +55,7 @@
                 "yoast/phpunit-polyfills": "^2.0"
             },
             "time": "2026-06-24T10:34:47+00:00",
+            "published-time": "2026-12-01T09:00:56+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {

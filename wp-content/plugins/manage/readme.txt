@@ -3,7 +3,7 @@ Contributors: elemntor
 Tags: elementor, monitoring, performance, updates, bulk
 Requires at least: 6.6
 Tested up to: 6.9
-Stable tag: 1.0.12
+Stable tag: 1.0.14
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -61,6 +61,12 @@ For more details, visit our [Help Center](https://elementor.com/help/).
 
 This plugin requires a connection to an active Elementor account. This connection is initiated manually by the user.
 
+= Host all your apps in one place =
+
+You manage all your sites in one place. Now do the same with your apps. With Sticklight, the AI app builder from Elementor, you can bring in what you built with Cursor or Claude, from GitHub or a folder, and run it right next to the apps you build in Sticklight. Your WordPress sites stay where they are.
+
+[Host your apps on Sticklight](https://stkl.it/manage_repo)
+
 == Related Plugins ==
 
 [Image Optimizer](https://wordpress.org/plugins/image-optimization/): Superior image compression for faster, high-quality website performance.
@@ -108,6 +114,13 @@ Premium features such as bulk updates, automatic scans, and database optimizatio
 2. Manage - Bulk Update Panel
 
 == Changelog ==
+
+= 1.0.14 =
+* Tweak: Improved localization support.
+
+= 1.0.13 =
+* New: Added the ability to find and restore trashed posts from a broken URL.
+* Tweak: Improved Manage system user handling on connected sites.
 
 = 1.0.12 =
 * Tweak: Prevented plugins from being deactivated after a rollback.
