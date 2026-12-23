@@ -120,5 +120,6 @@ function hr_ppc_page_key()
 // Login Portal or PPC page
 function hr_is_standalone_page()
 {
-	return hr_is_login_portal_page() || '' !== hr_ppc_page_key();
+	// Thank-you pages too: no site header or footer, so a visitor who sent a form has nowhere to wander off to.
+	return hr_is_login_portal_page() || '' !== hr_ppc_page_key() || is_page_template('templates/thank-you.php');
 }

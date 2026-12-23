@@ -64,6 +64,14 @@ add_action('wp_head', function () {
 		}
 	}
 
+	// Thank-you pages (templates/thank-you.php): their own CSS, scoped to .hr-ty
+	if (is_page_template('templates/thank-you.php')) {
+		$ty_css_path = get_stylesheet_directory() . '/css/thank-you.css';
+		if (file_exists($ty_css_path)) {
+			echo '<style id="thank-you-css-inline">' . file_get_contents($ty_css_path) . '</style>' . "\n";
+		}
+	}
+
 	// Contact page (temp-contact.php): its own CSS, scoped to .hr-contact
 	if (is_page_template('temp-contact.php')) {
 		$contact_css_path = get_stylesheet_directory() . '/css/contact.css';

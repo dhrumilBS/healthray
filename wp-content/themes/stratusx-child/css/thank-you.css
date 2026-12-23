@@ -1,0 +1,35 @@
+/* Thank-you pages (templates/thank-you.php), printed inline by inc/landing-pages.php. Brand colours from css/brand.css. */
+.hr-ty { background: var(--hr-tint); padding: 44px 20px 52px; }
+/* Full screen, like the login page: header on top, footer at the bottom, the message centred in between. */
+body.page-template-templatesthank-you-php .content { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body.page-template-templatesthank-you-php .content > main { flex: 1 0 auto; display: flex; flex-direction: column; background: var(--hr-tint); }
+body.page-template-templatesthank-you-php .hr-ty { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+body.page-template-templatesthank-you-php .hr-ty-wrap { width: 100%; }
+.hr-ty-wrap { max-width: 1040px; margin: 0 auto; }
+.hr-ty-hd { text-align: center; max-width: 640px; margin: 0 auto; }
+.hr-ty-tick { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #10b981; color: #fff; box-shadow: 0 0 0 8px rgba(16, 185, 129, .15); }
+.hr-ty h1, .hr-ty h2 { text-transform: none; }
+.hr-ty h1 { margin: 24px 0 0; font-size: clamp(30px, 4vw, 44px); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; color: var(--hr-navy); text-wrap: balance; }
+.hr-ty h1 span { display: block; color: var(--hr-blue); }
+.hr-ty-hd p { margin: 14px 0 0; font-size: 19px; line-height: 1.5; color: var(--hr-ink-soft); }
+.hr-ty-steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.hr-ty-steps li { background: #fff; border: 1px solid var(--hr-line-blue); border-radius: var(--hr-radius-card); padding: 26px 24px 28px; }
+.hr-ty-n { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hr-blue); color: #fff; font-size: 18px; font-weight: 800; }
+.hr-ty-steps h2 { margin: 16px 0 0; font-size: 20px; font-weight: 800; line-height: 1.25; color: var(--hr-navy); }
+.hr-ty-steps p { margin: 8px 0 0; font-size: 16px; line-height: 1.55; color: var(--hr-ink-soft); }
+@media (max-width: 767px) {
+	/* Phone: everything on one screen (header, message, three steps, footer), like the desktop page. */
+	.hr-ty { padding: 16px 16px 18px; }
+	.hr-ty-tick { width: 40px; height: 40px; box-shadow: 0 0 0 6px rgba(16, 185, 129, .15); }
+	.hr-ty-tick svg { width: 20px; height: 20px; }
+	.hr-ty h1 { margin-top: 12px; font-size: 25px; }
+	.hr-ty-hd p { margin-top: 8px; font-size: 15.5px; line-height: 1.45; }
+	.hr-ty-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
+	.hr-ty-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 12px 14px; border-radius: var(--hr-radius-soft); }
+	.hr-ty-n { grid-row: span 2; width: 32px; height: 32px; font-size: 15px; }
+	.hr-ty-steps h2 { margin: 3px 0 0; font-size: 17px; }
+	.hr-ty-steps p { margin-top: 2px; font-size: 14.5px; line-height: 1.42; }
+	body.page-template-templatesthank-you-php footer.ppc-ft .ppc-ft-in { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); font-size: 12px; }
+	body.page-template-templatesthank-you-php footer.ppc-ft span { flex: 1 1 auto; min-width: 0; }
+	body.page-template-templatesthank-you-php footer.ppc-ft a { flex: none; padding-block: 6px; }
+}

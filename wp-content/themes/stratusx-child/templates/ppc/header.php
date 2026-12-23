@@ -5,7 +5,7 @@
  * small label, and one button that opens the page's own demo form.
  *
  * get_template_part('templates/ppc/header', null, array(
- *   'cta'       => 'Book a free demo',          // button text
+ *   'cta'       => 'Book a free demo',          // button text ('' = no button, e.g. the thank-you pages)
  *   'cta_short' => '',                          // shorter text on small phones (optional)
  *   'href'      => '#demo',
  *   'class'     => '',                          // hook class the page script listens to, e.g. 'hr-cta-btn', 'js-start'
@@ -40,6 +40,8 @@ foreach ((array) $hr_hd['attrs'] as $hr_hd_k => $hr_hd_v) {
 <header class="top ppc-hd">
 	<div class="ppc-hd-in">
 		<div class="ppc-hd-logo"><img src="https://healthray.com/wp-content/uploads/2024/02/Healthray-Logo.svg" alt="Healthray" width="150" height="40"><?php if ('' !== $hr_hd['label']) : ?><span class="ppc-hd-sub"><?php echo esc_html($hr_hd['label']); ?></span><?php endif; ?></div>
+		<?php if ('' !== $hr_hd['cta']) : ?>
 		<a class="ppc-hd-btn<?php echo '' !== $hr_hd['class'] ? ' ' . esc_attr($hr_hd['class']) : ''; ?>" href="<?php echo esc_attr($hr_hd['href']); ?>"<?php echo $hr_hd_attrs; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above ?>><?php if ('' !== $hr_hd['cta_short']) : ?><span class="ppc-hd-l"><?php echo esc_html($hr_hd['cta']); ?></span><span class="ppc-hd-s"><?php echo esc_html($hr_hd['cta_short']); ?></span><?php else : echo esc_html($hr_hd['cta']); endif; ?></a>
+		<?php endif; ?>
 	</div>
 </header>
