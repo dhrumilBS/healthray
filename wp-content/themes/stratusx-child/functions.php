@@ -19,6 +19,7 @@
 //   inc/contact-form-7.php   CONTACT FORM 7 (PHONE, EMAIL, RECAPTCHA)
 //   inc/ppc-pages.php        STANDALONE & PPC PAGES
 //   inc/handl-utm.php        HANDL UTM (CACHE-SAFE MODE)
+//   inc/tracking-redirects.php  TRACKING-PARAMETER REDIRECTS (404 ONLY)
 
 // =============================================================================
 // == 1. INCLUDES & CONSTANTS
@@ -114,6 +115,7 @@ foreach (
 		'inc/contact-form-7.php',
 		'inc/ppc-pages.php',
 		'inc/handl-utm.php',
+		'inc/tracking-redirects.php',
 	) as $hr_inc
 ) {
 	require_once get_stylesheet_directory() . '/' . $hr_inc;

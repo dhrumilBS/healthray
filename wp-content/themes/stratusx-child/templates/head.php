@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <?php
-  // Mulish is the only font the site displays (font-family.css forces it everywhere; PPC pages set it in their own CSS).
+  // Mulish is the only font the site displays (font-family.css forces it everywhere, PPC pages included).
   // Cloudflare Fonts serves it from this path. Preloading the Latin file lets headings paint in Mulish sooner.
   // If Cloudflare ever changes the Mulish version in this path, update it (check DevTools > Network > Font).
   ?>
