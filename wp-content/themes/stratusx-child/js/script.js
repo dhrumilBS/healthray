@@ -483,9 +483,21 @@ function initTrackingParamPreserver() {
 
 /* == 7b CF7 UTM fields
    HandL fills them from cookies only after CookieYes consent. Right before a CF7 form is sent, empty
-   fields are filled from the page address (HandL values are kept). Empty utm_source is sent as "Organic". */
+   fields are filled from the page address (HandL values are kept). Empty utm_source is sent as "Organic".
+   gclid (Google Ads) and fbclid (Facebook / Instagram) are added to every form; no form needs an input for them. */
 function initUtmFieldFallback() {
 	var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_device', 'utm_placement', 'utm_sitelink', 'matchtype'];
+	var CLICK_IDS = ['gclid', 'fbclid'];
+
+	// HandL keeps click IDs in cookies, like the UTMs, for visitors who move to another page before the form
+	function cookie(name) {
+		var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+		try {
+			return match ? decodeURIComponent(match[1]) : '';
+		} catch (error) {
+			return '';
+		}
+	}
 
 	document.addEventListener('formdata', function (event) {
 		var form = event.target;
@@ -499,11 +511,17 @@ function initUtmFieldFallback() {
 		KEYS.forEach(function (key) {
 			if (fd.has(key) && !fd.get(key) && param(key)) fd.set(key, param(key));
 		});
+		// A tagged address is a new visit: its own click ID counts, not an older one from the cookie
+		var newVisit = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'utm_source'].some(param);
+		CLICK_IDS.forEach(function (key) {
+			var value = param(key) || (newVisit ? '' : cookie(key));
+			if (value) fd.set(key, value);
+		});
 		if (fd.has('utm_source') && !String(fd.get('utm_source')).trim()) {
 			// Ad click IDs mean a paid visit even when the UTMs are missing
 			var medium = String(fd.get('utm_medium') || param('utm_medium')).toLowerCase();
-			var source = (param('gclid') || param('gbraid') || param('wbraid') || param('gad_source')) ? 'GoogleAds'
-				: param('fbclid') ? 'Meta'
+			var source = (fd.get('gclid') || param('gbraid') || param('wbraid') || param('gad_source')) ? 'GoogleAds'
+				: fd.get('fbclid') ? 'Meta'
 					: param('msclkid') ? 'Bing'
 						: /^(cpc|ppc|paid)/.test(medium) ? 'Paid'
 							: 'Organic';
