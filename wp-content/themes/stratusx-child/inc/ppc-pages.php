@@ -201,8 +201,9 @@ add_action('wp_head', function () {
 
 // PPC lead popup
 add_action('wp_footer', function () {
-	// Lab, clinic and diagnostic pages have their own popup (js/ppc-lab.js, js/ppc-clinic.js, js/ppc-diagnostic.js)
-	if ('' !== hr_ppc_page_key() && !in_array(hr_ppc_page_key(), array('lab', 'clinic', 'diagnostic'), true)) {
+	// Lab, clinic and diagnostic pages have their own popup (js/ppc-lab.js, js/ppc-clinic.js, js/ppc-diagnostic.js);
+	// the Nepal partner page has no popup, its buttons go to the form at the top
+	if ('' !== hr_ppc_page_key() && !in_array(hr_ppc_page_key(), array('lab', 'clinic', 'diagnostic', 'np'), true)) {
 		get_template_part('templates/lead-popup', null, (array) apply_filters('hr_ppc_popup_args', array()));
 	}
 }, 5);
@@ -349,3 +350,30 @@ add_filter('style_loader_tag', function ($tag, $handle) {
 	}
 	return '<style id="' . esc_attr($handle) . '-css">' . hr_minify_css($css) . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- theme file
 }, 10, 2);
+
+// South Africa ads pages (temp-ppc-za-*.php): the shared PPC Form asks for the kind of hospital and uses South African words.
+function hr_ppc_za_form($submit)
+{
+	add_filter('wpcf7_form_elements', function ($html) use ($submit) {
+		if (false === strpos($html, 'hr-bed-options')) {
+			return $html;
+		}
+		$kinds = array('Day hospital', 'Acute hospital', 'Psychiatric hospital', 'Sub-acute or rehab', 'Eye hospital');
+		$buttons = '';
+		foreach ($kinds as $i => $kind) {
+			$buttons .= '<button type="button" class="hr-bed-option' . (4 === $i ? ' hr-bed-full' : '') . '" data-bed="' . esc_attr($kind) . '"><span>' . esc_html($kind) . '</span></button>';
+		}
+		$html = preg_replace('~<div class="hr-bed-options">.*?</div>~s', '<div class="hr-bed-options">' . $buttons . '</div>', $html, 1);
+		return strtr($html, array(
+			'How many beds does your hospital have?' => 'What kind of hospital is it?',
+			'>Full name *<'                          => '>Your name<',
+			'>Mobile number *<'                      => '>Cell number <small>(WhatsApp if you have it)</small><',
+			'>Work email *<'                         => '>Email<',
+			'>City *<'                               => '>Town or city<',
+			'placeholder="Doctor/Hospital Name"'     => '',
+			'placeholder="Your City"'                => '',
+			'placeholder="you@hospital.com"'         => 'placeholder="you@hospital.co.za"',
+			'value="Request my demo"'                => 'value="' . esc_attr($submit) . '"',
+		));
+	});
+}
