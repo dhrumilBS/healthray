@@ -23982,8 +23982,6 @@ var import_regenerator = /* @__PURE__ */ __toESM(require_regenerator());
 						var _elementorCommon$conf3;
 						var _elementorCommon$conf4;
 						var _elementorCommon$conf5;
-						var _elementorCommon$conf6;
-						var _elementorCommon$conf7;
 						mixpanelInstance = mixpanel.init((_elementorCommon$conf = elementorCommon.config.editor_events) === null || _elementorCommon$conf === void 0 ? void 0 : _elementorCommon$conf.token, {
 							persistence: "localStorage",
 							persistence_name: "elementor-builder-editor",
@@ -23996,10 +23994,6 @@ var import_regenerator = /* @__PURE__ */ __toESM(require_regenerator());
 								mixpanelInstance = instance;
 								onLoaded === null || onLoaded === void 0 || onLoaded(instance);
 							},
-							record_sessions_percent: (_elementorCommon$conf6 = (_elementorCommon$conf7 = elementorCommon.config.editor_events) === null || _elementorCommon$conf7 === void 0 ? void 0 : _elementorCommon$conf7.session_recording_percent) !== null && _elementorCommon$conf6 !== void 0 ? _elementorCommon$conf6 : 0,
-							record_idle_timeout_ms: 60 * 1e3,
-							record_min_ms: 5 * 1e3,
-							record_mask_text_selector: "",
 							remote_settings_mode: "strict"
 						}, "elementor-builder-editor");
 					}
@@ -24009,17 +24003,17 @@ var import_regenerator = /* @__PURE__ */ __toESM(require_regenerator());
 			{
 				key: "enableTracking",
 				value: function enableTracking() {
-					var _elementorCommon$conf8;
+					var _elementorCommon$conf6;
 					if (!this.isMixpanelReady()) return;
-					var userId = (_elementorCommon$conf8 = elementorCommon.config.editor_events) === null || _elementorCommon$conf8 === void 0 ? void 0 : _elementorCommon$conf8.user_id;
+					var userId = (_elementorCommon$conf6 = elementorCommon.config.editor_events) === null || _elementorCommon$conf6 === void 0 ? void 0 : _elementorCommon$conf6.user_id;
 					mixpanelInstance.register({ appType: "Editor" });
 					if (userId) {
-						var _elementorCommon$conf9;
+						var _elementorCommon$conf7;
 						mixpanelInstance.identify(userId);
 						mixpanelInstance.people.set_once({
 							$user_id: userId,
 							$last_login: (/* @__PURE__ */ new Date()).toISOString(),
-							$plan_type: ((_elementorCommon$conf9 = elementorCommon.config.library_connect) === null || _elementorCommon$conf9 === void 0 ? void 0 : _elementorCommon$conf9.plan_type) || TIERS.free
+							$plan_type: ((_elementorCommon$conf7 = elementorCommon.config.library_connect) === null || _elementorCommon$conf7 === void 0 ? void 0 : _elementorCommon$conf7.plan_type) || TIERS.free
 						});
 					}
 					this.trackingEnabled = true;
@@ -24032,6 +24026,8 @@ var import_regenerator = /* @__PURE__ */ __toESM(require_regenerator());
 					var options = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
 					if (!this.canSendEvents()) return;
 					try {
+						var _elementorCommon$conf8;
+						var _elementorCommon$conf9;
 						var _elementorCommon$conf0;
 						var _elementorCommon$conf1;
 						var _elementorCommon$conf10;
@@ -24039,25 +24035,23 @@ var import_regenerator = /* @__PURE__ */ __toESM(require_regenerator());
 						var _elementorCommon$conf12;
 						var _elementorCommon$conf13;
 						var _elementorCommon$conf14;
-						var _elementorCommon$conf15;
-						var _elementorCommon$conf16;
 						if (!this.trackingEnabled) this.enableTracking();
 						var eventData = _objectSpread({
-							user_id: ((_elementorCommon$conf0 = elementorCommon.config.editor_events) === null || _elementorCommon$conf0 === void 0 ? void 0 : _elementorCommon$conf0.user_id) || null,
-							user_roles: ((_elementorCommon$conf1 = elementorCommon.config.library_connect) === null || _elementorCommon$conf1 === void 0 ? void 0 : _elementorCommon$conf1.user_roles) || [],
-							subscription_id: ((_elementorCommon$conf10 = elementorCommon.config.editor_events) === null || _elementorCommon$conf10 === void 0 ? void 0 : _elementorCommon$conf10.subscription_id) || null,
-							user_tier: ((_elementorCommon$conf11 = elementorCommon.config.library_connect) === null || _elementorCommon$conf11 === void 0 ? void 0 : _elementorCommon$conf11.current_access_tier) || null,
-							url: (_elementorCommon$conf12 = elementorCommon.config.editor_events) === null || _elementorCommon$conf12 === void 0 ? void 0 : _elementorCommon$conf12.site_url,
-							wp_version: (_elementorCommon$conf13 = elementorCommon.config.editor_events) === null || _elementorCommon$conf13 === void 0 ? void 0 : _elementorCommon$conf13.wp_version,
-							client_id: (_elementorCommon$conf14 = elementorCommon.config.editor_events) === null || _elementorCommon$conf14 === void 0 ? void 0 : _elementorCommon$conf14.site_key,
-							app_version: (_elementorCommon$conf15 = elementorCommon.config.editor_events) === null || _elementorCommon$conf15 === void 0 ? void 0 : _elementorCommon$conf15.elementor_version,
-							site_language: (_elementorCommon$conf16 = elementorCommon.config.editor_events) === null || _elementorCommon$conf16 === void 0 ? void 0 : _elementorCommon$conf16.site_language,
+							user_id: ((_elementorCommon$conf8 = elementorCommon.config.editor_events) === null || _elementorCommon$conf8 === void 0 ? void 0 : _elementorCommon$conf8.user_id) || null,
+							user_roles: ((_elementorCommon$conf9 = elementorCommon.config.library_connect) === null || _elementorCommon$conf9 === void 0 ? void 0 : _elementorCommon$conf9.user_roles) || [],
+							subscription_id: ((_elementorCommon$conf0 = elementorCommon.config.editor_events) === null || _elementorCommon$conf0 === void 0 ? void 0 : _elementorCommon$conf0.subscription_id) || null,
+							user_tier: ((_elementorCommon$conf1 = elementorCommon.config.library_connect) === null || _elementorCommon$conf1 === void 0 ? void 0 : _elementorCommon$conf1.current_access_tier) || null,
+							url: (_elementorCommon$conf10 = elementorCommon.config.editor_events) === null || _elementorCommon$conf10 === void 0 ? void 0 : _elementorCommon$conf10.site_url,
+							wp_version: (_elementorCommon$conf11 = elementorCommon.config.editor_events) === null || _elementorCommon$conf11 === void 0 ? void 0 : _elementorCommon$conf11.wp_version,
+							client_id: (_elementorCommon$conf12 = elementorCommon.config.editor_events) === null || _elementorCommon$conf12 === void 0 ? void 0 : _elementorCommon$conf12.site_key,
+							app_version: (_elementorCommon$conf13 = elementorCommon.config.editor_events) === null || _elementorCommon$conf13 === void 0 ? void 0 : _elementorCommon$conf13.elementor_version,
+							site_language: (_elementorCommon$conf14 = elementorCommon.config.editor_events) === null || _elementorCommon$conf14 === void 0 ? void 0 : _elementorCommon$conf14.site_language,
 							experiments: this.availableExperiments
 						}, data);
 						mixpanelInstance.track(name, eventData, options);
 					} catch (error) {
-						var _elementorCommon$conf17;
-						if ((_elementorCommon$conf17 = elementorCommon.config.editor_events) !== null && _elementorCommon$conf17 !== void 0 && _elementorCommon$conf17.debug) console.error("Events Manager dispatch failed:", error);
+						var _elementorCommon$conf15;
+						if ((_elementorCommon$conf15 = elementorCommon.config.editor_events) !== null && _elementorCommon$conf15 !== void 0 && _elementorCommon$conf15.debug) console.error("Events Manager dispatch failed:", error);
 					}
 				}
 			},
@@ -24097,8 +24091,8 @@ var import_regenerator = /* @__PURE__ */ __toESM(require_regenerator());
 				value: function() {
 					var _getExperimentVariant = _asyncToGenerator(/*#__PURE__*/ import_regenerator.default.mark(function _callee2(experimentName) {
 						var defaultValue;
-						var _elementorCommon$conf18;
-						var _elementorCommon$conf19;
+						var _elementorCommon$conf16;
+						var _elementorCommon$conf17;
 						var isAbTestingEnabled;
 						var variant;
 						var _args2 = arguments;
@@ -24113,7 +24107,7 @@ var import_regenerator = /* @__PURE__ */ __toESM(require_regenerator());
 									}
 									return _context2.abrupt("return", defaultValue);
 								case 2:
-									isAbTestingEnabled = (_elementorCommon$conf18 = (_elementorCommon$conf19 = elementorCommon.config.editor_events) === null || _elementorCommon$conf19 === void 0 ? void 0 : _elementorCommon$conf19.flags_enabled) !== null && _elementorCommon$conf18 !== void 0 ? _elementorCommon$conf18 : false;
+									isAbTestingEnabled = (_elementorCommon$conf16 = (_elementorCommon$conf17 = elementorCommon.config.editor_events) === null || _elementorCommon$conf17 === void 0 ? void 0 : _elementorCommon$conf17.flags_enabled) !== null && _elementorCommon$conf16 !== void 0 ? _elementorCommon$conf16 : false;
 									if (isAbTestingEnabled) {
 										_context2.next = 3;
 										break;

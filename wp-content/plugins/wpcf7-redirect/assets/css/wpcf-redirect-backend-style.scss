@@ -1871,19 +1871,16 @@ $toggleGap: 4px;
     }
 }
 
-#contact-form-editor-tabs #redirect-panel-tab {
-    a {
-        &:before {
-            content: '';
-            display: inline-block;
-            width: 16px;
-            height: 16px;
-            background: url('../images/logo.svg') no-repeat center center;
-            background-size: contain;
-            vertical-align: text-top;
-            margin-right: 5px;
-        }
-    }
+#contact-form-editor-tabs #redirect-panel-tab a:before,
+#contact-form-editor-tabs button#redirect-panel-tab:before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: url('../images/logo.svg') no-repeat center center;
+    background-size: contain;
+    vertical-align: text-top;
+    margin-right: 5px;
 }
 
 .wpcf7r-label-upsell {

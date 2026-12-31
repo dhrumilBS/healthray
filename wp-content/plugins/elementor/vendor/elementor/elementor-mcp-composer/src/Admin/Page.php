@@ -79,7 +79,7 @@ class Page {
 
 		$asset_data = require $asset_file;
 		$version    = $asset_data['version'] ?? '1.0.0';
-		$deps       = $asset_data['dependencies'] ?? [];
+		$deps       = array_unique( array_merge( $asset_data['dependencies'] ?? [], [ 'wp-i18n' ] ) );
 		$base_url   = ELEMENTOR_MCP_COMPOSER_ASSETS_URL;
 
 		wp_enqueue_style(
@@ -96,6 +96,8 @@ class Page {
 			$version,
 			true
 		);
+
+		\wp_set_script_translations( self::SCRIPT_HANDLE, 'elementor' );
 	}
 
 	/**

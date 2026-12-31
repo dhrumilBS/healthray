@@ -273,15 +273,64 @@ class WPCF7R_Save_File {
 			$dir = path_join( WP_CONTENT_DIR, WPCF7R_UPLOADS_DIR );
 			wp_mkdir_p( $dir );
 
-			if ( wpcf7_is_file_path_in_content_dir( $dir ) ) {
+			if ( $this->is_content_path( $dir ) ) {
 				return $dir;
 			}
 		}
 
 		// Get the folder in the same folder as 'wpcf7_uploads'.
-		$dir = path_join( wpcf7_upload_dir( 'dir' ), 'wpcf7r_uploads' );
+		if ( function_exists( 'wpcf7_upload_dir' ) ) {
+			$base_dir = wpcf7_upload_dir( 'dir' );
+		} else {
+			$uploads  = wp_get_upload_dir();
+			$uploads  = apply_filters(
+				'wpcf7_upload_dir',
+				array(
+					'dir' => $uploads['basedir'],
+					'url' => $uploads['baseurl'],
+				)
+			);
+			$base_dir = $uploads['dir'];
+		}
+
+		$dir = path_join( $base_dir, 'wpcf7r_uploads' );
 		wp_mkdir_p( $dir );
 		return $dir;
+	}
+
+	/**
+	 * Preserve CF7's allowed content roots when the plugin is inactive.
+	 *
+	 * @param string $path Directory to validate.
+	 * @return bool Whether the directory resolves inside an allowed content root.
+	 */
+	private function is_content_path( string $path ): bool {
+		if ( function_exists( 'wpcf7_is_file_path_in_content_dir' ) ) {
+			return wpcf7_is_file_path_in_content_dir( $path );
+		}
+
+		$path = realpath( $path );
+		if ( false === $path ) {
+			return false;
+		}
+
+		$roots = array( WP_CONTENT_DIR );
+		if ( defined( 'UPLOADS' ) ) {
+			// @phpstan-ignore phpstanWP.wpConstant.fetch (CF7 allows the entire UPLOADS root, including sibling multisite directories.)
+			$roots[] = ABSPATH . UPLOADS;
+		}
+		if ( defined( 'WP_TEMP_DIR' ) ) {
+			$roots[] = WP_TEMP_DIR;
+		}
+
+		foreach ( $roots as $root ) {
+			$root = realpath( $root );
+			if ( false !== $root && 0 === strpos( wp_normalize_path( $path ), trailingslashit( wp_normalize_path( $root ) ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**

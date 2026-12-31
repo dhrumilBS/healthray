@@ -7,7 +7,6 @@ use ElementorOne\Admin\Components\Fields;
 use ElementorOne\Admin\Exceptions\MigrationException;
 use ElementorOne\Admin\Helpers\Utils;
 use ElementorOne\Common\SupportedPlugins;
-use ElementorOne\Connect\Classes\GrantTypes;
 use ElementorOne\Connect\Facade;
 use ElementorOne\Logger;
 
@@ -54,19 +53,10 @@ class Migration {
 		add_filter( 'elementor_pro/license/api/use_home_url', [ $this, 'filter_license_api_use_home_url' ] );
 
 		add_action( 'elementor_one/get_connect_instance', [ $this, 'get_migrated_instance' ], 10, 3 );
-		add_action( 'elementor_one/elementor_one_switched_domain', [ $this, 'after_switch_domain' ] );
+		add_action( 'elementor_one/elementor_one_switched_domain', [ $this, 'after_switch_domain' ], 10, 0 );
 		add_action( 'elementor_one/elementor_one_before_disconnect', [ $this, 'on_disconnect' ] );
 		add_action( 'elementor_one/elementor_one_connected', [ $this, 'on_connect' ] );
 		add_action( 'activated_plugin', [ $this, 'handle_plugin_activation' ], 10, 1 );
-		add_action( 'shutdown', [ $this, 'on_shutdown' ] );
-	}
-
-	/**
-	 * Trigger editor data update on shutdown
-	 * @return void
-	 */
-	public function on_shutdown(): void {
-		do_action( 'elementor_one/update_editor_data' );
 	}
 
 	/**
@@ -77,7 +67,6 @@ class Migration {
 	 * to ensure that the plugin is migrated before the user can use it.
 	 *
 	 * @param string $plugin Path to the plugin file relative to the plugins directory
-	 * @param bool   $network_wide Whether the plugin is being network-activated
 	 * @return void
 	 */
 	public function handle_plugin_activation( string $plugin ): void {
@@ -140,7 +129,10 @@ class Migration {
 	 * @return void
 	 */
 	public function on_connect(): void {
-		foreach ( self::get_supported_plugins() as $plugin_slug ) {
+		// Pro goes first: its editor-data call also connects Core, so Core won't send a second one.
+		$plugin_slugs = array_unique( array_merge( [ SupportedPlugins::ELEMENTOR_PRO ], self::get_supported_plugins() ) );
+
+		foreach ( $plugin_slugs as $plugin_slug ) {
 			$plugin_data = Utils::get_plugin_data( $plugin_slug );
 			if ( ! $plugin_data ) {
 				continue;
@@ -184,7 +176,7 @@ class Migration {
 		$one_instance = $instances[ Config::PLUGIN_SLUG ] ?? null;
 
 		// Return ONE instance only if it exists and is connected
-		if ( $one_instance && $one_instance->utils()->is_connected() ) {
+		if ( $one_instance && $one_instance->data()->get_access_token() ) {
 			return $one_instance;
 		}
 
@@ -211,21 +203,10 @@ class Migration {
 	}
 
 	/**
-	 * Update editor data
-	 * @param string $connect_type The connect type to update
-	 * @return void
-	 */
-	private static function update_editor_data( string $connect_type, $deactivate_license = false ): void {
-		remove_all_actions( 'elementor_one/update_editor_data' );
-		add_action( 'elementor_one/update_editor_data', function () use ( $connect_type, $deactivate_license ) {
-			Editor::instance()->update_editor_data( $connect_type, $deactivate_license );
-		} );
-	}
-
-	/**
 	 * Add ONE migrated plugin
 	 * @param string $plugin_slug The plugin slug to migrate
-	 * @param bool $force Whether to force migration even if the plugin is already connected
+	 * @param bool $force Whether to force migration even if the plugin is already connected.
+	 *                    Doesn't apply to Elementor Pro, which always replaces an existing license.
 	 * @return void
 	 */
 	public function run( string $plugin_slug, bool $force = false ): void {
@@ -240,15 +221,11 @@ class Migration {
 			case SupportedPlugins::ELEMENTOR:
 				$is_connected = (bool) Editor::instance()->get_site_owner_connect_data();
 				if ( ! $is_connected ) {
-					self::update_editor_data( Editor::CONNECT_APP_LIBRARY );
+					Editor::instance()->update_editor_data( Editor::CONNECT_APP_LIBRARY );
 				}
 				break;
 			case SupportedPlugins::ELEMENTOR_PRO:
-				$is_connected = (bool) Editor::get_active_license_key();
-				if ( $is_connected && ! $force ) {
-					throw new MigrationException( 'Plugin is already connected.', \WP_Http::UNPROCESSABLE_ENTITY );
-				}
-				self::update_editor_data( Editor::CONNECT_APP_ACTIVATE, true );
+				Editor::instance()->update_editor_data( Editor::CONNECT_APP_ACTIVATE, true );
 				break;
 			case SupportedPlugins::MANAGE:
 				// Do nothing with the existing manage instance
@@ -304,8 +281,7 @@ class Migration {
 			$app_prefix = self::get_app_prefix( $plugin_slug );
 
 			// Remove the plugin slug from the migrated plugins
-			$migrated_plugins = array_values( array_diff( $migrated_plugins, [ $plugin_slug ] ) );
-			self::set_migrated_plugins( $migrated_plugins );
+			$migrated_plugins = self::delete_migrated_plugin( $plugin_slug, $migrated_plugins );
 
 			// Trigger the migration rollback event for the plugin slug
 			do_action( 'elementor_one/' . $app_prefix . '_migration_rollback' );
@@ -362,6 +338,18 @@ class Migration {
 	}
 
 	/**
+	 * Delete a migrated plugin
+	 * @param string $plugin_slug The plugin slug to delete
+	 * @return array
+	 */
+	public static function delete_migrated_plugin( string $plugin_slug, ?array $migrated_plugins = null ): array {
+		$migrated_plugins = $migrated_plugins ?? self::get_migrated_plugins();
+		$migrated_plugins = array_values( array_diff( $migrated_plugins, [ $plugin_slug ] ) );
+		self::set_migrated_plugins( $migrated_plugins );
+		return $migrated_plugins;
+	}
+
+	/**
 	 * Get app prefix for a plugin slug
 	 * @param string $plugin_slug The plugin slug
 	 * @return string The app prefix or plugin slug as fallback
@@ -385,17 +373,15 @@ class Migration {
 	 * When a site's domain changes, we need to renew the access token
 	 * and reset the editor activation state to ensure proper connectivity.
 	 *
-	 * @param Facade $facade The elementor-one facade instance
 	 * @return void
 	 */
-	public function after_switch_domain( Facade $facade ): void {
+	public function after_switch_domain(): void {
 		if ( ! self::is_migrated( SupportedPlugins::ELEMENTOR_PRO ) ) {
 			return;
 		}
 
 		try {
-			$facade->service()->renew_access_token( GrantTypes::REFRESH_TOKEN );
-			self::update_editor_data( Editor::CONNECT_APP_ACTIVATE, true );
+			Editor::instance()->update_editor_data( Editor::CONNECT_APP_ACTIVATE, true );
 		} catch ( \Throwable $th ) {
 			$this->logger->error( $th->getMessage() );
 		}

@@ -68,7 +68,7 @@ class WPCF7r_Submission {
 			$wpcf7_form = get_cf7r_form( $wpcf7, $submission );
 
 			if ( 'mail_sent' === $wpcf7_form->get_submission_status() ) {
-				$results = $this->handle_valid_actions( $wpcf7 );
+				$results = $this->response;
 
 				if ( $results ) {
 					foreach ( $results as $result_type => $result_actions ) {

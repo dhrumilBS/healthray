@@ -4207,6 +4207,26 @@
 				if (window.elementorCommon) elementorDevTools.deprecation.deprecated("elementorFrontend.utils.lightbox.setHTMLContent()", "3.1.4");
 				this.getModal().setMessage(_dompurify.default.sanitize(html));
 			},
+			getHostedVideoAttributes(options) {
+				const allowedParams = [
+					"autoplay",
+					"controls",
+					"controlsList",
+					"loop",
+					"muted",
+					"playsinline",
+					"poster",
+					"preload"
+				];
+				const attributes = {
+					src: options.url,
+					autoplay: ""
+				};
+				Object.entries(options.videoParams || {}).forEach(([key, value]) => {
+					if (allowedParams.includes(key)) attributes[key] = value;
+				});
+				return attributes;
+			},
 			setVideoContent(options) {
 				const $ = jQuery;
 				let $videoElement;
@@ -4214,16 +4234,8 @@
 					"hosted",
 					"videopress",
 					"dailymotion"
-				].includes(options.videoType)) {
-					const videoParams = $.extend({
-						src: options.url,
-						autoplay: ""
-					}, options.videoParams);
-					Object.keys(videoParams).forEach((key) => {
-						if (key.toLowerCase().startsWith("on")) delete videoParams[key];
-					});
-					$videoElement = $("<video>").attr(videoParams);
-				} else {
+				].includes(options.videoType)) $videoElement = $("<video>").attr(this.getHostedVideoAttributes(options));
+				else {
 					let apiProvider;
 					if (-1 !== options.url.indexOf("vimeo.com")) apiProvider = elementorFrontend.utils.vimeo;
 					else if (options.url.match(/^(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com|youtube-nocookie\.com)/)) apiProvider = elementorFrontend.utils.youtube;

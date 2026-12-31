@@ -1474,9 +1474,9 @@ _elementor_router = __toESM(_elementor_router);
 	function RedirectRequest(uri) {
 		this.uri = uri;
 	}
-	var import_prop_types$88, import_browser, import_lib, _extends$1, createNamedContext, LocationContext, Location, LocationProvider, BaseContext, Router, RouterImpl, FocusContext, FocusHandler, initialRender, focusHandlerCount, FocusHandlerImpl, k$1, forwardRef$1, Link$10, isRedirect, redirectTo, RedirectImpl, Redirect, useLocation, useNavigate, stripSlashes, createRoute, shouldNavigate;
+	var import_prop_types$89, import_browser, import_lib, _extends$1, createNamedContext, LocationContext, Location, LocationProvider, BaseContext, Router, RouterImpl, FocusContext, FocusHandler, initialRender, focusHandlerCount, FocusHandlerImpl, k$1, forwardRef$1, Link$10, isRedirect, redirectTo, RedirectImpl, Redirect, useLocation, useNavigate, stripSlashes, createRoute, shouldNavigate;
 	var init_es$1 = __esmMin((() => {
-		import_prop_types$88 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$89 = /* @__PURE__ */ __toESM(require_prop_types());
 		import_browser = /* @__PURE__ */ __toESM(require_browser());
 		import_lib = /* @__PURE__ */ __toESM(require_lib());
 		init_react_lifecycles_compat_es();
@@ -1562,7 +1562,7 @@ _elementor_router = __toESM(_elementor_router);
 			return LocationProvider;
 		}(react.default.Component);
 		LocationProvider.defaultProps = { history: globalHistory };
-		LocationProvider.propTypes = { history: import_prop_types$88.default.object.isRequired };
+		LocationProvider.propTypes = { history: import_prop_types$89.default.object.isRequired };
 		BaseContext = createNamedContext("Base", {
 			baseuri: "/",
 			basepath: "/"
@@ -1787,7 +1787,7 @@ _elementor_router = __toESM(_elementor_router);
 			});
 		});
 		Link$10.displayName = "Link";
-		Link$10.propTypes = { to: import_prop_types$88.default.string.isRequired };
+		Link$10.propTypes = { to: import_prop_types$89.default.string.isRequired };
 		isRedirect = function isRedirect(o) {
 			return o instanceof RedirectRequest;
 		};
@@ -1859,8 +1859,8 @@ _elementor_router = __toESM(_elementor_router);
 			});
 		};
 		Redirect.propTypes = {
-			from: import_prop_types$88.default.string,
-			to: import_prop_types$88.default.string.isRequired
+			from: import_prop_types$89.default.string,
+			to: import_prop_types$89.default.string.isRequired
 		};
 		useLocation = function useLocation() {
 			var context = (0, react.useContext)(LocationContext);
@@ -2131,22 +2131,22 @@ init_es$1();
 	function isValidPropValue(propValue) {
 		return propValue && "boolean" !== typeof propValue;
 	}
-	var import_prop_types$87;
+	var import_prop_types$88;
 	var init_grid = __esmMin((() => {
-		import_prop_types$87 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$88 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_toConsumableArray();
 		init_utils$5();
 		init_grid$1();
 		__name(Grid$14, "Grid");
 		Grid$14.propTypes = {
-			className: import_prop_types$87.default.string,
-			direction: import_prop_types$87.default.oneOf([
+			className: import_prop_types$88.default.string,
+			direction: import_prop_types$88.default.oneOf([
 				"row",
 				"column",
 				"row-reverse",
 				"column-reverse"
 			]),
-			justify: import_prop_types$87.default.oneOf([
+			justify: import_prop_types$88.default.oneOf([
 				"start",
 				"center",
 				"end",
@@ -2155,33 +2155,33 @@ init_es$1();
 				"space-around",
 				"stretch"
 			]),
-			alignContent: import_prop_types$87.default.oneOf([
+			alignContent: import_prop_types$88.default.oneOf([
 				"start",
 				"center",
 				"end",
 				"space-between",
 				"stretch"
 			]),
-			alignItems: import_prop_types$87.default.oneOf([
+			alignItems: import_prop_types$88.default.oneOf([
 				"start",
 				"center",
 				"end",
 				"baseline",
 				"stretch"
 			]),
-			container: import_prop_types$87.default.bool,
-			item: import_prop_types$87.default.bool,
-			noWrap: import_prop_types$87.default.bool,
-			wrapReverse: import_prop_types$87.default.bool,
-			zeroMinWidth: import_prop_types$87.default.bool,
-			spacing: import_prop_types$87.default.number,
-			xs: import_prop_types$87.default.oneOfType([import_prop_types$87.default.number, import_prop_types$87.default.bool]),
-			sm: import_prop_types$87.default.oneOfType([import_prop_types$87.default.number, import_prop_types$87.default.bool]),
-			md: import_prop_types$87.default.oneOfType([import_prop_types$87.default.number, import_prop_types$87.default.bool]),
-			lg: import_prop_types$87.default.oneOfType([import_prop_types$87.default.number, import_prop_types$87.default.bool]),
-			xl: import_prop_types$87.default.oneOfType([import_prop_types$87.default.number, import_prop_types$87.default.bool]),
-			xxl: import_prop_types$87.default.oneOfType([import_prop_types$87.default.number, import_prop_types$87.default.bool]),
-			children: import_prop_types$87.default.any.isRequired
+			container: import_prop_types$88.default.bool,
+			item: import_prop_types$88.default.bool,
+			noWrap: import_prop_types$88.default.bool,
+			wrapReverse: import_prop_types$88.default.bool,
+			zeroMinWidth: import_prop_types$88.default.bool,
+			spacing: import_prop_types$88.default.number,
+			xs: import_prop_types$88.default.oneOfType([import_prop_types$88.default.number, import_prop_types$88.default.bool]),
+			sm: import_prop_types$88.default.oneOfType([import_prop_types$88.default.number, import_prop_types$88.default.bool]),
+			md: import_prop_types$88.default.oneOfType([import_prop_types$88.default.number, import_prop_types$88.default.bool]),
+			lg: import_prop_types$88.default.oneOfType([import_prop_types$88.default.number, import_prop_types$88.default.bool]),
+			xl: import_prop_types$88.default.oneOfType([import_prop_types$88.default.number, import_prop_types$88.default.bool]),
+			xxl: import_prop_types$88.default.oneOfType([import_prop_types$88.default.number, import_prop_types$88.default.bool]),
+			children: import_prop_types$88.default.any.isRequired
 		};
 		Grid$14.defaultProps = { className: "" };
 	}));
@@ -2446,18 +2446,18 @@ init_es$1();
 			ref: popoverRef
 		}, props.children);
 	}
-	var import_prop_types$86;
+	var import_prop_types$87;
 	var init_popover_dialog = __esmMin((() => {
-		import_prop_types$86 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$87 = /* @__PURE__ */ __toESM(require_prop_types());
 		PopoverDialog.propTypes = {
-			targetRef: import_prop_types$86.default.oneOfType([import_prop_types$86.default.func, import_prop_types$86.default.shape({ current: import_prop_types$86.default.any })]).isRequired,
-			trigger: import_prop_types$86.default.string,
-			direction: import_prop_types$86.default.string,
-			offsetTop: import_prop_types$86.default.oneOfType([import_prop_types$86.default.string, import_prop_types$86.default.number]),
-			offsetLeft: import_prop_types$86.default.oneOfType([import_prop_types$86.default.string, import_prop_types$86.default.number]),
-			wrapperClass: import_prop_types$86.default.string,
-			children: import_prop_types$86.default.any,
-			hideAfter: import_prop_types$86.default.number
+			targetRef: import_prop_types$87.default.oneOfType([import_prop_types$87.default.func, import_prop_types$87.default.shape({ current: import_prop_types$87.default.any })]).isRequired,
+			trigger: import_prop_types$87.default.string,
+			direction: import_prop_types$87.default.string,
+			offsetTop: import_prop_types$87.default.oneOfType([import_prop_types$87.default.string, import_prop_types$87.default.number]),
+			offsetLeft: import_prop_types$87.default.oneOfType([import_prop_types$87.default.string, import_prop_types$87.default.number]),
+			wrapperClass: import_prop_types$87.default.string,
+			children: import_prop_types$87.default.any,
+			hideAfter: import_prop_types$87.default.number
 		};
 		PopoverDialog.defaultProps = {
 			direction: "bottom",
@@ -2500,9 +2500,9 @@ init_es$1();
 
 //#endregion
 //#region app/assets/js/ui/atoms/icon.js
-	var import_prop_types$85, _excluded$5, Icon$2;
+	var import_prop_types$86, _excluded$5, Icon$2;
 	var init_icon = __esmMin((() => {
-		import_prop_types$85 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$86 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_extends();
 		init_objectWithoutProperties();
 		_excluded$5 = ["className"];
@@ -2514,7 +2514,7 @@ init_es$1();
 				className: "eps-icon ".concat(className)
 			}, rest));
 		});
-		Icon$2.propTypes = { className: import_prop_types$85.default.string.isRequired };
+		Icon$2.propTypes = { className: import_prop_types$86.default.string.isRequired };
 		Icon$2.defaultProps = { className: "" };
 	}));
 
@@ -2531,9 +2531,9 @@ init_es$1();
 			return !!t;
 		})();
 	}
-	var import_prop_types$84, Button$30;
+	var import_prop_types$85, Button$30;
 	var init_button$1 = __esmMin((() => {
-		import_prop_types$84 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$85 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_extends();
 		init_classCallCheck();
 		init_createClass();
@@ -2640,35 +2640,35 @@ init_es$1();
 			]);
 		}(react.default.Component);
 		_defineProperty$1(Button$30, "propTypes", {
-			text: import_prop_types$84.default.string.isRequired,
-			hideText: import_prop_types$84.default.bool,
-			icon: import_prop_types$84.default.string,
-			tooltip: import_prop_types$84.default.string,
-			id: import_prop_types$84.default.string,
-			className: import_prop_types$84.default.string,
-			url: import_prop_types$84.default.string,
-			onClick: import_prop_types$84.default.func,
-			variant: import_prop_types$84.default.oneOf([
+			text: import_prop_types$85.default.string.isRequired,
+			hideText: import_prop_types$85.default.bool,
+			icon: import_prop_types$85.default.string,
+			tooltip: import_prop_types$85.default.string,
+			id: import_prop_types$85.default.string,
+			className: import_prop_types$85.default.string,
+			url: import_prop_types$85.default.string,
+			onClick: import_prop_types$85.default.func,
+			variant: import_prop_types$85.default.oneOf([
 				"contained",
 				"underlined",
 				"outlined",
 				""
 			]),
-			color: import_prop_types$84.default.oneOf([
+			color: import_prop_types$85.default.oneOf([
 				"primary",
 				"secondary",
 				"cta",
 				"link",
 				"disabled"
 			]),
-			size: import_prop_types$84.default.oneOf([
+			size: import_prop_types$85.default.oneOf([
 				"sm",
 				"md",
 				"lg"
 			]),
-			target: import_prop_types$84.default.string,
-			rel: import_prop_types$84.default.string,
-			elRef: import_prop_types$84.default.object
+			target: import_prop_types$85.default.string,
+			rel: import_prop_types$85.default.string,
+			elRef: import_prop_types$85.default.object
 		});
 		_defineProperty$1(Button$30, "defaultProps", {
 			id: "",
@@ -2756,15 +2756,15 @@ init_es$1();
 			onClick: actionOnClose
 		}), tools);
 	}
-	var import_prop_types$83;
+	var import_prop_types$84;
 	var init_header_buttons = __esmMin((() => {
-		import_prop_types$83 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$84 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_extends();
 		init_use_action();
 		init_header_button();
 		HeaderButtons.propTypes = {
-			buttons: import_prop_types$83.default.arrayOf(import_prop_types$83.default.object),
-			onClose: import_prop_types$83.default.func
+			buttons: import_prop_types$84.default.arrayOf(import_prop_types$84.default.object),
+			onClose: import_prop_types$84.default.func
 		};
 		HeaderButtons.defaultProps = { buttons: [] };
 	}));
@@ -2784,7 +2784,7 @@ init_es$1();
 
 //#endregion
 //#region app/assets/js/layout/header.js
-	var import_prop_types$82 = /* @__PURE__ */ __toESM(require_prop_types());
+	var import_prop_types$83 = /* @__PURE__ */ __toESM(require_prop_types());
 	init_extends();
 	init_grid();
 	init_header_buttons();
@@ -2812,10 +2812,10 @@ init_es$1();
 	}
 	__name(Header$2, "Header");
 	Header$2.propTypes = {
-		title: import_prop_types$82.default.string,
-		titleRedirectRoute: import_prop_types$82.default.string,
-		buttons: import_prop_types$82.default.arrayOf(import_prop_types$82.default.object),
-		onClose: import_prop_types$82.default.func
+		title: import_prop_types$83.default.string,
+		titleRedirectRoute: import_prop_types$83.default.string,
+		buttons: import_prop_types$83.default.arrayOf(import_prop_types$83.default.object),
+		onClose: import_prop_types$83.default.func
 	};
 	Header$2.defaultProps = { buttons: [] };
 
@@ -2824,10 +2824,10 @@ init_es$1();
 	function Sidebar(props) {
 		return /*#__PURE__*/ react.default.createElement("div", { className: "eps-app__sidebar" }, props.children);
 	}
-	var import_prop_types$81;
+	var import_prop_types$82;
 	var init_sidebar = __esmMin((() => {
-		import_prop_types$81 = /* @__PURE__ */ __toESM(require_prop_types());
-		Sidebar.propTypes = { children: import_prop_types$81.default.object };
+		import_prop_types$82 = /* @__PURE__ */ __toESM(require_prop_types());
+		Sidebar.propTypes = { children: import_prop_types$82.default.object };
 	}));
 
 //#endregion
@@ -2835,12 +2835,12 @@ init_es$1();
 	function Content(props) {
 		return /*#__PURE__*/ react.default.createElement("main", { className: "eps-app__content ".concat(props.className) }, props.children);
 	}
-	var import_prop_types$80;
+	var import_prop_types$81;
 	var init_content = __esmMin((() => {
-		import_prop_types$80 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$81 = /* @__PURE__ */ __toESM(require_prop_types());
 		Content.propTypes = {
-			children: import_prop_types$80.default.any,
-			className: import_prop_types$80.default.string
+			children: import_prop_types$81.default.any,
+			className: import_prop_types$81.default.string
 		};
 		Content.defaultProps = { className: "" };
 	}));
@@ -2853,7 +2853,7 @@ init_content();
 		return /*#__PURE__*/ react.default.createElement("footer", { className: "eps-app__footer" }, props.children);
 	}
 	__name(Footer$1, "Footer");
-	Footer$1.propTypes = { children: import_prop_types$82.default.object };
+	Footer$1.propTypes = { children: import_prop_types$83.default.object };
 
 //#endregion
 //#region app/assets/js/layout/page.js
@@ -2872,14 +2872,14 @@ init_content();
 		}()));
 	}
 	Page.propTypes = {
-		title: import_prop_types$82.default.string,
-		titleRedirectRoute: import_prop_types$82.default.string,
-		className: import_prop_types$82.default.string,
-		headerButtons: import_prop_types$82.default.arrayOf(import_prop_types$82.default.object),
-		sidebar: import_prop_types$82.default.object,
-		content: import_prop_types$82.default.object.isRequired,
-		footer: import_prop_types$82.default.object,
-		onClose: import_prop_types$82.default.func
+		title: import_prop_types$83.default.string,
+		titleRedirectRoute: import_prop_types$83.default.string,
+		className: import_prop_types$83.default.string,
+		headerButtons: import_prop_types$83.default.arrayOf(import_prop_types$83.default.object),
+		sidebar: import_prop_types$83.default.object,
+		content: import_prop_types$83.default.object.isRequired,
+		footer: import_prop_types$83.default.object,
+		onClose: import_prop_types$83.default.func
 	};
 	Page.defaultProps = { className: "" };
 
@@ -2929,14 +2929,14 @@ init_content();
 			className: "eps-dialog__close-button"
 		}), props.children));
 	}
-	var import_prop_types$79;
+	var import_prop_types$80;
 	var init_dialog_wrapper = __esmMin((() => {
-		import_prop_types$79 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$80 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_button$1();
 		DialogWrapper.propTypes = {
-			onClose: import_prop_types$79.default.func,
-			onSubmit: import_prop_types$79.default.func,
-			children: import_prop_types$79.default.any
+			onClose: import_prop_types$80.default.func,
+			onSubmit: import_prop_types$80.default.func,
+			children: import_prop_types$80.default.any
 		};
 	}));
 
@@ -2945,11 +2945,11 @@ init_content();
 	function DialogContent$4(props) {
 		return /*#__PURE__*/ react.default.createElement("div", { className: "eps-dialog__content" }, props.children);
 	}
-	var import_prop_types$78;
+	var import_prop_types$79;
 	var init_dialog_content = __esmMin((() => {
-		import_prop_types$78 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$79 = /* @__PURE__ */ __toESM(require_prop_types());
 		__name(DialogContent$4, "DialogContent");
-		DialogContent$4.propTypes = { children: import_prop_types$78.default.any };
+		DialogContent$4.propTypes = { children: import_prop_types$79.default.any };
 	}));
 
 //#endregion
@@ -2962,19 +2962,19 @@ init_content();
 			return react.default.createElement(props.tag, { className: arrayToClassName(classes) }, props.children);
 		}, null);
 	}
-	var import_prop_types$77;
+	var import_prop_types$78;
 	var init_heading = __esmMin((() => {
-		import_prop_types$77 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$78 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_utils$5();
 		__name(Heading$11, "Heading");
 		Heading$11.propTypes = {
-			className: import_prop_types$77.default.string,
-			children: import_prop_types$77.default.oneOfType([
-				import_prop_types$77.default.string,
-				import_prop_types$77.default.object,
-				import_prop_types$77.default.arrayOf(import_prop_types$77.default.object)
+			className: import_prop_types$78.default.string,
+			children: import_prop_types$78.default.oneOfType([
+				import_prop_types$78.default.string,
+				import_prop_types$78.default.object,
+				import_prop_types$78.default.arrayOf(import_prop_types$78.default.object)
 			]).isRequired,
-			tag: import_prop_types$77.default.oneOf([
+			tag: import_prop_types$78.default.oneOf([
 				"h1",
 				"h2",
 				"h3",
@@ -2982,7 +2982,7 @@ init_content();
 				"h5",
 				"h6"
 			]),
-			variant: import_prop_types$77.default.oneOf([
+			variant: import_prop_types$78.default.oneOf([
 				"display-1",
 				"display-2",
 				"display-3",
@@ -3003,7 +3003,7 @@ init_content();
 
 //#endregion
 //#region app/assets/js/ui/dialog/dialog-title.js
-	function ownKeys$51(e, r) {
+	function ownKeys$55(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -3013,12 +3013,12 @@ init_content();
 		}
 		return t;
 	}
-	function _objectSpread$50(e) {
+	function _objectSpread$54(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$51(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$55(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$51(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$55(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -3027,17 +3027,17 @@ init_content();
 	function DialogTitle$3(props) {
 		return /*#__PURE__*/ react.default.createElement(Heading$11, _extends({}, props, { className: "eps-dialog__title ".concat(props.className) }));
 	}
-	var import_prop_types$76;
+	var import_prop_types$77;
 	var init_dialog_title = __esmMin((() => {
-		import_prop_types$76 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$77 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_defineProperty$1();
 		init_extends();
 		init_heading();
-		__name(ownKeys$51, "ownKeys");
-		__name(_objectSpread$50, "_objectSpread");
+		__name(ownKeys$55, "ownKeys");
+		__name(_objectSpread$54, "_objectSpread");
 		__name(DialogTitle$3, "DialogTitle");
-		DialogTitle$3.propTypes = _objectSpread$50(_objectSpread$50({}, Heading$11.propTypes), {}, { className: import_prop_types$76.default.string });
-		DialogTitle$3.defaultProps = _objectSpread$50(_objectSpread$50({}, Heading$11.propTypes), {}, {
+		DialogTitle$3.propTypes = _objectSpread$54(_objectSpread$54({}, Heading$11.propTypes), {}, { className: import_prop_types$77.default.string });
+		DialogTitle$3.defaultProps = _objectSpread$54(_objectSpread$54({}, Heading$11.propTypes), {}, {
 			variant: "h3",
 			tag: "h3",
 			className: ""
@@ -3055,14 +3055,14 @@ init_content();
 			return react.default.createElement(props.tag, { className: arrayToClassName(classes) }, props.children);
 		}, null);
 	}
-	var import_prop_types$75;
+	var import_prop_types$76;
 	var init_text = __esmMin((() => {
-		import_prop_types$75 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$76 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_utils$5();
 		__name(Text$11, "Text");
 		Text$11.propTypes = {
-			className: import_prop_types$75.default.string,
-			variant: import_prop_types$75.default.oneOf([
+			className: import_prop_types$76.default.string,
+			variant: import_prop_types$76.default.oneOf([
 				"xl",
 				"lg",
 				"md",
@@ -3070,8 +3070,8 @@ init_content();
 				"xs",
 				"xxs"
 			]),
-			tag: import_prop_types$75.default.string,
-			children: import_prop_types$75.default.any.isRequired
+			tag: import_prop_types$76.default.string,
+			children: import_prop_types$76.default.any.isRequired
 		};
 		Text$11.defaultProps = {
 			className: "",
@@ -3081,7 +3081,7 @@ init_content();
 
 //#endregion
 //#region app/assets/js/ui/dialog/dialog-text.js
-	function ownKeys$50(e, r) {
+	function ownKeys$54(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -3091,12 +3091,12 @@ init_content();
 		}
 		return t;
 	}
-	function _objectSpread$49(e) {
+	function _objectSpread$53(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$50(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$54(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$50(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$54(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -3109,10 +3109,10 @@ init_content();
 		init_defineProperty$1();
 		init_extends();
 		init_text();
-		__name(ownKeys$50, "ownKeys");
-		__name(_objectSpread$49, "_objectSpread");
-		DialogText.propTypes = _objectSpread$49({}, Text$11.propTypes);
-		DialogText.defaultProps = _objectSpread$49(_objectSpread$49({}, Text$11.defaultProps), {}, {
+		__name(ownKeys$54, "ownKeys");
+		__name(_objectSpread$53, "_objectSpread");
+		DialogText.propTypes = _objectSpread$53({}, Text$11.propTypes);
+		DialogText.defaultProps = _objectSpread$53(_objectSpread$53({}, Text$11.defaultProps), {}, {
 			tag: "p",
 			variant: "sm"
 		});
@@ -3123,16 +3123,16 @@ init_content();
 	function DialogActions$4(props) {
 		return /*#__PURE__*/ react.default.createElement("div", { className: "eps-dialog__buttons" }, props.children);
 	}
-	var import_prop_types$74;
+	var import_prop_types$75;
 	var init_dialog_actions = __esmMin((() => {
-		import_prop_types$74 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$75 = /* @__PURE__ */ __toESM(require_prop_types());
 		__name(DialogActions$4, "DialogActions");
-		DialogActions$4.propTypes = { children: import_prop_types$74.default.any };
+		DialogActions$4.propTypes = { children: import_prop_types$75.default.any };
 	}));
 
 //#endregion
 //#region app/assets/js/ui/dialog/dialog-button.js
-	function ownKeys$49(e, r) {
+	function ownKeys$53(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -3142,12 +3142,12 @@ init_content();
 		}
 		return t;
 	}
-	function _objectSpread$48(e) {
+	function _objectSpread$52(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$49(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$53(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$49(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$53(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -3156,19 +3156,19 @@ init_content();
 	function DialogButton(props) {
 		return /*#__PURE__*/ react.default.createElement(Button$30, _extends({}, props, { className: "eps-dialog__button ".concat(props.className) }));
 	}
-	var import_prop_types$73;
+	var import_prop_types$74;
 	var init_dialog_button = __esmMin((() => {
-		import_prop_types$73 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$74 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_defineProperty$1();
 		init_extends();
 		init_button$1();
-		__name(ownKeys$49, "ownKeys");
-		__name(_objectSpread$48, "_objectSpread");
-		DialogButton.propTypes = _objectSpread$48(_objectSpread$48({}, Button$30.propTypes), {}, {
-			tabIndex: import_prop_types$73.default.string,
-			type: import_prop_types$73.default.string
+		__name(ownKeys$53, "ownKeys");
+		__name(_objectSpread$52, "_objectSpread");
+		DialogButton.propTypes = _objectSpread$52(_objectSpread$52({}, Button$30.propTypes), {}, {
+			tabIndex: import_prop_types$74.default.string,
+			type: import_prop_types$74.default.string
 		});
-		DialogButton.defaultProps = _objectSpread$48(_objectSpread$48({}, Button$30.defaultProps), {}, {
+		DialogButton.defaultProps = _objectSpread$52(_objectSpread$52({}, Button$30.defaultProps), {}, {
 			tabIndex: "0",
 			type: "button"
 		});
@@ -3202,9 +3202,9 @@ init_content();
 			tabIndex: "1"
 		})));
 	}
-	var import_prop_types$72;
+	var import_prop_types$73;
 	var init_dialog = __esmMin((() => {
-		import_prop_types$72 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$73 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_dialog_wrapper();
 		init_dialog_content();
 		init_dialog_title();
@@ -3214,21 +3214,21 @@ init_content();
 		init_dialog$1();
 		__name(Dialog$9, "Dialog");
 		Dialog$9.propTypes = {
-			title: import_prop_types$72.default.any,
-			text: import_prop_types$72.default.any,
-			children: import_prop_types$72.default.any,
-			onSubmit: import_prop_types$72.default.func,
-			onClose: import_prop_types$72.default.func,
-			dismissButtonText: import_prop_types$72.default.string.isRequired,
-			dismissButtonOnClick: import_prop_types$72.default.func,
-			dismissButtonUrl: import_prop_types$72.default.string,
-			dismissButtonTarget: import_prop_types$72.default.string,
-			approveButtonText: import_prop_types$72.default.string.isRequired,
-			approveButtonOnClick: import_prop_types$72.default.func,
-			approveButtonUrl: import_prop_types$72.default.string,
-			approveButtonColor: import_prop_types$72.default.string,
-			approveButtonTarget: import_prop_types$72.default.string,
-			approveButtonRef: import_prop_types$72.default.object
+			title: import_prop_types$73.default.any,
+			text: import_prop_types$73.default.any,
+			children: import_prop_types$73.default.any,
+			onSubmit: import_prop_types$73.default.func,
+			onClose: import_prop_types$73.default.func,
+			dismissButtonText: import_prop_types$73.default.string.isRequired,
+			dismissButtonOnClick: import_prop_types$73.default.func,
+			dismissButtonUrl: import_prop_types$73.default.string,
+			dismissButtonTarget: import_prop_types$73.default.string,
+			approveButtonText: import_prop_types$73.default.string.isRequired,
+			approveButtonOnClick: import_prop_types$73.default.func,
+			approveButtonUrl: import_prop_types$73.default.string,
+			approveButtonColor: import_prop_types$73.default.string,
+			approveButtonTarget: import_prop_types$73.default.string,
+			approveButtonRef: import_prop_types$73.default.object
 		};
 		Dialog$9.defaultProps = {};
 		Dialog$9.Wrapper = DialogWrapper;
@@ -3299,10 +3299,10 @@ init_content();
 		}]);
 	}(react.default.Component);
 	_defineProperty$1(ErrorBoundary, "propTypes", {
-		children: import_prop_types$82.default.any,
-		title: import_prop_types$82.default.string,
-		text: import_prop_types$82.default.string,
-		learnMoreUrl: import_prop_types$82.default.string
+		children: import_prop_types$83.default.any,
+		title: import_prop_types$83.default.string,
+		text: import_prop_types$83.default.string,
+		learnMoreUrl: import_prop_types$83.default.string
 	});
 	_defineProperty$1(ErrorBoundary, "defaultProps", {
 		title: (0, _wordpress_i18n.__)("App could not be loaded", "elementor"),
@@ -3380,7 +3380,7 @@ init_content();
 			setState
 		} }, props.children);
 	}
-	AppProvider.propTypes = { children: import_prop_types$82.default.object.isRequired };
+	AppProvider.propTypes = { children: import_prop_types$83.default.object.isRequired };
 
 //#endregion
 //#region node_modules/styled-components/node_modules/tslib/tslib.es6.mjs
@@ -5135,7 +5135,7 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 	init_defineProperty$1();
 	init_classCallCheck();
 	init_createClass();
-	function ownKeys$48(e, r) {
+	function ownKeys$52(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -5145,19 +5145,19 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 		}
 		return t;
 	}
-	__name(ownKeys$48, "ownKeys");
-	function _objectSpread$47(e) {
+	__name(ownKeys$52, "ownKeys");
+	function _objectSpread$51(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$48(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$52(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$48(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$52(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$47, "_objectSpread");
+	__name(_objectSpread$51, "_objectSpread");
 	var ReducerUtils = /*#__PURE__*/ function() {
 		function ReducerUtils() {
 			_classCallCheck(this, ReducerUtils);
@@ -5167,8 +5167,8 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 			value: function updateArray(state, key, value, action) {
 				if ("add" === action) {
 					if (state[key].includes(value)) return state;
-					return _objectSpread$47(_objectSpread$47({}, state), {}, _defineProperty$1({}, key, [].concat(_toConsumableArray(state[key]), [value])));
-				} else if ("remove" === action) return _objectSpread$47(_objectSpread$47({}, state), {}, _defineProperty$1({}, key, state[key].filter(function(item) {
+					return _objectSpread$51(_objectSpread$51({}, state), {}, _defineProperty$1({}, key, [].concat(_toConsumableArray(state[key]), [value])));
+				} else if ("remove" === action) return _objectSpread$51(_objectSpread$51({}, state), {}, _defineProperty$1({}, key, state[key].filter(function(item) {
 					return item !== value;
 				})));
 				return state;
@@ -5179,7 +5179,7 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 //#endregion
 //#region app/modules/import-export/assets/js/context/shared-context/shared-context-reducer.js
 	init_defineProperty$1();
-	function ownKeys$47(e, r) {
+	function ownKeys$51(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -5189,31 +5189,31 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 		}
 		return t;
 	}
-	__name(ownKeys$47, "ownKeys");
-	function _objectSpread$46(e) {
+	__name(ownKeys$51, "ownKeys");
+	function _objectSpread$50(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$47(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$51(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$47(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$51(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$46, "_objectSpread");
+	__name(_objectSpread$50, "_objectSpread");
 	var reducer$3 = function reducer(state, _ref) {
 		var type = _ref.type;
 		var payload = _ref.payload;
 		switch (type) {
 			case "ADD_INCLUDE": return ReducerUtils.updateArray(state, "includes", payload, "add");
 			case "REMOVE_INCLUDE": return ReducerUtils.updateArray(state, "includes", payload, "remove");
-			case "SET_REFERRER": return _objectSpread$46(_objectSpread$46({}, state), {}, { referrer: payload });
-			case "SET_INCLUDES": return _objectSpread$46(_objectSpread$46({}, state), {}, { includes: payload });
-			case "SET_CPT": return _objectSpread$46(_objectSpread$46({}, state), {}, { customPostTypes: payload });
-			case "SET_SELECTED_CPT": return _objectSpread$46(_objectSpread$46({}, state), {}, { selectedCustomPostTypes: payload });
-			case "SET_CURRENT_PAGE_NAME": return _objectSpread$46(_objectSpread$46({}, state), {}, { currentPage: payload });
-			case "SET_RETURN_TO": return _objectSpread$46(_objectSpread$46({}, state), {}, { returnTo: payload });
+			case "SET_REFERRER": return _objectSpread$50(_objectSpread$50({}, state), {}, { referrer: payload });
+			case "SET_INCLUDES": return _objectSpread$50(_objectSpread$50({}, state), {}, { includes: payload });
+			case "SET_CPT": return _objectSpread$50(_objectSpread$50({}, state), {}, { customPostTypes: payload });
+			case "SET_SELECTED_CPT": return _objectSpread$50(_objectSpread$50({}, state), {}, { selectedCustomPostTypes: payload });
+			case "SET_CURRENT_PAGE_NAME": return _objectSpread$50(_objectSpread$50({}, state), {}, { currentPage: payload });
+			case "SET_RETURN_TO": return _objectSpread$50(_objectSpread$50({}, state), {}, { returnTo: payload });
 			default: return state;
 		}
 	};
@@ -5295,12 +5295,12 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 			dispatch
 		} }, props.children);
 	}
-	SharedContextProvider.propTypes = { children: import_prop_types$82.default.object.isRequired };
+	SharedContextProvider.propTypes = { children: import_prop_types$83.default.object.isRequired };
 
 //#endregion
 //#region app/modules/import-export/assets/js/context/import-context/import-context-reducer.js
 	init_defineProperty$1();
-	function ownKeys$46(e, r) {
+	function ownKeys$50(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -5310,37 +5310,37 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 		}
 		return t;
 	}
-	__name(ownKeys$46, "ownKeys");
-	function _objectSpread$45(e) {
+	__name(ownKeys$50, "ownKeys");
+	function _objectSpread$49(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$46(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$50(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$46(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$50(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$45, "_objectSpread");
+	__name(_objectSpread$49, "_objectSpread");
 	var reducer$2 = function reducer(state, _ref) {
 		var type = _ref.type;
 		var payload = _ref.payload;
 		switch (type) {
-			case "SET_ID": return _objectSpread$45(_objectSpread$45({}, state), {}, { id: payload });
-			case "SET_FILE": return _objectSpread$45(_objectSpread$45({}, state), {}, { file: payload });
-			case "SET_KIT_SOURCE": return _objectSpread$45(_objectSpread$45({}, state), {}, { source: payload });
+			case "SET_ID": return _objectSpread$49(_objectSpread$49({}, state), {}, { id: payload });
+			case "SET_FILE": return _objectSpread$49(_objectSpread$49({}, state), {}, { file: payload });
+			case "SET_KIT_SOURCE": return _objectSpread$49(_objectSpread$49({}, state), {}, { source: payload });
 			case "ADD_OVERRIDE_CONDITION": return ReducerUtils.updateArray(state, "overrideConditions", payload, "add");
 			case "REMOVE_OVERRIDE_CONDITION": return ReducerUtils.updateArray(state, "overrideConditions", payload, "remove");
-			case "SET_UPLOADED_DATA": return _objectSpread$45(_objectSpread$45({}, state), {}, { uploadedData: payload });
-			case "SET_IMPORTED_DATA": return _objectSpread$45(_objectSpread$45({}, state), {}, { importedData: payload });
-			case "SET_PLUGINS": return _objectSpread$45(_objectSpread$45({}, state), {}, { plugins: payload });
-			case "SET_REQUIRED_PLUGINS": return _objectSpread$45(_objectSpread$45({}, state), {}, { requiredPlugins: payload });
-			case "SET_IMPORTED_PLUGINS": return _objectSpread$45(_objectSpread$45({}, state), {}, { importedPlugins: payload });
-			case "SET_IS_PRO_INSTALLED_DURING_PROCESS": return _objectSpread$45(_objectSpread$45({}, state), {}, { isProInstalledDuringProcess: payload });
-			case "SET_ACTION_TYPE": return _objectSpread$45(_objectSpread$45({}, state), {}, { actionType: payload });
-			case "SET_IS_RESOLVED": return _objectSpread$45(_objectSpread$45({}, state), {}, { isResolvedData: payload });
-			case "SET_PLUGINS_STATE": return _objectSpread$45(_objectSpread$45({}, state), {}, { pluginsState: payload });
+			case "SET_UPLOADED_DATA": return _objectSpread$49(_objectSpread$49({}, state), {}, { uploadedData: payload });
+			case "SET_IMPORTED_DATA": return _objectSpread$49(_objectSpread$49({}, state), {}, { importedData: payload });
+			case "SET_PLUGINS": return _objectSpread$49(_objectSpread$49({}, state), {}, { plugins: payload });
+			case "SET_REQUIRED_PLUGINS": return _objectSpread$49(_objectSpread$49({}, state), {}, { requiredPlugins: payload });
+			case "SET_IMPORTED_PLUGINS": return _objectSpread$49(_objectSpread$49({}, state), {}, { importedPlugins: payload });
+			case "SET_IS_PRO_INSTALLED_DURING_PROCESS": return _objectSpread$49(_objectSpread$49({}, state), {}, { isProInstalledDuringProcess: payload });
+			case "SET_ACTION_TYPE": return _objectSpread$49(_objectSpread$49({}, state), {}, { actionType: payload });
+			case "SET_IS_RESOLVED": return _objectSpread$49(_objectSpread$49({}, state), {}, { isResolvedData: payload });
+			case "SET_PLUGINS_STATE": return _objectSpread$49(_objectSpread$49({}, state), {}, { pluginsState: payload });
 			default: return state;
 		}
 	};
@@ -5373,11 +5373,11 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 		} }, props.children);
 	}
 	__name(ImportContextProvider$1, "ImportContextProvider");
-	ImportContextProvider$1.propTypes = { children: import_prop_types$82.default.object.isRequired };
+	ImportContextProvider$1.propTypes = { children: import_prop_types$83.default.object.isRequired };
 
 //#endregion
 //#region app/assets/js/hooks/use-query-params.js
-	function ownKeys$45(e, r) {
+	function ownKeys$49(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -5387,12 +5387,12 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 		}
 		return t;
 	}
-	function _objectSpread$44(e) {
+	function _objectSpread$48(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$45(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$49(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$45(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$49(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -5409,7 +5409,7 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 			var key = _pair$split2[0];
 			hashParams[key] = _pair$split2[1];
 		});
-		var queryParams = _objectSpread$44(_objectSpread$44({}, urlParams), hashParams);
+		var queryParams = _objectSpread$48(_objectSpread$48({}, urlParams), hashParams);
 		return { getAll: function getAll() {
 			return queryParams;
 		} };
@@ -5417,8 +5417,8 @@ var import_shallowequal = /* @__PURE__ */ __toESM(require_shallowequal());
 	var init_use_query_params = __esmMin((() => {
 		init_defineProperty$1();
 		init_slicedToArray();
-		__name(ownKeys$45, "ownKeys");
-		__name(_objectSpread$44, "_objectSpread");
+		__name(ownKeys$49, "ownKeys");
+		__name(_objectSpread$48, "_objectSpread");
 	}));
 
 //#endregion
@@ -5430,7 +5430,7 @@ init_use_query_params();
 	function ContentLayout(props) {
 		return /*#__PURE__*/ react.default.createElement("div", { className: "e-app-import-export-content-layout" }, /*#__PURE__*/ react.default.createElement("div", { className: "e-app-import-export-content-layout__container" }, props.children));
 	}
-	ContentLayout.propTypes = { children: import_prop_types$82.default.any.isRequired };
+	ContentLayout.propTypes = { children: import_prop_types$83.default.any.isRequired };
 
 //#endregion
 //#region app/assets/js/ui/modal/modal-section.js
@@ -5439,8 +5439,8 @@ init_use_query_params();
 		return /*#__PURE__*/ react.default.createElement("section", { className: arrayToClassName(["eps-modal__section", props.className]) }, props.children);
 	}
 	ModalSection.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any
 	};
 	ModalSection.defaultProps = { className: "" };
 
@@ -5456,9 +5456,9 @@ init_use_query_params();
 		}, props.title), props.description && /*#__PURE__*/ react.default.createElement(Text$11, { variant: "xs" }, props.description));
 	}
 	ModalTip.propTypes = {
-		className: import_prop_types$82.default.string,
-		title: import_prop_types$82.default.string,
-		description: import_prop_types$82.default.string
+		className: import_prop_types$83.default.string,
+		title: import_prop_types$83.default.string,
+		description: import_prop_types$83.default.string
 	};
 	ModalTip.defaultProps = {
 		className: "",
@@ -5475,7 +5475,7 @@ init_use_query_params();
 	init_grid();
 	init_icon();
 	init_text();
-	function ownKeys$44(e, r) {
+	function ownKeys$48(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -5485,19 +5485,19 @@ init_use_query_params();
 		}
 		return t;
 	}
-	__name(ownKeys$44, "ownKeys");
-	function _objectSpread$43(e) {
+	__name(ownKeys$48, "ownKeys");
+	function _objectSpread$47(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$44(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$48(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$44(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$48(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$43, "_objectSpread");
+	__name(_objectSpread$47, "_objectSpread");
 	function ModalProvider$1(props) {
 		var _useState2 = _slicedToArray((0, react.useState)(props.show), 2);
 		var show = _useState2[0];
@@ -5510,7 +5510,7 @@ init_use_query_params();
 			setShow(true);
 			if (props.setShow) props.setShow(true);
 		};
-		var modalAttrs = _objectSpread$43(_objectSpread$43({}, props), {}, {
+		var modalAttrs = _objectSpread$47(_objectSpread$47({}, props), {}, {
 			show,
 			hideModal,
 			showModal
@@ -5522,14 +5522,14 @@ init_use_query_params();
 	}
 	__name(ModalProvider$1, "ModalProvider");
 	ModalProvider$1.propTypes = {
-		children: import_prop_types$82.default.node.isRequired,
-		toggleButtonProps: import_prop_types$82.default.object,
-		title: import_prop_types$82.default.string,
-		icon: import_prop_types$82.default.string,
-		show: import_prop_types$82.default.bool,
-		setShow: import_prop_types$82.default.func,
-		onOpen: import_prop_types$82.default.func,
-		onClose: import_prop_types$82.default.func
+		children: import_prop_types$83.default.node.isRequired,
+		toggleButtonProps: import_prop_types$83.default.object,
+		title: import_prop_types$83.default.string,
+		icon: import_prop_types$83.default.string,
+		show: import_prop_types$83.default.bool,
+		setShow: import_prop_types$83.default.func,
+		onOpen: import_prop_types$83.default.func,
+		onClose: import_prop_types$83.default.func
 	};
 	ModalProvider$1.defaultProps = { show: false };
 	ModalProvider$1.Section = ModalSection;
@@ -5581,17 +5581,17 @@ init_use_query_params();
 		})))), /*#__PURE__*/ react.default.createElement("div", { className: "eps-modal__body" }, props.children)));
 	};
 	Modal.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any.isRequired,
-		title: import_prop_types$82.default.string.isRequired,
-		icon: import_prop_types$82.default.string,
-		show: import_prop_types$82.default.bool,
-		setShow: import_prop_types$82.default.func,
-		hideModal: import_prop_types$82.default.func,
-		showModal: import_prop_types$82.default.func,
-		closeModal: import_prop_types$82.default.func,
-		onOpen: import_prop_types$82.default.func,
-		onClose: import_prop_types$82.default.func
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any.isRequired,
+		title: import_prop_types$83.default.string.isRequired,
+		icon: import_prop_types$83.default.string,
+		show: import_prop_types$83.default.bool,
+		setShow: import_prop_types$83.default.func,
+		hideModal: import_prop_types$83.default.func,
+		showModal: import_prop_types$83.default.func,
+		closeModal: import_prop_types$83.default.func,
+		onOpen: import_prop_types$83.default.func,
+		onClose: import_prop_types$83.default.func
 	};
 	Modal.defaultProps = { className: "" };
 
@@ -5602,8 +5602,8 @@ init_use_query_params();
 		return /*#__PURE__*/ react.default.createElement(ModalProvider$1.Section, { className: arrayToClassName(["e-app-import-export-info-modal__section", props.className]) }, props.children);
 	}
 	InfoModalSection.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any
 	};
 	InfoModalSection.defaultProps = { className: "" };
 
@@ -5619,11 +5619,11 @@ init_use_query_params();
 		}, props.children);
 	}
 	InfoModalHeading.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.oneOfType([
-			import_prop_types$82.default.string,
-			import_prop_types$82.default.object,
-			import_prop_types$82.default.arrayOf(import_prop_types$82.default.object)
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.oneOfType([
+			import_prop_types$83.default.string,
+			import_prop_types$83.default.object,
+			import_prop_types$83.default.arrayOf(import_prop_types$83.default.object)
 		]).isRequired
 	};
 	InfoModalHeading.defaultProps = { className: "" };
@@ -5639,8 +5639,8 @@ init_use_query_params();
 		}, props.children);
 	}
 	InfoModalText.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any.isRequired
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any.isRequired
 	};
 	InfoModalText.defaultProps = { className: "" };
 
@@ -5651,7 +5651,7 @@ init_use_query_params();
 	function InfoModalTip(props) {
 		return /*#__PURE__*/ react.default.createElement(ModalProvider$1.Tip, _extends({}, props, { className: arrayToClassName(["e-app-import-export-info-modal__tip", props.className]) }));
 	}
-	InfoModalTip.propTypes = { className: import_prop_types$82.default.string };
+	InfoModalTip.propTypes = { className: import_prop_types$83.default.string };
 	InfoModalTip.defaultProps = { className: "" };
 
 //#endregion
@@ -5678,13 +5678,13 @@ init_use_query_params();
 		return /*#__PURE__*/ react.default.createElement(ModalProvider$1, _extends({}, attrs, { title: props.title }), props.children);
 	}
 	InfoModal.propTypes = {
-		show: import_prop_types$82.default.bool,
-		setShow: import_prop_types$82.default.func,
-		title: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any.isRequired,
-		onOpen: import_prop_types$82.default.func,
-		onClose: import_prop_types$82.default.func,
-		referrer: import_prop_types$82.default.string
+		show: import_prop_types$83.default.bool,
+		setShow: import_prop_types$83.default.func,
+		title: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any.isRequired,
+		onOpen: import_prop_types$83.default.func,
+		onClose: import_prop_types$83.default.func,
+		referrer: import_prop_types$83.default.string
 	};
 	InfoModal.Section = InfoModalSection;
 	InfoModal.Heading = InfoModalHeading;
@@ -5729,26 +5729,26 @@ init_use_query_params();
 		return props.url.includes("http") ? getExternalLink() : getRouterLink();
 	}
 	InlineLink.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any,
-		url: import_prop_types$82.default.string,
-		target: import_prop_types$82.default.string,
-		rel: import_prop_types$82.default.string,
-		text: import_prop_types$82.default.string,
-		color: import_prop_types$82.default.oneOf([
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any,
+		url: import_prop_types$83.default.string,
+		target: import_prop_types$83.default.string,
+		rel: import_prop_types$83.default.string,
+		text: import_prop_types$83.default.string,
+		color: import_prop_types$83.default.oneOf([
 			"primary",
 			"secondary",
 			"cta",
 			"link",
 			"disabled"
 		]),
-		underline: import_prop_types$82.default.oneOf([
+		underline: import_prop_types$83.default.oneOf([
 			"none",
 			"hover",
 			"always"
 		]),
-		italic: import_prop_types$82.default.bool,
-		onClick: import_prop_types$82.default.func
+		italic: import_prop_types$83.default.bool,
+		onClick: import_prop_types$83.default.func
 	};
 	InlineLink.defaultProps = {
 		className: "",
@@ -6085,7 +6085,7 @@ init_use_query_params();
 
 //#endregion
 //#region app/assets/js/event-track/apps-event-tracking.js
-	function ownKeys$43(e, r) {
+	function ownKeys$47(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -6095,12 +6095,12 @@ init_use_query_params();
 		}
 		return t;
 	}
-	function _objectSpread$42(e) {
+	function _objectSpread$46(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$43(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$47(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$43(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$47(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -6170,8 +6170,8 @@ init_use_query_params();
 		init_classCallCheck();
 		init_createClass();
 		init_events_config();
-		__name(ownKeys$43, "ownKeys");
-		__name(_objectSpread$42, "_objectSpread");
+		__name(ownKeys$47, "ownKeys");
+		__name(_objectSpread$46, "_objectSpread");
 		__name(_createForOfIteratorHelper$4, "_createForOfIteratorHelper");
 		__name(_unsupportedIterableToArray$4, "_unsupportedIterableToArray");
 		__name(_arrayLikeToArray$4, "_arrayLikeToArray");
@@ -6279,13 +6279,13 @@ init_use_query_params();
 				{
 					key: "sendExportKitCustomization",
 					value: function sendExportKitCustomization(payload) {
-						return this.dispatchEvent(EVENTS_MAP.EXPORT_KIT_CUSTOMIZATION, _objectSpread$42({ trigger: eventsConfig.triggers.click }, payload));
+						return this.dispatchEvent(EVENTS_MAP.EXPORT_KIT_CUSTOMIZATION, _objectSpread$46({ trigger: eventsConfig.triggers.click }, payload));
 					}
 				},
 				{
 					key: "sendImportKitCustomization",
 					value: function sendImportKitCustomization(payload) {
-						return this.dispatchEvent(EVENTS_MAP.IMPORT_KIT_CUSTOMIZATION, _objectSpread$42({ trigger: eventsConfig.triggers.click }, payload));
+						return this.dispatchEvent(EVENTS_MAP.IMPORT_KIT_CUSTOMIZATION, _objectSpread$46({ trigger: eventsConfig.triggers.click }, payload));
 					}
 				},
 				{
@@ -6293,13 +6293,13 @@ init_use_query_params();
 					value: function sendKitImportStatus() {
 						var error = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : null;
 						var isError = !!error;
-						return this.dispatchEvent(EVENTS_MAP.KIT_IMPORT_STATUS, _objectSpread$42({ kit_import_status: !isError }, isError && { kit_import_error: error.message }));
+						return this.dispatchEvent(EVENTS_MAP.KIT_IMPORT_STATUS, _objectSpread$46({ kit_import_status: !isError }, isError && { kit_import_error: error.message }));
 					}
 				},
 				{
 					key: "sendKitCloudLibraryApply",
 					value: function sendKitCloudLibraryApply(kitId, kitApplyUrl) {
-						return this.dispatchEvent(EVENTS_MAP.KIT_CLOUD_LIBRARY_APPLY, _objectSpread$42({
+						return this.dispatchEvent(EVENTS_MAP.KIT_CLOUD_LIBRARY_APPLY, _objectSpread$46({
 							trigger: eventsConfig.triggers.click,
 							kit_cloud_id: kitId
 						}, kitApplyUrl && { kit_apply_url: kitApplyUrl }));
@@ -6403,7 +6403,7 @@ init_use_query_params();
 	init_slicedToArray();
 	init_apps_event_tracking();
 	init_redirect();
-	function ownKeys$42(e, r) {
+	function ownKeys$46(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -6413,19 +6413,19 @@ init_use_query_params();
 		}
 		return t;
 	}
-	__name(ownKeys$42, "ownKeys");
-	function _objectSpread$41(e) {
+	__name(ownKeys$46, "ownKeys");
+	function _objectSpread$45(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$42(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$46(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$42(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$46(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$41, "_objectSpread");
+	__name(_objectSpread$45, "_objectSpread");
 	function Layout$1(props) {
 		var _useState2 = _slicedToArray((0, react.useState)(false), 2);
 		var showInfoModal = _useState2[0];
@@ -6457,7 +6457,7 @@ init_use_query_params();
 				show: showInfoModal,
 				setShow: setShowInfoModal
 			};
-			if ("kit-library" === sharedContext.data.referrer || referrer) infoModalProps = _objectSpread$41(_objectSpread$41({ referrer }, infoModalProps), {}, {
+			if ("kit-library" === sharedContext.data.referrer || referrer) infoModalProps = _objectSpread$45(_objectSpread$45({ referrer }, infoModalProps), {}, {
 				onOpen: function onOpen() {
 					return eventTracking("kit-library/modal-open", null, null, "load", "info");
 				},
@@ -6468,7 +6468,7 @@ init_use_query_params();
 			return /*#__PURE__*/ react.default.createElement(ContentLayout, null, props.children, "import" === props.type ? /*#__PURE__*/ react.default.createElement(ImportInfoModal, infoModalProps) : /*#__PURE__*/ react.default.createElement(ExportInfoModal, infoModalProps));
 		};
 		var getInfoButtonProps = function getInfoButtonProps() {
-			return _objectSpread$41(_objectSpread$41({}, infoButtonProps), {}, { onClick: function onClick() {
+			return _objectSpread$45(_objectSpread$45({}, infoButtonProps), {}, { onClick: function onClick() {
 				eventTracking("kit-library/seek-more-info", "app_header");
 				setShowInfoModal(true);
 			} });
@@ -6499,10 +6499,10 @@ init_use_query_params();
 	}
 	__name(Layout$1, "Layout");
 	Layout$1.propTypes = {
-		type: import_prop_types$82.default.oneOf(["import", "export"]),
-		headerButtons: import_prop_types$82.default.arrayOf(import_prop_types$82.default.object),
-		children: import_prop_types$82.default.object.isRequired,
-		footer: import_prop_types$82.default.object
+		type: import_prop_types$83.default.oneOf(["import", "export"]),
+		headerButtons: import_prop_types$83.default.arrayOf(import_prop_types$83.default.object),
+		children: import_prop_types$83.default.object.isRequired,
+		footer: import_prop_types$83.default.object
 	};
 	Layout$1.defaultProps = { headerButtons: [] };
 
@@ -6534,12 +6534,12 @@ init_use_query_params();
 	}
 	__name(PageHeader$1, "PageHeader");
 	PageHeader$1.propTypes = {
-		className: import_prop_types$82.default.string,
-		heading: import_prop_types$82.default.string,
-		description: import_prop_types$82.default.oneOfType([
-			import_prop_types$82.default.string,
-			import_prop_types$82.default.array,
-			import_prop_types$82.default.object
+		className: import_prop_types$83.default.string,
+		heading: import_prop_types$83.default.string,
+		description: import_prop_types$83.default.oneOfType([
+			import_prop_types$83.default.string,
+			import_prop_types$83.default.array,
+			import_prop_types$83.default.object
 		])
 	};
 	PageHeader$1.defaultProps = { className: "" };
@@ -6914,7 +6914,7 @@ init_use_query_params();
 
 //#endregion
 //#region app/assets/js/hooks/use-ajax.js
-	function ownKeys$41(e, r) {
+	function ownKeys$45(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -6924,12 +6924,12 @@ init_use_query_params();
 		}
 		return t;
 	}
-	function _objectSpread$40(e) {
+	function _objectSpread$44(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$41(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$45(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$41(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$45(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -6960,7 +6960,7 @@ init_use_query_params();
 								for (var key in config.data) formData.append(key, config.data[key]);
 								if (!config.data.nonce) formData.append("_nonce", elementorCommon.config.ajax.nonce);
 							}
-							var options = _objectSpread$40(_objectSpread$40({
+							var options = _objectSpread$44(_objectSpread$44({
 								type: "post",
 								url: elementorCommon.config.ajax.url,
 								headers: {},
@@ -6991,7 +6991,7 @@ init_use_query_params();
 			if (ajax) runRequest(ajax).then(function(response) {
 				var status = response.success ? "success" : "error";
 				setAjaxState(function(prevState) {
-					return _objectSpread$40(_objectSpread$40({}, prevState), {}, {
+					return _objectSpread$44(_objectSpread$44({}, prevState), {}, {
 						status,
 						response: response === null || response === void 0 ? void 0 : response.data
 					});
@@ -7000,14 +7000,14 @@ init_use_query_params();
 				var _error$responseJSON;
 				var response = 408 === error.status ? "timeout" : (_error$responseJSON = error.responseJSON) === null || _error$responseJSON === void 0 ? void 0 : _error$responseJSON.data;
 				setAjaxState(function(prevState) {
-					return _objectSpread$40(_objectSpread$40({}, prevState), {}, {
+					return _objectSpread$44(_objectSpread$44({}, prevState), {}, {
 						status: "error",
 						response
 					});
 				});
 			}).finally(function() {
 				setAjaxState(function(prevState) {
-					return _objectSpread$40(_objectSpread$40({}, prevState), {}, { isComplete: true });
+					return _objectSpread$44(_objectSpread$44({}, prevState), {}, { isComplete: true });
 				});
 			});
 		}, [ajax]);
@@ -7025,8 +7025,8 @@ init_use_query_params();
 		init_asyncToGenerator();
 		init_slicedToArray();
 		import_regenerator$4 = /* @__PURE__ */ __toESM(require_regenerator());
-		__name(ownKeys$41, "ownKeys");
-		__name(_objectSpread$40, "_objectSpread");
+		__name(ownKeys$45, "ownKeys");
+		__name(_objectSpread$44, "_objectSpread");
 	}));
 
 //#endregion
@@ -7089,7 +7089,7 @@ init_use_query_params();
 		for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
 		return n;
 	}
-	function ownKeys$40(e, r) {
+	function ownKeys$44(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -7099,12 +7099,12 @@ init_use_query_params();
 		}
 		return t;
 	}
-	function _objectSpread$39(e) {
+	function _objectSpread$43(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$40(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$44(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$40(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$44(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -7127,7 +7127,7 @@ init_use_query_params();
 			var file = _ref.file;
 			var kitLibraryNonce = _ref.kitLibraryNonce;
 			var _ref$source = _ref.source;
-			setAjax({ data: _objectSpread$39(_objectSpread$39({
+			setAjax({ data: _objectSpread$43(_objectSpread$43({
 				action: UPLOAD_KIT_KEY,
 				source: _ref$source === void 0 ? "" : _ref$source
 			}, file ? { e_import_file: file } : null), {}, { kit_id: kitId }, kitLibraryNonce ? { e_kit_library_nonce: kitLibraryNonce } : {}) });
@@ -7161,7 +7161,7 @@ init_use_query_params();
 								var _error$responseJSON;
 								var response = 408 === error.status ? "timeout" : (_error$responseJSON = error.responseJSON) === null || _error$responseJSON === void 0 ? void 0 : _error$responseJSON.data;
 								setKitState(function(prevState) {
-									return _objectSpread$39(_objectSpread$39({}, prevState), {}, {
+									return _objectSpread$43(_objectSpread$43({}, prevState), {}, {
 										status: KIT_STATUS_MAP.ERROR,
 										data: response || {}
 									});
@@ -7225,7 +7225,7 @@ init_use_query_params();
 								stopIterations = true;
 								var response = 408 === error.status ? "timeout" : (_error$responseJSON2 = error.responseJSON) === null || _error$responseJSON2 === void 0 ? void 0 : _error$responseJSON2.data;
 								setKitState(function(prevState) {
-									return _objectSpread$39(_objectSpread$39({}, prevState), {
+									return _objectSpread$43(_objectSpread$43({}, prevState), {
 										status: KIT_STATUS_MAP.ERROR,
 										data: response || {}
 									});
@@ -7339,7 +7339,7 @@ init_use_query_params();
 				} else if ("error" === ajaxState.status) newState.status = KIT_STATUS_MAP.ERROR;
 				newState.data = ajaxState.response || {};
 				setKitState(function(prevState) {
-					return _objectSpread$39(_objectSpread$39({}, prevState), newState);
+					return _objectSpread$43(_objectSpread$43({}, prevState), newState);
 				});
 			}
 		}, [ajaxState.status]);
@@ -7364,8 +7364,8 @@ init_use_query_params();
 		__name(_createForOfIteratorHelper$3, "_createForOfIteratorHelper");
 		__name(_unsupportedIterableToArray$3, "_unsupportedIterableToArray");
 		__name(_arrayLikeToArray$3, "_arrayLikeToArray");
-		__name(ownKeys$40, "ownKeys");
-		__name(_objectSpread$39, "_objectSpread");
+		__name(ownKeys$44, "ownKeys");
+		__name(_objectSpread$43, "_objectSpread");
 		KIT_SOURCE_MAP = {
 			CLOUD: "cloud",
 			FILE: "file"
@@ -7494,14 +7494,14 @@ init_use_query_params();
 		});
 	}
 	ProcessFailedDialog.propTypes = {
-		onApprove: import_prop_types$82.default.func,
-		onDismiss: import_prop_types$82.default.func,
-		errorType: import_prop_types$82.default.string,
-		approveButton: import_prop_types$82.default.string,
-		dismissButton: import_prop_types$82.default.string,
-		onModalClose: import_prop_types$82.default.func,
-		onError: import_prop_types$82.default.func,
-		onLearnMore: import_prop_types$82.default.func
+		onApprove: import_prop_types$83.default.func,
+		onDismiss: import_prop_types$83.default.func,
+		errorType: import_prop_types$83.default.string,
+		approveButton: import_prop_types$83.default.string,
+		dismissButton: import_prop_types$83.default.string,
+		onModalClose: import_prop_types$83.default.func,
+		onError: import_prop_types$83.default.func,
+		onLearnMore: import_prop_types$83.default.func
 	};
 	ProcessFailedDialog.defaultProps = {
 		errorType: "general",
@@ -7547,13 +7547,13 @@ init_use_query_params();
 	}
 	__name(Notice$1, "Notice");
 	Notice$1.propTypes = {
-		className: import_prop_types$82.default.string,
-		color: import_prop_types$82.default.string,
-		label: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any.isRequired,
-		icon: import_prop_types$82.default.string,
-		withIcon: import_prop_types$82.default.bool,
-		button: import_prop_types$82.default.object
+		className: import_prop_types$83.default.string,
+		color: import_prop_types$83.default.string,
+		label: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any.isRequired,
+		icon: import_prop_types$83.default.string,
+		withIcon: import_prop_types$83.default.bool,
+		button: import_prop_types$83.default.object
 	};
 	Notice$1.defaultProps = {
 		className: "",
@@ -7620,25 +7620,25 @@ init_use_query_params();
 			}
 		}));
 	}
-	var import_prop_types$71;
+	var import_prop_types$72;
 	var init_upload_file = __esmMin((() => {
-		import_prop_types$71 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$72 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_button$1();
 		init_utils$5();
 		init_upload_file$1();
 		UploadFile.propTypes = {
-			className: import_prop_types$71.default.string,
-			type: import_prop_types$71.default.string,
-			onWpMediaSelect: import_prop_types$71.default.func,
-			text: import_prop_types$71.default.string,
-			onFileSelect: import_prop_types$71.default.func,
-			isLoading: import_prop_types$71.default.bool,
-			filetypes: import_prop_types$71.default.array.isRequired,
-			onError: import_prop_types$71.default.func,
-			variant: import_prop_types$71.default.string,
-			color: import_prop_types$71.default.string,
-			onButtonClick: import_prop_types$71.default.func,
-			onFileChoose: import_prop_types$71.default.func
+			className: import_prop_types$72.default.string,
+			type: import_prop_types$72.default.string,
+			onWpMediaSelect: import_prop_types$72.default.func,
+			text: import_prop_types$72.default.string,
+			onFileSelect: import_prop_types$72.default.func,
+			isLoading: import_prop_types$72.default.bool,
+			filetypes: import_prop_types$72.default.array.isRequired,
+			onError: import_prop_types$72.default.func,
+			variant: import_prop_types$72.default.string,
+			color: import_prop_types$72.default.string,
+			onButtonClick: import_prop_types$72.default.func,
+			onFileChoose: import_prop_types$72.default.func
 		};
 		UploadFile.defaultProps = {
 			className: "",
@@ -7688,20 +7688,20 @@ init_use_query_params();
 			}
 		}, { className: getClassName() }), props.children);
 	}
-	var import_prop_types$70;
+	var import_prop_types$71;
 	var init_drag_drop = __esmMin((() => {
-		import_prop_types$70 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$71 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_extends();
 		init_slicedToArray();
 		init_utils$5();
 		init_drag_drop$1();
 		DragDrop.propTypes = {
-			className: import_prop_types$70.default.string,
-			children: import_prop_types$70.default.any,
-			onDrop: import_prop_types$70.default.func,
-			onDragLeave: import_prop_types$70.default.func,
-			onDragOver: import_prop_types$70.default.func,
-			isLoading: import_prop_types$70.default.bool
+			className: import_prop_types$71.default.string,
+			children: import_prop_types$71.default.any,
+			onDrop: import_prop_types$71.default.func,
+			onDragLeave: import_prop_types$71.default.func,
+			onDragOver: import_prop_types$71.default.func,
+			isLoading: import_prop_types$71.default.bool
 		};
 		DragDrop.defaultProps = { className: "" };
 	}));
@@ -7750,9 +7750,9 @@ init_use_query_params();
 			className: "e-app-drop-zone__description"
 		}, props.description)));
 	}
-	var import_prop_types$69;
+	var import_prop_types$70;
 	var init_drop_zone = __esmMin((() => {
-		import_prop_types$69 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$70 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_extends();
 		init_utils$5();
 		init_upload_file();
@@ -7763,26 +7763,26 @@ init_use_query_params();
 		init_drop_zone$1();
 		__name(DropZone$1, "DropZone");
 		DropZone$1.propTypes = {
-			className: import_prop_types$69.default.string,
-			children: import_prop_types$69.default.any,
-			type: import_prop_types$69.default.string,
-			onFileSelect: import_prop_types$69.default.func.isRequired,
-			onWpMediaSelect: import_prop_types$69.default.func,
-			heading: import_prop_types$69.default.string,
-			text: import_prop_types$69.default.string,
-			secondaryText: import_prop_types$69.default.string,
-			buttonText: import_prop_types$69.default.string,
-			buttonVariant: import_prop_types$69.default.string,
-			buttonColor: import_prop_types$69.default.string,
-			icon: import_prop_types$69.default.string,
-			showButton: import_prop_types$69.default.bool,
-			showIcon: import_prop_types$69.default.bool,
-			isLoading: import_prop_types$69.default.bool,
-			filetypes: import_prop_types$69.default.array.isRequired,
-			onError: import_prop_types$69.default.func,
-			description: import_prop_types$69.default.string,
-			onButtonClick: import_prop_types$69.default.func,
-			onFileChoose: import_prop_types$69.default.func
+			className: import_prop_types$70.default.string,
+			children: import_prop_types$70.default.any,
+			type: import_prop_types$70.default.string,
+			onFileSelect: import_prop_types$70.default.func.isRequired,
+			onWpMediaSelect: import_prop_types$70.default.func,
+			heading: import_prop_types$70.default.string,
+			text: import_prop_types$70.default.string,
+			secondaryText: import_prop_types$70.default.string,
+			buttonText: import_prop_types$70.default.string,
+			buttonVariant: import_prop_types$70.default.string,
+			buttonColor: import_prop_types$70.default.string,
+			icon: import_prop_types$70.default.string,
+			showButton: import_prop_types$70.default.bool,
+			showIcon: import_prop_types$70.default.bool,
+			isLoading: import_prop_types$70.default.bool,
+			filetypes: import_prop_types$70.default.array.isRequired,
+			onError: import_prop_types$70.default.func,
+			description: import_prop_types$70.default.string,
+			onButtonClick: import_prop_types$70.default.func,
+			onFileChoose: import_prop_types$70.default.func
 		};
 		DropZone$1.defaultProps = {
 			className: "",
@@ -7799,10 +7799,10 @@ init_use_query_params();
 	function ElementorLoading(props) {
 		return /*#__PURE__*/ react.default.createElement("div", { className: "elementor-loading" }, /*#__PURE__*/ react.default.createElement("div", { className: "elementor-loader-wrapper" }, /*#__PURE__*/ react.default.createElement("div", { className: "elementor-loader" }, /*#__PURE__*/ react.default.createElement("div", { className: "elementor-loader-boxes" }, /*#__PURE__*/ react.default.createElement("div", { className: "elementor-loader-box" }), /*#__PURE__*/ react.default.createElement("div", { className: "elementor-loader-box" }), /*#__PURE__*/ react.default.createElement("div", { className: "elementor-loader-box" }), /*#__PURE__*/ react.default.createElement("div", { className: "elementor-loader-box" }))), /*#__PURE__*/ react.default.createElement("div", { className: "elementor-loading-title" }, props.loadingText)));
 	}
-	var import_prop_types$68;
+	var import_prop_types$69;
 	var init_elementor_loading = __esmMin((() => {
-		import_prop_types$68 = /* @__PURE__ */ __toESM(require_prop_types());
-		ElementorLoading.propTypes = { loadingText: import_prop_types$68.default.string };
+		import_prop_types$69 = /* @__PURE__ */ __toESM(require_prop_types());
+		ElementorLoading.propTypes = { loadingText: import_prop_types$69.default.string };
 		ElementorLoading.defaultProps = { loadingText: (0, _wordpress_i18n.__)("Loading", "elementor") };
 	}));
 
@@ -7839,14 +7839,14 @@ init_elementor_loading();
 	}
 	__name(Checkbox$5, "Checkbox");
 	Checkbox$5.propTypes = {
-		className: import_prop_types$82.default.string,
-		checked: import_prop_types$82.default.bool,
-		disabled: import_prop_types$82.default.bool,
-		indeterminate: import_prop_types$82.default.bool,
-		rounded: import_prop_types$82.default.bool,
-		error: import_prop_types$82.default.bool,
-		onChange: import_prop_types$82.default.func,
-		id: import_prop_types$82.default.string
+		className: import_prop_types$83.default.string,
+		checked: import_prop_types$83.default.bool,
+		disabled: import_prop_types$83.default.bool,
+		indeterminate: import_prop_types$83.default.bool,
+		rounded: import_prop_types$83.default.bool,
+		error: import_prop_types$83.default.bool,
+		onChange: import_prop_types$83.default.func,
+		id: import_prop_types$83.default.string
 	};
 	Checkbox$5.defaultProps = {
 		className: "",
@@ -7942,6 +7942,7 @@ init_elementor_loading();
 		var _useQueryParams$getAl = useQueryParams().getAll();
 		var source = _useQueryParams$getAl.source;
 		var kitId = _useQueryParams$getAl.kit_id;
+		var nonce = _useQueryParams$getAl.nonce;
 		var isLoadingKitFromCloud = [importContext.data.source, source].includes(KIT_SOURCE_MAP.CLOUD);
 		(0, react.useEffect)(function() {
 			sharedContext.dispatch({
@@ -7978,9 +7979,14 @@ init_elementor_loading();
 		(0, react.useEffect)(function() {
 			if (KIT_SOURCE_MAP.CLOUD === source && kitId) kitActions.upload({
 				source,
-				kitId
+				kitId,
+				kitLibraryNonce: nonce
 			});
-		}, [source, kitId]);
+		}, [
+			source,
+			kitId,
+			nonce
+		]);
 		return /*#__PURE__*/ react.default.createElement(Layout$1, { type: "import" }, /*#__PURE__*/ react.default.createElement("section", { className: "e-app-import" }, isLoadingKitFromCloud ? /*#__PURE__*/ react.default.createElement(ElementorLoading, null) : /*#__PURE__*/ react.default.createElement(react.default.Fragment, null, "kit-library" === referrer && /*#__PURE__*/ react.default.createElement(Button$30, {
 			className: "e-app-import__back-to-library",
 			icon: "eicon-chevron-left",
@@ -8183,27 +8189,27 @@ init_elementor_loading();
 			ref: childRef
 		}, props.children);
 	}
-	var import_prop_types$67;
+	var import_prop_types$68;
 	var init_tooltip = __esmMin((() => {
-		import_prop_types$67 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$68 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_slicedToArray();
 		init_utils$5();
 		init_preload_helper();
 		__name(Tooltip$2, "Tooltip");
 		Tooltip$2.propTypes = {
-			className: import_prop_types$67.default.string,
-			offset: import_prop_types$67.default.number,
-			show: import_prop_types$67.default.bool,
-			direction: import_prop_types$67.default.oneOf([
+			className: import_prop_types$68.default.string,
+			offset: import_prop_types$68.default.number,
+			show: import_prop_types$68.default.bool,
+			direction: import_prop_types$68.default.oneOf([
 				"top",
 				"right",
 				"left",
 				"down"
 			]),
-			tag: import_prop_types$67.default.string.isRequired,
-			title: import_prop_types$67.default.string.isRequired,
-			disabled: import_prop_types$67.default.bool,
-			children: import_prop_types$67.default.any
+			tag: import_prop_types$68.default.string.isRequired,
+			title: import_prop_types$68.default.string.isRequired,
+			disabled: import_prop_types$68.default.bool,
+			children: import_prop_types$68.default.any
 		};
 		Tooltip$2.defaultProps = {
 			className: "",
@@ -8238,9 +8244,9 @@ init_tooltip();
 		}());
 	}
 	TemplatesFeatures.propTypes = {
-		features: import_prop_types$82.default.object,
-		isLocked: import_prop_types$82.default.bool,
-		showTooltip: import_prop_types$82.default.bool
+		features: import_prop_types$83.default.object,
+		isLocked: import_prop_types$83.default.bool,
+		showTooltip: import_prop_types$83.default.bool
 	};
 	TemplatesFeatures.defaultProps = { showTooltip: false };
 
@@ -8275,8 +8281,8 @@ init_tooltip();
 		}, [sharedContext.data.includes]);
 	}
 	KitContentCheckbox.propTypes = {
-		className: import_prop_types$82.default.string,
-		type: import_prop_types$82.default.string.isRequired
+		className: import_prop_types$83.default.string,
+		type: import_prop_types$83.default.string.isRequired
 	};
 	KitContentCheckbox.defaultProps = { className: "" };
 
@@ -8310,13 +8316,13 @@ init_tooltip();
 	}
 	__name(Select$2, "Select");
 	Select$2.propTypes = {
-		className: import_prop_types$82.default.string,
-		onChange: import_prop_types$82.default.func,
-		options: import_prop_types$82.default.array,
-		elRef: import_prop_types$82.default.object,
-		multiple: import_prop_types$82.default.bool,
-		value: import_prop_types$82.default.oneOfType([import_prop_types$82.default.array, import_prop_types$82.default.string]),
-		onClick: import_prop_types$82.default.func
+		className: import_prop_types$83.default.string,
+		onChange: import_prop_types$83.default.func,
+		options: import_prop_types$83.default.array,
+		elRef: import_prop_types$83.default.object,
+		multiple: import_prop_types$83.default.bool,
+		value: import_prop_types$83.default.oneOfType([import_prop_types$83.default.array, import_prop_types$83.default.string]),
+		onClick: import_prop_types$83.default.func
 	};
 	Select$2.defaultProps = {
 		className: "",
@@ -8326,7 +8332,7 @@ init_tooltip();
 //#endregion
 //#region app/assets/js/ui/molecules/select2.js
 	init_defineProperty$1();
-	function ownKeys$39(e, r) {
+	function ownKeys$43(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -8336,19 +8342,19 @@ init_tooltip();
 		}
 		return t;
 	}
-	__name(ownKeys$39, "ownKeys");
-	function _objectSpread$38(e) {
+	__name(ownKeys$43, "ownKeys");
+	function _objectSpread$42(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$39(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$43(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$39(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$43(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$38, "_objectSpread");
+	__name(_objectSpread$42, "_objectSpread");
 	/**
 	* Default settings of the select 2
 	*
@@ -8371,7 +8377,7 @@ init_tooltip();
 	function Select2(props) {
 		var ref = react.default.useRef(null);
 		react.default.useEffect(function() {
-			var $select2 = jQuery(ref.current).select2(_objectSpread$38(_objectSpread$38(_objectSpread$38({}, getDefaultSettings()), props.settings), {}, { placeholder: props.placeholder })).on("select2:select select2:unselect", props.onChange);
+			var $select2 = jQuery(ref.current).select2(_objectSpread$42(_objectSpread$42(_objectSpread$42({}, getDefaultSettings()), props.settings), {}, { placeholder: props.placeholder })).on("select2:select select2:unselect", props.onChange);
 			if (props.onReady) props.onReady($select2);
 			return function() {
 				$select2.select2("destroy").off("select2:select select2:unselect");
@@ -8390,13 +8396,13 @@ init_tooltip();
 		});
 	}
 	Select2.propTypes = {
-		value: import_prop_types$82.default.oneOfType([import_prop_types$82.default.array, import_prop_types$82.default.string]),
-		onChange: import_prop_types$82.default.func,
-		onReady: import_prop_types$82.default.func,
-		options: import_prop_types$82.default.array,
-		settings: import_prop_types$82.default.object,
-		multiple: import_prop_types$82.default.bool,
-		placeholder: import_prop_types$82.default.string
+		value: import_prop_types$83.default.oneOfType([import_prop_types$83.default.array, import_prop_types$83.default.string]),
+		onChange: import_prop_types$83.default.func,
+		onReady: import_prop_types$83.default.func,
+		options: import_prop_types$83.default.array,
+		settings: import_prop_types$83.default.object,
+		multiple: import_prop_types$83.default.bool,
+		placeholder: import_prop_types$83.default.string
 	};
 	Select2.defaultProps = {
 		settings: {},
@@ -8410,7 +8416,7 @@ init_tooltip();
 	init_extends();
 	init_defineProperty$1();
 	init_utils$5();
-	function ownKeys$38(e, r) {
+	function ownKeys$42(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -8420,19 +8426,19 @@ init_tooltip();
 		}
 		return t;
 	}
-	__name(ownKeys$38, "ownKeys");
-	function _objectSpread$37(e) {
+	__name(ownKeys$42, "ownKeys");
+	function _objectSpread$41(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$38(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$42(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$38(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$42(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$37, "_objectSpread");
+	__name(_objectSpread$41, "_objectSpread");
 	function TextField(props) {
 		var classNameBase = "eps-text-field";
 		var classes = [
@@ -8441,7 +8447,7 @@ init_tooltip();
 			_defineProperty$1({}, classNameBase + "--outlined", "outlined" === props.variant),
 			_defineProperty$1({}, classNameBase + "--standard", "standard" === props.variant)
 		];
-		var validProps = _objectSpread$37(_objectSpread$37({}, props), {}, { className: arrayToClassName(classes) });
+		var validProps = _objectSpread$41(_objectSpread$41({}, props), {}, { className: arrayToClassName(classes) });
 		if (validProps.multiline) {
 			delete validProps.multiline;
 			return /*#__PURE__*/ react.default.createElement("textarea", validProps);
@@ -8449,10 +8455,10 @@ init_tooltip();
 		return /*#__PURE__*/ react.default.createElement("input", _extends({}, validProps, { type: "text" }));
 	}
 	TextField.propTypes = {
-		className: import_prop_types$82.default.string,
-		multiline: import_prop_types$82.default.bool,
-		variant: import_prop_types$82.default.oneOf(["standard", "outlined"]),
-		children: import_prop_types$82.default.string
+		className: import_prop_types$83.default.string,
+		multiline: import_prop_types$83.default.bool,
+		variant: import_prop_types$83.default.oneOf(["standard", "outlined"]),
+		children: import_prop_types$83.default.string
 	};
 	TextField.defaultProps = {
 		className: "",
@@ -8523,8 +8529,8 @@ init_tooltip();
 		}));
 	}
 	GoProButton.propTypes = {
-		className: import_prop_types$82.default.string,
-		text: import_prop_types$82.default.string
+		className: import_prop_types$83.default.string,
+		text: import_prop_types$83.default.string
 	};
 	GoProButton.defaultProps = {
 		className: "",
@@ -8554,12 +8560,12 @@ init_tooltip();
 	}
 	__name(Box$23, "Box");
 	Box$23.propTypes = {
-		className: import_prop_types$82.default.string,
-		padding: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.oneOfType([
-			import_prop_types$82.default.string,
-			import_prop_types$82.default.object,
-			import_prop_types$82.default.arrayOf(import_prop_types$82.default.object)
+		className: import_prop_types$83.default.string,
+		padding: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.oneOfType([
+			import_prop_types$83.default.string,
+			import_prop_types$83.default.object,
+			import_prop_types$83.default.arrayOf(import_prop_types$83.default.object)
 		]).isRequired
 	};
 	Box$23.defaultProps = { className: "" };
@@ -8581,9 +8587,9 @@ init_tooltip();
 		}, props.children);
 	}
 	ListItem.propTypes = {
-		className: import_prop_types$82.default.string,
-		padding: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any.isRequired
+		className: import_prop_types$83.default.string,
+		padding: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any.isRequired
 	};
 	ListItem.defaultProps = { className: "" };
 
@@ -8605,11 +8611,11 @@ init_tooltip();
 		}, props.children);
 	}
 	List.propTypes = {
-		className: import_prop_types$82.default.string,
-		divided: import_prop_types$82.default.any,
-		separated: import_prop_types$82.default.any,
-		padding: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.oneOfType([import_prop_types$82.default.object, import_prop_types$82.default.arrayOf(import_prop_types$82.default.object)]).isRequired
+		className: import_prop_types$83.default.string,
+		divided: import_prop_types$83.default.any,
+		separated: import_prop_types$83.default.any,
+		padding: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.oneOfType([import_prop_types$83.default.object, import_prop_types$83.default.arrayOf(import_prop_types$83.default.object)]).isRequired
 	};
 	List.defaultProps = { className: "" };
 	List.Item = ListItem;
@@ -8622,7 +8628,7 @@ init_tooltip();
 	init_text();
 	init_grid();
 	init_apps_event_tracking();
-	function ownKeys$37(e, r) {
+	function ownKeys$41(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -8632,19 +8638,19 @@ init_tooltip();
 		}
 		return t;
 	}
-	__name(ownKeys$37, "ownKeys");
-	function _objectSpread$36(e) {
+	__name(ownKeys$41, "ownKeys");
+	function _objectSpread$40(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$37(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$41(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$37(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$41(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$36, "_objectSpread");
+	__name(_objectSpread$40, "_objectSpread");
 	function KitContent(_ref) {
 		var contentData = _ref.contentData;
 		var hasPro = _ref.hasPro;
@@ -8665,7 +8671,7 @@ init_tooltip();
 		};
 		var setContainerHoverState = function setContainerHoverState(index, state) {
 			setContainerHover(function(prevState) {
-				return _objectSpread$36(_objectSpread$36({}, prevState), {}, _defineProperty$1({}, index, state));
+				return _objectSpread$40(_objectSpread$40({}, prevState), {}, _defineProperty$1({}, index, state));
 			});
 		};
 		var eventTracking = function eventTracking(event, chosenPart) {
@@ -8731,9 +8737,9 @@ init_tooltip();
 		})));
 	}
 	KitContent.propTypes = {
-		className: import_prop_types$82.default.string,
-		contentData: import_prop_types$82.default.array.isRequired,
-		hasPro: import_prop_types$82.default.bool
+		className: import_prop_types$83.default.string,
+		contentData: import_prop_types$83.default.array.isRequired,
+		hasPro: import_prop_types$83.default.bool
 	};
 	KitContent.defaultProps = { className: "" };
 
@@ -8786,11 +8792,11 @@ init_tooltip();
 		}));
 	}
 	ImportContentDisplay.propTypes = {
-		manifest: import_prop_types$82.default.object,
-		hasPro: import_prop_types$82.default.bool,
-		hasPlugins: import_prop_types$82.default.bool,
-		isAllRequiredPluginsSelected: import_prop_types$82.default.bool,
-		onResetProcess: import_prop_types$82.default.func
+		manifest: import_prop_types$83.default.object,
+		hasPro: import_prop_types$83.default.bool,
+		hasPlugins: import_prop_types$83.default.bool,
+		isAllRequiredPluginsSelected: import_prop_types$83.default.bool,
+		onResetProcess: import_prop_types$83.default.func
 	};
 
 //#endregion
@@ -8805,13 +8811,13 @@ init_tooltip();
 		return /*#__PURE__*/ react.default.createElement(Grid$14, _extends({ container: true }, props, { className: arrayToClassName(classes) }), props.children);
 	}
 	WizardFooter.propTypes = {
-		className: import_prop_types$82.default.string,
-		justify: import_prop_types$82.default.any,
-		separator: import_prop_types$82.default.any,
-		children: import_prop_types$82.default.oneOfType([
-			import_prop_types$82.default.string,
-			import_prop_types$82.default.object,
-			import_prop_types$82.default.arrayOf(import_prop_types$82.default.object)
+		className: import_prop_types$83.default.string,
+		justify: import_prop_types$83.default.any,
+		separator: import_prop_types$83.default.any,
+		children: import_prop_types$83.default.oneOfType([
+			import_prop_types$83.default.string,
+			import_prop_types$83.default.object,
+			import_prop_types$83.default.arrayOf(import_prop_types$83.default.object)
 		]).isRequired
 	};
 	WizardFooter.defaultProps = { className: "" };
@@ -8826,8 +8832,8 @@ init_tooltip();
 		}, props.children);
 	}
 	ActionsFooter.propTypes = {
-		children: import_prop_types$82.default.any,
-		className: import_prop_types$82.default.string
+		children: import_prop_types$83.default.any,
+		className: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -8866,12 +8872,12 @@ init_tooltip();
 		}));
 	}
 	ImportContentFooter.propTypes = {
-		hasPlugins: import_prop_types$82.default.bool,
-		hasConflicts: import_prop_types$82.default.bool,
-		isImportAllowed: import_prop_types$82.default.bool,
-		onResetProcess: import_prop_types$82.default.func.isRequired,
-		onPreviousClick: import_prop_types$82.default.func,
-		onImportClick: import_prop_types$82.default.func
+		hasPlugins: import_prop_types$83.default.bool,
+		hasConflicts: import_prop_types$83.default.bool,
+		isImportAllowed: import_prop_types$83.default.bool,
+		onResetProcess: import_prop_types$83.default.func.isRequired,
+		onPreviousClick: import_prop_types$83.default.func,
+		onImportClick: import_prop_types$83.default.func
 	};
 
 //#endregion
@@ -8991,9 +8997,9 @@ init_tooltip();
 		});
 	}
 	ConflictCheckbox.propTypes = {
-		className: import_prop_types$82.default.string,
-		id: import_prop_types$82.default.number.isRequired,
-		onCheck: import_prop_types$82.default.func
+		className: import_prop_types$83.default.string,
+		id: import_prop_types$83.default.number.isRequired,
+		onCheck: import_prop_types$83.default.func
 	};
 	ConflictCheckbox.defaultProps = { className: "" };
 
@@ -9077,9 +9083,9 @@ init_tooltip();
 		}, (0, _wordpress_i18n.__)("Existing", "elementor"), ": ", props.conflictData.template_title, " ", getEditTemplateButton(props.conflictData.edit_url, props.conflictData.template_title)))));
 	}
 	Conflict.propTypes = {
-		importedId: import_prop_types$82.default.number,
-		conflictData: import_prop_types$82.default.object,
-		onClick: import_prop_types$82.default.func
+		importedId: import_prop_types$83.default.number,
+		conflictData: import_prop_types$83.default.object,
+		onClick: import_prop_types$83.default.func
 	};
 
 //#endregion
@@ -9100,11 +9106,11 @@ init_tooltip();
 	}
 	__name(CardHeader$4, "CardHeader");
 	CardHeader$4.propTypes = {
-		className: import_prop_types$82.default.string,
-		padding: import_prop_types$82.default.string,
-		passive: import_prop_types$82.default.bool,
-		active: import_prop_types$82.default.bool,
-		children: import_prop_types$82.default.any.isRequired
+		className: import_prop_types$83.default.string,
+		padding: import_prop_types$83.default.string,
+		passive: import_prop_types$83.default.bool,
+		active: import_prop_types$83.default.bool,
+		children: import_prop_types$83.default.any.isRequired
 	};
 	CardHeader$4.defaultProps = { className: "" };
 
@@ -9126,11 +9132,11 @@ init_tooltip();
 	}
 	__name(CardBody$4, "CardBody");
 	CardBody$4.propTypes = {
-		className: import_prop_types$82.default.string,
-		padding: import_prop_types$82.default.string,
-		passive: import_prop_types$82.default.bool,
-		active: import_prop_types$82.default.bool,
-		children: import_prop_types$82.default.any.isRequired
+		className: import_prop_types$83.default.string,
+		padding: import_prop_types$83.default.string,
+		passive: import_prop_types$83.default.bool,
+		active: import_prop_types$83.default.bool,
+		children: import_prop_types$83.default.any.isRequired
 	};
 	CardBody$4.defaultProps = { className: "" };
 
@@ -9148,11 +9154,11 @@ init_tooltip();
 	}
 	__name(CardImage$5, "CardImage");
 	CardImage$5.propTypes = {
-		className: import_prop_types$82.default.string,
-		src: import_prop_types$82.default.string.isRequired,
-		alt: import_prop_types$82.default.string.isRequired,
-		children: import_prop_types$82.default.any,
-		onError: import_prop_types$82.default.func
+		className: import_prop_types$83.default.string,
+		src: import_prop_types$83.default.string.isRequired,
+		alt: import_prop_types$83.default.string.isRequired,
+		children: import_prop_types$83.default.any,
+		onError: import_prop_types$83.default.func
 	};
 	CardImage$5.defaultProps = {
 		className: "",
@@ -9166,8 +9172,8 @@ init_tooltip();
 	}
 	__name(CardOverlay$4, "CardOverlay");
 	CardOverlay$4.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.object.isRequired
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.object.isRequired
 	};
 	CardOverlay$4.defaultProps = { className: "" };
 
@@ -9188,11 +9194,11 @@ init_tooltip();
 		}, props.children);
 	}
 	CardFooter.propTypes = {
-		className: import_prop_types$82.default.string,
-		padding: import_prop_types$82.default.string,
-		passive: import_prop_types$82.default.bool,
-		active: import_prop_types$82.default.bool,
-		children: import_prop_types$82.default.object.isRequired
+		className: import_prop_types$83.default.string,
+		padding: import_prop_types$83.default.string,
+		passive: import_prop_types$83.default.bool,
+		active: import_prop_types$83.default.bool,
+		children: import_prop_types$83.default.object.isRequired
 	};
 	CardFooter.defaultProps = { className: "" };
 
@@ -9204,8 +9210,8 @@ init_tooltip();
 		return /*#__PURE__*/ react.default.createElement("h4", { className: arrayToClassName(classes) }, props.children);
 	}
 	CardHeadline.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any.isRequired
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any.isRequired
 	};
 	CardHeadline.defaultProps = { className: "" };
 
@@ -9216,7 +9222,7 @@ init_tooltip();
 		var classes = ["eps-card__divider", props.className];
 		return /*#__PURE__*/ react.default.createElement("hr", { className: arrayToClassName(classes) });
 	}
-	CardDivider.propTypes = { className: import_prop_types$82.default.string };
+	CardDivider.propTypes = { className: import_prop_types$83.default.string };
 	CardDivider.defaultProps = { className: "" };
 
 //#endregion
@@ -9228,9 +9234,9 @@ init_tooltip();
 		}, props.children);
 	});
 	Card$5.propTypes = {
-		type: import_prop_types$82.default.string,
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any
+		type: import_prop_types$83.default.string,
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any
 	};
 	Card$5.defaultProps = { className: "" };
 	Card$5.displayName = "Card";
@@ -9264,11 +9270,11 @@ init_tooltip();
 		return /*#__PURE__*/ react.default.createElement("div", attrs, props.children, props.active && props.showIcon && /*#__PURE__*/ react.default.createElement("i", { className: "eicon-caret-down e-app-collapse-toggle__icon" }));
 	}
 	CollapseToggle.propTypes = {
-		className: import_prop_types$82.default.string,
-		iconSpacing: import_prop_types$82.default.number,
-		showIcon: import_prop_types$82.default.bool,
-		active: import_prop_types$82.default.bool,
-		children: import_prop_types$82.default.any
+		className: import_prop_types$83.default.string,
+		iconSpacing: import_prop_types$83.default.number,
+		showIcon: import_prop_types$83.default.bool,
+		active: import_prop_types$83.default.bool,
+		children: import_prop_types$83.default.any
 	};
 	CollapseToggle.defaultProps = {
 		className: "",
@@ -9283,8 +9289,8 @@ init_tooltip();
 		return /*#__PURE__*/ react.default.createElement("div", { className: "e-app-collapse-content" }, props.children);
 	}
 	CollapseContent.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any
 	};
 	CollapseContent.defaultProps = { className: "" };
 
@@ -9318,10 +9324,10 @@ init_tooltip();
 	}
 	__name(Collapse$1, "Collapse");
 	Collapse$1.propTypes = {
-		className: import_prop_types$82.default.string,
-		isOpened: import_prop_types$82.default.bool,
-		onChange: import_prop_types$82.default.func,
-		children: import_prop_types$82.default.oneOfType([import_prop_types$82.default.node, import_prop_types$82.default.arrayOf(import_prop_types$82.default.node)])
+		className: import_prop_types$83.default.string,
+		isOpened: import_prop_types$83.default.bool,
+		onChange: import_prop_types$83.default.func,
+		children: import_prop_types$83.default.oneOfType([import_prop_types$83.default.node, import_prop_types$83.default.arrayOf(import_prop_types$83.default.node)])
 	};
 	Collapse$1.defaultProps = {
 		className: "",
@@ -9343,11 +9349,11 @@ init_tooltip();
 		}, props.children));
 	}
 	PanelHeader.propTypes = {
-		className: import_prop_types$82.default.string,
-		padding: import_prop_types$82.default.string,
-		toggle: import_prop_types$82.default.bool,
-		showIcon: import_prop_types$82.default.bool,
-		children: import_prop_types$82.default.any.isRequired
+		className: import_prop_types$83.default.string,
+		padding: import_prop_types$83.default.string,
+		toggle: import_prop_types$83.default.bool,
+		showIcon: import_prop_types$83.default.bool,
+		children: import_prop_types$83.default.any.isRequired
 	};
 	PanelHeader.defaultProps = {
 		className: "",
@@ -9363,8 +9369,8 @@ init_tooltip();
 		return /*#__PURE__*/ react.default.createElement(Card$5.Headline, { className: arrayToClassName(["eps-panel__headline", props.className]) }, props.children);
 	}
 	PanelHeadline.propTypes = {
-		className: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any.isRequired
+		className: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any.isRequired
 	};
 	PanelHeadline.defaultProps = { className: "" };
 
@@ -9378,9 +9384,9 @@ init_tooltip();
 		}, props.children));
 	}
 	PanelBody.propTypes = {
-		className: import_prop_types$82.default.string,
-		padding: import_prop_types$82.default.string,
-		children: import_prop_types$82.default.any.isRequired
+		className: import_prop_types$83.default.string,
+		padding: import_prop_types$83.default.string,
+		children: import_prop_types$83.default.any.isRequired
 	};
 	PanelBody.defaultProps = {
 		className: "",
@@ -9395,9 +9401,9 @@ init_tooltip();
 	}
 	__name(Panel$1, "Panel");
 	Panel$1.propTypes = {
-		className: import_prop_types$82.default.string,
-		isOpened: import_prop_types$82.default.bool,
-		children: import_prop_types$82.default.any.isRequired
+		className: import_prop_types$83.default.string,
+		isOpened: import_prop_types$83.default.bool,
+		children: import_prop_types$83.default.any.isRequired
 	};
 	Panel$1.defaultProps = {
 		className: "",
@@ -9550,14 +9556,14 @@ init_tooltip();
 		}, props.notice)));
 	}
 	WizardStep.propTypes = {
-		className: import_prop_types$82.default.string,
-		image: import_prop_types$82.default.string,
-		icon: import_prop_types$82.default.string,
-		heading: import_prop_types$82.default.string,
-		description: import_prop_types$82.default.oneOfType([import_prop_types$82.default.string, import_prop_types$82.default.object]),
-		info: import_prop_types$82.default.oneOfType([import_prop_types$82.default.string, import_prop_types$82.default.object]),
-		notice: import_prop_types$82.default.oneOfType([import_prop_types$82.default.string, import_prop_types$82.default.object]),
-		children: import_prop_types$82.default.any
+		className: import_prop_types$83.default.string,
+		image: import_prop_types$83.default.string,
+		icon: import_prop_types$83.default.string,
+		heading: import_prop_types$83.default.string,
+		description: import_prop_types$83.default.oneOfType([import_prop_types$83.default.string, import_prop_types$83.default.object]),
+		info: import_prop_types$83.default.oneOfType([import_prop_types$83.default.string, import_prop_types$83.default.object]),
+		notice: import_prop_types$83.default.oneOfType([import_prop_types$83.default.string, import_prop_types$83.default.object]),
+		children: import_prop_types$83.default.any
 	};
 	WizardStep.defaultProps = { className: "" };
 
@@ -9578,11 +9584,11 @@ init_tooltip();
 		}));
 	}
 	FileProcess.propTypes = {
-		className: import_prop_types$82.default.string,
-		onDialogApprove: import_prop_types$82.default.func,
-		onDialogDismiss: import_prop_types$82.default.func,
-		errorType: import_prop_types$82.default.string,
-		info: import_prop_types$82.default.string
+		className: import_prop_types$83.default.string,
+		onDialogApprove: import_prop_types$83.default.func,
+		onDialogDismiss: import_prop_types$83.default.func,
+		errorType: import_prop_types$83.default.string,
+		info: import_prop_types$83.default.string
 	};
 	FileProcess.defaultProps = { className: "" };
 
@@ -9732,8 +9738,8 @@ init_tooltip();
 	}
 	__name(PluginStatusItem$1, "PluginStatusItem");
 	PluginStatusItem$1.propTypes = {
-		name: import_prop_types$82.default.string.isRequired,
-		status: import_prop_types$82.default.string.isRequired
+		name: import_prop_types$83.default.string.isRequired,
+		status: import_prop_types$83.default.string.isRequired
 	};
 
 //#endregion
@@ -9741,7 +9747,7 @@ init_tooltip();
 	init_toConsumableArray();
 	init_defineProperty$1();
 	init_slicedToArray();
-	function ownKeys$36(e, r) {
+	function ownKeys$40(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -9751,19 +9757,19 @@ init_tooltip();
 		}
 		return t;
 	}
-	__name(ownKeys$36, "ownKeys");
-	function _objectSpread$35(e) {
+	__name(ownKeys$40, "ownKeys");
+	function _objectSpread$39(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$36(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$40(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$36(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$40(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$35, "_objectSpread");
+	__name(_objectSpread$39, "_objectSpread");
 	var ACTION_STATUS_MAP = Object.freeze({
 		ACTIVATED: "activated",
 		INSTALLED: "installed",
@@ -9823,7 +9829,7 @@ init_tooltip();
 		}, [response.status]);
 		(0, react.useEffect)(function() {
 			if (actionStatus) {
-				var pluginData = ACTION_STATUS_MAP.FAILED === actionStatus ? _objectSpread$35(_objectSpread$35({}, currentPlugin), {}, { status: ACTION_STATUS_MAP.FAILED }) : response.data;
+				var pluginData = ACTION_STATUS_MAP.FAILED === actionStatus ? _objectSpread$39(_objectSpread$39({}, currentPlugin), {}, { status: ACTION_STATUS_MAP.FAILED }) : response.data;
 				setBulk(function(prevState) {
 					var processedPlugins = _toConsumableArray(prevState);
 					processedPlugins[ready.length] = pluginData;
@@ -9964,23 +9970,23 @@ init_tooltip();
 			onClose: onClose || onDismiss || onReady
 		}));
 	}
-	var import_prop_types$66;
+	var import_prop_types$67;
 	var init_unfiltered_files_dialog = __esmMin((() => {
-		import_prop_types$66 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$67 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_slicedToArray();
 		init_dialog();
 		init_use_ajax();
 		UnfilteredFilesDialog.propTypes = {
-			show: import_prop_types$66.default.bool,
-			setShow: import_prop_types$66.default.func.isRequired,
-			onReady: import_prop_types$66.default.func.isRequired,
-			onCancel: import_prop_types$66.default.func.isRequired,
-			onDismiss: import_prop_types$66.default.func,
-			confirmModalText: import_prop_types$66.default.string.isRequired,
-			errorModalText: import_prop_types$66.default.string.isRequired,
-			onLoad: import_prop_types$66.default.func,
-			onEnable: import_prop_types$66.default.func,
-			onClose: import_prop_types$66.default.func
+			show: import_prop_types$67.default.bool,
+			setShow: import_prop_types$67.default.func.isRequired,
+			onReady: import_prop_types$67.default.func.isRequired,
+			onCancel: import_prop_types$67.default.func.isRequired,
+			onDismiss: import_prop_types$67.default.func,
+			confirmModalText: import_prop_types$67.default.string.isRequired,
+			errorModalText: import_prop_types$67.default.string.isRequired,
+			onLoad: import_prop_types$67.default.func,
+			onEnable: import_prop_types$67.default.func,
+			onClose: import_prop_types$67.default.func
 		};
 		UnfilteredFilesDialog.defaultProps = {
 			show: false,
@@ -10023,7 +10029,7 @@ init_unfiltered_files_dialog();
 //#region app/modules/import-export/assets/js/pages/import/import-plugins/hooks/use-import-plugins-data.js
 	init_defineProperty$1();
 	init_utils$5();
-	function ownKeys$35(e, r) {
+	function ownKeys$39(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -10033,19 +10039,19 @@ init_unfiltered_files_dialog();
 		}
 		return t;
 	}
-	__name(ownKeys$35, "ownKeys");
-	function _objectSpread$34(e) {
+	__name(ownKeys$39, "ownKeys");
+	function _objectSpread$38(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$35(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$39(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$35(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$39(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$34, "_objectSpread");
+	__name(_objectSpread$38, "_objectSpread");
 	var MISSING_PLUGINS_KEY = "missing";
 	var EXISTING_PLUGINS_KEY = "existing";
 	var ELEMENTOR_PRO_PLUGIN_KEY = "Elementor Pro";
@@ -10064,7 +10070,7 @@ init_unfiltered_files_dialog();
 			pluginsToInstall.forEach(function(plugin) {
 				var installedPluginData = installedPluginsMap[plugin.name];
 				var group = PLUGIN_STATUS_MAP.ACTIVE === (installedPluginData === null || installedPluginData === void 0 ? void 0 : installedPluginData.status) ? EXISTING_PLUGINS_KEY : MISSING_PLUGINS_KEY;
-				var pluginData = installedPluginData || _objectSpread$34(_objectSpread$34({}, plugin), {}, { status: PLUGIN_STATUS_MAP.NOT_INSTALLED });
+				var pluginData = installedPluginData || _objectSpread$38(_objectSpread$38({}, plugin), {}, { status: PLUGIN_STATUS_MAP.NOT_INSTALLED });
 				if (installedPluginData && !getIsMinVersionExist(installedPluginData.version, plugin.version)) data.minVersionMissing.push(plugin);
 				if (ELEMENTOR_PRO_PLUGIN_KEY === pluginData.name) data.proData = pluginData;
 				data[group].push(pluginData);
@@ -10355,8 +10361,8 @@ init_unfiltered_files_dialog();
 		}, /*#__PURE__*/ react.default.createElement(Text$11, { className: "e-app-import-export-kit-data__site-area" }, text, " ", link && /*#__PURE__*/ react.default.createElement(Icon$2, { className: "eicon-editor-external-link" })));
 	}
 	SiteArea.propTypes = {
-		text: import_prop_types$82.default.string,
-		link: import_prop_types$82.default.string
+		text: import_prop_types$83.default.string,
+		link: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -10368,7 +10374,7 @@ init_unfiltered_files_dialog();
 			return value;
 		}).join(" | "));
 	}
-	Included.propTypes = { data: import_prop_types$82.default.array };
+	Included.propTypes = { data: import_prop_types$83.default.array };
 
 //#endregion
 //#region app/assets/js/ui/table/table-context.js
@@ -10381,8 +10387,8 @@ init_unfiltered_files_dialog();
 		return /*#__PURE__*/ react.default.createElement("thead", { className: arrayToClassName(["eps-table__head", props.className]) }, props.children);
 	}
 	TableHead.propTypes = {
-		children: import_prop_types$82.default.any.isRequired,
-		className: import_prop_types$82.default.string
+		children: import_prop_types$83.default.any.isRequired,
+		className: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -10392,8 +10398,8 @@ init_unfiltered_files_dialog();
 		return /*#__PURE__*/ react.default.createElement("tbody", { className: arrayToClassName(["eps-table__body", props.className]) }, props.children);
 	}
 	TableBody.propTypes = {
-		children: import_prop_types$82.default.any.isRequired,
-		className: import_prop_types$82.default.string
+		children: import_prop_types$83.default.any.isRequired,
+		className: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -10403,8 +10409,8 @@ init_unfiltered_files_dialog();
 		return /*#__PURE__*/ react.default.createElement("tr", { className: arrayToClassName(["eps-table__row", props.className]) }, props.children);
 	}
 	TableRow.propTypes = {
-		children: import_prop_types$82.default.any.isRequired,
-		className: import_prop_types$82.default.string
+		children: import_prop_types$83.default.any.isRequired,
+		className: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -10419,10 +10425,10 @@ init_unfiltered_files_dialog();
 		}, null);
 	}
 	TableCell.propTypes = {
-		children: import_prop_types$82.default.any,
-		className: import_prop_types$82.default.string,
-		colSpan: import_prop_types$82.default.oneOfType([import_prop_types$82.default.number, import_prop_types$82.default.string]),
-		tag: import_prop_types$82.default.oneOf(["td", "th"]).isRequired
+		children: import_prop_types$83.default.any,
+		className: import_prop_types$83.default.string,
+		colSpan: import_prop_types$83.default.oneOfType([import_prop_types$83.default.number, import_prop_types$83.default.string]),
+		tag: import_prop_types$83.default.oneOf(["td", "th"]).isRequired
 	};
 
 //#endregion
@@ -10467,10 +10473,10 @@ init_unfiltered_files_dialog();
 		});
 	}
 	TableCheckbox.propTypes = {
-		className: import_prop_types$82.default.string,
-		index: import_prop_types$82.default.number,
-		initialChecked: import_prop_types$82.default.bool,
-		allSelectedCount: import_prop_types$82.default.number
+		className: import_prop_types$83.default.string,
+		index: import_prop_types$83.default.number,
+		initialChecked: import_prop_types$83.default.bool,
+		allSelectedCount: import_prop_types$83.default.number
 	};
 
 //#endregion
@@ -10513,14 +10519,14 @@ init_unfiltered_files_dialog();
 	Table.Cell = TableCell;
 	Table.Checkbox = TableCheckbox;
 	Table.propTypes = {
-		children: import_prop_types$82.default.any.isRequired,
-		className: import_prop_types$82.default.string,
-		headers: import_prop_types$82.default.array,
-		initialDisabled: import_prop_types$82.default.array,
-		initialSelected: import_prop_types$82.default.array,
-		rows: import_prop_types$82.default.array,
-		selection: import_prop_types$82.default.bool,
-		onSelect: import_prop_types$82.default.func
+		children: import_prop_types$83.default.any.isRequired,
+		className: import_prop_types$83.default.string,
+		headers: import_prop_types$83.default.array,
+		initialDisabled: import_prop_types$83.default.array,
+		initialSelected: import_prop_types$83.default.array,
+		rows: import_prop_types$83.default.array,
+		selection: import_prop_types$83.default.bool,
+		onSelect: import_prop_types$83.default.func
 	};
 	Table.defaultProps = {
 		selection: false,
@@ -10563,15 +10569,15 @@ init_unfiltered_files_dialog();
 		})));
 	}
 	DataTable.propTypes = {
-		className: import_prop_types$82.default.string,
-		headers: import_prop_types$82.default.array,
-		rows: import_prop_types$82.default.array,
-		initialDisabled: import_prop_types$82.default.array,
-		initialSelected: import_prop_types$82.default.array,
-		layout: import_prop_types$82.default.array,
-		onSelect: import_prop_types$82.default.func,
-		selection: import_prop_types$82.default.bool,
-		withHeader: import_prop_types$82.default.bool
+		className: import_prop_types$83.default.string,
+		headers: import_prop_types$83.default.array,
+		rows: import_prop_types$83.default.array,
+		initialDisabled: import_prop_types$83.default.array,
+		initialSelected: import_prop_types$83.default.array,
+		layout: import_prop_types$83.default.array,
+		onSelect: import_prop_types$83.default.func,
+		selection: import_prop_types$83.default.bool,
+		withHeader: import_prop_types$83.default.bool
 	};
 	DataTable.defaultProps = {
 		className: "",
@@ -10586,7 +10592,7 @@ init_unfiltered_files_dialog();
 //#region app/modules/import-export/assets/js/shared/kit-data/hooks/use-kit-data.js
 	init_defineProperty$1();
 	init_slicedToArray();
-	function ownKeys$34(e, r) {
+	function ownKeys$38(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -10596,19 +10602,19 @@ init_unfiltered_files_dialog();
 		}
 		return t;
 	}
-	__name(ownKeys$34, "ownKeys");
-	function _objectSpread$33(e) {
+	__name(ownKeys$38, "ownKeys");
+	function _objectSpread$37(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$34(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$38(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$34(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$38(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$33, "_objectSpread");
+	__name(_objectSpread$37, "_objectSpread");
 	function useKitData(kitData) {
 		var getLabel = function getLabel(type, key, amount) {
 			var _kitData$configData;
@@ -10645,9 +10651,9 @@ init_unfiltered_files_dialog();
 		var getContent = function getContent() {
 			var content = (kitData === null || kitData === void 0 ? void 0 : kitData.content) || {};
 			var wpContent = (kitData === null || kitData === void 0 ? void 0 : kitData["wp-content"]) || {};
-			var mergedContent = _objectSpread$33({}, content);
+			var mergedContent = _objectSpread$37({}, content);
 			for (var key in mergedContent) mergedContent[key] = Object.keys(mergedContent[key]).concat(wpContent[key] || []);
-			mergedContent = _objectSpread$33(_objectSpread$33({}, wpContent), mergedContent);
+			mergedContent = _objectSpread$37(_objectSpread$37({}, wpContent), mergedContent);
 			return Object.entries(mergedContent).map(function(_ref3) {
 				var _ref4 = _slicedToArray(_ref3, 2);
 				var key = _ref4[0];
@@ -10732,7 +10738,7 @@ init_unfiltered_files_dialog();
 			layout: [1, 3]
 		});
 	}
-	KitData.propTypes = { data: import_prop_types$82.default.object };
+	KitData.propTypes = { data: import_prop_types$83.default.object };
 	var kit_data_default = (0, react.memo)(KitData);
 
 //#endregion
@@ -10758,7 +10764,7 @@ init_unfiltered_files_dialog();
 			return _ref2.name;
 		}).join(" | "));
 	}
-	FailedPluginsNotice.propTypes = { failedPlugins: import_prop_types$82.default.array };
+	FailedPluginsNotice.propTypes = { failedPlugins: import_prop_types$83.default.array };
 
 //#endregion
 //#region app/modules/import-export/assets/js/pages/import/import-complete/components/connect-pro-notice/connect-pro-notice.js
@@ -10816,8 +10822,8 @@ init_unfiltered_files_dialog();
 		}));
 	}
 	ImportCompleteFooter.propTypes = {
-		seeItLiveUrl: import_prop_types$82.default.string,
-		referrer: import_prop_types$82.default.string
+		seeItLiveUrl: import_prop_types$83.default.string,
+		referrer: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -11002,13 +11008,13 @@ init_unfiltered_files_dialog();
 		});
 	}
 	PluginsTable.propTypes = {
-		onSelect: import_prop_types$82.default.func,
-		initialDisabled: import_prop_types$82.default.array,
-		initialSelected: import_prop_types$82.default.array,
-		plugins: import_prop_types$82.default.array,
-		withHeader: import_prop_types$82.default.bool,
-		withStatus: import_prop_types$82.default.bool,
-		layout: import_prop_types$82.default.array
+		onSelect: import_prop_types$83.default.func,
+		initialDisabled: import_prop_types$83.default.array,
+		initialSelected: import_prop_types$83.default.array,
+		plugins: import_prop_types$83.default.array,
+		withHeader: import_prop_types$83.default.bool,
+		withStatus: import_prop_types$83.default.bool,
+		layout: import_prop_types$83.default.array
 	};
 	PluginsTable.defaultProps = {
 		initialDisabled: [],
@@ -11055,14 +11061,14 @@ init_unfiltered_files_dialog();
 		});
 	}
 	PluginsSelection.propTypes = {
-		initialDisabled: import_prop_types$82.default.array,
-		initialSelected: import_prop_types$82.default.array,
-		layout: import_prop_types$82.default.array,
-		onSelect: import_prop_types$82.default.func,
-		plugins: import_prop_types$82.default.array,
-		selection: import_prop_types$82.default.bool,
-		withHeader: import_prop_types$82.default.bool,
-		withStatus: import_prop_types$82.default.bool
+		initialDisabled: import_prop_types$83.default.array,
+		initialSelected: import_prop_types$83.default.array,
+		layout: import_prop_types$83.default.array,
+		onSelect: import_prop_types$83.default.func,
+		plugins: import_prop_types$83.default.array,
+		selection: import_prop_types$83.default.bool,
+		withHeader: import_prop_types$83.default.bool,
+		withStatus: import_prop_types$83.default.bool
 	};
 	PluginsSelection.defaultProps = {
 		initialDisabled: [],
@@ -11120,7 +11126,7 @@ init_unfiltered_files_dialog();
 			layout: layout$2
 		}));
 	}
-	PluginsToImport.propTypes = { plugins: import_prop_types$82.default.array };
+	PluginsToImport.propTypes = { plugins: import_prop_types$83.default.array };
 
 //#endregion
 //#region app/modules/import-export/assets/js/pages/import/import-plugins/components/existing-plugins/existing-plugins.js
@@ -11151,7 +11157,7 @@ init_unfiltered_files_dialog();
 			layout: layout$1
 		}));
 	}
-	ExistingPlugins.propTypes = { plugins: import_prop_types$82.default.array };
+	ExistingPlugins.propTypes = { plugins: import_prop_types$83.default.array };
 
 //#endregion
 //#region app/modules/import-export/assets/js/ui/message-banner/message-banner.js
@@ -11179,9 +11185,9 @@ init_unfiltered_files_dialog();
 		}())), button && /*#__PURE__*/ react.default.createElement(Grid$14, { item: true }, button)));
 	}
 	MessageBanner.propTypes = {
-		heading: import_prop_types$82.default.string,
-		description: import_prop_types$82.default.oneOfType([import_prop_types$82.default.string, import_prop_types$82.default.array]),
-		button: import_prop_types$82.default.object
+		heading: import_prop_types$83.default.string,
+		description: import_prop_types$83.default.oneOfType([import_prop_types$83.default.string, import_prop_types$83.default.array]),
+		button: import_prop_types$83.default.object
 	};
 
 //#endregion
@@ -11221,8 +11227,8 @@ init_unfiltered_files_dialog();
 		}));
 	}
 	ProBanner.propTypes = {
-		status: import_prop_types$82.default.string,
-		onRefresh: import_prop_types$82.default.func
+		status: import_prop_types$83.default.string,
+		onRefresh: import_prop_types$83.default.func
 	};
 	ProBanner.defaultProps = { status: "" };
 
@@ -11256,8 +11262,8 @@ init_unfiltered_files_dialog();
 		}));
 	}
 	ImportPluginsFooter.propTypes = {
-		onPreviousClick: import_prop_types$82.default.func,
-		onNextClick: import_prop_types$82.default.func
+		onPreviousClick: import_prop_types$83.default.func,
+		onNextClick: import_prop_types$83.default.func
 	};
 
 //#endregion
@@ -11271,7 +11277,7 @@ init_unfiltered_files_dialog();
 		if (absoluteCenter) classes.push(baseClassName + "--absolute-center");
 		return /*#__PURE__*/ react.default.createElement(Icon$2, { className: arrayToClassName(classes) });
 	}
-	Loader.propTypes = { absoluteCenter: import_prop_types$82.default.bool };
+	Loader.propTypes = { absoluteCenter: import_prop_types$83.default.bool };
 	Loader.defaultProps = { absoluteCenter: false };
 
 //#endregion
@@ -11367,7 +11373,7 @@ init_unfiltered_files_dialog();
 //#endregion
 //#region app/modules/import-export/assets/js/context/export-context/export-context-reducer.js
 	init_defineProperty$1();
-	function ownKeys$33(e, r) {
+	function ownKeys$37(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -11377,30 +11383,30 @@ init_unfiltered_files_dialog();
 		}
 		return t;
 	}
-	__name(ownKeys$33, "ownKeys");
-	function _objectSpread$32(e) {
+	__name(ownKeys$37, "ownKeys");
+	function _objectSpread$36(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$33(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$37(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$33(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$37(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$32, "_objectSpread");
+	__name(_objectSpread$36, "_objectSpread");
 	var reducer$1 = function reducer(state, _ref) {
 		var type = _ref.type;
 		var payload = _ref.payload;
 		switch (type) {
-			case "SET_DOWNLOAD_URL": return _objectSpread$32(_objectSpread$32({}, state), {}, { downloadUrl: payload });
-			case "SET_EXPORTED_DATA": return _objectSpread$32(_objectSpread$32({}, state), {}, { exportedData: payload });
-			case "SET_PLUGINS": return _objectSpread$32(_objectSpread$32({}, state), {}, { plugins: payload });
-			case "SET_IS_EXPORT_PROCESS_STARTED": return _objectSpread$32(_objectSpread$32({}, state), {}, { isExportProcessStarted: payload });
-			case "SET_KIT_TITLE": return _objectSpread$32(_objectSpread$32({}, state), {}, { kitInfo: _objectSpread$32(_objectSpread$32({}, state.kitInfo), {}, { title: payload }) });
-			case "SET_KIT_DESCRIPTION": return _objectSpread$32(_objectSpread$32({}, state), {}, { kitInfo: _objectSpread$32(_objectSpread$32({}, state.kitInfo), {}, { description: payload }) });
-			case "SET_KIT_SAVE_SOURCE": return _objectSpread$32(_objectSpread$32({}, state), {}, { kitInfo: _objectSpread$32(_objectSpread$32({}, state.kitInfo), {}, { source: payload }) });
+			case "SET_DOWNLOAD_URL": return _objectSpread$36(_objectSpread$36({}, state), {}, { downloadUrl: payload });
+			case "SET_EXPORTED_DATA": return _objectSpread$36(_objectSpread$36({}, state), {}, { exportedData: payload });
+			case "SET_PLUGINS": return _objectSpread$36(_objectSpread$36({}, state), {}, { plugins: payload });
+			case "SET_IS_EXPORT_PROCESS_STARTED": return _objectSpread$36(_objectSpread$36({}, state), {}, { isExportProcessStarted: payload });
+			case "SET_KIT_TITLE": return _objectSpread$36(_objectSpread$36({}, state), {}, { kitInfo: _objectSpread$36(_objectSpread$36({}, state.kitInfo), {}, { title: payload }) });
+			case "SET_KIT_DESCRIPTION": return _objectSpread$36(_objectSpread$36({}, state), {}, { kitInfo: _objectSpread$36(_objectSpread$36({}, state.kitInfo), {}, { description: payload }) });
+			case "SET_KIT_SAVE_SOURCE": return _objectSpread$36(_objectSpread$36({}, state), {}, { kitInfo: _objectSpread$36(_objectSpread$36({}, state.kitInfo), {}, { source: payload }) });
 			default: return state;
 		}
 	};
@@ -11429,7 +11435,7 @@ init_unfiltered_files_dialog();
 		} }, props.children);
 	}
 	__name(ExportContextProvider$1, "ExportContextProvider");
-	ExportContextProvider$1.propTypes = { children: import_prop_types$82.default.object.isRequired };
+	ExportContextProvider$1.propTypes = { children: import_prop_types$83.default.object.isRequired };
 
 //#endregion
 //#region app/modules/import-export/assets/js/context/connect-state-context.js
@@ -11467,7 +11473,7 @@ init_unfiltered_files_dialog();
 		return /*#__PURE__*/ react.default.createElement(ConnectStateContext$1.Provider, { value }, children);
 	}
 	__name(ConnectStateProvider$1, "ConnectStateProvider");
-	ConnectStateProvider$1.propTypes = { children: import_prop_types$82.default.node.isRequired };
+	ConnectStateProvider$1.propTypes = { children: import_prop_types$83.default.node.isRequired };
 
 //#endregion
 //#region node_modules/@babel/runtime/helpers/esm/inheritsLoose.js
@@ -13965,8 +13971,8 @@ init_es();
 		}));
 	}
 	DashboardButton.propTypes = {
-		className: import_prop_types$82.default.string,
-		text: import_prop_types$82.default.string
+		className: import_prop_types$83.default.string,
+		text: import_prop_types$83.default.string
 	};
 	DashboardButton.defaultProps = {
 		className: "",
@@ -14075,7 +14081,7 @@ init_es();
 			onSelect
 		});
 	}
-	ExportPluginsSelection.propTypes = { onSelect: import_prop_types$82.default.func.isRequired };
+	ExportPluginsSelection.propTypes = { onSelect: import_prop_types$83.default.func.isRequired };
 	var export_plugins_selection_default = (0, react.memo)(ExportPluginsSelection);
 
 //#endregion
@@ -14287,7 +14293,7 @@ init_use_cloud_kits_eligibility();
 			}
 		}));
 	}
-	ExportPluginsFooter.propTypes = { isKitReady: import_prop_types$82.default.bool.isRequired };
+	ExportPluginsFooter.propTypes = { isKitReady: import_prop_types$83.default.bool.isRequired };
 
 //#endregion
 //#region app/modules/import-export/assets/js/pages/export/export-plugins/export-plugins.js
@@ -14582,7 +14588,7 @@ init_use_cloud_kits_eligibility();
 	init_slicedToArray();
 	init_defineProperty$1();
 	init_toConsumableArray();
-	function ownKeys$32(e, r) {
+	function ownKeys$36(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -14592,19 +14598,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$32, "ownKeys");
-	function _objectSpread$31(e) {
+	__name(ownKeys$36, "ownKeys");
+	function _objectSpread$35(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$32(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$36(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$32(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$36(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$31, "_objectSpread");
+	__name(_objectSpread$35, "_objectSpread");
 	var ExportContext = (0, react.createContext)();
 	var EXPORT_STATUS = {
 		PENDING: "PENDING",
@@ -14645,25 +14651,25 @@ init_use_cloud_kits_eligibility();
 		var type = _ref.type;
 		var payload = _ref.payload;
 		switch (type) {
-			case "SET_DOWNLOAD_URL": return _objectSpread$31(_objectSpread$31({}, state), {}, { downloadUrl: payload });
-			case "SET_EXPORTED_DATA": return _objectSpread$31(_objectSpread$31({}, state), {}, { exportedData: payload });
-			case "SET_PLUGINS": return _objectSpread$31(_objectSpread$31({}, state), {}, { plugins: payload });
-			case "SET_EXPORT_STATUS": return _objectSpread$31(_objectSpread$31({}, state), {}, { exportStatus: payload });
-			case "SET_KIT_TITLE": return _objectSpread$31(_objectSpread$31({}, state), {}, { kitInfo: _objectSpread$31(_objectSpread$31({}, state.kitInfo), {}, { title: payload }) });
-			case "SET_KIT_DESCRIPTION": return _objectSpread$31(_objectSpread$31({}, state), {}, { kitInfo: _objectSpread$31(_objectSpread$31({}, state.kitInfo), {}, { description: payload }) });
-			case "SET_KIT_SAVE_SOURCE": return _objectSpread$31(_objectSpread$31({}, state), {}, { kitInfo: _objectSpread$31(_objectSpread$31({}, state.kitInfo), {}, { source: payload }) });
-			case "ADD_INCLUDE": return _objectSpread$31(_objectSpread$31({}, state), {}, { includes: state.includes.includes(payload) ? state.includes : [].concat(_toConsumableArray(state.includes), [payload]) });
-			case "REMOVE_INCLUDE": return _objectSpread$31(_objectSpread$31({}, state), {}, {
+			case "SET_DOWNLOAD_URL": return _objectSpread$35(_objectSpread$35({}, state), {}, { downloadUrl: payload });
+			case "SET_EXPORTED_DATA": return _objectSpread$35(_objectSpread$35({}, state), {}, { exportedData: payload });
+			case "SET_PLUGINS": return _objectSpread$35(_objectSpread$35({}, state), {}, { plugins: payload });
+			case "SET_EXPORT_STATUS": return _objectSpread$35(_objectSpread$35({}, state), {}, { exportStatus: payload });
+			case "SET_KIT_TITLE": return _objectSpread$35(_objectSpread$35({}, state), {}, { kitInfo: _objectSpread$35(_objectSpread$35({}, state.kitInfo), {}, { title: payload }) });
+			case "SET_KIT_DESCRIPTION": return _objectSpread$35(_objectSpread$35({}, state), {}, { kitInfo: _objectSpread$35(_objectSpread$35({}, state.kitInfo), {}, { description: payload }) });
+			case "SET_KIT_SAVE_SOURCE": return _objectSpread$35(_objectSpread$35({}, state), {}, { kitInfo: _objectSpread$35(_objectSpread$35({}, state.kitInfo), {}, { source: payload }) });
+			case "ADD_INCLUDE": return _objectSpread$35(_objectSpread$35({}, state), {}, { includes: state.includes.includes(payload) ? state.includes : [].concat(_toConsumableArray(state.includes), [payload]) });
+			case "REMOVE_INCLUDE": return _objectSpread$35(_objectSpread$35({}, state), {}, {
 				includes: state.includes.filter(function(item) {
 					return item !== payload;
 				}),
-				customization: _objectSpread$31(_objectSpread$31({}, state.customization), {}, _defineProperty$1({}, payload, null))
+				customization: _objectSpread$35(_objectSpread$35({}, state.customization), {}, _defineProperty$1({}, payload, null))
 			});
-			case "SET_CUSTOMIZATION": return _objectSpread$31(_objectSpread$31({}, state), {}, { customization: _objectSpread$31(_objectSpread$31({}, state.customization), {}, _defineProperty$1({}, payload.key, payload.value)) });
-			case "SET_DATA_FOR_ANALYTICS": return _objectSpread$31(_objectSpread$31({}, state), {}, { analytics: { customization: _objectSpread$31(_objectSpread$31({}, (_state$analytics = state.analytics) === null || _state$analytics === void 0 ? void 0 : _state$analytics.customization), {}, _defineProperty$1({}, payload.key, payload.value)) } });
-			case "SET_MEDIA_FORMAT_VALIDATION": return _objectSpread$31(_objectSpread$31({}, state), {}, { showMediaFormatValidation: payload });
-			case "SET_VALIDATION_ERRORS": return _objectSpread$31(_objectSpread$31({}, state), {}, { validationErrors: _objectSpread$31(_objectSpread$31({}, state.validationErrors), payload) });
-			case "RESET_STATE": return _objectSpread$31({}, initialState$1);
+			case "SET_CUSTOMIZATION": return _objectSpread$35(_objectSpread$35({}, state), {}, { customization: _objectSpread$35(_objectSpread$35({}, state.customization), {}, _defineProperty$1({}, payload.key, payload.value)) });
+			case "SET_DATA_FOR_ANALYTICS": return _objectSpread$35(_objectSpread$35({}, state), {}, { analytics: { customization: _objectSpread$35(_objectSpread$35({}, (_state$analytics = state.analytics) === null || _state$analytics === void 0 ? void 0 : _state$analytics.customization), {}, _defineProperty$1({}, payload.key, payload.value)) } });
+			case "SET_MEDIA_FORMAT_VALIDATION": return _objectSpread$35(_objectSpread$35({}, state), {}, { showMediaFormatValidation: payload });
+			case "SET_VALIDATION_ERRORS": return _objectSpread$35(_objectSpread$35({}, state), {}, { validationErrors: _objectSpread$35(_objectSpread$35({}, state.validationErrors), payload) });
+			case "RESET_STATE": return _objectSpread$35({}, initialState$1);
 			default: return state;
 		}
 	}
@@ -14686,7 +14692,7 @@ init_use_cloud_kits_eligibility();
 		};
 		return /*#__PURE__*/ react.default.createElement(ExportContext.Provider, { value }, children);
 	}
-	ExportContextProvider.propTypes = { children: import_prop_types$82.default.node.isRequired };
+	ExportContextProvider.propTypes = { children: import_prop_types$83.default.node.isRequired };
 	function useExportContext() {
 		var context = (0, react.useContext)(ExportContext);
 		if (!context) throw new Error("useExportContext must be used within an ExportContextProvider");
@@ -14704,7 +14710,7 @@ init_use_cloud_kits_eligibility();
 		"footer",
 		"sx"
 	];
-	function ownKeys$31(e, r) {
+	function ownKeys$35(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -14714,19 +14720,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$31, "ownKeys");
-	function _objectSpread$30(e) {
+	__name(ownKeys$35, "ownKeys");
+	function _objectSpread$34(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$31(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$35(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$31(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$35(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$30, "_objectSpread");
+	__name(_objectSpread$34, "_objectSpread");
 	function BaseLayout(props) {
 		var _elementorAppConfig$i;
 		var _elementorCommon;
@@ -14739,7 +14745,7 @@ init_use_cloud_kits_eligibility();
 		var uiTheme = ((_elementorAppConfig$i = elementorAppConfig["import-export-customization"]) === null || _elementorAppConfig$i === void 0 ? void 0 : _elementorAppConfig$i.uiTheme) || "auto";
 		var colorScheme = "dark" === uiTheme || "auto" === uiTheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 		var isRTL = ((_elementorCommon = elementorCommon) === null || _elementorCommon === void 0 || (_elementorCommon = _elementorCommon.config) === null || _elementorCommon === void 0 ? void 0 : _elementorCommon.isRTL) || false;
-		return /*#__PURE__*/ react.default.createElement(_elementor_ui.DirectionProvider, { rtl: isRTL }, /*#__PURE__*/ react.default.createElement(_elementor_ui.ThemeProvider, { colorScheme }, /*#__PURE__*/ react.default.createElement(_elementor_ui.Box, _extends({ sx: _objectSpread$30({
+		return /*#__PURE__*/ react.default.createElement(_elementor_ui.DirectionProvider, { rtl: isRTL }, /*#__PURE__*/ react.default.createElement(_elementor_ui.ThemeProvider, { colorScheme }, /*#__PURE__*/ react.default.createElement(_elementor_ui.Box, _extends({ sx: _objectSpread$34({
 			height: "100vh",
 			display: "flex",
 			flexDirection: "column",
@@ -14761,10 +14767,10 @@ init_use_cloud_kits_eligibility();
 		} }, footer))));
 	}
 	BaseLayout.propTypes = {
-		children: import_prop_types$82.default.node.isRequired,
-		topBar: import_prop_types$82.default.node,
-		footer: import_prop_types$82.default.node,
-		sx: import_prop_types$82.default.object
+		children: import_prop_types$83.default.node.isRequired,
+		topBar: import_prop_types$83.default.node,
+		footer: import_prop_types$83.default.node,
+		sx: import_prop_types$83.default.object
 	};
 
 //#endregion
@@ -14792,10 +14798,10 @@ init_use_cloud_kits_eligibility();
 		} }, children));
 	}
 	CenteredContent.propTypes = {
-		children: import_prop_types$82.default.node.isRequired,
-		hasFooter: import_prop_types$82.default.bool,
-		offsetHeight: import_prop_types$82.default.number,
-		maxWidth: import_prop_types$82.default.string
+		children: import_prop_types$83.default.node.isRequired,
+		hasFooter: import_prop_types$83.default.bool,
+		offsetHeight: import_prop_types$83.default.number,
+		maxWidth: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -14804,7 +14810,7 @@ init_use_cloud_kits_eligibility();
 	init_defineProperty$1();
 	init_objectWithoutProperties();
 	var _excluded$3 = ["children", "sx"];
-	function ownKeys$30(e, r) {
+	function ownKeys$34(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -14814,19 +14820,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$30, "ownKeys");
-	function _objectSpread$29(e) {
+	__name(ownKeys$34, "ownKeys");
+	function _objectSpread$33(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$30(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$34(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$30(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$34(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$29, "_objectSpread");
+	__name(_objectSpread$33, "_objectSpread");
 	function Footer(props) {
 		var children = props.children;
 		var _props$sx = props.sx;
@@ -14834,7 +14840,7 @@ init_use_cloud_kits_eligibility();
 		var rest = _objectWithoutProperties(props, _excluded$3);
 		return /*#__PURE__*/ react.default.createElement(_elementor_ui.Box, _extends({
 			component: "footer",
-			sx: _objectSpread$29({
+			sx: _objectSpread$33({
 				mt: "auto",
 				py: 2,
 				px: 3,
@@ -14847,8 +14853,8 @@ init_use_cloud_kits_eligibility();
 		}, rest), children);
 	}
 	Footer.propTypes = {
-		children: import_prop_types$82.default.node,
-		sx: import_prop_types$82.default.object
+		children: import_prop_types$83.default.node,
+		sx: import_prop_types$83.default.object
 	};
 
 //#endregion
@@ -14895,7 +14901,7 @@ init_use_cloud_kits_eligibility();
 	init_slicedToArray();
 	init_toConsumableArray();
 	init_defineProperty$1();
-	function ownKeys$29(e, r) {
+	function ownKeys$33(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -14905,19 +14911,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$29, "ownKeys");
-	function _objectSpread$28(e) {
+	__name(ownKeys$33, "ownKeys");
+	function _objectSpread$32(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$29(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$33(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$29(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$33(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$28, "_objectSpread");
+	__name(_objectSpread$32, "_objectSpread");
 	var IMPORT_STATUS = {
 		PENDING: "PENDING",
 		UPLOADING: "UPLOADING",
@@ -14930,26 +14936,26 @@ init_use_cloud_kits_eligibility();
 		var type = _ref.type;
 		var payload = _ref.payload;
 		switch (type) {
-			case "SET_IMPORT_STATUS": return _objectSpread$28(_objectSpread$28({}, state), {}, { importStatus: payload });
-			case "SET_FILE": return _objectSpread$28(_objectSpread$28({}, state), {}, { file: payload });
-			case "SET_UPLOADED_DATA": return _objectSpread$28(_objectSpread$28({}, state), {}, { uploadedData: payload });
-			case "SET_IMPORTED_DATA": return _objectSpread$28(_objectSpread$28({}, state), {}, { importedData: payload });
-			case "SET_KIT_UPLOAD_PARAMS": return _objectSpread$28(_objectSpread$28({}, state), {}, { kitUploadParams: payload });
-			case "SET_ACTION_TYPE": return _objectSpread$28(_objectSpread$28({}, state), {}, { actionType: payload });
-			case "SET_RETURN_TO": return _objectSpread$28(_objectSpread$28({}, state), {}, { returnTo: payload });
-			case "SET_NO_AUTOMATIC_REDIRECT": return _objectSpread$28(_objectSpread$28({}, state), {}, { noAutomaticRedirect: payload });
-			case "SET_RUNNERS_STATE": return _objectSpread$28(_objectSpread$28({}, state), {}, { runnersState: _objectSpread$28(_objectSpread$28({}, state.runnersState), payload) });
-			case "ADD_INCLUDE": return _objectSpread$28(_objectSpread$28({}, state), {}, { includes: state.includes.includes(payload) ? state.includes : [].concat(_toConsumableArray(state.includes), [payload]) });
-			case "ADD_INCLUDES": return _objectSpread$28(_objectSpread$28({}, state), {}, { includes: Array.from(new Set([].concat(_toConsumableArray(state.includes), _toConsumableArray(payload)))) });
-			case "REMOVE_INCLUDE": return _objectSpread$28(_objectSpread$28({}, state), {}, {
+			case "SET_IMPORT_STATUS": return _objectSpread$32(_objectSpread$32({}, state), {}, { importStatus: payload });
+			case "SET_FILE": return _objectSpread$32(_objectSpread$32({}, state), {}, { file: payload });
+			case "SET_UPLOADED_DATA": return _objectSpread$32(_objectSpread$32({}, state), {}, { uploadedData: payload });
+			case "SET_IMPORTED_DATA": return _objectSpread$32(_objectSpread$32({}, state), {}, { importedData: payload });
+			case "SET_KIT_UPLOAD_PARAMS": return _objectSpread$32(_objectSpread$32({}, state), {}, { kitUploadParams: payload });
+			case "SET_ACTION_TYPE": return _objectSpread$32(_objectSpread$32({}, state), {}, { actionType: payload });
+			case "SET_RETURN_TO": return _objectSpread$32(_objectSpread$32({}, state), {}, { returnTo: payload });
+			case "SET_NO_AUTOMATIC_REDIRECT": return _objectSpread$32(_objectSpread$32({}, state), {}, { noAutomaticRedirect: payload });
+			case "SET_RUNNERS_STATE": return _objectSpread$32(_objectSpread$32({}, state), {}, { runnersState: _objectSpread$32(_objectSpread$32({}, state.runnersState), payload) });
+			case "ADD_INCLUDE": return _objectSpread$32(_objectSpread$32({}, state), {}, { includes: state.includes.includes(payload) ? state.includes : [].concat(_toConsumableArray(state.includes), [payload]) });
+			case "ADD_INCLUDES": return _objectSpread$32(_objectSpread$32({}, state), {}, { includes: Array.from(new Set([].concat(_toConsumableArray(state.includes), _toConsumableArray(payload)))) });
+			case "REMOVE_INCLUDE": return _objectSpread$32(_objectSpread$32({}, state), {}, {
 				includes: state.includes.filter(function(item) {
 					return item !== payload;
 				}),
-				customization: _objectSpread$28(_objectSpread$28({}, state.customization), {}, _defineProperty$1({}, payload, null))
+				customization: _objectSpread$32(_objectSpread$32({}, state.customization), {}, _defineProperty$1({}, payload, null))
 			});
-			case "RESET_STATE": return _objectSpread$28({}, initialState);
-			case "SET_CUSTOMIZATION": return _objectSpread$28(_objectSpread$28({}, state), {}, { customization: _objectSpread$28(_objectSpread$28({}, state.customization), {}, _defineProperty$1({}, payload.key, payload.value)) });
-			case "SET_DURATION": return _objectSpread$28(_objectSpread$28({}, state), {}, { duration: payload });
+			case "RESET_STATE": return _objectSpread$32({}, initialState);
+			case "SET_CUSTOMIZATION": return _objectSpread$32(_objectSpread$32({}, state), {}, { customization: _objectSpread$32(_objectSpread$32({}, state.customization), {}, _defineProperty$1({}, payload.key, payload.value)) });
+			case "SET_DURATION": return _objectSpread$32(_objectSpread$32({}, state), {}, { duration: payload });
 			default: return state;
 		}
 	};
@@ -14994,7 +15000,7 @@ init_use_cloud_kits_eligibility();
 			isOldElementorVersion
 		} }, props.children);
 	}
-	ImportContextProvider.propTypes = { children: import_prop_types$82.default.node.isRequired };
+	ImportContextProvider.propTypes = { children: import_prop_types$83.default.node.isRequired };
 	function useImportContext() {
 		var context = (0, react.useContext)(ImportContext);
 		if (!context) throw new Error("useImportContext must be used within an ImportContextProvider");
@@ -15067,7 +15073,7 @@ init_use_cloud_kits_eligibility();
 			"aria-label": (0, _wordpress_i18n.__)("Close", "elementor")
 		}, /*#__PURE__*/ react.default.createElement(_elementor_icons.XIcon, null))));
 	}
-	PageHeader.propTypes = { title: import_prop_types$82.default.string };
+	PageHeader.propTypes = { title: import_prop_types$83.default.string };
 
 //#endregion
 //#region app/modules/import-export-customization/assets/js/shared/components/layout/top-bar.js
@@ -15075,7 +15081,7 @@ init_use_cloud_kits_eligibility();
 	init_defineProperty$1();
 	init_objectWithoutProperties();
 	var _excluded$2 = ["children", "sx"];
-	function ownKeys$28(e, r) {
+	function ownKeys$32(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -15085,19 +15091,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$28, "ownKeys");
-	function _objectSpread$27(e) {
+	__name(ownKeys$32, "ownKeys");
+	function _objectSpread$31(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$28(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$32(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$28(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$32(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$27, "_objectSpread");
+	__name(_objectSpread$31, "_objectSpread");
 	function TopBar(props) {
 		var children = props.children;
 		var _props$sx = props.sx;
@@ -15106,7 +15112,7 @@ init_use_cloud_kits_eligibility();
 		return /*#__PURE__*/ react.default.createElement(react.default.Fragment, null, /*#__PURE__*/ react.default.createElement(_elementor_ui.AppBar, _extends({
 			position: "static",
 			elevation: 0,
-			sx: _objectSpread$27({ backgroundColor: "background.default" }, sx)
+			sx: _objectSpread$31({ backgroundColor: "background.default" }, sx)
 		}, rest), /*#__PURE__*/ react.default.createElement(_elementor_ui.Toolbar, { sx: {
 			minHeight: {
 				xs: 56,
@@ -15117,8 +15123,8 @@ init_use_cloud_kits_eligibility();
 		} }, children)), /*#__PURE__*/ react.default.createElement(_elementor_ui.Divider, null));
 	}
 	TopBar.propTypes = {
-		children: import_prop_types$82.default.node,
-		sx: import_prop_types$82.default.object
+		children: import_prop_types$83.default.node,
+		sx: import_prop_types$83.default.object
 	};
 
 //#endregion
@@ -15411,7 +15417,7 @@ init_use_cloud_kits_eligibility();
 	init_defineProperty$1();
 	init_slicedToArray();
 	init_apps_event_tracking();
-	function ownKeys$27(e, r) {
+	function ownKeys$31(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -15421,19 +15427,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$27, "ownKeys");
-	function _objectSpread$26(e) {
+	__name(ownKeys$31, "ownKeys");
+	function _objectSpread$30(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$27(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$31(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$27(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$31(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$26, "_objectSpread");
+	__name(_objectSpread$30, "_objectSpread");
 	var transformAnalyticsData$3 = function transformAnalyticsData(payload) {
 		var transformed = {};
 		for (var _i = 0, _Object$entries = Object.entries(payload); _i < _Object$entries.length; _i++) {
@@ -15445,10 +15451,10 @@ init_use_cloud_kits_eligibility();
 		return transformed;
 	};
 	var REQUIRED_PLUGINS = ["elementor/elementor"];
-	var pluginDataPropType = import_prop_types$82.default.shape({
-		name: import_prop_types$82.default.string.isRequired,
-		version: import_prop_types$82.default.string,
-		pluginUri: import_prop_types$82.default.string
+	var pluginDataPropType = import_prop_types$83.default.shape({
+		name: import_prop_types$83.default.string.isRequired,
+		version: import_prop_types$83.default.string,
+		pluginUri: import_prop_types$83.default.string
 	});
 	function PluginListSection(_ref) {
 		var handleSelectAll = _ref.handleSelectAll;
@@ -15530,14 +15536,14 @@ init_use_cloud_kits_eligibility();
 		})));
 	}
 	PluginListSection.propTypes = {
-		handleSelectAll: import_prop_types$82.default.func.isRequired,
-		handleToggleChange: import_prop_types$82.default.func.isRequired,
-		isAllSelected: import_prop_types$82.default.bool.isRequired,
-		isIndeterminate: import_prop_types$82.default.bool.isRequired,
-		isLoading: import_prop_types$82.default.bool.isRequired,
-		isRequiredPlugin: import_prop_types$82.default.func.isRequired,
-		plugins: import_prop_types$82.default.objectOf(import_prop_types$82.default.bool).isRequired,
-		pluginsList: import_prop_types$82.default.objectOf(pluginDataPropType).isRequired
+		handleSelectAll: import_prop_types$83.default.func.isRequired,
+		handleToggleChange: import_prop_types$83.default.func.isRequired,
+		isAllSelected: import_prop_types$83.default.bool.isRequired,
+		isIndeterminate: import_prop_types$83.default.bool.isRequired,
+		isLoading: import_prop_types$83.default.bool.isRequired,
+		isRequiredPlugin: import_prop_types$83.default.func.isRequired,
+		plugins: import_prop_types$83.default.objectOf(import_prop_types$83.default.bool).isRequired,
+		pluginsList: import_prop_types$83.default.objectOf(pluginDataPropType).isRequired
 	};
 	function KitPluginsCustomizationDialog(_ref4) {
 		var _useContextDetection;
@@ -15622,14 +15628,14 @@ init_use_cloud_kits_eligibility();
 		var handleToggleChange = (0, react.useCallback)(function(settingKey) {
 			if (isRequiredPlugin(settingKey)) return;
 			setPlugins(function(prev) {
-				return _objectSpread$26(_objectSpread$26({}, prev), {}, _defineProperty$1({}, settingKey, !prev[settingKey]));
+				return _objectSpread$30(_objectSpread$30({}, prev), {}, _defineProperty$1({}, settingKey, !prev[settingKey]));
 			});
 		}, [isRequiredPlugin]);
 		var handleSelectAll = (0, react.useCallback)(function() {
 			var allNonRequiredSelected = nonRequiredPlugins.every(function(pluginKey) {
 				return plugins[pluginKey];
 			});
-			var newState = _objectSpread$26({}, plugins);
+			var newState = _objectSpread$30({}, plugins);
 			nonRequiredPlugins.forEach(function(pluginKey) {
 				newState[pluginKey] = !allNonRequiredSelected;
 			});
@@ -15690,9 +15696,9 @@ init_use_cloud_kits_eligibility();
 		}, (0, _wordpress_i18n.__)("Save changes", "elementor"))));
 	}
 	KitPluginsCustomizationDialog.propTypes = {
-		open: import_prop_types$82.default.bool.isRequired,
-		handleClose: import_prop_types$82.default.func.isRequired,
-		handleSaveChanges: import_prop_types$82.default.func.isRequired
+		open: import_prop_types$83.default.bool.isRequired,
+		handleClose: import_prop_types$83.default.func.isRequired,
+		handleSaveChanges: import_prop_types$83.default.func.isRequired
 	};
 
 //#endregion
@@ -15726,12 +15732,12 @@ init_use_cloud_kits_eligibility();
 		}, (0, _wordpress_i18n.__)("Save changes", "elementor"))));
 	}
 	KitCustomizationDialog.propTypes = {
-		open: import_prop_types$82.default.bool.isRequired,
-		handleClose: import_prop_types$82.default.func.isRequired,
-		handleSaveChanges: import_prop_types$82.default.func.isRequired,
-		children: import_prop_types$82.default.node.isRequired,
-		title: import_prop_types$82.default.string.isRequired,
-		saveDisabled: import_prop_types$82.default.bool
+		open: import_prop_types$83.default.bool.isRequired,
+		handleClose: import_prop_types$83.default.func.isRequired,
+		handleSaveChanges: import_prop_types$83.default.func.isRequired,
+		children: import_prop_types$83.default.node.isRequired,
+		title: import_prop_types$83.default.string.isRequired,
+		saveDisabled: import_prop_types$83.default.bool
 	};
 
 //#endregion
@@ -15840,18 +15846,18 @@ init_use_cloud_kits_eligibility();
 		}, showMore ? (0, _wordpress_i18n.__)("Show less", "elementor") : (0, _wordpress_i18n.__)("Show more", "elementor")));
 	}
 	ListSettingSection.propTypes = {
-		title: import_prop_types$82.string.isRequired,
-		children: import_prop_types$82.node,
-		loading: import_prop_types$82.bool,
-		disabled: import_prop_types$82.bool,
-		checked: import_prop_types$82.bool,
-		settingKey: import_prop_types$82.string,
-		onSettingChange: import_prop_types$82.func.isRequired,
-		items: import_prop_types$82.arrayOf(import_prop_types$82.shape({
-			label: import_prop_types$82.string.isRequired,
-			value: import_prop_types$82.oneOfType([import_prop_types$82.string, import_prop_types$82.number])
+		title: import_prop_types$83.string.isRequired,
+		children: import_prop_types$83.node,
+		loading: import_prop_types$83.bool,
+		disabled: import_prop_types$83.bool,
+		checked: import_prop_types$83.bool,
+		settingKey: import_prop_types$83.string,
+		onSettingChange: import_prop_types$83.func.isRequired,
+		items: import_prop_types$83.arrayOf(import_prop_types$83.shape({
+			label: import_prop_types$83.string.isRequired,
+			value: import_prop_types$83.oneOfType([import_prop_types$83.string, import_prop_types$83.number])
 		})),
-		settings: import_prop_types$82.arrayOf(import_prop_types$82.oneOfType([import_prop_types$82.string, import_prop_types$82.number]))
+		settings: import_prop_types$83.arrayOf(import_prop_types$83.oneOfType([import_prop_types$83.string, import_prop_types$83.number]))
 	};
 
 //#endregion
@@ -15908,15 +15914,15 @@ init_use_cloud_kits_eligibility();
 		}()), children && /*#__PURE__*/ react.default.createElement(_elementor_ui.Box, { sx: { mt: 1 } }, children));
 	};
 	SettingSection.propTypes = {
-		title: import_prop_types$82.string.isRequired,
-		description: import_prop_types$82.string,
-		children: import_prop_types$82.node,
-		hasToggle: import_prop_types$82.bool,
-		checked: import_prop_types$82.bool,
-		disabled: import_prop_types$82.bool,
-		settingKey: import_prop_types$82.string,
-		onSettingChange: import_prop_types$82.func,
-		notExported: import_prop_types$82.bool
+		title: import_prop_types$83.string.isRequired,
+		description: import_prop_types$83.string,
+		children: import_prop_types$83.node,
+		hasToggle: import_prop_types$83.bool,
+		checked: import_prop_types$83.bool,
+		disabled: import_prop_types$83.bool,
+		settingKey: import_prop_types$83.string,
+		onSettingChange: import_prop_types$83.func,
+		notExported: import_prop_types$83.bool
 	};
 
 //#endregion
@@ -15997,7 +16003,7 @@ init_use_cloud_kits_eligibility();
 	init_defineProperty$1();
 	init_slicedToArray();
 	init_apps_event_tracking();
-	function ownKeys$26(e, r) {
+	function ownKeys$30(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -16007,19 +16013,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$26, "ownKeys");
-	function _objectSpread$25(e) {
+	__name(ownKeys$30, "ownKeys");
+	function _objectSpread$29(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$26(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$30(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$26(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$30(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$25, "_objectSpread");
+	__name(_objectSpread$29, "_objectSpread");
 	var transformAnalyticsData$2 = function transformAnalyticsData(payload, customPostTypes) {
 		var optionsArray = [{
 			key: "customPostTypes",
@@ -16047,14 +16053,14 @@ init_use_cloud_kits_eligibility();
 		title: (0, _wordpress_i18n.__)("Save media to the cloud", "elementor"),
 		description: (0, _wordpress_i18n.__)("All images and files are stored with the template. Keeps everything intact, but the file is larger.", "elementor")
 	}];
-	var customPostTypePropType = import_prop_types$82.default.shape({
-		label: import_prop_types$82.default.string.isRequired,
-		value: import_prop_types$82.default.oneOfType([import_prop_types$82.default.string, import_prop_types$82.default.number]).isRequired
+	var customPostTypePropType = import_prop_types$83.default.shape({
+		label: import_prop_types$83.default.string.isRequired,
+		value: import_prop_types$83.default.oneOfType([import_prop_types$83.default.string, import_prop_types$83.default.number]).isRequired
 	});
-	var refPropType = import_prop_types$82.default.oneOfType([import_prop_types$82.default.func, import_prop_types$82.default.shape({ current: import_prop_types$82.default.any })]);
-	var contentSettingsPropType = import_prop_types$82.default.shape({
-		customPostTypes: import_prop_types$82.default.arrayOf(import_prop_types$82.default.oneOfType([import_prop_types$82.default.string, import_prop_types$82.default.number])).isRequired,
-		mediaFormat: import_prop_types$82.default.string
+	var refPropType = import_prop_types$83.default.oneOfType([import_prop_types$83.default.func, import_prop_types$83.default.shape({ current: import_prop_types$83.default.any })]);
+	var contentSettingsPropType = import_prop_types$83.default.shape({
+		customPostTypes: import_prop_types$83.default.arrayOf(import_prop_types$83.default.oneOfType([import_prop_types$83.default.string, import_prop_types$83.default.number])).isRequired,
+		mediaFormat: import_prop_types$83.default.string
 	});
 	function CustomPostTypesSection(_ref) {
 		var customPostTypes = _ref.customPostTypes;
@@ -16076,9 +16082,9 @@ init_use_cloud_kits_eligibility();
 		});
 	}
 	CustomPostTypesSection.propTypes = {
-		customPostTypes: import_prop_types$82.default.arrayOf(customPostTypePropType).isRequired,
-		isImport: import_prop_types$82.default.bool.isRequired,
-		onSettingChange: import_prop_types$82.default.func.isRequired,
+		customPostTypes: import_prop_types$83.default.arrayOf(customPostTypePropType).isRequired,
+		isImport: import_prop_types$83.default.bool.isRequired,
+		onSettingChange: import_prop_types$83.default.func.isRequired,
 		settings: contentSettingsPropType.isRequired
 	};
 	function MediaFormatSection(_ref2) {
@@ -16193,12 +16199,12 @@ init_use_cloud_kits_eligibility();
 	}
 	MediaFormatSection.propTypes = {
 		alertRef: refPropType,
-		isCloudKitsEligible: import_prop_types$82.default.bool.isRequired,
-		isImport: import_prop_types$82.default.bool.isRequired,
+		isCloudKitsEligible: import_prop_types$83.default.bool.isRequired,
+		isImport: import_prop_types$83.default.bool.isRequired,
 		mediaFormatSectionRef: refPropType,
-		onSettingChange: import_prop_types$82.default.func.isRequired,
+		onSettingChange: import_prop_types$83.default.func.isRequired,
 		settings: contentSettingsPropType.isRequired,
-		showMediaFormatValidation: import_prop_types$82.default.bool.isRequired
+		showMediaFormatValidation: import_prop_types$83.default.bool.isRequired
 	};
 	function KitContentCustomizationDialog(_ref3) {
 		var _useContextDetection;
@@ -16234,7 +16240,7 @@ init_use_cloud_kits_eligibility();
 		(0, react.useEffect)(function() {
 			if (customPostTypes) setSettings(function(prevSettings) {
 				var _data$customization$c;
-				return _objectSpread$25(_objectSpread$25({}, prevSettings), {}, { customPostTypes: ((_data$customization$c = data.customization.content) === null || _data$customization$c === void 0 ? void 0 : _data$customization$c.customPostTypes) || customPostTypes.map(function(_ref5) {
+				return _objectSpread$29(_objectSpread$29({}, prevSettings), {}, { customPostTypes: ((_data$customization$c = data.customization.content) === null || _data$customization$c === void 0 ? void 0 : _data$customization$c.customPostTypes) || customPostTypes.map(function(_ref5) {
 					return _ref5.value;
 				}) });
 			});
@@ -16266,7 +16272,7 @@ init_use_cloud_kits_eligibility();
 		}, [showMediaFormatValidation]);
 		var handleSettingsChange = function handleSettingsChange(settingKey, payload) {
 			setSettings(function(prev) {
-				return _objectSpread$25(_objectSpread$25({}, prev), {}, _defineProperty$1({}, settingKey, payload));
+				return _objectSpread$29(_objectSpread$29({}, prev), {}, _defineProperty$1({}, settingKey, payload));
 			});
 		};
 		var registeredSections = getAvailableCustomizationDialogChildren(KIT_SECTIONS.CONTENT);
@@ -16298,11 +16304,11 @@ init_use_cloud_kits_eligibility();
 		})));
 	}
 	KitContentCustomizationDialog.propTypes = {
-		open: import_prop_types$82.default.bool.isRequired,
-		handleClose: import_prop_types$82.default.func.isRequired,
-		handleSaveChanges: import_prop_types$82.default.func.isRequired,
-		isCloudKitsEligible: import_prop_types$82.default.bool,
-		showMediaFormatValidation: import_prop_types$82.default.bool
+		open: import_prop_types$83.default.bool.isRequired,
+		handleClose: import_prop_types$83.default.func.isRequired,
+		handleSaveChanges: import_prop_types$83.default.func.isRequired,
+		isCloudKitsEligible: import_prop_types$83.default.bool,
+		showMediaFormatValidation: import_prop_types$83.default.bool
 	};
 
 //#endregion
@@ -16384,10 +16390,10 @@ init_use_cloud_kits_eligibility();
 		}, (0, _wordpress_i18n.__)("Save and override", "elementor"))));
 	}
 	OverrideConfirmationDialog.propTypes = {
-		open: import_prop_types$82.default.bool.isRequired,
-		onClose: import_prop_types$82.default.func.isRequired,
-		onConfirm: import_prop_types$82.default.func.isRequired,
-		type: import_prop_types$82.default.oneOf([
+		open: import_prop_types$83.default.bool.isRequired,
+		onClose: import_prop_types$83.default.func.isRequired,
+		onConfirm: import_prop_types$83.default.func.isRequired,
+		type: import_prop_types$83.default.oneOf([
 			"classes",
 			"variables",
 			"both"
@@ -16666,17 +16672,17 @@ init_use_cloud_kits_eligibility();
 		})));
 	};
 	SubSettingRow.propTypes = {
-		label: import_prop_types$82.default.string.isRequired,
-		checked: import_prop_types$82.default.bool,
-		onChange: import_prop_types$82.default.func,
-		disabled: import_prop_types$82.default.bool,
-		limitExceeded: import_prop_types$82.default.bool,
-		overLimitCount: import_prop_types$82.default.number,
-		onReviewClick: import_prop_types$82.default.func,
-		overrideAll: import_prop_types$82.default.bool,
-		onOverrideAllChange: import_prop_types$82.default.func,
-		showOverrideOption: import_prop_types$82.default.bool,
-		notExported: import_prop_types$82.default.bool
+		label: import_prop_types$83.default.string.isRequired,
+		checked: import_prop_types$83.default.bool,
+		onChange: import_prop_types$83.default.func,
+		disabled: import_prop_types$83.default.bool,
+		limitExceeded: import_prop_types$83.default.bool,
+		overLimitCount: import_prop_types$83.default.number,
+		onReviewClick: import_prop_types$83.default.func,
+		overrideAll: import_prop_types$83.default.bool,
+		onOverrideAllChange: import_prop_types$83.default.func,
+		showOverrideOption: import_prop_types$83.default.bool,
+		notExported: import_prop_types$83.default.bool
 	};
 	function ClassesVariablesSection(_ref2) {
 		var _settings$classesOver;
@@ -16794,26 +16800,26 @@ init_use_cloud_kits_eligibility();
 		}))));
 	}
 	ClassesVariablesSection.propTypes = {
-		settings: import_prop_types$82.default.shape({
-			classes: import_prop_types$82.default.bool,
-			defaultStyles: import_prop_types$82.default.bool,
-			variables: import_prop_types$82.default.bool,
-			classesOverrideAll: import_prop_types$82.default.bool,
-			variablesOverrideAll: import_prop_types$82.default.bool
+		settings: import_prop_types$83.default.shape({
+			classes: import_prop_types$83.default.bool,
+			defaultStyles: import_prop_types$83.default.bool,
+			variables: import_prop_types$83.default.bool,
+			classesOverrideAll: import_prop_types$83.default.bool,
+			variablesOverrideAll: import_prop_types$83.default.bool
 		}).isRequired,
-		onSettingChange: import_prop_types$82.default.func.isRequired,
-		isImport: import_prop_types$82.default.bool,
-		classesExported: import_prop_types$82.default.bool,
-		defaultStylesExported: import_prop_types$82.default.bool,
-		variablesExported: import_prop_types$82.default.bool,
-		classesLimitExceeded: import_prop_types$82.default.bool,
-		variablesLimitExceeded: import_prop_types$82.default.bool,
-		classesOverLimitCount: import_prop_types$82.default.number,
-		variablesOverLimitCount: import_prop_types$82.default.number,
-		onClassesReviewClick: import_prop_types$82.default.func,
-		onVariablesReviewClick: import_prop_types$82.default.func,
-		disabled: import_prop_types$82.default.bool,
-		notExported: import_prop_types$82.default.bool
+		onSettingChange: import_prop_types$83.default.func.isRequired,
+		isImport: import_prop_types$83.default.bool,
+		classesExported: import_prop_types$83.default.bool,
+		defaultStylesExported: import_prop_types$83.default.bool,
+		variablesExported: import_prop_types$83.default.bool,
+		classesLimitExceeded: import_prop_types$83.default.bool,
+		variablesLimitExceeded: import_prop_types$83.default.bool,
+		classesOverLimitCount: import_prop_types$83.default.number,
+		variablesOverLimitCount: import_prop_types$83.default.number,
+		onClassesReviewClick: import_prop_types$83.default.func,
+		onVariablesReviewClick: import_prop_types$83.default.func,
+		disabled: import_prop_types$83.default.bool,
+		notExported: import_prop_types$83.default.bool
 	};
 
 //#endregion
@@ -16830,8 +16836,8 @@ init_use_cloud_kits_eligibility();
 		} }, /*#__PURE__*/ react.default.createElement(_elementor_ui.Stack, { spacing: 1.5 }, /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, { variant: "h6" }, title), children));
 	}
 	SettingsGroupSection.propTypes = {
-		children: import_prop_types$82.default.node,
-		title: import_prop_types$82.default.string.isRequired
+		children: import_prop_types$83.default.node,
+		title: import_prop_types$83.default.string.isRequired
 	};
 	function DesignSystemLimitAlert() {
 		return /*#__PURE__*/ react.default.createElement(_elementor_ui.Alert, {
@@ -16866,11 +16872,11 @@ init_use_cloud_kits_eligibility();
 		return /*#__PURE__*/ react.default.createElement(SettingsGroupSection, { title: (0, _wordpress_i18n.__)("Classes, variables & default styles", "elementor") }, isImport && (classesLimitExceeded || variablesLimitExceeded) && !notExported && /*#__PURE__*/ react.default.createElement(DesignSystemLimitAlert, null), children);
 	}
 	DesignSystemSettingsSection.propTypes = {
-		children: import_prop_types$82.default.node,
-		isImport: import_prop_types$82.default.bool,
-		classesLimitExceeded: import_prop_types$82.default.bool,
-		notExported: import_prop_types$82.default.bool,
-		variablesLimitExceeded: import_prop_types$82.default.bool
+		children: import_prop_types$83.default.node,
+		isImport: import_prop_types$83.default.bool,
+		classesLimitExceeded: import_prop_types$83.default.bool,
+		notExported: import_prop_types$83.default.bool,
+		variablesLimitExceeded: import_prop_types$83.default.bool
 	};
 	function ThemeSettingsRow(_ref3) {
 		var contextData = _ref3.contextData;
@@ -16892,10 +16898,10 @@ init_use_cloud_kits_eligibility();
 		});
 	}
 	ThemeSettingsRow.propTypes = {
-		contextData: import_prop_types$82.default.object,
-		isImport: import_prop_types$82.default.bool,
-		onSettingChange: import_prop_types$82.default.func.isRequired,
-		settings: import_prop_types$82.default.object.isRequired
+		contextData: import_prop_types$83.default.object,
+		isImport: import_prop_types$83.default.bool,
+		onSettingChange: import_prop_types$83.default.func.isRequired,
+		settings: import_prop_types$83.default.object.isRequired
 	};
 	function GlobalClassesSettingsRow(_ref4) {
 		var _settings$classes;
@@ -16927,13 +16933,13 @@ init_use_cloud_kits_eligibility();
 		});
 	}
 	GlobalClassesSettingsRow.propTypes = {
-		classesLimitExceeded: import_prop_types$82.default.bool,
-		classesOverLimitCount: import_prop_types$82.default.number,
-		classesReviewClick: import_prop_types$82.default.func,
-		contextData: import_prop_types$82.default.object,
-		isImport: import_prop_types$82.default.bool,
-		onSettingChange: import_prop_types$82.default.func.isRequired,
-		settings: import_prop_types$82.default.object.isRequired
+		classesLimitExceeded: import_prop_types$83.default.bool,
+		classesOverLimitCount: import_prop_types$83.default.number,
+		classesReviewClick: import_prop_types$83.default.func,
+		contextData: import_prop_types$83.default.object,
+		isImport: import_prop_types$83.default.bool,
+		onSettingChange: import_prop_types$83.default.func.isRequired,
+		settings: import_prop_types$83.default.object.isRequired
 	};
 	function GlobalVariablesSettingsRow(_ref5) {
 		var _settings$variables;
@@ -16965,13 +16971,13 @@ init_use_cloud_kits_eligibility();
 		});
 	}
 	GlobalVariablesSettingsRow.propTypes = {
-		contextData: import_prop_types$82.default.object,
-		isImport: import_prop_types$82.default.bool,
-		onSettingChange: import_prop_types$82.default.func.isRequired,
-		settings: import_prop_types$82.default.object.isRequired,
-		variablesLimitExceeded: import_prop_types$82.default.bool,
-		variablesOverLimitCount: import_prop_types$82.default.number,
-		variablesReviewClick: import_prop_types$82.default.func
+		contextData: import_prop_types$83.default.object,
+		isImport: import_prop_types$83.default.bool,
+		onSettingChange: import_prop_types$83.default.func.isRequired,
+		settings: import_prop_types$83.default.object.isRequired,
+		variablesLimitExceeded: import_prop_types$83.default.bool,
+		variablesOverLimitCount: import_prop_types$83.default.number,
+		variablesReviewClick: import_prop_types$83.default.func
 	};
 	function DefaultStylesSettingsRow(_ref6) {
 		var _settings$defaultStyl;
@@ -16990,10 +16996,10 @@ init_use_cloud_kits_eligibility();
 		});
 	}
 	DefaultStylesSettingsRow.propTypes = {
-		contextData: import_prop_types$82.default.object,
-		isImport: import_prop_types$82.default.bool,
-		onSettingChange: import_prop_types$82.default.func.isRequired,
-		settings: import_prop_types$82.default.object.isRequired
+		contextData: import_prop_types$83.default.object,
+		isImport: import_prop_types$83.default.bool,
+		onSettingChange: import_prop_types$83.default.func.isRequired,
+		settings: import_prop_types$83.default.object.isRequired
 	};
 
 //#endregion
@@ -17001,7 +17007,7 @@ init_use_cloud_kits_eligibility();
 	init_defineProperty$1();
 	init_classCallCheck();
 	init_createClass();
-	function ownKeys$25(e, r) {
+	function ownKeys$29(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -17011,19 +17017,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$25, "ownKeys");
-	function _objectSpread$24(e) {
+	__name(ownKeys$29, "ownKeys");
+	function _objectSpread$28(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$25(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$29(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$25(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$29(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$24, "_objectSpread");
+	__name(_objectSpread$28, "_objectSpread");
 	var BaseRegistry = /*#__PURE__*/ function() {
 		function BaseRegistry() {
 			_classCallCheck(this, BaseRegistry);
@@ -17035,14 +17041,14 @@ init_use_cloud_kits_eligibility();
 				value: function register(section) {
 					if (!section.key || !section.title) throw new Error("Template type must have key and title");
 					var existingSection = this.get(section.key);
-					var formattedSection = this.formatSection(_objectSpread$24(_objectSpread$24({}, existingSection), section));
+					var formattedSection = this.formatSection(_objectSpread$28(_objectSpread$28({}, existingSection), section));
 					this.sections.set(section.key, formattedSection);
 				}
 			},
 			{
 				key: "formatSection",
 				value: function formatSection(section) {
-					return _objectSpread$24({
+					return _objectSpread$28({
 						key: section.key,
 						parentKey: section.parentKey || null,
 						title: section.title,
@@ -17183,7 +17189,7 @@ init_use_cloud_kits_eligibility();
 //#endregion
 //#region app/modules/import-export-customization/assets/js/shared/registry/customization-dialogs.js
 	init_defineProperty$1();
-	function ownKeys$24(e, r) {
+	function ownKeys$28(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -17193,19 +17199,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$24, "ownKeys");
-	function _objectSpread$23(e) {
+	__name(ownKeys$28, "ownKeys");
+	function _objectSpread$27(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$24(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$28(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$24(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$28(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$23, "_objectSpread");
+	__name(_objectSpread$27, "_objectSpread");
 	var CUSTOMIZATION_DIALOGS_READY_EVENT = "elementor/import-export-customization/ready";
 	var REGISTRY_STATE_KEY = "__elementorImportExportCustomization";
 	var coreCustomizationDialogsBase = createCustomizationDialogsRegistry();
@@ -17252,7 +17258,7 @@ init_use_cloud_kits_eligibility();
 		}
 	];
 	function createCoreUiRegistration(registration) {
-		return _objectSpread$23(_objectSpread$23(_objectSpread$23({}, coreCustomizationDialogsBase.get(registration.key)), registration), {}, { isPlaceholder: false });
+		return _objectSpread$27(_objectSpread$27(_objectSpread$27({}, coreCustomizationDialogsBase.get(registration.key)), registration), {}, { isPlaceholder: false });
 	}
 	function registerCustomizationDialogs(registry) {
 		if (!(registry !== null && registry !== void 0 && registry.register)) return registry;
@@ -17305,7 +17311,7 @@ init_use_cloud_kits_eligibility();
 	init_asyncToGenerator();
 	init_slicedToArray();
 	init_apps_event_tracking();
-	function ownKeys$23(e, r) {
+	function ownKeys$27(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -17315,19 +17321,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$23, "ownKeys");
-	function _objectSpread$22(e) {
+	__name(ownKeys$27, "ownKeys");
+	function _objectSpread$26(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$23(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$27(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$23(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$27(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$22, "_objectSpread");
+	__name(_objectSpread$26, "_objectSpread");
 	var transformAnalyticsData$1 = function transformAnalyticsData(payload) {
 		var transformed = {};
 		for (var _i = 0, _Object$entries = Object.entries(payload); _i < _Object$entries.length; _i++) {
@@ -17395,7 +17401,7 @@ init_use_cloud_kits_eligibility();
 			return [entry.key, entry];
 		}));
 		return [].concat(_toConsumableArray(coreEntries.map(function(entry) {
-			return _objectSpread$22(_objectSpread$22({}, entry), registeredEntriesMap.get(entry.key));
+			return _objectSpread$26(_objectSpread$26({}, entry), registeredEntriesMap.get(entry.key));
 		})), _toConsumableArray(registeredEntries.filter(function(entry) {
 			return !coreEntryByKey.has(entry.key);
 		}))).sort(function(first, second) {
@@ -17407,7 +17413,7 @@ init_use_cloud_kits_eligibility();
 	}
 	function buildSettingsTree() {
 		return getRegisteredSettingsChildren(arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : KIT_SECTIONS.SETTINGS).map(function(item) {
-			return _objectSpread$22(_objectSpread$22({}, item), {}, { children: buildSettingsTree(item.key) });
+			return _objectSpread$26(_objectSpread$26({}, item), {}, { children: buildSettingsTree(item.key) });
 		});
 	}
 	function collectSettingRows(tree) {
@@ -17422,9 +17428,9 @@ init_use_cloud_kits_eligibility();
 		var _contextData$data2;
 		var includesSettings = contextData === null || contextData === void 0 || (_contextData$data = contextData.data) === null || _contextData$data === void 0 || (_contextData$data = _contextData$data.includes) === null || _contextData$data === void 0 ? void 0 : _contextData$data.includes(KIT_SECTIONS.SETTINGS);
 		var customization = (_contextData$data$cus = contextData === null || contextData === void 0 || (_contextData$data2 = contextData.data) === null || _contextData$data2 === void 0 || (_contextData$data2 = _contextData$data2.customization) === null || _contextData$data2 === void 0 ? void 0 : _contextData$data2.settings) !== null && _contextData$data$cus !== void 0 ? _contextData$data$cus : {};
-		return _objectSpread$22(_objectSpread$22({}, registeredRows.reduce(function(state, row) {
+		return _objectSpread$26(_objectSpread$26({}, registeredRows.reduce(function(state, row) {
 			if (!row.settingKey) return state;
-			return _objectSpread$22(_objectSpread$22({}, state), {}, _defineProperty$1({}, row.settingKey, row.getInitialState ? row.getInitialState({
+			return _objectSpread$26(_objectSpread$26({}, state), {}, _defineProperty$1({}, row.settingKey, row.getInitialState ? row.getInitialState({
 				contextData,
 				includesSettings,
 				isImport
@@ -17492,12 +17498,12 @@ init_use_cloud_kits_eligibility();
 		}, [open]);
 		var handleToggleChange = function handleToggleChange(settingKey, isChecked) {
 			setSettings(function(prev) {
-				return _objectSpread$22(_objectSpread$22({}, prev), {}, _defineProperty$1({}, settingKey, void 0 === isChecked ? !prev[settingKey] : isChecked));
+				return _objectSpread$26(_objectSpread$26({}, prev), {}, _defineProperty$1({}, settingKey, void 0 === isChecked ? !prev[settingKey] : isChecked));
 			});
 		};
 		var handleSettingChange = function handleSettingChange(settingKey, value) {
 			setSettings(function(prev) {
-				return _objectSpread$22(_objectSpread$22({}, prev), {}, _defineProperty$1({}, settingKey, value));
+				return _objectSpread$26(_objectSpread$26({}, prev), {}, _defineProperty$1({}, settingKey, value));
 			});
 		};
 		var handleReviewClick = (0, react.useCallback)(/*#__PURE__*/ function() {
@@ -17566,20 +17572,20 @@ init_use_cloud_kits_eligibility();
 				settings
 			};
 			switch (rowKey) {
-				case KIT_SECTION_ITEMS.SETTINGS_GLOBAL_CLASSES: return _objectSpread$22(_objectSpread$22({}, props), {}, {
+				case KIT_SECTION_ITEMS.SETTINGS_GLOBAL_CLASSES: return _objectSpread$26(_objectSpread$26({}, props), {}, {
 					classesLimitExceeded,
 					classesOverLimitCount,
 					classesReviewClick: handleClassesReviewClick,
 					onSettingChange: handleSettingChange
 				});
-				case KIT_SECTION_ITEMS.SETTINGS_GLOBAL_VARIABLES: return _objectSpread$22(_objectSpread$22({}, props), {}, {
+				case KIT_SECTION_ITEMS.SETTINGS_GLOBAL_VARIABLES: return _objectSpread$26(_objectSpread$26({}, props), {}, {
 					onSettingChange: handleSettingChange,
 					variablesLimitExceeded,
 					variablesOverLimitCount,
 					variablesReviewClick: handleVariablesReviewClick
 				});
-				case KIT_SECTION_ITEMS.SETTINGS_DEFAULT_STYLES: return _objectSpread$22(_objectSpread$22({}, props), {}, { onSettingChange: handleSettingChange });
-				default: return _objectSpread$22(_objectSpread$22({}, props), {}, { onSettingChange: handleToggleChange });
+				case KIT_SECTION_ITEMS.SETTINGS_DEFAULT_STYLES: return _objectSpread$26(_objectSpread$26({}, props), {}, { onSettingChange: handleSettingChange });
+				default: return _objectSpread$26(_objectSpread$26({}, props), {}, { onSettingChange: handleToggleChange });
 			}
 		};
 		var getRegisteredSectionProps = function getRegisteredSectionProps(sectionKey) {
@@ -17685,9 +17691,9 @@ init_use_cloud_kits_eligibility();
 		}));
 	}
 	KitSettingsCustomizationDialog.propTypes = {
-		open: import_prop_types$82.default.bool.isRequired,
-		handleClose: import_prop_types$82.default.func.isRequired,
-		handleSaveChanges: import_prop_types$82.default.func.isRequired
+		open: import_prop_types$83.default.bool.isRequired,
+		handleClose: import_prop_types$83.default.func.isRequired,
+		handleSaveChanges: import_prop_types$83.default.func.isRequired
 	};
 
 //#endregion
@@ -17695,7 +17701,7 @@ init_use_cloud_kits_eligibility();
 	init_slicedToArray();
 	init_defineProperty$1();
 	init_apps_event_tracking();
-	function ownKeys$22(e, r) {
+	function ownKeys$26(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -17705,19 +17711,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$22, "ownKeys");
-	function _objectSpread$21(e) {
+	__name(ownKeys$26, "ownKeys");
+	function _objectSpread$25(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$22(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$26(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$22(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$26(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$21, "_objectSpread");
+	__name(_objectSpread$25, "_objectSpread");
 	function getRegisteredSections() {
 		return getAvailableCustomizationDialogChildren(KIT_SECTIONS.TEMPLATES);
 	}
@@ -17735,9 +17741,9 @@ init_use_cloud_kits_eligibility();
 				includesTemplates,
 				isImport
 			}) : { enabled: includesTemplates };
-			return _objectSpread$21(_objectSpread$21({}, state), {}, _defineProperty$1({}, section.settingKey, (_customization$sectio = customization[section.settingKey]) !== null && _customization$sectio !== void 0 ? _customization$sectio : initialValue));
+			return _objectSpread$25(_objectSpread$25({}, state), {}, _defineProperty$1({}, section.settingKey, (_customization$sectio = customization[section.settingKey]) !== null && _customization$sectio !== void 0 ? _customization$sectio : initialValue));
 		}, {});
-		return _objectSpread$21(_objectSpread$21({}, customization), sectionStates);
+		return _objectSpread$25(_objectSpread$25({}, customization), sectionStates);
 	}
 	var transformAnalyticsData = function transformAnalyticsData(payload) {
 		var transformed = {};
@@ -17782,7 +17788,7 @@ init_use_cloud_kits_eligibility();
 		var handleSectionStateChange = (0, react.useCallback)(function(settingKey, newState) {
 			var mergeMode = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false;
 			setTemplates(function(prev) {
-				return _objectSpread$21(_objectSpread$21({}, prev), {}, _defineProperty$1({}, settingKey, mergeMode ? _objectSpread$21(_objectSpread$21({}, prev[settingKey]), newState) : newState));
+				return _objectSpread$25(_objectSpread$25({}, prev), {}, _defineProperty$1({}, settingKey, mergeMode ? _objectSpread$25(_objectSpread$25({}, prev[settingKey]), newState) : newState));
 			});
 		}, []);
 		return /*#__PURE__*/ react.default.createElement(KitCustomizationDialog, {
@@ -17810,9 +17816,9 @@ init_use_cloud_kits_eligibility();
 		})));
 	}
 	KitTemplatesCustomizationDialog.propTypes = {
-		open: import_prop_types$82.default.bool.isRequired,
-		handleClose: import_prop_types$82.default.func.isRequired,
-		handleSaveChanges: import_prop_types$82.default.func.isRequired
+		open: import_prop_types$83.default.bool.isRequired,
+		handleClose: import_prop_types$83.default.func.isRequired,
+		handleSaveChanges: import_prop_types$83.default.func.isRequired
 	};
 
 //#endregion
@@ -17929,7 +17935,7 @@ init_use_cloud_kits_eligibility();
 	init_defineProperty$1();
 	init_slicedToArray();
 	init_apps_event_tracking();
-	function ownKeys$21(e, r) {
+	function ownKeys$25(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -17939,28 +17945,28 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$21, "ownKeys");
-	function _objectSpread$20(e) {
+	__name(ownKeys$25, "ownKeys");
+	function _objectSpread$24(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$21(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$25(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$21(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$25(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$20, "_objectSpread");
-	var kitPartItemPropType = import_prop_types$82.default.shape({
-		type: import_prop_types$82.default.string.isRequired,
-		checked: import_prop_types$82.default.bool.isRequired,
-		data: import_prop_types$82.default.shape({
-			title: import_prop_types$82.default.string.isRequired,
-			features: import_prop_types$82.default.shape({
-				open: import_prop_types$82.default.arrayOf(import_prop_types$82.default.string).isRequired,
-				locked: import_prop_types$82.default.arrayOf(import_prop_types$82.default.string),
-				tooltip: import_prop_types$82.default.string
+	__name(_objectSpread$24, "_objectSpread");
+	var kitPartItemPropType = import_prop_types$83.default.shape({
+		type: import_prop_types$83.default.string.isRequired,
+		checked: import_prop_types$83.default.bool.isRequired,
+		data: import_prop_types$83.default.shape({
+			title: import_prop_types$83.default.string.isRequired,
+			features: import_prop_types$83.default.shape({
+				open: import_prop_types$83.default.arrayOf(import_prop_types$83.default.string).isRequired,
+				locked: import_prop_types$83.default.arrayOf(import_prop_types$83.default.string),
+				tooltip: import_prop_types$83.default.string
 			}).isRequired
 		}).isRequired
 	});
@@ -18045,24 +18051,24 @@ init_use_cloud_kits_eligibility();
 		}));
 	}
 	DefaultKitPartSelectionSection.propTypes = {
-		data: import_prop_types$82.default.object,
+		data: import_prop_types$83.default.object,
 		item: kitPartItemPropType.isRequired,
-		DialogComponent: import_prop_types$82.default.elementType,
-		isActive: import_prop_types$82.default.bool.isRequired,
-		disabled: import_prop_types$82.default.bool.isRequired,
-		isLockedFeaturesNoPro: import_prop_types$82.default.bool.isRequired,
-		hasSettingsLimitWarning: import_prop_types$82.default.bool.isRequired,
-		onCheckboxChange: import_prop_types$82.default.func.isRequired,
-		onOpenDialog: import_prop_types$82.default.func.isRequired,
-		onCloseDialog: import_prop_types$82.default.func.isRequired,
-		handleSaveCustomization: import_prop_types$82.default.func.isRequired,
-		isImport: import_prop_types$82.default.bool.isRequired,
-		isOldExport: import_prop_types$82.default.bool.isRequired,
-		isOldElementorVersion: import_prop_types$82.default.bool.isRequired,
-		isCloudKitsEligible: import_prop_types$82.default.bool.isRequired,
-		showMediaFormatValidation: import_prop_types$82.default.bool.isRequired,
-		renderFeatureDescription: import_prop_types$82.default.func.isRequired,
-		renderEditControl: import_prop_types$82.default.func.isRequired
+		DialogComponent: import_prop_types$83.default.elementType,
+		isActive: import_prop_types$83.default.bool.isRequired,
+		disabled: import_prop_types$83.default.bool.isRequired,
+		isLockedFeaturesNoPro: import_prop_types$83.default.bool.isRequired,
+		hasSettingsLimitWarning: import_prop_types$83.default.bool.isRequired,
+		onCheckboxChange: import_prop_types$83.default.func.isRequired,
+		onOpenDialog: import_prop_types$83.default.func.isRequired,
+		onCloseDialog: import_prop_types$83.default.func.isRequired,
+		handleSaveCustomization: import_prop_types$83.default.func.isRequired,
+		isImport: import_prop_types$83.default.bool.isRequired,
+		isOldExport: import_prop_types$83.default.bool.isRequired,
+		isOldElementorVersion: import_prop_types$83.default.bool.isRequired,
+		isCloudKitsEligible: import_prop_types$83.default.bool.isRequired,
+		showMediaFormatValidation: import_prop_types$83.default.bool.isRequired,
+		renderFeatureDescription: import_prop_types$83.default.func.isRequired,
+		renderEditControl: import_prop_types$83.default.func.isRequired
 	};
 	function KitPartsSelection(_ref2) {
 		var _useContextDetection;
@@ -18220,7 +18226,7 @@ init_use_cloud_kits_eligibility();
 			var SectionComponent = (registryEntry === null || registryEntry === void 0 ? void 0 : registryEntry.section) || DefaultKitPartSelectionSection;
 			return /*#__PURE__*/ react.default.createElement(react.Fragment, { key: item.type }, /*#__PURE__*/ react.default.createElement(SectionComponent, {
 				data,
-				item: _objectSpread$20(_objectSpread$20({}, item), {}, { checked: data.includes.includes(item.type) }),
+				item: _objectSpread$24(_objectSpread$24({}, item), {}, { checked: data.includes.includes(item.type) }),
 				DialogComponent,
 				isActive: activeDialog === item.type,
 				disabled,
@@ -18247,11 +18253,11 @@ init_use_cloud_kits_eligibility();
 		}));
 	}
 	KitPartsSelection.propTypes = {
-		onCheckboxChange: import_prop_types$82.default.func.isRequired,
-		testId: import_prop_types$82.default.string,
-		handleSaveCustomization: import_prop_types$82.default.func.isRequired,
-		isCloudKitsEligible: import_prop_types$82.default.bool,
-		showMediaFormatValidation: import_prop_types$82.default.bool
+		onCheckboxChange: import_prop_types$83.default.func.isRequired,
+		testId: import_prop_types$83.default.string,
+		handleSaveCustomization: import_prop_types$83.default.func.isRequired,
+		isCloudKitsEligible: import_prop_types$83.default.bool,
+		showMediaFormatValidation: import_prop_types$83.default.bool
 	};
 
 //#endregion
@@ -18275,11 +18281,11 @@ init_use_cloud_kits_eligibility();
 		}));
 	}
 	CompleteIcon.propTypes = {
-		imageSrc: import_prop_types$82.default.string.isRequired,
-		altText: import_prop_types$82.default.string.isRequired,
-		width: import_prop_types$82.default.string,
-		marginBottom: import_prop_types$82.default.number,
-		testId: import_prop_types$82.default.string
+		imageSrc: import_prop_types$83.default.string.isRequired,
+		altText: import_prop_types$83.default.string.isRequired,
+		width: import_prop_types$83.default.string,
+		marginBottom: import_prop_types$83.default.number,
+		testId: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -18312,12 +18318,12 @@ init_use_cloud_kits_eligibility();
 		}, linkText))));
 	}
 	CompleteHeading.propTypes = {
-		title: import_prop_types$82.default.string.isRequired,
-		subtitle: import_prop_types$82.default.string.isRequired,
-		linkText: import_prop_types$82.default.string,
-		linkHref: import_prop_types$82.default.string,
-		linkOnClick: import_prop_types$82.default.func,
-		testId: import_prop_types$82.default.string
+		title: import_prop_types$83.default.string.isRequired,
+		subtitle: import_prop_types$83.default.string.isRequired,
+		linkText: import_prop_types$83.default.string,
+		linkHref: import_prop_types$83.default.string,
+		linkOnClick: import_prop_types$83.default.func,
+		testId: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -18340,9 +18346,9 @@ init_use_cloud_kits_eligibility();
 		}, subTitle));
 	}
 	SummarySection.propTypes = {
-		title: import_prop_types$82.default.string.isRequired,
-		subTitle: import_prop_types$82.default.string.isRequired,
-		sectionKey: import_prop_types$82.default.string.isRequired
+		title: import_prop_types$83.default.string.isRequired,
+		subTitle: import_prop_types$83.default.string.isRequired,
+		sectionKey: import_prop_types$83.default.string.isRequired
 	};
 
 //#endregion
@@ -18382,11 +18388,11 @@ init_use_cloud_kits_eligibility();
 		})));
 	}
 	CompleteSummary.propTypes = {
-		summaryData: import_prop_types$82.default.objectOf(import_prop_types$82.default.shape({
-			title: import_prop_types$82.default.string.isRequired,
-			subTitle: import_prop_types$82.default.string.isRequired
+		summaryData: import_prop_types$83.default.objectOf(import_prop_types$83.default.shape({
+			title: import_prop_types$83.default.string.isRequired,
+			subTitle: import_prop_types$83.default.string.isRequired
 		})).isRequired,
-		testId: import_prop_types$82.default.string
+		testId: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -18413,10 +18419,10 @@ init_use_cloud_kits_eligibility();
 	}
 	__name(DownloadLink$1, "DownloadLink");
 	DownloadLink$1.propTypes = {
-		message: import_prop_types$82.default.string.isRequired,
-		linkText: import_prop_types$82.default.string.isRequired,
-		onClick: import_prop_types$82.default.func.isRequired,
-		testId: import_prop_types$82.default.string
+		message: import_prop_types$83.default.string.isRequired,
+		linkText: import_prop_types$83.default.string.isRequired,
+		onClick: import_prop_types$83.default.func.isRequired,
+		testId: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -19280,7 +19286,7 @@ init_use_cloud_kits_eligibility();
 			color: "text.secondary"
 		}, (0, _wordpress_i18n.__)("This usually takes a few moments.", "elementor"), /*#__PURE__*/ react.default.createElement("br", null), (0, _wordpress_i18n.__)("Don't close this window until the process is finished.", "elementor")));
 	}
-	ExportProcessing.propTypes = { statusText: import_prop_types$82.default.string.isRequired };
+	ExportProcessing.propTypes = { statusText: import_prop_types$83.default.string.isRequired };
 
 //#endregion
 //#region app/modules/import-export-customization/assets/js/shared/components/error/processing-error-dialog.js
@@ -19300,8 +19306,8 @@ init_use_cloud_kits_eligibility();
 	}
 	__name(Link$3, "Link");
 	Link$3.propTypes = {
-		href: import_prop_types$82.default.string.isRequired,
-		children: import_prop_types$82.default.node.isRequired
+		href: import_prop_types$83.default.string.isRequired,
+		children: import_prop_types$83.default.node.isRequired
 	};
 	var messagesContent = {
 		general: {
@@ -19452,10 +19458,10 @@ init_use_cloud_kits_eligibility();
 		}, resolveText()), /*#__PURE__*/ react.default.createElement(_elementor_ui.DialogActions, null, renderButtons()));
 	}
 	ProcessingErrorDialog.propTypes = {
-		error: import_prop_types$82.default.any,
-		handleClose: import_prop_types$82.default.func,
-		handleTryAgain: import_prop_types$82.default.func,
-		handleExportAsZip: import_prop_types$82.default.func
+		error: import_prop_types$83.default.any,
+		handleClose: import_prop_types$83.default.func,
+		handleTryAgain: import_prop_types$83.default.func,
+		handleExportAsZip: import_prop_types$83.default.func
 	};
 
 //#endregion
@@ -20044,15 +20050,15 @@ init_use_cloud_kits_eligibility();
 		}))));
 	};
 	DropZone.propTypes = {
-		className: import_prop_types$82.default.string,
-		onFileSelect: import_prop_types$82.default.func.isRequired,
-		onError: import_prop_types$82.default.func,
-		filetypes: import_prop_types$82.default.array,
-		isLoading: import_prop_types$82.default.bool,
-		error: import_prop_types$82.default.shape({ message: import_prop_types$82.default.string.isRequired }),
-		onButtonClick: import_prop_types$82.default.func,
-		onFileChoose: import_prop_types$82.default.func,
-		helperText: import_prop_types$82.default.string
+		className: import_prop_types$83.default.string,
+		onFileSelect: import_prop_types$83.default.func.isRequired,
+		onError: import_prop_types$83.default.func,
+		filetypes: import_prop_types$83.default.array,
+		isLoading: import_prop_types$83.default.bool,
+		error: import_prop_types$83.default.shape({ message: import_prop_types$83.default.string.isRequired }),
+		onButtonClick: import_prop_types$83.default.func,
+		onFileChoose: import_prop_types$83.default.func,
+		helperText: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -20061,7 +20067,7 @@ init_use_cloud_kits_eligibility();
 	init_asyncToGenerator();
 	init_slicedToArray();
 	init_apps_event_tracking();
-	function ownKeys$20(e, r) {
+	function ownKeys$24(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -20071,19 +20077,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$20, "ownKeys");
-	function _objectSpread$19(e) {
+	__name(ownKeys$24, "ownKeys");
+	function _objectSpread$23(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$20(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$24(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$20(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$24(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$19, "_objectSpread");
+	__name(_objectSpread$23, "_objectSpread");
 	function useUploadKit() {
 		var _useImportContext = useImportContext();
 		var data = _useImportContext.data;
@@ -20108,6 +20114,7 @@ init_use_cloud_kits_eligibility();
 				var id;
 				var source;
 				var fileUrl;
+				var nonce;
 				var response;
 				var result;
 				var _result$data;
@@ -20130,18 +20137,19 @@ init_use_cloud_kits_eligibility();
 								uploadData.append("e_import_file", data.file);
 							}
 							if (data.kitUploadParams) {
-								_data$kitUploadParams = data.kitUploadParams, id = _data$kitUploadParams.id, source = _data$kitUploadParams.source, fileUrl = _data$kitUploadParams.fileUrl;
+								_data$kitUploadParams = data.kitUploadParams, id = _data$kitUploadParams.id, source = _data$kitUploadParams.source, fileUrl = _data$kitUploadParams.fileUrl, nonce = _data$kitUploadParams.nonce;
 								uploadData = JSON.stringify({
 									referrer: source,
 									source,
 									kit_id: id,
-									file_url: fileUrl
+									file_url: fileUrl,
+									e_kit_library_nonce: nonce
 								});
 							}
 							_context.next = 1;
 							return fetch(uploadUrl, {
 								method: "POST",
-								headers: _objectSpread$19({ "X-WP-Nonce": ((_window$wpApiSettings = window.wpApiSettings) === null || _window$wpApiSettings === void 0 ? void 0 : _window$wpApiSettings.nonce) || "" }, "string" === typeof uploadData ? { "Content-Type": "application/json" } : null),
+								headers: _objectSpread$23({ "X-WP-Nonce": ((_window$wpApiSettings = window.wpApiSettings) === null || _window$wpApiSettings === void 0 ? void 0 : _window$wpApiSettings.nonce) || "" }, "string" === typeof uploadData ? { "Content-Type": "application/json" } : null),
 								body: uploadData
 							});
 						case 1:
@@ -20416,7 +20424,7 @@ init_use_cloud_kits_eligibility();
 	init_slicedToArray();
 	init_es$1();
 	init_apps_event_tracking();
-	function ownKeys$19(e, r) {
+	function ownKeys$23(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -20426,19 +20434,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$19, "ownKeys");
-	function _objectSpread$18(e) {
+	__name(ownKeys$23, "ownKeys");
+	function _objectSpread$22(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$19(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$23(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$19(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$23(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$18, "_objectSpread");
+	__name(_objectSpread$22, "_objectSpread");
 	function ImportComplete() {
 		var _data$uploadedData;
 		var _data$kitUploadParams;
@@ -20550,7 +20558,7 @@ init_use_cloud_kits_eligibility();
 		}, [runnersState]);
 		var getPluginsSummary = (0, react.useCallback)(function() {
 			var plugins = Array.isArray(runnersState === null || runnersState === void 0 ? void 0 : runnersState.plugins) ? runnersState === null || runnersState === void 0 ? void 0 : runnersState.plugins : Object.values((runnersState === null || runnersState === void 0 ? void 0 : runnersState.plugins) || {});
-			return runnersState !== null && runnersState !== void 0 && runnersState.plugins ? plugins.join(" | ") : (0, _wordpress_i18n.__)("No plugins imported", "elementor");
+			return plugins.length ? plugins.join(" | ") : (0, _wordpress_i18n.__)("No plugins imported", "elementor");
 		}, [runnersState === null || runnersState === void 0 ? void 0 : runnersState.plugins]);
 		var getSettingsSummary = (0, react.useCallback)(function() {
 			var _data$customization;
@@ -20609,11 +20617,12 @@ init_use_cloud_kits_eligibility();
 		(0, react.useEffect)(function() {
 			AppsEventTracking.sendPageViewsWebsiteTemplates(elementorCommon.eventsManager.config.secondaryLocations.kitLibrary.kitImportSummary);
 		}, []);
+		var skippedPlugins = (runnersState === null || runnersState === void 0 ? void 0 : runnersState.pluginsSkipped) || [];
 		var kitSource = (data === null || data === void 0 || (_data$kitUploadParams2 = data.kitUploadParams) === null || _data$kitUploadParams2 === void 0 ? void 0 : _data$kitUploadParams2.source) || "file";
 		var isFromKitsLibrary = "kit-library" === kitSource;
 		(0, react.useEffect)(function() {
 			var _uploadedData$manifes;
-			AppsEventTracking.sendImportKitCustomization(_objectSpread$18(_objectSpread$18(_objectSpread$18({
+			AppsEventTracking.sendImportKitCustomization(_objectSpread$22(_objectSpread$22(_objectSpread$22({
 				kit_source: kitSource,
 				kit_import_content: includes.includes("content"),
 				kit_import_templates: includes.includes("templates"),
@@ -20654,7 +20663,27 @@ init_use_cloud_kits_eligibility();
 		}), /*#__PURE__*/ react.default.createElement(CompleteSummary, {
 			summaryData,
 			testId: "import-complete-summary"
-		}), /*#__PURE__*/ react.default.createElement(_elementor_ui.Box, { mt: 2 }, /*#__PURE__*/ react.default.createElement(_elementor_ui.Stack, {
+		}), skippedPlugins.length > 0 && /*#__PURE__*/ react.default.createElement(_elementor_ui.Alert, {
+			severity: "warning",
+			sx: {
+				width: "100%",
+				textAlign: "start",
+				"& .MuiAlertTitle-root": { fontWeight: "bold" }
+			},
+			"data-testid": "import-complete-skipped-plugins"
+		}, /*#__PURE__*/ react.default.createElement(_elementor_ui.Box, null, /*#__PURE__*/ react.default.createElement(_elementor_ui.AlertTitle, null, (0, _wordpress_i18n.__)("Some plugins couldn’t be installed", "elementor")), /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, { variant: "body2" }, (0, _wordpress_i18n.__)("You don’t have permission to install or activate the following plugins:", "elementor")), /*#__PURE__*/ react.default.createElement(_elementor_ui.Box, {
+			component: "ul",
+			sx: {
+				my: 1,
+				paddingInlineStart: 2.5
+			}
+		}, skippedPlugins.map(function(pluginName) {
+			return /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, {
+				component: "li",
+				variant: "body2",
+				key: pluginName
+			}, pluginName);
+		})), /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, { variant: "body2" }, (0, _wordpress_i18n.__)("Contact your site administrator to install or activate these plugins.", "elementor")))), /*#__PURE__*/ react.default.createElement(_elementor_ui.Box, { mt: 2 }, /*#__PURE__*/ react.default.createElement(_elementor_ui.Stack, {
 			direction: "row",
 			justifyContent: "center",
 			alignItems: "center",
@@ -20811,6 +20840,29 @@ init_use_cloud_kits_eligibility();
 	init_defineProperty$1();
 	init_slicedToArray();
 	init_asyncToGenerator();
+	function ownKeys$22(e, r) {
+		var t = Object.keys(e);
+		if (Object.getOwnPropertySymbols) {
+			var o = Object.getOwnPropertySymbols(e);
+			r && (o = o.filter(function(r) {
+				return Object.getOwnPropertyDescriptor(e, r).enumerable;
+			})), t.push.apply(t, o);
+		}
+		return t;
+	}
+	__name(ownKeys$22, "ownKeys");
+	function _objectSpread$21(e) {
+		for (var r = 1; r < arguments.length; r++) {
+			var t = null != arguments[r] ? arguments[r] : {};
+			r % 2 ? ownKeys$22(Object(t), !0).forEach(function(r) {
+				_defineProperty$1(e, r, t[r]);
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$22(Object(t)).forEach(function(r) {
+				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+			});
+		}
+		return e;
+	}
+	__name(_objectSpread$21, "_objectSpread");
 	function _createForOfIteratorHelper$1(r, e) {
 		var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
 		if (!t) {
@@ -20956,8 +21008,10 @@ init_use_cloud_kits_eligibility();
 				var _step;
 				var runner;
 				var _result$data$imported;
+				var _result$data$imported2;
 				var result;
 				var runnerKey;
+				var pluginsSkipped;
 				var endTime;
 				var millisecondsToSeconds;
 				var importDuration;
@@ -20997,9 +21051,10 @@ init_use_cloud_kits_eligibility();
 						case 5:
 							result = _context.sent;
 							runnerKey = "elementor-content" === runner ? "content" : runner;
+							pluginsSkipped = ((_result$data$imported = result.data.imported_data) === null || _result$data$imported === void 0 ? void 0 : _result$data$imported.plugins_skipped) || result.data.plugins_skipped;
 							dispatch({
 								type: "SET_RUNNERS_STATE",
-								payload: _defineProperty$1({}, runnerKey, ((_result$data$imported = result.data.imported_data) === null || _result$data$imported === void 0 ? void 0 : _result$data$imported[runnerKey]) || result.data[runnerKey])
+								payload: _objectSpread$21(_defineProperty$1({}, runnerKey, ((_result$data$imported2 = result.data.imported_data) === null || _result$data$imported2 === void 0 ? void 0 : _result$data$imported2[runnerKey]) || result.data[runnerKey]), pluginsSkipped && { pluginsSkipped })
 							});
 							_context.next = 7;
 							break;
@@ -21144,8 +21199,8 @@ init_use_cloud_kits_eligibility();
 		}, name, " ", status));
 	}
 	PluginStatusItem.propTypes = {
-		name: import_prop_types$82.default.string.isRequired,
-		status: import_prop_types$82.default.string
+		name: import_prop_types$83.default.string.isRequired,
+		status: import_prop_types$83.default.string
 	};
 
 //#endregion
@@ -21154,9 +21209,12 @@ init_use_cloud_kits_eligibility();
 	function PluginActivation(_ref) {
 		var _data$uploadedData;
 		var plugins = _ref.plugins;
+		var _ref$skippedPlugins = _ref.skippedPlugins;
+		var skippedPlugins = _ref$skippedPlugins === void 0 ? [] : _ref$skippedPlugins;
 		var data = useImportContext().data;
 		var pluginsToActivate = ((_data$uploadedData = data.uploadedData) === null || _data$uploadedData === void 0 || (_data$uploadedData = _data$uploadedData.manifest) === null || _data$uploadedData === void 0 || (_data$uploadedData = _data$uploadedData.plugins) === null || _data$uploadedData === void 0 ? void 0 : _data$uploadedData.filter(function(plugin) {
 			var _data$customization;
+			if (skippedPlugins.includes(plugin.name)) return false;
 			if (data !== null && data !== void 0 && (_data$customization = data.customization) !== null && _data$customization !== void 0 && _data$customization.plugins) return true === data.customization.plugins[plugin.plugin];
 			return true;
 		})) || [];
@@ -21186,7 +21244,10 @@ init_use_cloud_kits_eligibility();
 			});
 		}))));
 	}
-	PluginActivation.propTypes = { plugins: import_prop_types$82.default.arrayOf(import_prop_types$82.default.string) };
+	PluginActivation.propTypes = {
+		plugins: import_prop_types$83.default.arrayOf(import_prop_types$83.default.string),
+		skippedPlugins: import_prop_types$83.default.arrayOf(import_prop_types$83.default.string)
+	};
 
 //#endregion
 //#region app/modules/import-export-customization/assets/js/import/pages/import-process.js
@@ -21235,7 +21296,10 @@ init_use_cloud_kits_eligibility();
 		}, status === IMPORT_PROCESSING_STATUS.IN_PROGRESS && !error && /*#__PURE__*/ react.default.createElement(react.default.Fragment, null, /*#__PURE__*/ react.default.createElement(_elementor_ui.Stack, {
 			spacing: 3,
 			alignItems: "center"
-		}, /*#__PURE__*/ react.default.createElement(_elementor_ui.CircularProgress, { size: 30 }), /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, { variant: "h5" }, (0, _wordpress_i18n.__)("Setting up your website template...", "elementor")), /*#__PURE__*/ react.default.createElement(_elementor_ui.Stack, null, /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, { variant: "subtitle1" }, (0, _wordpress_i18n.__)("This usually takes a few moments.", "elementor")), /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, { variant: "subtitle1" }, (0, _wordpress_i18n.__)("Don't close this window until the process is finished.", "elementor")))), /*#__PURE__*/ react.default.createElement(PluginActivation, { plugins: runnersState === null || runnersState === void 0 ? void 0 : runnersState.plugins })), /*#__PURE__*/ react.default.createElement(ProcessingErrorDialog, {
+		}, /*#__PURE__*/ react.default.createElement(_elementor_ui.CircularProgress, { size: 30 }), /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, { variant: "h5" }, (0, _wordpress_i18n.__)("Setting up your website template...", "elementor")), /*#__PURE__*/ react.default.createElement(_elementor_ui.Stack, null, /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, { variant: "subtitle1" }, (0, _wordpress_i18n.__)("This usually takes a few moments.", "elementor")), /*#__PURE__*/ react.default.createElement(_elementor_ui.Typography, { variant: "subtitle1" }, (0, _wordpress_i18n.__)("Don't close this window until the process is finished.", "elementor")))), /*#__PURE__*/ react.default.createElement(PluginActivation, {
+			plugins: runnersState === null || runnersState === void 0 ? void 0 : runnersState.plugins,
+			skippedPlugins: runnersState === null || runnersState === void 0 ? void 0 : runnersState.pluginsSkipped
+		})), /*#__PURE__*/ react.default.createElement(ProcessingErrorDialog, {
 			error,
 			handleClose: function handleCloseError() {
 				if (attemptRedirect()) return;
@@ -21576,7 +21640,7 @@ init_use_cloud_kits_eligibility();
 	init_possibleConstructorReturn();
 	init_getPrototypeOf();
 	init_inherits();
-	function ownKeys$18(e, r) {
+	function ownKeys$21(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -21586,19 +21650,19 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	__name(ownKeys$18, "ownKeys");
-	function _objectSpread$17(e) {
+	__name(ownKeys$21, "ownKeys");
+	function _objectSpread$20(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$18(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$21(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$18(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$21(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	__name(_objectSpread$17, "_objectSpread");
+	__name(_objectSpread$20, "_objectSpread");
 	function _callSuper$8(t, o, e) {
 		return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct$8() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e));
 	}
@@ -21626,7 +21690,7 @@ init_use_cloud_kits_eligibility();
 		}, {
 			key: "defaultCommands",
 			value: function defaultCommands() {
-				return _objectSpread$17({}, [
+				return _objectSpread$20({}, [
 					"apply-kit",
 					"approve-import",
 					"approve-selection",
@@ -21681,7 +21745,7 @@ init_use_cloud_kits_eligibility();
 					"cloud-import",
 					"cloud-delete"
 				].reduce(function(allCommands, command) {
-					return _objectSpread$17(_objectSpread$17({}, allCommands), {}, _defineProperty$1({}, command, function() {}));
+					return _objectSpread$20(_objectSpread$20({}, allCommands), {}, _defineProperty$1({}, command, function() {}));
 				}, {}));
 			}
 		}]);
@@ -21878,9 +21942,9 @@ init_use_cloud_kits_eligibility();
 			className: "e-kit-library__error-screen-description"
 		}, props.description, " ", " ", !props.newLineButton && /*#__PURE__*/ react.default.createElement(ErrorScreenButton, props.button)), props.newLineButton && /*#__PURE__*/ react.default.createElement(ErrorScreenButton, props.button));
 	}
-	var import_prop_types$65, ErrorScreenButton;
+	var import_prop_types$66, ErrorScreenButton;
 	var init_error_screen = __esmMin((() => {
-		import_prop_types$65 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$66 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_error_screen$1();
 		ErrorScreenButton = function ErrorScreenButton(props) {
 			return /*#__PURE__*/ react.default.createElement(_elementor_app_ui.Button, {
@@ -21895,18 +21959,18 @@ init_use_cloud_kits_eligibility();
 			});
 		};
 		ErrorScreenButton.propTypes = {
-			text: import_prop_types$65.default.string,
-			action: import_prop_types$65.default.func,
-			url: import_prop_types$65.default.string,
-			target: import_prop_types$65.default.string,
-			color: import_prop_types$65.default.oneOf([
+			text: import_prop_types$66.default.string,
+			action: import_prop_types$66.default.func,
+			url: import_prop_types$66.default.string,
+			target: import_prop_types$66.default.string,
+			color: import_prop_types$66.default.oneOf([
 				"primary",
 				"secondary",
 				"cta",
 				"link",
 				"disabled"
 			]),
-			variant: import_prop_types$65.default.oneOf([
+			variant: import_prop_types$66.default.oneOf([
 				"contained",
 				"underlined",
 				"outlined",
@@ -21914,23 +21978,23 @@ init_use_cloud_kits_eligibility();
 			])
 		};
 		ErrorScreen.propTypes = {
-			title: import_prop_types$65.default.string,
-			description: import_prop_types$65.default.string,
-			newLineButton: import_prop_types$65.default.bool,
-			button: import_prop_types$65.default.shape({
-				text: import_prop_types$65.default.string,
-				action: import_prop_types$65.default.func,
-				url: import_prop_types$65.default.string,
-				target: import_prop_types$65.default.string,
-				category: import_prop_types$65.default.string,
-				color: import_prop_types$65.default.oneOf([
+			title: import_prop_types$66.default.string,
+			description: import_prop_types$66.default.string,
+			newLineButton: import_prop_types$66.default.bool,
+			button: import_prop_types$66.default.shape({
+				text: import_prop_types$66.default.string,
+				action: import_prop_types$66.default.func,
+				url: import_prop_types$66.default.string,
+				target: import_prop_types$66.default.string,
+				category: import_prop_types$66.default.string,
+				color: import_prop_types$66.default.oneOf([
 					"primary",
 					"secondary",
 					"cta",
 					"link",
 					"disabled"
 				]),
-				variant: import_prop_types$65.default.oneOf([
+				variant: import_prop_types$66.default.oneOf([
 					"contained",
 					"underlined",
 					"outlined",
@@ -21965,15 +22029,15 @@ init_use_cloud_kits_eligibility();
 			style: props.style
 		}, props.children);
 	}
-	var import_prop_types$64;
+	var import_prop_types$65;
 	var init_badge = __esmMin((() => {
-		import_prop_types$64 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$65 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_badge$1();
 		Badge.propTypes = {
-			children: import_prop_types$64.default.node,
-			className: import_prop_types$64.default.string,
-			style: import_prop_types$64.default.object,
-			variant: import_prop_types$64.default.oneOf(["sm", "md"])
+			children: import_prop_types$65.default.node,
+			className: import_prop_types$65.default.string,
+			style: import_prop_types$65.default.object,
+			variant: import_prop_types$65.default.oneOf(["sm", "md"])
 		};
 		Badge.defaultProps = {
 			className: "",
@@ -22122,7 +22186,7 @@ init_use_cloud_kits_eligibility();
 
 //#endregion
 //#region app/modules/kit-library/assets/js/models/taxonomy-transformer.js
-	function ownKeys$17(e, r) {
+	function ownKeys$20(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -22132,12 +22196,12 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	function _objectSpread$16(e) {
+	function _objectSpread$19(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$17(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$20(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$17(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$20(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -22151,7 +22215,7 @@ init_use_cloud_kits_eligibility();
 				return _ref.key === formattedTaxonomy.type;
 			});
 			if (!taxonomyType) return map;
-			if (!map[formattedTaxonomy.type]) map[formattedTaxonomy.type] = _objectSpread$16({}, taxonomyType);
+			if (!map[formattedTaxonomy.type]) map[formattedTaxonomy.type] = _objectSpread$19({}, taxonomyType);
 			if (!map[formattedTaxonomy.type].data.find(function(_ref2) {
 				return _ref2.text === formattedTaxonomy.text;
 			})) map[formattedTaxonomy.type].data.push(formattedTaxonomy);
@@ -22195,8 +22259,8 @@ init_use_cloud_kits_eligibility();
 		init_defineProperty$1();
 		init_tiers();
 		init_taxonomy();
-		__name(ownKeys$17, "ownKeys");
-		__name(_objectSpread$16, "_objectSpread");
+		__name(ownKeys$20, "ownKeys");
+		__name(_objectSpread$19, "_objectSpread");
 		FREE = "free";
 		ESSENTIAL = "essential";
 		ADVANCED = "advanced";
@@ -22239,22 +22303,22 @@ init_use_cloud_kits_eligibility();
 			}
 		}));
 	}
-	var import_prop_types$63;
+	var import_prop_types$64;
 	var init_filter_indication_text = __esmMin((() => {
-		import_prop_types$63 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$64 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_use_selected_taxonomies();
 		init_badge();
 		init_filter_indication_text$1();
 		init_taxonomy_transformer();
 		FilterIndicationText.propTypes = {
-			queryParams: import_prop_types$63.default.shape({
-				search: import_prop_types$63.default.string,
-				taxonomies: import_prop_types$63.default.objectOf(import_prop_types$63.default.arrayOf(import_prop_types$63.default.string)),
-				favorite: import_prop_types$63.default.bool
+			queryParams: import_prop_types$64.default.shape({
+				search: import_prop_types$64.default.string,
+				taxonomies: import_prop_types$64.default.objectOf(import_prop_types$64.default.arrayOf(import_prop_types$64.default.string)),
+				favorite: import_prop_types$64.default.bool
 			}),
-			resultCount: import_prop_types$63.default.number.isRequired,
-			onClear: import_prop_types$63.default.func.isRequired,
-			onRemoveTag: import_prop_types$63.default.func.isRequired
+			resultCount: import_prop_types$64.default.number.isRequired,
+			onClear: import_prop_types$64.default.func.isRequired,
+			onRemoveTag: import_prop_types$64.default.func.isRequired
 		};
 	}));
 
@@ -22268,13 +22332,13 @@ init_use_cloud_kits_eligibility();
 		var children = _ref.children;
 		return /*#__PURE__*/ react.default.createElement(ReturnToContext.Provider, { value }, children);
 	}
-	var import_prop_types$62, ReturnToContext;
+	var import_prop_types$63, ReturnToContext;
 	var init_return_to_context = __esmMin((() => {
-		import_prop_types$62 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$63 = /* @__PURE__ */ __toESM(require_prop_types());
 		ReturnToContext = (0, react.createContext)(null);
 		ReturnToProvider.propTypes = {
-			children: import_prop_types$62.default.any,
-			value: import_prop_types$62.default.string
+			children: import_prop_types$63.default.any,
+			value: import_prop_types$63.default.string
 		};
 	}));
 
@@ -22303,20 +22367,20 @@ init_use_cloud_kits_eligibility();
 			onClose
 		})));
 	}
-	var import_prop_types$61;
+	var import_prop_types$62;
 	var init_header$1 = __esmMin((() => {
-		import_prop_types$61 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$62 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_header_buttons();
 		init_return_to_context();
 		init_redirect();
 		__name(Header$1, "Header");
 		Header$1.propTypes = {
-			startColumn: import_prop_types$61.default.node,
-			endColumn: import_prop_types$61.default.node,
-			centerColumn: import_prop_types$61.default.node,
-			buttons: import_prop_types$61.default.arrayOf(import_prop_types$61.default.object),
-			kitName: import_prop_types$61.default.string,
-			pageId: import_prop_types$61.default.string
+			startColumn: import_prop_types$62.default.node,
+			endColumn: import_prop_types$62.default.node,
+			centerColumn: import_prop_types$62.default.node,
+			buttons: import_prop_types$62.default.arrayOf(import_prop_types$62.default.object),
+			kitName: import_prop_types$62.default.string,
+			pageId: import_prop_types$62.default.string
 		};
 	}));
 
@@ -22398,17 +22462,17 @@ init_use_cloud_kits_eligibility();
 			color: "link"
 		}), " ", (0, _wordpress_i18n.__)("about using templates", "elementor")))));
 	}
-	var import_prop_types$60;
+	var import_prop_types$61;
 	var init_index_header = __esmMin((() => {
-		import_prop_types$60 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$61 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_slicedToArray();
 		init_header$1();
 		init_es$1();
 		init_popover_dialog();
 		init_index_header$1();
 		IndexHeader.propTypes = {
-			refetch: import_prop_types$60.default.func.isRequired,
-			isFetching: import_prop_types$60.default.bool
+			refetch: import_prop_types$61.default.func.isRequired,
+			isFetching: import_prop_types$61.default.bool
 		};
 	}));
 
@@ -22425,16 +22489,16 @@ init_use_cloud_kits_eligibility();
 			});
 		}), props.tagsFilterSlot);
 	}
-	var import_prop_types$59;
+	var import_prop_types$60;
 	var init_index_sidebar = __esmMin((() => {
-		import_prop_types$59 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$60 = /* @__PURE__ */ __toESM(require_prop_types());
 		IndexSidebar.propTypes = {
-			tagsFilterSlot: import_prop_types$59.default.node,
-			menuItems: import_prop_types$59.default.arrayOf(import_prop_types$59.default.shape({
-				label: import_prop_types$59.default.string,
-				icon: import_prop_types$59.default.string,
-				isActive: import_prop_types$59.default.bool,
-				url: import_prop_types$59.default.string
+			tagsFilterSlot: import_prop_types$60.default.node,
+			menuItems: import_prop_types$60.default.arrayOf(import_prop_types$60.default.shape({
+				label: import_prop_types$60.default.string,
+				icon: import_prop_types$60.default.string,
+				isActive: import_prop_types$60.default.bool,
+				url: import_prop_types$60.default.string
 			}))
 		};
 	}));
@@ -22617,7 +22681,7 @@ init_use_cloud_kits_eligibility();
 
 //#endregion
 //#region app/modules/kit-library/assets/js/hooks/use-kits.js
-	function ownKeys$16(e, r) {
+	function ownKeys$19(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -22627,12 +22691,12 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	function _objectSpread$15(e) {
+	function _objectSpread$18(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$16(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$19(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$16(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$19(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -22665,7 +22729,7 @@ init_use_cloud_kits_eligibility();
 		var force = _useState2[0];
 		var setForce = _useState2[1];
 		var _useState4 = _slicedToArray((0, react.useState)(function() {
-			return _objectSpread$15(_objectSpread$15({ ready: false }, defaultQueryParams$1), initialQueryParams);
+			return _objectSpread$18(_objectSpread$18({ ready: false }, defaultQueryParams$1), initialQueryParams);
 		}), 2);
 		var queryParams = _useState4[0];
 		var setQueryParams = _useState4[1];
@@ -22673,7 +22737,7 @@ init_use_cloud_kits_eligibility();
 			return setForce(true);
 		}, [setForce]);
 		var clearQueryParams = (0, react.useCallback)(function() {
-			return setQueryParams(_objectSpread$15(_objectSpread$15({ ready: true }, defaultQueryParams$1), initialQueryParams));
+			return setQueryParams(_objectSpread$18(_objectSpread$18({ ready: true }, defaultQueryParams$1), initialQueryParams));
 		}, [setQueryParams]);
 		var query = useQuery([KEY$5], function() {
 			return fetchKits$1(force);
@@ -22691,7 +22755,7 @@ init_use_cloud_kits_eligibility();
 				return setForce(false);
 			});
 		}, [force]);
-		return _objectSpread$15(_objectSpread$15({}, query), {}, {
+		return _objectSpread$18(_objectSpread$18({}, query), {}, {
 			data,
 			queryParams,
 			setQueryParams,
@@ -22711,15 +22775,15 @@ init_use_cloud_kits_eligibility();
 		init_taxonomy_transformer();
 		init_es();
 		init_utils$2();
-		__name(ownKeys$16, "ownKeys");
-		__name(_objectSpread$15, "_objectSpread");
+		__name(ownKeys$19, "ownKeys");
+		__name(_objectSpread$18, "_objectSpread");
 		KEY$5 = "kits";
 		defaultQueryParams$1 = {
 			favorite: false,
 			search: "",
 			taxonomies: TaxonomyTypes.reduce(function(current, _ref) {
 				var key = _ref.key;
-				return _objectSpread$15(_objectSpread$15({}, current), {}, _defineProperty$1({}, key, []));
+				return _objectSpread$18(_objectSpread$18({}, current), {}, _defineProperty$1({}, key, []));
 			}, {}),
 			order: {
 				direction: "asc",
@@ -22889,7 +22953,7 @@ init_use_cloud_kits_eligibility();
 
 //#endregion
 //#region app/modules/kit-library/assets/js/hooks/use-kit-library-tracking.js
-	function ownKeys$15(e, r) {
+	function ownKeys$18(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -22899,12 +22963,12 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	function _objectSpread$14(e) {
+	function _objectSpread$17(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$15(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$18(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$15(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$18(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -22914,8 +22978,8 @@ init_use_cloud_kits_eligibility();
 	var init_use_kit_library_tracking = __esmMin((() => {
 		init_defineProperty$1();
 		init_events_config();
-		__name(ownKeys$15, "ownKeys");
-		__name(_objectSpread$14, "_objectSpread");
+		__name(ownKeys$18, "ownKeys");
+		__name(_objectSpread$17, "_objectSpread");
 		SESSION_TIMEOUT = 1800 * 1e3;
 		useKitLibraryTracking = function useKitLibraryTracking() {
 			var sessionStartTime = (0, react.useRef)(Date.now());
@@ -22948,7 +23012,7 @@ init_use_cloud_kits_eligibility();
 			}, []);
 			var addTriggerToProperties = (0, react.useCallback)(function(properties, trigger) {
 				if (!trigger) return properties;
-				return _objectSpread$14(_objectSpread$14({}, properties), {}, { trigger: eventsConfig.triggers[trigger] || trigger });
+				return _objectSpread$17(_objectSpread$17({}, properties), {}, { trigger: eventsConfig.triggers[trigger] || trigger });
 			}, []);
 			var trackWithActivity = (0, react.useCallback)(function(eventName, properties) {
 				var callback = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : null;
@@ -23183,10 +23247,10 @@ init_use_cloud_kits_eligibility();
 
 //#endregion
 //#region app/modules/kit-library/assets/js/context/tracking-context.js
-	var import_prop_types$58, TrackingContext, TrackingProvider, useTracking;
+	var import_prop_types$59, TrackingContext, TrackingProvider, useTracking;
 	var init_tracking_context = __esmMin((() => {
 		init_use_kit_library_tracking();
-		import_prop_types$58 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$59 = /* @__PURE__ */ __toESM(require_prop_types());
 		TrackingContext = (0, react.createContext)();
 		TrackingProvider = function TrackingProvider(_ref) {
 			var children = _ref.children;
@@ -23202,7 +23266,7 @@ init_use_cloud_kits_eligibility();
 			if (!context) throw new Error("useTracking must be used within a TrackingProvider");
 			return context;
 		};
-		TrackingProvider.propTypes = { children: import_prop_types$58.default.node };
+		TrackingProvider.propTypes = { children: import_prop_types$59.default.node };
 	}));
 
 //#endregion
@@ -23242,25 +23306,25 @@ init_use_cloud_kits_eligibility();
 			}
 		});
 	}
-	var import_prop_types$57;
+	var import_prop_types$58;
 	var init_favorites_actions = __esmMin((() => {
-		import_prop_types$57 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$58 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_use_kit_favorites_mutations();
 		init_tracking_context();
 		init_favorites_actions$1();
 		FavoritesActions.propTypes = {
-			isFavorite: import_prop_types$57.default.bool,
-			id: import_prop_types$57.default.string,
-			name: import_prop_types$57.default.string,
-			source: import_prop_types$57.default.string,
-			index: import_prop_types$57.default.number,
-			queryParams: import_prop_types$57.default.string
+			isFavorite: import_prop_types$58.default.bool,
+			id: import_prop_types$58.default.string,
+			name: import_prop_types$58.default.string,
+			source: import_prop_types$58.default.string,
+			index: import_prop_types$58.default.number,
+			queryParams: import_prop_types$58.default.string
 		};
 	}));
 
 //#endregion
 //#region app/modules/kit-library/assets/js/context/settings-context.js
-	function ownKeys$14(e, r) {
+	function ownKeys$17(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -23270,12 +23334,12 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	function _objectSpread$13(e) {
+	function _objectSpread$16(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$14(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$17(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$14(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$17(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -23302,7 +23366,7 @@ init_use_cloud_kits_eligibility();
 		var setSettings = _useState2[1];
 		var updateSettings = (0, react.useCallback)(function(newSettings) {
 			setSettings(function(prev) {
-				return _objectSpread$13(_objectSpread$13({}, prev), newSettings);
+				return _objectSpread$16(_objectSpread$16({}, prev), newSettings);
 			});
 		}, [setSettings]);
 		(0, react.useEffect)(function() {
@@ -23314,17 +23378,17 @@ init_use_cloud_kits_eligibility();
 			updateSettings
 		} }, props.children);
 	}
-	var import_prop_types$56, SettingsContext;
+	var import_prop_types$57, SettingsContext;
 	var init_settings_context = __esmMin((() => {
-		import_prop_types$56 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$57 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_defineProperty$1();
 		init_slicedToArray();
-		__name(ownKeys$14, "ownKeys");
-		__name(_objectSpread$13, "_objectSpread");
+		__name(ownKeys$17, "ownKeys");
+		__name(_objectSpread$16, "_objectSpread");
 		SettingsContext = (0, react.createContext)({});
 		SettingsProvider.propTypes = {
-			children: import_prop_types$56.default.any,
-			value: import_prop_types$56.default.object.isRequired
+			children: import_prop_types$57.default.any,
+			value: import_prop_types$57.default.object.isRequired
 		};
 	}));
 
@@ -23386,9 +23450,9 @@ init_use_cloud_kits_eligibility();
 
 //#endregion
 //#region app/modules/kit-library/assets/js/components/kit-list-item.js
-	var import_prop_types$55, KitListItem, kit_list_item_default;
+	var import_prop_types$56, KitListItem, kit_list_item_default;
 	var init_kit_list_item = __esmMin((() => {
-		import_prop_types$55 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$56 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_badge();
 		init_favorites_actions();
 		init_kit();
@@ -23446,10 +23510,10 @@ init_use_cloud_kits_eligibility();
 			}))))));
 		};
 		KitListItem.propTypes = {
-			model: import_prop_types$55.default.instanceOf(Kit).isRequired,
-			index: import_prop_types$55.default.number,
-			queryParams: import_prop_types$55.default.string,
-			source: import_prop_types$55.default.string
+			model: import_prop_types$56.default.instanceOf(Kit).isRequired,
+			index: import_prop_types$56.default.number,
+			queryParams: import_prop_types$56.default.string,
+			source: import_prop_types$56.default.string
 		};
 		kit_list_item_default = react.default.memo(KitListItem);
 	}));
@@ -23503,16 +23567,16 @@ init_use_cloud_kits_eligibility();
 			});
 		}));
 	}
-	var import_prop_types$54;
+	var import_prop_types$55;
 	var init_kit_list = __esmMin((() => {
-		import_prop_types$54 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$55 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_kit();
 		init_kit_list_item();
 		init_new_page_kit_list_item();
 		KitList.propTypes = {
-			data: import_prop_types$54.default.arrayOf(import_prop_types$54.default.instanceOf(Kit)),
-			queryParams: import_prop_types$54.default.shape({ search: import_prop_types$54.default.string }),
-			source: import_prop_types$54.default.string
+			data: import_prop_types$55.default.arrayOf(import_prop_types$55.default.instanceOf(Kit)),
+			queryParams: import_prop_types$55.default.shape({ search: import_prop_types$55.default.string }),
+			source: import_prop_types$55.default.string
 		};
 	}));
 
@@ -23521,15 +23585,15 @@ init_use_cloud_kits_eligibility();
 	function Index$1(props) {
 		return /*#__PURE__*/ react.default.createElement("div", { className: "eps-app__lightbox" }, /*#__PURE__*/ react.default.createElement("div", { className: "eps-app" }, props.header, /*#__PURE__*/ react.default.createElement("div", { className: "eps-app__main" }, props.sidebar && /*#__PURE__*/ react.default.createElement(Sidebar, null, props.sidebar), props.children)));
 	}
-	var import_prop_types$53;
+	var import_prop_types$54;
 	var init_layout$1 = __esmMin((() => {
-		import_prop_types$53 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$54 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_sidebar();
 		__name(Index$1, "Index");
 		Index$1.propTypes = {
-			header: import_prop_types$53.default.node,
-			sidebar: import_prop_types$53.default.node,
-			children: import_prop_types$53.default.node
+			header: import_prop_types$54.default.node,
+			sidebar: import_prop_types$54.default.node,
+			children: import_prop_types$54.default.node
 		};
 	}));
 
@@ -23542,11 +23606,11 @@ init_use_cloud_kits_eligibility();
 	function PageLoader(props) {
 		return /*#__PURE__*/ react.default.createElement("div", { className: "e-kit-library__page-loader ".concat(props.className) }, /*#__PURE__*/ react.default.createElement(_elementor_app_ui.Icon, { className: "eicon-loading eicon-animation-spin" }));
 	}
-	var import_prop_types$52;
+	var import_prop_types$53;
 	var init_page_loader = __esmMin((() => {
-		import_prop_types$52 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$53 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_page_loader$1();
-		PageLoader.propTypes = { className: import_prop_types$52.default.string };
+		PageLoader.propTypes = { className: import_prop_types$53.default.string };
 		PageLoader.defaultProps = { className: "" };
 	}));
 
@@ -23599,19 +23663,19 @@ init_use_cloud_kits_eligibility();
 			}
 		}));
 	}
-	var import_prop_types$51;
+	var import_prop_types$52;
 	var init_search_input = __esmMin((() => {
-		import_prop_types$51 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$52 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_slicedToArray();
 		init_use_debounced_callback();
 		init_search_input$1();
 		SearchInput.propTypes = {
-			placeholder: import_prop_types$51.default.string,
-			value: import_prop_types$51.default.string.isRequired,
-			onChange: import_prop_types$51.default.func.isRequired,
-			className: import_prop_types$51.default.string,
-			size: import_prop_types$51.default.oneOf(["md", "sm"]),
-			debounceTimeout: import_prop_types$51.default.number
+			placeholder: import_prop_types$52.default.string,
+			value: import_prop_types$52.default.string.isRequired,
+			onChange: import_prop_types$52.default.func.isRequired,
+			className: import_prop_types$52.default.string,
+			size: import_prop_types$52.default.oneOf(["md", "sm"]),
+			debounceTimeout: import_prop_types$52.default.number
 		};
 		SearchInput.defaultProps = {
 			className: "",
@@ -23675,24 +23739,24 @@ init_use_cloud_kits_eligibility();
 			}
 		}));
 	}
-	var import_prop_types$50;
+	var import_prop_types$51;
 	var init_sort_select = __esmMin((() => {
-		import_prop_types$50 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$51 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_slicedToArray();
 		init_sort_select$1();
 		SortSelect.propTypes = {
-			options: import_prop_types$50.default.arrayOf(import_prop_types$50.default.shape({
-				label: import_prop_types$50.default.string.isRequired,
-				value: import_prop_types$50.default.oneOfType([import_prop_types$50.default.string, import_prop_types$50.default.number]).isRequired
+			options: import_prop_types$51.default.arrayOf(import_prop_types$51.default.shape({
+				label: import_prop_types$51.default.string.isRequired,
+				value: import_prop_types$51.default.oneOfType([import_prop_types$51.default.string, import_prop_types$51.default.number]).isRequired
 			})).isRequired,
-			value: import_prop_types$50.default.shape({
-				direction: import_prop_types$50.default.oneOf(["asc", "desc"]).isRequired,
-				by: import_prop_types$50.default.string.isRequired
+			value: import_prop_types$51.default.shape({
+				direction: import_prop_types$51.default.oneOf(["asc", "desc"]).isRequired,
+				by: import_prop_types$51.default.string.isRequired
 			}).isRequired,
-			onChange: import_prop_types$50.default.func.isRequired,
-			onChangeSortValue: import_prop_types$50.default.func,
-			onSortSelectOpen: import_prop_types$50.default.func,
-			onChangeSortDirection: import_prop_types$50.default.func
+			onChange: import_prop_types$51.default.func.isRequired,
+			onChangeSortValue: import_prop_types$51.default.func,
+			onSortSelectOpen: import_prop_types$51.default.func,
+			onChangeSortDirection: import_prop_types$51.default.func
 		};
 	}));
 
@@ -23717,17 +23781,17 @@ init_use_cloud_kits_eligibility();
 			}
 		}, /*#__PURE__*/ react.default.createElement("span", null, props.title), /*#__PURE__*/ react.default.createElement("i", { className: "eicon-chevron-right eps-collapse__icon" })), /*#__PURE__*/ react.default.createElement("div", { className: "eps-collapse__content" }, props.children));
 	}
-	var import_prop_types$49;
+	var import_prop_types$50;
 	var init_collapse = __esmMin((() => {
-		import_prop_types$49 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$50 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_collapse$1();
 		Collapse.propTypes = {
-			isOpen: import_prop_types$49.default.bool,
-			onChange: import_prop_types$49.default.func,
-			className: import_prop_types$49.default.string,
-			title: import_prop_types$49.default.node,
-			onClick: import_prop_types$49.default.func,
-			children: import_prop_types$49.default.oneOfType([import_prop_types$49.default.node, import_prop_types$49.default.arrayOf(import_prop_types$49.default.node)])
+			isOpen: import_prop_types$50.default.bool,
+			onChange: import_prop_types$50.default.func,
+			className: import_prop_types$50.default.string,
+			title: import_prop_types$50.default.node,
+			onClick: import_prop_types$50.default.func,
+			children: import_prop_types$50.default.oneOfType([import_prop_types$50.default.node, import_prop_types$50.default.arrayOf(import_prop_types$50.default.node)])
 		};
 		Collapse.defaultProps = {
 			className: "",
@@ -23737,9 +23801,9 @@ init_use_cloud_kits_eligibility();
 
 //#endregion
 //#region app/modules/kit-library/assets/js/components/taxonomies-filter-list.js
-	var import_prop_types$48, MIN_TAGS_LENGTH_FOR_SEARCH_INPUT, TaxonomiesFilterList, taxonomies_filter_list_default;
+	var import_prop_types$49, MIN_TAGS_LENGTH_FOR_SEARCH_INPUT, TaxonomiesFilterList, taxonomies_filter_list_default;
 	var init_taxonomies_filter_list = __esmMin((() => {
-		import_prop_types$48 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$49 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_toConsumableArray();
 		init_slicedToArray();
 		init_taxonomy();
@@ -23800,17 +23864,17 @@ init_use_cloud_kits_eligibility();
 			})));
 		};
 		TaxonomiesFilterList.propTypes = {
-			taxonomiesByType: import_prop_types$48.default.shape({
-				key: import_prop_types$48.default.string,
-				label: import_prop_types$48.default.string,
-				data: import_prop_types$48.default.arrayOf(import_prop_types$48.default.instanceOf(Taxonomy)),
-				isOpenByDefault: import_prop_types$48.default.bool
+			taxonomiesByType: import_prop_types$49.default.shape({
+				key: import_prop_types$49.default.string,
+				label: import_prop_types$49.default.string,
+				data: import_prop_types$49.default.arrayOf(import_prop_types$49.default.instanceOf(Taxonomy)),
+				isOpenByDefault: import_prop_types$49.default.bool
 			}),
-			selected: import_prop_types$48.default.objectOf(import_prop_types$48.default.arrayOf(import_prop_types$48.default.string)),
-			onSelect: import_prop_types$48.default.func,
-			onCollapseChange: import_prop_types$48.default.func,
-			category: import_prop_types$48.default.string,
-			onChange: import_prop_types$48.default.func
+			selected: import_prop_types$49.default.objectOf(import_prop_types$49.default.arrayOf(import_prop_types$49.default.string)),
+			onSelect: import_prop_types$49.default.func,
+			onCollapseChange: import_prop_types$49.default.func,
+			category: import_prop_types$49.default.string,
+			onChange: import_prop_types$49.default.func
 		};
 		taxonomies_filter_list_default = react.default.memo(TaxonomiesFilterList);
 	}));
@@ -23835,19 +23899,19 @@ init_use_cloud_kits_eligibility();
 			});
 		}));
 	}
-	var import_prop_types$47, useMemo$10;
+	var import_prop_types$48, useMemo$10;
 	var init_taxonomies_filter = __esmMin((() => {
-		import_prop_types$47 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$48 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_taxonomies_filter_list();
 		init_taxonomy();
 		init_taxonomy_transformer();
 		init_tags_filter();
 		useMemo$10 = react.default.useMemo;
 		TaxonomiesFilter.propTypes = {
-			selected: import_prop_types$47.default.objectOf(import_prop_types$47.default.arrayOf(import_prop_types$47.default.string)),
-			onSelect: import_prop_types$47.default.func,
-			taxonomies: import_prop_types$47.default.arrayOf(import_prop_types$47.default.instanceOf(Taxonomy)),
-			category: import_prop_types$47.default.string
+			selected: import_prop_types$48.default.objectOf(import_prop_types$48.default.arrayOf(import_prop_types$48.default.string)),
+			onSelect: import_prop_types$48.default.func,
+			taxonomies: import_prop_types$48.default.arrayOf(import_prop_types$48.default.instanceOf(Taxonomy)),
+			category: import_prop_types$48.default.string
 		};
 	}));
 
@@ -23884,12 +23948,12 @@ init_use_cloud_kits_eligibility();
 		};
 		return /*#__PURE__*/ react.default.createElement(ConnectStateContext.Provider, { value }, children);
 	}
-	var import_prop_types$46, ConnectStateContext;
+	var import_prop_types$47, ConnectStateContext;
 	var init_connect_state_context = __esmMin((() => {
 		init_slicedToArray();
-		import_prop_types$46 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$47 = /* @__PURE__ */ __toESM(require_prop_types());
 		ConnectStateContext = (0, react.createContext)();
-		ConnectStateProvider.propTypes = { children: import_prop_types$46.default.node.isRequired };
+		ConnectStateProvider.propTypes = { children: import_prop_types$47.default.node.isRequired };
 	}));
 
 //#endregion
@@ -23965,7 +24029,7 @@ init_use_cloud_kits_eligibility();
 
 //#endregion
 //#region app/modules/kit-library/assets/js/hooks/use-taxonomies.js
-	function ownKeys$13(e, r) {
+	function ownKeys$16(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -23975,12 +24039,12 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	function _objectSpread$12(e) {
+	function _objectSpread$15(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$13(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$16(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$13(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$16(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -24002,7 +24066,7 @@ init_use_cloud_kits_eligibility();
 				return setForce(false);
 			});
 		}, [force]);
-		return _objectSpread$12(_objectSpread$12({}, query), {}, { forceRefetch });
+		return _objectSpread$15(_objectSpread$15({}, query), {}, { forceRefetch });
 	}
 	function fetchTaxonomies(force) {
 		return $e.data.get("kit-taxonomies/index", { force: force ? 1 : void 0 }, { refresh: true }).then(function(response) {
@@ -24019,8 +24083,8 @@ init_use_cloud_kits_eligibility();
 		init_slicedToArray();
 		init_taxonomy();
 		init_es();
-		__name(ownKeys$13, "ownKeys");
-		__name(_objectSpread$12, "_objectSpread");
+		__name(ownKeys$16, "ownKeys");
+		__name(_objectSpread$15, "_objectSpread");
 		KEY$3 = "tags";
 	}));
 
@@ -24050,12 +24114,12 @@ init_use_cloud_kits_eligibility();
 			setLastFilter
 		} }, props.children);
 	}
-	var import_prop_types$45, LastFilterContext;
+	var import_prop_types$46, LastFilterContext;
 	var init_last_filter_context = __esmMin((() => {
-		import_prop_types$45 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$46 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_slicedToArray();
 		LastFilterContext = (0, react.createContext)({});
-		LastFilterProvider.propTypes = { children: import_prop_types$45.default.any };
+		LastFilterProvider.propTypes = { children: import_prop_types$46.default.any };
 	}));
 
 //#endregion
@@ -24064,7 +24128,7 @@ init_use_cloud_kits_eligibility();
 
 //#endregion
 //#region app/modules/kit-library/assets/js/pages/index/index.js
-	function ownKeys$12(e, r) {
+	function ownKeys$15(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -24074,12 +24138,12 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	function _objectSpread$11(e) {
+	function _objectSpread$14(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$12(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$15(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$12(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$15(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -24094,9 +24158,9 @@ init_use_cloud_kits_eligibility();
 	function useTaxonomiesSelection(setQueryParams) {
 		return [(0, react.useCallback)(function(type, callback) {
 			return setQueryParams(function(prev) {
-				var taxonomies = _objectSpread$11({}, prev.taxonomies);
+				var taxonomies = _objectSpread$14({}, prev.taxonomies);
 				taxonomies[type] = callback(prev.taxonomies[type]);
-				return _objectSpread$11(_objectSpread$11({}, prev), {}, { taxonomies });
+				return _objectSpread$14(_objectSpread$14({}, prev), {}, { taxonomies });
 			});
 		}, [setQueryParams]), (0, react.useCallback)(function(taxonomy) {
 			return setQueryParams(function(prev) {
@@ -24104,11 +24168,11 @@ init_use_cloud_kits_eligibility();
 					var _ref2 = _slicedToArray(_ref, 2);
 					var key = _ref2[0];
 					var groupedTaxonomies = _ref2[1];
-					return _objectSpread$11(_objectSpread$11({}, current), {}, _defineProperty$1({}, key, groupedTaxonomies.filter(function(item) {
+					return _objectSpread$14(_objectSpread$14({}, current), {}, _defineProperty$1({}, key, groupedTaxonomies.filter(function(item) {
 						return item !== taxonomy;
 					})));
 				}, {});
-				return _objectSpread$11(_objectSpread$11({}, prev), {}, { taxonomies });
+				return _objectSpread$14(_objectSpread$14({}, prev), {}, { taxonomies });
 			});
 		}, [setQueryParams])];
 	}
@@ -24137,11 +24201,11 @@ init_use_cloud_kits_eligibility();
 			var routerQueryParams = Object.keys(defaultQueryParams$1).reduce(function(current, key) {
 				var queryArg = wp.url.getQueryArg(location.pathname, key);
 				if (!queryArg) return current;
-				return _objectSpread$11(_objectSpread$11({}, current), {}, _defineProperty$1({}, key, queryArg));
+				return _objectSpread$14(_objectSpread$14({}, current), {}, _defineProperty$1({}, key, queryArg));
 			}, {});
 			setQueryParams(function(prev) {
-				return _objectSpread$11(_objectSpread$11(_objectSpread$11({}, prev), routerQueryParams), {}, {
-					taxonomies: _objectSpread$11(_objectSpread$11({}, prev.taxonomies), routerQueryParams.taxonomies),
+				return _objectSpread$14(_objectSpread$14(_objectSpread$14({}, prev), routerQueryParams), {}, {
+					taxonomies: _objectSpread$14(_objectSpread$14({}, prev.taxonomies), routerQueryParams.taxonomies),
 					ready: true
 				});
 			});
@@ -24236,7 +24300,7 @@ init_use_cloud_kits_eligibility();
 			value: queryParams.search,
 			onChange: function onChange(value) {
 				setQueryParams(function(prev) {
-					return _objectSpread$11(_objectSpread$11({}, prev), {}, { search: value });
+					return _objectSpread$14(_objectSpread$14({}, prev), {}, { search: value });
 				});
 			}
 		}), isFilterActive && /*#__PURE__*/ react.default.createElement(FilterIndicationText, {
@@ -24252,7 +24316,7 @@ init_use_cloud_kits_eligibility();
 			value: queryParams.order,
 			onChange: function onChange(order) {
 				return setQueryParams(function(prev) {
-					return _objectSpread$11(_objectSpread$11({}, prev), {}, { order });
+					return _objectSpread$14(_objectSpread$14({}, prev), {}, { order });
 				});
 			},
 			onChangeSortValue: function onChangeSortValue(value) {
@@ -24260,7 +24324,7 @@ init_use_cloud_kits_eligibility();
 					return option.value === value;
 				}).label;
 				setQueryParams(function(prev) {
-					return _objectSpread$11(_objectSpread$11({}, prev), {}, { order: _objectSpread$11(_objectSpread$11({}, prev.order), {}, { by: value }) });
+					return _objectSpread$14(_objectSpread$14({}, prev), {}, { order: _objectSpread$14(_objectSpread$14({}, prev.order), {}, { by: value }) });
 				});
 				tracking.trackKitlibSorterSelected(label);
 			}
@@ -24289,9 +24353,9 @@ init_use_cloud_kits_eligibility();
 			isFilterActive
 		}), /*#__PURE__*/ react.default.createElement(EnvatoPromotion, { category: path })))));
 	}
-	var import_prop_types$44;
+	var import_prop_types$45;
 	var init_index = __esmMin((() => {
-		import_prop_types$44 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$45 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_toConsumableArray();
 		init_slicedToArray();
 		init_defineProperty$1();
@@ -24315,12 +24379,12 @@ init_use_cloud_kits_eligibility();
 		init_es$1();
 		init_tracking_context();
 		init_index$1();
-		__name(ownKeys$12, "ownKeys");
-		__name(_objectSpread$11, "_objectSpread");
+		__name(ownKeys$15, "ownKeys");
+		__name(_objectSpread$14, "_objectSpread");
 		Index.propTypes = {
-			path: import_prop_types$44.default.string,
-			initialQueryParams: import_prop_types$44.default.object,
-			renderNoResultsComponent: import_prop_types$44.default.func
+			path: import_prop_types$45.default.string,
+			initialQueryParams: import_prop_types$45.default.object,
+			renderNoResultsComponent: import_prop_types$45.default.func
 		};
 	}));
 
@@ -24352,26 +24416,27 @@ init_use_cloud_kits_eligibility();
 			}
 		});
 	}
-	var import_prop_types$43;
+	var import_prop_types$44;
 	var init_favorites = __esmMin((() => {
 		init_index();
 		init_error_screen();
 		init_es$1();
-		import_prop_types$43 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$44 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_tracking_context();
-		Favorites.propTypes = { path: import_prop_types$43.default.string };
+		Favorites.propTypes = { path: import_prop_types$44.default.string };
 	}));
 
 //#endregion
 //#region app/modules/kit-library/assets/js/components/kit-list-cloud-item.js
-	var import_prop_types$42, PLACEHOLDER_IMAGE_SRC, PopoverItem, KitActionsPopover, KitListCloudItem, kit_list_cloud_item_default;
+	var import_prop_types$43, PLACEHOLDER_IMAGE_SRC, PopoverItem, KitActionsPopover, KitListCloudItem, kit_list_cloud_item_default;
 	var init_kit_list_cloud_item = __esmMin((() => {
 		init_slicedToArray();
 		init_es$1();
-		import_prop_types$42 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$43 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_kit();
 		init_apps_event_tracking();
 		init_use_kit$1();
+		init_settings_context();
 		init_tooltip();
 		init_kit_list_item$1();
 		PLACEHOLDER_IMAGE_SRC = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzQ1IiBoZWlnaHQ9IjMzMCIgdmlld0JveD0iMCAwIDM0NSAzMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzNDUiIGhlaWdodD0iMzMwIiBmaWxsPSIjRjRGNUY4Ii8+CjxwYXRoIGQ9Ik0xNjQuMjY3IDE2Ny42QzE2Ni40NzIgMTYxLjc2MSAxNzAuMjEzIDE1Ni42MjUgMTc1LjA5NCAxNTIuNzM1QzE3OS45NzUgMTQ4Ljg0NiAxODUuODE2IDE0Ni4zNDYgMTkyIDE0NS41QzE5MS4xNTUgMTUxLjY4NCAxODguNjU0IDE1Ny41MjUgMTg0Ljc2NCAxNjIuNDA2QzE4MC44NzQgMTY3LjI4OCAxNzUuNzM5IDE3MS4wMjggMTY5LjkgMTczLjIzM00xNjkuNDY3IDE1OC41QzE3My42NzcgMTYwLjQ0MyAxNzcuMDU3IDE2My44MjMgMTc5IDE2OC4wMzNNMTUzIDE4NC41VjE3NS44MzNDMTUzIDE3NC4xMTkgMTUzLjUwOCAxNzIuNDQ0IDE1NC40NjEgMTcxLjAxOEMxNTUuNDEzIDE2OS41OTMgMTU2Ljc2NiAxNjguNDgyIDE1OC4zNSAxNjcuODI2QzE1OS45MzQgMTY3LjE3IDE2MS42NzYgMTY2Ljk5OSAxNjMuMzU3IDE2Ny4zMzNDMTY1LjAzOSAxNjcuNjY4IDE2Ni41ODMgMTY4LjQ5MyAxNjcuNzk1IDE2OS43MDVDMTY5LjAwNyAxNzAuOTE3IDE2OS44MzIgMTcyLjQ2MSAxNzAuMTY3IDE3NC4xNDNDMTcwLjUwMSAxNzUuODI0IDE3MC4zMyAxNzcuNTY2IDE2OS42NzQgMTc5LjE1QzE2OS4wMTggMTgwLjczNCAxNjcuOTA3IDE4Mi4wODcgMTY2LjQ4MiAxODMuMDM5QzE2NS4wNTYgMTgzLjk5MiAxNjMuMzgxIDE4NC41IDE2MS42NjcgMTg0LjVIMTUzWiIgc3Ryb2tlPSIjQUJBQkFCIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K";
@@ -24397,10 +24462,10 @@ init_use_cloud_kits_eligibility();
 			}, /*#__PURE__*/ react.default.createElement("i", { className: icon }), /*#__PURE__*/ react.default.createElement("span", null, title));
 		};
 		PopoverItem.propTypes = {
-			className: import_prop_types$42.default.string,
-			icon: import_prop_types$42.default.string.isRequired,
-			title: import_prop_types$42.default.string.isRequired,
-			onClick: import_prop_types$42.default.func.isRequired
+			className: import_prop_types$43.default.string,
+			icon: import_prop_types$43.default.string.isRequired,
+			title: import_prop_types$43.default.string.isRequired,
+			onClick: import_prop_types$43.default.func.isRequired
 		};
 		KitActionsPopover = function KitActionsPopover(_ref2) {
 			var isOpen = _ref2.isOpen;
@@ -24421,14 +24486,15 @@ init_use_cloud_kits_eligibility();
 			}));
 		};
 		KitActionsPopover.propTypes = {
-			isOpen: import_prop_types$42.default.bool.isRequired,
-			onClose: import_prop_types$42.default.func.isRequired,
-			onDelete: import_prop_types$42.default.func.isRequired,
-			className: import_prop_types$42.default.string
+			isOpen: import_prop_types$43.default.bool.isRequired,
+			onClose: import_prop_types$43.default.func.isRequired,
+			onDelete: import_prop_types$43.default.func.isRequired,
+			className: import_prop_types$43.default.string
 		};
 		KitListCloudItem = function KitListCloudItem(props) {
 			var _props$model;
 			var navigate = useNavigate();
+			var settings = useSettingsContext().settings;
 			var _useState2 = _slicedToArray((0, react.useState)(false), 2);
 			var isPopoverOpen = _useState2[0];
 			var setIsPopoverOpen = _useState2[1];
@@ -24493,22 +24559,22 @@ init_use_cloud_kits_eligibility();
 				onClick: function onClick() {
 					var _elementorCommon;
 					AppsEventTracking.sendKitCloudLibraryApply(props.model.id);
-					navigate((_elementorCommon = elementorCommon) !== null && _elementorCommon !== void 0 && (_elementorCommon = _elementorCommon.config) !== null && _elementorCommon !== void 0 && _elementorCommon.experimentalFeatures["import-export-customization"] ? "import-customization?referrer=".concat(KIT_SOURCE_MAP.CLOUD, "&id=").concat(props.model.id) : "import?referrer=kit-library&source=".concat(KIT_SOURCE_MAP.CLOUD, "&kit_id=").concat(props.model.id), { replace: true });
+					navigate((_elementorCommon = elementorCommon) !== null && _elementorCommon !== void 0 && (_elementorCommon = _elementorCommon.config) !== null && _elementorCommon !== void 0 && _elementorCommon.experimentalFeatures["import-export-customization"] ? "import-customization?referrer=".concat(KIT_SOURCE_MAP.CLOUD, "&id=").concat(props.model.id, "&nonce=").concat(settings === null || settings === void 0 ? void 0 : settings.kit_import_nonce) : "import?referrer=kit-library&source=".concat(KIT_SOURCE_MAP.CLOUD, "&kit_id=").concat(props.model.id, "&nonce=").concat(settings === null || settings === void 0 ? void 0 : settings.kit_import_nonce), { replace: true });
 				}
 			}))))));
 		};
 		KitListCloudItem.propTypes = {
-			model: import_prop_types$42.default.instanceOf(Kit).isRequired,
-			index: import_prop_types$42.default.number,
-			source: import_prop_types$42.default.string,
-			onDelete: import_prop_types$42.default.func.isRequired
+			model: import_prop_types$43.default.instanceOf(Kit).isRequired,
+			index: import_prop_types$43.default.number,
+			source: import_prop_types$43.default.string,
+			onDelete: import_prop_types$43.default.func.isRequired
 		};
 		kit_list_cloud_item_default = react.default.memo(KitListCloudItem);
 	}));
 
 //#endregion
 //#region app/modules/kit-library/assets/js/hooks/use-cloud-kits.js
-	function ownKeys$11(e, r) {
+	function ownKeys$14(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -24518,12 +24584,12 @@ init_use_cloud_kits_eligibility();
 		}
 		return t;
 	}
-	function _objectSpread$10(e) {
+	function _objectSpread$13(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$11(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$14(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$11(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$14(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -24555,7 +24621,7 @@ init_use_cloud_kits_eligibility();
 		var force = _useState2[0];
 		var setForce = _useState2[1];
 		var _useState4 = _slicedToArray((0, react.useState)(function() {
-			return _objectSpread$10(_objectSpread$10({ ready: false }, defaultQueryParams), initialQueryParams);
+			return _objectSpread$13(_objectSpread$13({ ready: false }, defaultQueryParams), initialQueryParams);
 		}), 2);
 		var queryParams = _useState4[0];
 		var setQueryParams = _useState4[1];
@@ -24563,7 +24629,7 @@ init_use_cloud_kits_eligibility();
 			return setForce(true);
 		}, [setForce]);
 		var clearQueryParams = (0, react.useCallback)(function() {
-			return setQueryParams(_objectSpread$10(_objectSpread$10({ ready: true }, defaultQueryParams), initialQueryParams));
+			return setQueryParams(_objectSpread$13(_objectSpread$13({ ready: true }, defaultQueryParams), initialQueryParams));
 		}, [setQueryParams]);
 		var query = useQuery([KEY$2], function() {
 			return fetchKits(force);
@@ -24580,7 +24646,7 @@ init_use_cloud_kits_eligibility();
 				return setForce(false);
 			});
 		}, [force]);
-		return _objectSpread$10(_objectSpread$10({}, query), {}, {
+		return _objectSpread$13(_objectSpread$13({}, query), {}, {
 			data,
 			queryParams,
 			setQueryParams,
@@ -24597,8 +24663,8 @@ init_use_cloud_kits_eligibility();
 		init_kit();
 		init_es();
 		init_utils$2();
-		__name(ownKeys$11, "ownKeys");
-		__name(_objectSpread$10, "_objectSpread");
+		__name(ownKeys$14, "ownKeys");
+		__name(_objectSpread$13, "_objectSpread");
 		KEY$2 = "cloud-kits";
 		defaultQueryParams = {
 			search: "",
@@ -24690,17 +24756,17 @@ searchFilter: function searchFilter(data, queryParams) {
 			approveButtonColor: "danger"
 		});
 	}
-	var import_prop_types$41;
+	var import_prop_types$42;
 	var init_kit_cloud_delete_dialog = __esmMin((() => {
-		import_prop_types$41 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$42 = /* @__PURE__ */ __toESM(require_prop_types());
 		KitCloudDeleteDialog.propTypes = {
-			onDeleteClick: import_prop_types$41.default.func.isRequired,
-			onCancelClick: import_prop_types$41.default.func.isRequired,
-			show: import_prop_types$41.default.bool.isRequired,
-			isLoading: import_prop_types$41.default.bool.isRequired,
-			kit: import_prop_types$41.default.shape({
-				id: import_prop_types$41.default.string,
-				title: import_prop_types$41.default.string
+			onDeleteClick: import_prop_types$42.default.func.isRequired,
+			onCancelClick: import_prop_types$42.default.func.isRequired,
+			show: import_prop_types$42.default.bool.isRequired,
+			isLoading: import_prop_types$42.default.bool.isRequired,
+			kit: import_prop_types$42.default.shape({
+				id: import_prop_types$42.default.string,
+				title: import_prop_types$42.default.string
 			})
 		};
 	}));
@@ -24768,9 +24834,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			isLoading
 		}));
 	}
-	var import_prop_types$40, import_regenerator;
+	var import_prop_types$41, import_regenerator;
 	var init_kit_list_cloud = __esmMin((() => {
-		import_prop_types$40 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$41 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_asyncToGenerator();
 		init_slicedToArray();
 		import_regenerator = /* @__PURE__ */ __toESM(require_regenerator());
@@ -24779,8 +24845,8 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_use_kit_cloud_mutation();
 		init_kit_cloud_delete_dialog();
 		KitListCloud.propTypes = {
-			data: import_prop_types$40.default.arrayOf(import_prop_types$40.default.instanceOf(Kit)),
-			source: import_prop_types$40.default.string
+			data: import_prop_types$41.default.arrayOf(import_prop_types$41.default.instanceOf(Kit)),
+			source: import_prop_types$41.default.string
 		};
 	}));
 
@@ -24841,9 +24907,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			rel: "noopener noreferrer"
 		}, (0, _wordpress_i18n.__)("Upgrade now", "elementor")))));
 	}
-	var import_prop_types$39, QUOTA_BAR_CLASSNAME, BYTES_TO_GB, BYTES_TO_MB, convertBytesToGB, convertBytesToMB, formatDisplayValues;
+	var import_prop_types$40, QUOTA_BAR_CLASSNAME, BYTES_TO_GB, BYTES_TO_MB, convertBytesToGB, convertBytesToMB, formatDisplayValues;
 	var init_quota_bar = __esmMin((() => {
-		import_prop_types$39 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$40 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_quota_bar$1();
 		QUOTA_BAR_CLASSNAME = "e-kit-library__quota-bar";
 		BYTES_TO_GB = 1024 * 1024 * 1024;
@@ -24886,10 +24952,10 @@ searchFilter: function searchFilter(data, queryParams) {
 			};
 		};
 		QuotaBar.propTypes = {
-			used: import_prop_types$39.default.number,
-			total: import_prop_types$39.default.number,
-			unit: import_prop_types$39.default.string,
-			label: import_prop_types$39.default.string
+			used: import_prop_types$40.default.number,
+			total: import_prop_types$40.default.number,
+			unit: import_prop_types$40.default.string,
+			label: import_prop_types$40.default.string
 		};
 	}));
 
@@ -24950,13 +25016,13 @@ searchFilter: function searchFilter(data, queryParams) {
 			"aria-label": (0, _wordpress_i18n.__)("Dismiss notification", "elementor")
 		}, /*#__PURE__*/ react.default.createElement("i", { className: "eicon-close" })));
 	}
-	var import_prop_types$38, QUOTA_NOTIFICATION_CLASSNAME;
+	var import_prop_types$39, QUOTA_NOTIFICATION_CLASSNAME;
 	var init_quota_notification = __esmMin((() => {
 		init_slicedToArray();
-		import_prop_types$38 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$39 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_quota_notification$1();
 		QUOTA_NOTIFICATION_CLASSNAME = "e-kit-library__quota-notification";
-		QuotaNotification.propTypes = { usagePercentage: import_prop_types$38.default.number.isRequired };
+		QuotaNotification.propTypes = { usagePercentage: import_prop_types$39.default.number.isRequired };
 	}));
 
 //#endregion
@@ -25031,9 +25097,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			className: "e-kit-library__connect-button"
 		})))));
 	}
-	var import_prop_types$37;
+	var import_prop_types$38;
 	var init_connect_screen = __esmMin((() => {
-		import_prop_types$37 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$38 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_content();
 		init_index_header();
 		init_index_sidebar();
@@ -25041,11 +25107,11 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_apps_event_tracking();
 		init_tiers();
 		ConnectScreen.propTypes = {
-			onConnectSuccess: import_prop_types$37.default.func,
-			onConnectError: import_prop_types$37.default.func,
-			menuItems: import_prop_types$37.default.array.isRequired,
-			forceRefetch: import_prop_types$37.default.func.isRequired,
-			isFetching: import_prop_types$37.default.bool.isRequired
+			onConnectSuccess: import_prop_types$38.default.func,
+			onConnectError: import_prop_types$38.default.func,
+			menuItems: import_prop_types$38.default.array.isRequired,
+			forceRefetch: import_prop_types$38.default.func.isRequired,
+			isFetching: import_prop_types$38.default.bool.isRequired
 		};
 	}));
 
@@ -25095,9 +25161,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			className: "e-kit-library__upgrade-button"
 		}), /*#__PURE__*/ react.default.createElement("p", { className: "e-kit-library__error-screen-note" }, content.note));
 	}
-	var import_prop_types$36, UPGRADE_URLS, WEBSITE_TEMPLATE_DESCRIPTION, WEBSITE_TEMPLATE_AVAILABILITY_NOTE;
+	var import_prop_types$37, UPGRADE_URLS, WEBSITE_TEMPLATE_DESCRIPTION, WEBSITE_TEMPLATE_AVAILABILITY_NOTE;
 	var init_upgrade_message = __esmMin((() => {
-		import_prop_types$36 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$37 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_apps_event_tracking();
 		UPGRADE_URLS = {
 			ADVANCED_PLAN: "https://go.elementor.com/go-pro-cloud-website-templates-library-advanced/",
@@ -25106,8 +25172,8 @@ searchFilter: function searchFilter(data, queryParams) {
 		WEBSITE_TEMPLATE_DESCRIPTION = (0, _wordpress_i18n.__)("Save your entire website as a Website Template - including content, global styles, settings, and media - and reuse it across your connected sites.", "elementor");
 		WEBSITE_TEMPLATE_AVAILABILITY_NOTE = (0, _wordpress_i18n.__)("Available on selected plans. Website Templates are different from Cloud Templates, which are used for individual design elements rather than complete websites.", "elementor");
 		UpgradeMessage.propTypes = {
-			hasSubscription: import_prop_types$36.default.bool.isRequired,
-			isCloudKitsAvailable: import_prop_types$36.default.bool.isRequired
+			hasSubscription: import_prop_types$37.default.bool.isRequired,
+			isCloudKitsAvailable: import_prop_types$37.default.bool.isRequired
 		};
 	}));
 
@@ -25137,9 +25203,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			isCloudKitsAvailable
 		}))));
 	}
-	var import_prop_types$35;
+	var import_prop_types$36;
 	var init_upgrade_screen = __esmMin((() => {
-		import_prop_types$35 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$36 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_content();
 		init_index_header();
 		init_index_sidebar();
@@ -25147,10 +25213,10 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_apps_event_tracking();
 		init_upgrade_message();
 		UpgradeScreen.propTypes = {
-			menuItems: import_prop_types$35.default.array.isRequired,
-			forceRefetch: import_prop_types$35.default.func.isRequired,
-			isFetching: import_prop_types$35.default.bool.isRequired,
-			cloudKitsData: import_prop_types$35.default.object.isRequired
+			menuItems: import_prop_types$36.default.array.isRequired,
+			forceRefetch: import_prop_types$36.default.func.isRequired,
+			isFetching: import_prop_types$36.default.bool.isRequired,
+			cloudKitsData: import_prop_types$36.default.object.isRequired
 		};
 	}));
 
@@ -25364,18 +25430,18 @@ searchFilter: function searchFilter(data, queryParams) {
 			className: "e-kit-library__upgrade-button"
 		})))));
 	}
-	var import_prop_types$34;
+	var import_prop_types$35;
 	var init_deactivated_screen = __esmMin((() => {
-		import_prop_types$34 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$35 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_content();
 		init_index_header();
 		init_index_sidebar();
 		init_layout$1();
 		init_deactivated_icon();
 		DeactivatedScreen.propTypes = {
-			menuItems: import_prop_types$34.default.array.isRequired,
-			forceRefetch: import_prop_types$34.default.func.isRequired,
-			isFetching: import_prop_types$34.default.bool.isRequired
+			menuItems: import_prop_types$35.default.array.isRequired,
+			forceRefetch: import_prop_types$35.default.func.isRequired,
+			isFetching: import_prop_types$35.default.bool.isRequired
 		};
 	}));
 
@@ -25395,24 +25461,24 @@ searchFilter: function searchFilter(data, queryParams) {
 			})
 		}, /*#__PURE__*/ react.default.createElement("div", { className: "e-kit-library__index-layout-container" }, /*#__PURE__*/ react.default.createElement(Content, { className: "e-kit-library__index-layout-main" }, /*#__PURE__*/ react.default.createElement(PageLoader, null))));
 	}
-	var import_prop_types$33;
+	var import_prop_types$34;
 	var init_full_page_loader = __esmMin((() => {
-		import_prop_types$33 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$34 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_content();
 		init_index_header();
 		init_index_sidebar();
 		init_layout$1();
 		init_page_loader();
 		FullPageLoader.propTypes = {
-			menuItems: import_prop_types$33.default.array.isRequired,
-			forceRefetch: import_prop_types$33.default.func.isRequired,
-			isFetching: import_prop_types$33.default.bool.isRequired
+			menuItems: import_prop_types$34.default.array.isRequired,
+			forceRefetch: import_prop_types$34.default.func.isRequired,
+			isFetching: import_prop_types$34.default.bool.isRequired
 		};
 	}));
 
 //#endregion
 //#region app/modules/kit-library/assets/js/pages/cloud/cloud.js
-	function ownKeys$10(e, r) {
+	function ownKeys$13(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -25422,12 +25488,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		return t;
 	}
-	function _objectSpread$9(e) {
+	function _objectSpread$12(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$10(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$13(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$10(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$13(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -25532,7 +25598,7 @@ searchFilter: function searchFilter(data, queryParams) {
 			value: queryParams.search,
 			onChange: function onChange(value) {
 				setQueryParams(function(prev) {
-					return _objectSpread$9(_objectSpread$9({}, prev), {}, { search: value });
+					return _objectSpread$12(_objectSpread$12({}, prev), {}, { search: value });
 				});
 			}
 		})), /*#__PURE__*/ react.default.createElement(_elementor_app_ui.Grid, {
@@ -25576,7 +25642,7 @@ searchFilter: function searchFilter(data, queryParams) {
 			isFilterActive
 		}))))));
 	}
-	var import_prop_types$32;
+	var import_prop_types$33;
 	var init_cloud = __esmMin((() => {
 		init_defineProperty$1();
 		init_content();
@@ -25596,17 +25662,17 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_use_page_title();
 		init_apps_event_tracking();
 		init_utils$2();
-		import_prop_types$32 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$33 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_connect_screen();
 		init_upgrade_screen();
 		init_deactivated_screen();
 		init_full_page_loader();
 		init_index$1();
-		__name(ownKeys$10, "ownKeys");
-		__name(_objectSpread$9, "_objectSpread");
+		__name(ownKeys$13, "ownKeys");
+		__name(_objectSpread$12, "_objectSpread");
 		Cloud.propTypes = {
-			path: import_prop_types$32.default.string,
-			renderNoResultsComponent: import_prop_types$32.default.func
+			path: import_prop_types$33.default.string,
+			renderNoResultsComponent: import_prop_types$33.default.func
 		};
 	}));
 
@@ -25644,15 +25710,15 @@ searchFilter: function searchFilter(data, queryParams) {
 			onClose: props.onClose
 		});
 	}
-	var import_prop_types$31;
+	var import_prop_types$32;
 	var init_kit_already_applied_dialog = __esmMin((() => {
-		import_prop_types$31 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$32 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_tracking_context();
 		init_use_query_params();
 		KitAlreadyAppliedDialog.propTypes = {
-			id: import_prop_types$31.default.string.isRequired,
-			dismissButtonOnClick: import_prop_types$31.default.func.isRequired,
-			onClose: import_prop_types$31.default.func.isRequired
+			id: import_prop_types$32.default.string.isRequired,
+			dismissButtonOnClick: import_prop_types$32.default.func.isRequired,
+			onClose: import_prop_types$32.default.func.isRequired
 		};
 	}));
 
@@ -25667,7 +25733,7 @@ searchFilter: function searchFilter(data, queryParams) {
 			var applyAll = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : false;
 			var url = "";
 			if ((_elementorCommon = elementorCommon) !== null && _elementorCommon !== void 0 && (_elementorCommon = _elementorCommon.config) !== null && _elementorCommon !== void 0 && _elementorCommon.experimentalFeatures["import-export-customization"]) {
-				url = "import-customization?referrer=kit-library&id=".concat(props.id, "&file_url=").concat(encodeURIComponent(props.downloadLink));
+				url = "import-customization?referrer=kit-library&id=".concat(props.id, "&file_url=").concat(encodeURIComponent(props.downloadLink), "&nonce=").concat(props.nonce);
 				if (applyAll) url += "&action_type=apply-all";
 				if (returnTo) url += "&return_to=".concat(encodeURIComponent(returnTo), "&no_automatic_redirect=true");
 			} else {
@@ -25701,18 +25767,18 @@ searchFilter: function searchFilter(data, queryParams) {
 			onClose: props.onClose
 		});
 	}
-	var import_prop_types$30;
+	var import_prop_types$31;
 	var init_apply_kit_dialog = __esmMin((() => {
-		import_prop_types$30 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$31 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_es$1();
 		init_tracking_context();
 		init_return_to_context();
 		ApplyKitDialog.propTypes = {
-			id: import_prop_types$30.default.string.isRequired,
-			downloadLink: import_prop_types$30.default.string.isRequired,
-			nonce: import_prop_types$30.default.string.isRequired,
-			onClose: import_prop_types$30.default.func.isRequired,
-			title: import_prop_types$30.default.string
+			id: import_prop_types$31.default.string.isRequired,
+			downloadLink: import_prop_types$31.default.string.isRequired,
+			nonce: import_prop_types$31.default.string.isRequired,
+			onClose: import_prop_types$31.default.func.isRequired,
+			title: import_prop_types$31.default.string
 		};
 		ApplyKitDialog.defaultProps = { title: "Kit" };
 	}));
@@ -25737,16 +25803,16 @@ searchFilter: function searchFilter(data, queryParams) {
 			onClose: props.onClose
 		});
 	}
-	var import_prop_types$29;
+	var import_prop_types$30;
 	var init_kit_dialog = __esmMin((() => {
-		import_prop_types$29 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$30 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_slicedToArray();
 		init_kit_already_applied_dialog();
 		init_apply_kit_dialog();
 		KitDialog.propTypes = {
-			id: import_prop_types$29.default.string.isRequired,
-			downloadLinkData: import_prop_types$29.default.object.isRequired,
-			onClose: import_prop_types$29.default.func.isRequired
+			id: import_prop_types$30.default.string.isRequired,
+			downloadLinkData: import_prop_types$30.default.object.isRequired,
+			onClose: import_prop_types$30.default.func.isRequired
 		};
 	}));
 
@@ -25754,8 +25820,8 @@ searchFilter: function searchFilter(data, queryParams) {
 //#region app/modules/kit-library/assets/js/components/connect-dialog.js
 	function ConnectDialog(props) {
 		var settings = useSettingsContext().settings;
-		var approveButtonRef = useRef$7();
-		useEffect$12(function() {
+		var approveButtonRef = useRef$9();
+		useEffect$13(function() {
 			jQuery(approveButtonRef.current).elementorConnect({
 				success: function success(e, data) {
 					return props.onSuccess(data);
@@ -25787,18 +25853,18 @@ searchFilter: function searchFilter(data, queryParams) {
 			}
 		});
 	}
-	var import_prop_types$28, _React, useEffect$12, useRef$7;
+	var import_prop_types$29, _React, useEffect$13, useRef$9;
 	var init_connect_dialog = __esmMin((() => {
-		import_prop_types$28 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$29 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_settings_context();
 		_React = react.default;
-		useEffect$12 = _React.useEffect;
-		useRef$7 = _React.useRef;
+		useEffect$13 = _React.useEffect;
+		useRef$9 = _React.useRef;
 		ConnectDialog.propTypes = {
-			onClose: import_prop_types$28.default.func.isRequired,
-			onError: import_prop_types$28.default.func.isRequired,
-			onSuccess: import_prop_types$28.default.func.isRequired,
-			pageId: import_prop_types$28.default.string
+			onClose: import_prop_types$29.default.func.isRequired,
+			onError: import_prop_types$29.default.func.isRequired,
+			onSuccess: import_prop_types$29.default.func.isRequired,
+			pageId: import_prop_types$29.default.string
 		};
 	}));
 
@@ -25823,17 +25889,17 @@ searchFilter: function searchFilter(data, queryParams) {
 			}
 		}));
 	}
-	var import_prop_types$27;
+	var import_prop_types$28;
 	var init_header_back_button = __esmMin((() => {
-		import_prop_types$27 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$28 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_last_filter_context();
 		init_es$1();
 		init_tracking_context();
 		init_header_back_button$1();
 		HeaderBackButton.propTypes = {
-			pageId: import_prop_types$27.default.string.isRequired,
-			kitName: import_prop_types$27.default.string.isRequired,
-			kitId: import_prop_types$27.default.string.isRequired
+			pageId: import_prop_types$28.default.string.isRequired,
+			kitName: import_prop_types$28.default.string.isRequired,
+			kitId: import_prop_types$28.default.string.isRequired
 		};
 	}));
 
@@ -26094,9 +26160,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			buttons
 		}, kitData)));
 	}
-	var import_prop_types$26;
+	var import_prop_types$27;
 	var init_item_header = __esmMin((() => {
-		import_prop_types$26 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$27 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_extends();
 		init_toConsumableArray();
 		init_slicedToArray();
@@ -26113,10 +26179,10 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_tracking_context();
 		init_item_header$1();
 		ItemHeader.propTypes = {
-			model: import_prop_types$26.default.instanceOf(Kit).isRequired,
-			centerColumn: import_prop_types$26.default.node,
-			buttons: import_prop_types$26.default.arrayOf(import_prop_types$26.default.object),
-			pageId: import_prop_types$26.default.string
+			model: import_prop_types$27.default.instanceOf(Kit).isRequired,
+			centerColumn: import_prop_types$27.default.node,
+			buttons: import_prop_types$27.default.arrayOf(import_prop_types$27.default.object),
+			pageId: import_prop_types$27.default.string
 		};
 	}));
 
@@ -26189,17 +26255,17 @@ searchFilter: function searchFilter(data, queryParams) {
 			url: "/kit-library/preview/".concat(props.kitId, "?document_id=").concat(props.document.id)
 		})))));
 	}
-	var import_prop_types$25;
+	var import_prop_types$26;
 	var init_overview_content_group_item = __esmMin((() => {
-		import_prop_types$25 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$26 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_document();
 		OverviewContentGroupItem.propTypes = {
-			document: import_prop_types$25.default.instanceOf(Document).isRequired,
-			kitId: import_prop_types$25.default.string.isRequired,
-			kitTitle: import_prop_types$25.default.string.isRequired,
-			groupData: import_prop_types$25.default.shape({
-				label: import_prop_types$25.default.string,
-				id: import_prop_types$25.default.string
+			document: import_prop_types$26.default.instanceOf(Document).isRequired,
+			kitId: import_prop_types$26.default.string.isRequired,
+			kitTitle: import_prop_types$26.default.string.isRequired,
+			groupData: import_prop_types$26.default.shape({
+				label: import_prop_types$26.default.string,
+				id: import_prop_types$26.default.string
 			}).isRequired
 		};
 	}));
@@ -26226,15 +26292,15 @@ searchFilter: function searchFilter(data, queryParams) {
 			});
 		})));
 	}
-	var import_prop_types$24;
+	var import_prop_types$25;
 	var init_overview_content_group = __esmMin((() => {
-		import_prop_types$24 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$25 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_content_type();
 		init_overview_content_group_item();
 		OverviewContentGroup.propTypes = {
-			contentType: import_prop_types$24.default.instanceOf(ContentType),
-			kitId: import_prop_types$24.default.string.isRequired,
-			kitTitle: import_prop_types$24.default.string.isRequired
+			contentType: import_prop_types$25.default.instanceOf(ContentType),
+			kitId: import_prop_types$25.default.string.isRequired,
+			kitTitle: import_prop_types$25.default.string.isRequired
 		};
 	}));
 
@@ -26273,9 +26339,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			}, contentType.documents.length, " ", contentType.label);
 		})));
 	}
-	var import_prop_types$23;
+	var import_prop_types$24;
 	var init_overview_sidebar = __esmMin((() => {
-		import_prop_types$23 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$24 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_slicedToArray();
 		init_collapse();
 		init_content_type();
@@ -26283,9 +26349,9 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_kit();
 		init_overview_sidebar$1();
 		OverviewSidebar.propTypes = {
-			model: import_prop_types$23.default.instanceOf(Kit).isRequired,
-			index: import_prop_types$23.default.number,
-			groupedKitContent: import_prop_types$23.default.arrayOf(import_prop_types$23.default.instanceOf(ContentType))
+			model: import_prop_types$24.default.instanceOf(Kit).isRequired,
+			index: import_prop_types$24.default.number,
+			groupedKitContent: import_prop_types$24.default.arrayOf(import_prop_types$24.default.instanceOf(ContentType))
 		};
 	}));
 
@@ -26358,7 +26424,7 @@ searchFilter: function searchFilter(data, queryParams) {
 
 //#endregion
 //#region app/modules/kit-library/assets/js/hooks/use-kit-document-by-type.js
-	function ownKeys$9(e, r) {
+	function ownKeys$12(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -26368,12 +26434,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		return t;
 	}
-	function _objectSpread$8(e) {
+	function _objectSpread$11(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$9(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$12(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$9(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$12(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -26387,13 +26453,13 @@ searchFilter: function searchFilter(data, queryParams) {
 				return a.order - b.order;
 			});
 		}, [kit, contentTypesQuery.data]);
-		return _objectSpread$8(_objectSpread$8({}, contentTypesQuery), {}, { data });
+		return _objectSpread$11(_objectSpread$11({}, contentTypesQuery), {}, { data });
 	}
 	var init_use_kit_document_by_type = __esmMin((() => {
 		init_defineProperty$1();
 		init_use_content_types();
-		__name(ownKeys$9, "ownKeys");
-		__name(_objectSpread$8, "_objectSpread");
+		__name(ownKeys$12, "ownKeys");
+		__name(_objectSpread$11, "_objectSpread");
 	}));
 
 //#endregion
@@ -26452,9 +26518,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			});
 		})));
 	}
-	var import_prop_types$22;
+	var import_prop_types$23;
 	var init_overview = __esmMin((() => {
-		import_prop_types$22 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$23 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_content();
 		init_elementor_loading();
 		init_item_header();
@@ -26467,7 +26533,7 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_es$1();
 		init_overview$1();
 		__name(useHeaderButtons$1, "useHeaderButtons");
-		Overview.propTypes = { id: import_prop_types$22.default.string };
+		Overview.propTypes = { id: import_prop_types$23.default.string };
 	}));
 
 //#endregion
@@ -26499,14 +26565,14 @@ searchFilter: function searchFilter(data, queryParams) {
 			});
 		}));
 	}
-	var import_prop_types$21;
+	var import_prop_types$22;
 	var init_preview_responsive_controls = __esmMin((() => {
-		import_prop_types$21 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$22 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_preview();
 		init_preview_responsive_controls$1();
 		PreviewResponsiveControls.propTypes = {
-			active: import_prop_types$21.default.string,
-			onChange: import_prop_types$21.default.func.isRequired
+			active: import_prop_types$22.default.string,
+			onChange: import_prop_types$22.default.func.isRequired
 		};
 		PreviewResponsiveControls.defaultProps = { active: "desktop" };
 	}));
@@ -26536,13 +26602,13 @@ searchFilter: function searchFilter(data, queryParams) {
 			ref
 		}));
 	}
-	var import_prop_types$20;
+	var import_prop_types$21;
 	var init_preview_iframe = __esmMin((() => {
-		import_prop_types$20 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$21 = /* @__PURE__ */ __toESM(require_prop_types());
 		PreviewIframe.propTypes = {
-			previewUrl: import_prop_types$20.default.string.isRequired,
-			style: import_prop_types$20.default.object,
-			onLoaded: import_prop_types$20.default.func
+			previewUrl: import_prop_types$21.default.string.isRequired,
+			style: import_prop_types$21.default.object,
+			onLoaded: import_prop_types$21.default.func
 		};
 		PreviewIframe.defaultProps = {
 			style: {
@@ -26664,9 +26730,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			}
 		}));
 	}
-	var import_prop_types$19, breakpoints;
+	var import_prop_types$20, breakpoints;
 	var init_preview = __esmMin((() => {
-		import_prop_types$19 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$20 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_slicedToArray();
 		init_elementor_loading();
 		init_item_header();
@@ -26709,7 +26775,7 @@ searchFilter: function searchFilter(data, queryParams) {
 				}
 			}
 		];
-		Preview.propTypes = { id: import_prop_types$19.default.string };
+		Preview.propTypes = { id: import_prop_types$20.default.string };
 	}));
 
 //#endregion
@@ -27248,7 +27314,7 @@ searchFilter: function searchFilter(data, queryParams) {
 
 //#endregion
 //#region \0@oxc-project+runtime@0.140.0/helpers/esm/objectSpread2.js
-	function ownKeys$8(e, r) {
+	function ownKeys$11(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -27261,9 +27327,9 @@ searchFilter: function searchFilter(data, queryParams) {
 	function _objectSpread2(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$8(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$11(Object(t), !0).forEach(function(r) {
 				_defineProperty(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$8(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$11(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -27271,7 +27337,7 @@ searchFilter: function searchFilter(data, queryParams) {
 	}
 	var init_objectSpread2 = __esmMin((() => {
 		init_defineProperty();
-		__name(ownKeys$8, "ownKeys");
+		__name(ownKeys$11, "ownKeys");
 	}));
 
 //#endregion
@@ -28652,7 +28718,7 @@ searchFilter: function searchFilter(data, queryParams) {
 
 //#endregion
 //#region app/modules/onboarding/assets/js/context/context.js
-	function ownKeys$7(e, r) {
+	function ownKeys$10(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -28662,12 +28728,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		return t;
 	}
-	function _objectSpread$7(e) {
+	function _objectSpread$10(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$7(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$10(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$7(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$10(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -28680,6 +28746,7 @@ searchFilter: function searchFilter(data, queryParams) {
 			isLibraryConnected: onboardingConfig.isLibraryConnected,
 			isHelloThemeInstalled: onboardingConfig.helloInstalled,
 			isHelloThemeActivated: onboardingConfig.helloActivated,
+			helloInstalledInSession: false,
 			siteName: onboardingConfig.siteName,
 			siteLogo: onboardingConfig.siteLogo,
 			proNotice: "",
@@ -28688,6 +28755,7 @@ searchFilter: function searchFilter(data, queryParams) {
 			steps: {
 				account: false,
 				hello: false,
+				choosePath: false,
 				chooseFeatures: false,
 				siteName: false,
 				siteLogo: false,
@@ -28698,7 +28766,7 @@ searchFilter: function searchFilter(data, queryParams) {
 		var setState = _useState2[1];
 		var updateState = (0, react.useCallback)(function(newState) {
 			setState(function(prev) {
-				return _objectSpread$7(_objectSpread$7({}, prev), newState);
+				return _objectSpread$10(_objectSpread$10({}, prev), newState);
 			});
 		}, [setState]);
 		return /*#__PURE__*/ react.default.createElement(OnboardingContext.Provider, { value: {
@@ -28712,15 +28780,15 @@ searchFilter: function searchFilter(data, queryParams) {
 			}
 		} }, props.children);
 	}
-	var import_prop_types$18, OnboardingContext;
+	var import_prop_types$19, OnboardingContext;
 	var init_context = __esmMin((() => {
-		import_prop_types$18 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$19 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_defineProperty$1();
 		init_slicedToArray();
-		__name(ownKeys$7, "ownKeys");
-		__name(_objectSpread$7, "_objectSpread");
+		__name(ownKeys$10, "ownKeys");
+		__name(_objectSpread$10, "_objectSpread");
 		OnboardingContext = (0, react.createContext)({});
-		ContextProvider.propTypes = { children: import_prop_types$18.default.any };
+		ContextProvider.propTypes = { children: import_prop_types$19.default.any };
 	}));
 
 //#endregion
@@ -28853,7 +28921,10 @@ searchFilter: function searchFilter(data, queryParams) {
 			ONBOARDING_STORAGE_KEYS.STEP1_START_TIME,
 			ONBOARDING_STORAGE_KEYS.STEP2_START_TIME,
 			ONBOARDING_STORAGE_KEYS.STEP3_START_TIME,
-			ONBOARDING_STORAGE_KEYS.STEP4_START_TIME
+			ONBOARDING_STORAGE_KEYS.STEP4_START_TIME,
+			ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_REVISIT,
+			ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_SELECTED,
+			ONBOARDING_STORAGE_KEYS.STEP_BYPASSED_SENT
 		]);
 		clearEventQueue();
 		for (var i = 1; i <= 4; i++) remove("elementor_onboarding_click_".concat(i, "_data"));
@@ -28863,6 +28934,7 @@ searchFilter: function searchFilter(data, queryParams) {
 		remove(ONBOARDING_STORAGE_KEYS.STEP4_END_STATE_SENT);
 		remove(ONBOARDING_STORAGE_KEYS.CREATE_ACCOUNT_FLOW);
 		remove(ONBOARDING_STORAGE_KEYS.STEP2_THEMES_LOADED_SENT);
+		remove(ONBOARDING_STORAGE_KEYS.FLOW_VARIANT);
 	}
 	function clearExperimentData() {
 		clearMultiple([
@@ -28955,7 +29027,11 @@ searchFilter: function searchFilter(data, queryParams) {
 			STEP2_END_STATE_SENT: "elementor_onboarding_step2_end_state_sent",
 			STEP3_END_STATE_SENT: "elementor_onboarding_step3_end_state_sent",
 			STEP4_END_STATE_SENT: "elementor_onboarding_step4_end_state_sent",
-			STEP2_THEMES_LOADED_SENT: "elementor_onboarding_step2_themes_loaded_sent"
+			STEP2_THEMES_LOADED_SENT: "elementor_onboarding_step2_themes_loaded_sent",
+			FLOW_VARIANT: "elementor_onboarding_flow_variant",
+			CHOOSE_PATH_REVISIT: "elementor_onboarding_choose_path_revisit",
+			CHOOSE_PATH_SELECTED: "elementor_onboarding_choose_path_selected",
+			STEP_BYPASSED_SENT: "elementor_onboarding_step_bypassed_sent"
 		};
 		__name(clearStepStartTime$1, "clearStepStartTime");
 		StorageManager = {
@@ -28980,8 +29056,8 @@ searchFilter: function searchFilter(data, queryParams) {
 	}));
 
 //#endregion
-//#region app/modules/onboarding/assets/js/utils/modules/onboarding-event-names.js
-	function ownKeys$6(e, r) {
+//#region app/modules/onboarding/assets/js/utils/flow-config.js
+	function ownKeys$9(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -28991,31 +29067,102 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		return t;
 	}
-	function _objectSpread$6(e) {
+	function _objectSpread$9(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$6(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$9(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$6(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$9(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
+	function getOnboardingFlowConfig() {
+		var _globalThis$elementor;
+		var _globalThis$elementor2;
+		var flow = (_globalThis$elementor = (_globalThis$elementor2 = globalThis.elementorAppConfig) === null || _globalThis$elementor2 === void 0 || (_globalThis$elementor2 = _globalThis$elementor2.onboarding) === null || _globalThis$elementor2 === void 0 ? void 0 : _globalThis$elementor2.flow) !== null && _globalThis$elementor !== void 0 ? _globalThis$elementor : {};
+		var config = _objectSpread$9({}, DEFAULT_FLOW_CONFIG);
+		if (KNOWN_FLOW_VARIANTS.includes(flow.variant)) config.variant = flow.variant;
+		if ("boolean" === typeof flow.showWebsiteTemplates) config.showWebsiteTemplates = flow.showWebsiteTemplates;
+		if ("boolean" === typeof flow.showAgentReady) config.showAgentReady = flow.showAgentReady;
+		if ("boolean" === typeof flow.isMcpAvailable) config.isMcpAvailable = flow.isMcpAvailable;
+		return config;
+	}
+	function getFlowVariant() {
+		return getOnboardingFlowConfig().variant;
+	}
+	function shouldShowWebsiteTemplates() {
+		return getOnboardingFlowConfig().showWebsiteTemplates;
+	}
+	function shouldShowAgentReady() {
+		return getOnboardingFlowConfig().showAgentReady;
+	}
+	function isMcpAvailable() {
+		return getOnboardingFlowConfig().isMcpAvailable;
+	}
+	var FLOW_VARIANT_EXISTING, FLOW_VARIANT_CHOICE_AFTER_THEME, FLOW_VARIANT_CHOICE_AFTER_CONNECT, KNOWN_FLOW_VARIANTS, DEFAULT_FLOW_CONFIG;
+	var init_flow_config = __esmMin((() => {
+		init_defineProperty$1();
+		__name(ownKeys$9, "ownKeys");
+		__name(_objectSpread$9, "_objectSpread");
+		FLOW_VARIANT_EXISTING = "existing";
+		FLOW_VARIANT_CHOICE_AFTER_THEME = "choice_after_theme";
+		FLOW_VARIANT_CHOICE_AFTER_CONNECT = "choice_after_connect";
+		KNOWN_FLOW_VARIANTS = [
+			FLOW_VARIANT_EXISTING,
+			FLOW_VARIANT_CHOICE_AFTER_THEME,
+			FLOW_VARIANT_CHOICE_AFTER_CONNECT
+		];
+		DEFAULT_FLOW_CONFIG = {
+			variant: FLOW_VARIANT_EXISTING,
+			showWebsiteTemplates: true,
+			showAgentReady: false,
+			isMcpAvailable: false
+		};
+	}));
+
+//#endregion
+//#region app/modules/onboarding/assets/js/utils/modules/onboarding-event-names.js
+	function ownKeys$8(e, r) {
+		var t = Object.keys(e);
+		if (Object.getOwnPropertySymbols) {
+			var o = Object.getOwnPropertySymbols(e);
+			r && (o = o.filter(function(r) {
+				return Object.getOwnPropertyDescriptor(e, r).enumerable;
+			})), t.push.apply(t, o);
+		}
+		return t;
+	}
+	function _objectSpread$8(e) {
+		for (var r = 1; r < arguments.length; r++) {
+			var t = null != arguments[r] ? arguments[r] : {};
+			r % 2 ? ownKeys$8(Object(t), !0).forEach(function(r) {
+				_defineProperty$1(e, r, t[r]);
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$8(Object(t)).forEach(function(r) {
+				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+			});
+		}
+		return e;
+	}
+	function getStepNameForPageId(pageId) {
+		var _PAGE_ID_STEP_NAMES$p;
+		return (_PAGE_ID_STEP_NAMES$p = PAGE_ID_STEP_NAMES[pageId]) !== null && _PAGE_ID_STEP_NAMES$p !== void 0 ? _PAGE_ID_STEP_NAMES$p : null;
+	}
 	function stepLocationL1(stepNumber) {
 		return String(stepNumber);
 	}
 	function createCoreOnboardingPayload(partial) {
-		return _objectSpread$6({ window_name: "core_onboarding" }, partial);
+		return _objectSpread$8({ window_name: "core_onboarding" }, partial);
 	}
 	function createEditorPayload(partial) {
-		return _objectSpread$6({ window_name: "editor" }, partial);
+		return _objectSpread$8({ window_name: "editor" }, partial);
 	}
-	var ONBOARDING_EVENTS, STEP_TARGET_NAMES;
+	var ONBOARDING_EVENTS, STEP_TARGET_NAMES, PAGE_ID_STEP_NAMES;
 	var init_onboarding_event_names = __esmMin((() => {
 		init_defineProperty$1();
-		__name(ownKeys$6, "ownKeys");
-		__name(_objectSpread$6, "_objectSpread");
+		__name(ownKeys$8, "ownKeys");
+		__name(_objectSpread$8, "_objectSpread");
 		ONBOARDING_EVENTS = {
 			INITIALIZED: "core_onboarding_initialized",
 			RESUME: "core_onboarding_resume",
@@ -29035,7 +29182,8 @@ searchFilter: function searchFilter(data, queryParams) {
 			ERROR_REPORTED: "core_onboarding_error_reported",
 			EDITOR_LOADED: "core_onboarding_editor_loaded",
 			POST_CLICK: "core_onboarding_post_click",
-			SESSION_REPLAY_START: "core_onboarding_session_replay_start"
+			PATH_SELECTED: "core_onboarding_path_selected",
+			STEP_BYPASSED: "core_onboarding_step_bypassed"
 		};
 		STEP_TARGET_NAMES = {
 			1: "connect",
@@ -29043,11 +29191,19 @@ searchFilter: function searchFilter(data, queryParams) {
 			3: "pro_features",
 			4: "site_starter"
 		};
+		PAGE_ID_STEP_NAMES = {
+			account: "connect",
+			connect: "connect",
+			hello: "hello_theme",
+			choosePath: "choose_path",
+			chooseFeatures: "pro_features",
+			goodToGo: "site_starter"
+		};
 	}));
 
 //#endregion
 //#region app/modules/onboarding/assets/js/utils/modules/event-dispatcher.js
-	function ownKeys$5(e, r) {
+	function ownKeys$7(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -29057,12 +29213,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		return t;
 	}
-	function _objectSpread$5(e) {
+	function _objectSpread$7(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$5(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$7(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$5(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$7(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -29125,21 +29281,38 @@ searchFilter: function searchFilter(data, queryParams) {
 			sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stillPending));
 		} catch (error) {}
 	}
+	function resolveFlowVariant() {
+		try {
+			var _globalThis$elementor;
+			if ((_globalThis$elementor = globalThis.elementorAppConfig) !== null && _globalThis$elementor !== void 0 && _globalThis$elementor.onboarding) {
+				var variant = getFlowVariant();
+				if (variant !== getString(ONBOARDING_STORAGE_KEYS.FLOW_VARIANT)) setString(ONBOARDING_STORAGE_KEYS.FLOW_VARIANT, variant);
+				return variant;
+			}
+			return getString(ONBOARDING_STORAGE_KEYS.FLOW_VARIANT) || getFlowVariant();
+		} catch (error) {
+			return getFlowVariant();
+		}
+	}
 	function dispatch(eventName) {
 		var payload = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+		var options = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
 		if (!isEventsManagerAvailable()) return false;
 		if (!canSendEvents()) return false;
 		if (!isAnalyticsReady()) return false;
 		try {
-			elementorCommon.eventsManager.dispatchEvent(eventName, payload);
+			elementorCommon.eventsManager.dispatchEvent(eventName, payload, options);
 			return true;
 		} catch (error) {
 			return false;
 		}
 	}
 	function trackEvent(eventName, payload) {
+		var _basePayload$flow_var;
 		var dedupeKey = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : null;
-		var fullPayload = payload.window_name ? payload : createCoreOnboardingPayload(payload);
+		var options = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : {};
+		var basePayload = payload.window_name ? payload : createCoreOnboardingPayload(payload);
+		var fullPayload = _objectSpread$7(_objectSpread$7({}, basePayload), {}, { flow_variant: (_basePayload$flow_var = basePayload.flow_variant) !== null && _basePayload$flow_var !== void 0 ? _basePayload$flow_var : resolveFlowVariant() });
 		if (!canSendEvents()) {
 			enqueueEvent(eventName, fullPayload, dedupeKey);
 			return false;
@@ -29153,7 +29326,7 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		var dispatchResult = false;
 		initializeAndEnableTracking(function() {
-			dispatchResult = dispatch(eventName, fullPayload);
+			dispatchResult = dispatch(eventName, fullPayload, options);
 		});
 		return dispatchResult;
 	}
@@ -29196,10 +29369,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_toConsumableArray();
 		init_defineProperty$1();
 		init_event_queue();
+		init_flow_config();
+		init_storage_manager();
 		init_onboarding_event_names();
-		__name(ownKeys$5, "ownKeys");
-		__name(_objectSpread$5, "_objectSpread");
-		ONBOARDING_EVENTS_MAP = _objectSpread$5(_objectSpread$5({}, ONBOARDING_EVENTS), {}, { SESSION_REPLAY_START: ONBOARDING_EVENTS.SESSION_REPLAY_START });
+		__name(ownKeys$7, "ownKeys");
+		__name(_objectSpread$7, "_objectSpread");
+		ONBOARDING_EVENTS_MAP = _objectSpread$7({}, ONBOARDING_EVENTS);
 		ONBOARDING_STEP_NAMES = {
 			CONNECT: "connect",
 			HELLO_BIZ: "hello_theme",
@@ -29225,8 +29400,88 @@ searchFilter: function searchFilter(data, queryParams) {
 	}));
 
 //#endregion
+//#region app/modules/onboarding/assets/js/utils/flow.js
+	function getFlowSteps() {
+		var _FLOW_STEPS$variant;
+		return _toConsumableArray((_FLOW_STEPS$variant = FLOW_STEPS[arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : getFlowVariant()]) !== null && _FLOW_STEPS$variant !== void 0 ? _FLOW_STEPS$variant : FLOW_STEPS[FLOW_VARIANT_EXISTING]);
+	}
+	function isChoosePathFlow() {
+		var variant = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : getFlowVariant();
+		return "choice_after_theme" === variant || "choice_after_connect" === variant;
+	}
+	function hasChoosePathOptions() {
+		return isMcpAvailable() || shouldShowAgentReady();
+	}
+	function isChoosePathBypassedBetween(fromPageId, toPageId) {
+		var variant = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : getFlowVariant();
+		if (!isChoosePathFlow(variant) || hasChoosePathOptions()) return false;
+		var steps = getFlowSteps(variant);
+		var fromIndex = steps.indexOf(fromPageId);
+		var toIndex = null === toPageId || void 0 === toPageId ? steps.length : steps.indexOf(toPageId);
+		if (-1 === fromIndex || -1 === toIndex) return false;
+		var choosePathIndex = steps.indexOf(STEP_CHOOSE_PATH);
+		return choosePathIndex > fromIndex && choosePathIndex < toIndex;
+	}
+	function isStepBypassed(step, state) {
+		if ("hello" === step) return !!state.isHelloThemeActivated;
+		if ("choosePath" === step) return !hasChoosePathOptions();
+		return false;
+	}
+	function getNextStep(pageId, state) {
+		var _remaining$;
+		var steps = getFlowSteps(arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : getFlowVariant());
+		var index = steps.indexOf(pageId);
+		if (-1 === index) return null;
+		return (_remaining$ = steps.slice(index + 1).filter(function(step) {
+			return !isStepBypassed(step, state);
+		})[0]) !== null && _remaining$ !== void 0 ? _remaining$ : null;
+	}
+	function wasStepSeen(step, state) {
+		if ("hello" === step) return !state.isHelloThemeActivated || !!state.helloInstalledInSession;
+		if ("choosePath" === step) return hasChoosePathOptions();
+		return true;
+	}
+	function getPrevStep(pageId, state) {
+		var _preceding;
+		var variant = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : getFlowVariant();
+		if ("existing" === variant || "account" === pageId) return null;
+		var steps = getFlowSteps(variant);
+		var index = steps.indexOf(pageId);
+		if (index <= 0) return null;
+		var preceding = steps.slice(0, index).filter(function(step) {
+			return wasStepSeen(step, state);
+		});
+		return (_preceding = preceding[preceding.length - 1]) !== null && _preceding !== void 0 ? _preceding : null;
+	}
+	var STEP_CHOOSE_PATH, FLOW_STEPS;
+	var init_flow = __esmMin((() => {
+		init_toConsumableArray();
+		init_defineProperty$1();
+		init_flow_config();
+		STEP_CHOOSE_PATH = "choosePath";
+		FLOW_STEPS = _defineProperty$1(_defineProperty$1(_defineProperty$1({}, FLOW_VARIANT_EXISTING, [
+			"account",
+			"hello",
+			"chooseFeatures",
+			"goodToGo"
+		]), FLOW_VARIANT_CHOICE_AFTER_THEME, [
+			"account",
+			"hello",
+			STEP_CHOOSE_PATH,
+			"chooseFeatures",
+			"goodToGo"
+		]), FLOW_VARIANT_CHOICE_AFTER_CONNECT, [
+			"account",
+			STEP_CHOOSE_PATH,
+			"hello",
+			"chooseFeatures",
+			"goodToGo"
+		]);
+	}));
+
+//#endregion
 //#region app/modules/onboarding/assets/js/utils/modules/timing-manager.js
-	function ownKeys$4(e, r) {
+	function ownKeys$6(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -29236,12 +29491,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		return t;
 	}
-	function _objectSpread$4(e) {
+	function _objectSpread$6(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$4(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$6(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$4(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$6(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -29308,7 +29563,7 @@ searchFilter: function searchFilter(data, queryParams) {
 	}
 	function addTimingToEventData(eventData) {
 		var timingData = createTimeSpentData(arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : null);
-		if (timingData) return _objectSpread$4(_objectSpread$4({}, eventData), timingData);
+		if (timingData) return _objectSpread$6(_objectSpread$6({}, eventData), timingData);
 		return eventData;
 	}
 	function clearStaleSessionData() {
@@ -29337,7 +29592,10 @@ searchFilter: function searchFilter(data, queryParams) {
 			ONBOARDING_STORAGE_KEYS.STEP4_HAS_PREVIOUS_CLICK,
 			ONBOARDING_STORAGE_KEYS.EDITOR_LOAD_TRACKED,
 			ONBOARDING_STORAGE_KEYS.POST_ONBOARDING_CLICK_COUNT,
-			ONBOARDING_STORAGE_KEYS.CREATE_ACCOUNT_FLOW
+			ONBOARDING_STORAGE_KEYS.CREATE_ACCOUNT_FLOW,
+			ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_SELECTED,
+			ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_REVISIT,
+			ONBOARDING_STORAGE_KEYS.STEP_BYPASSED_SENT
 		].forEach(function(key) {
 			if (!recentStepStartTimes.includes(key)) remove(key);
 		});
@@ -29358,8 +29616,8 @@ searchFilter: function searchFilter(data, queryParams) {
 	var init_timing_manager = __esmMin((() => {
 		init_defineProperty$1();
 		init_storage_manager();
-		__name(ownKeys$4, "ownKeys");
-		__name(_objectSpread$4, "_objectSpread");
+		__name(ownKeys$6, "ownKeys");
+		__name(_objectSpread$6, "_objectSpread");
 		TimingManager = {
 			getCurrentTime,
 			initializeOnboardingStartTime,
@@ -29379,7 +29637,7 @@ searchFilter: function searchFilter(data, queryParams) {
 
 //#endregion
 //#region app/modules/onboarding/assets/js/utils/modules/click-tracker.js
-	function ownKeys$3(e, r) {
+	function ownKeys$5(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -29389,12 +29647,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		return t;
 	}
-	function _objectSpread$3(e) {
+	function _objectSpread$5(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$3(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$5(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$3(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$5(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -29407,8 +29665,8 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_createClass();
 		init_storage_manager();
 		init_event_dispatcher();
-		__name(ownKeys$3, "ownKeys");
-		__name(_objectSpread$3, "_objectSpread");
+		__name(ownKeys$5, "ownKeys");
+		__name(_objectSpread$5, "_objectSpread");
 		clickTracker = new (/* @__PURE__ */ function() {
 			function ClickTracker() {
 				_classCallCheck(this, ClickTracker);
@@ -29660,7 +29918,7 @@ searchFilter: function searchFilter(data, queryParams) {
 					key: "storeClickData",
 					value: function storeClickData(clickCount, clickData) {
 						var dataKey = "elementor_onboarding_click_".concat(clickCount, "_data");
-						var dataToStore = _objectSpread$3(_objectSpread$3({}, clickData), {}, {
+						var dataToStore = _objectSpread$5(_objectSpread$5({}, clickData), {}, {
 							timestamp: Date.now(),
 							clickCount
 						});
@@ -29770,8 +30028,107 @@ searchFilter: function searchFilter(data, queryParams) {
 	}));
 
 //#endregion
-//#region app/modules/onboarding/assets/js/utils/modules/onboarding-tracker.js
-	function ownKeys$2(e, r) {
+//#region app/modules/onboarding/assets/js/utils/modules/ga4/ga4-events-spec.js
+	var GA4_EVENTS, EVENT_TYPES, SECTIONS, STEP_PAGES, CHOOSE_PATH_PAGE, PAGE_STEP_META, SECTION_BY_PAGE_ID, FLOW_VARIANT_SPEC, CHOOSE_PATH_STEP_BY_VARIANT;
+	var init_ga4_events_spec = __esmMin((() => {
+		GA4_EVENTS = {
+			PAGE_VIEW: "page_view",
+			ELEMENT_CLICK: "element_click"
+		};
+		EVENT_TYPES = {
+			VIEW: "view",
+			UI: "ui",
+			CTA: "cta"
+		};
+		SECTIONS = {
+			ACCOUNT: "elementor account",
+			CHOOSE_PATH: "choose path",
+			HELLO_THEME: "hello theme",
+			CHOOSE_FEATURES: "choose features",
+			GOOD_TO_GO: "good to go",
+			TOP_BAR: "top bar"
+		};
+		STEP_PAGES = {
+			1: {
+				section: SECTIONS.ACCOUNT,
+				step: 1,
+				step_name: "elementor account",
+				element_name: "elementor account page",
+				outcome: "viewing elementor account",
+				page_url_raw: "#onboarding/account"
+			},
+			2: {
+				section: SECTIONS.HELLO_THEME,
+				step: 2,
+				step_name: "hello theme",
+				element_name: "hello theme page",
+				outcome: "viewing hello theme",
+				page_url_raw: "#onboarding/hello"
+			},
+			3: {
+				section: SECTIONS.CHOOSE_FEATURES,
+				step: 3,
+				step_name: "choose features",
+				element_name: "choose features page",
+				outcome: "viewing choose features",
+				page_url_raw: "#onboarding/chooseFeatures"
+			},
+			4: {
+				section: SECTIONS.GOOD_TO_GO,
+				step: 4,
+				step_name: "good to go",
+				element_name: "good to go page",
+				outcome: "viewing good to go",
+				page_url_raw: "#onboarding/goodToGo"
+			}
+		};
+		CHOOSE_PATH_PAGE = {
+			section: SECTIONS.CHOOSE_PATH,
+			step_name: "choose path",
+			element_name: "choose path page",
+			outcome: "viewing choose path",
+			page_url_raw: "#onboarding/choosePath"
+		};
+		PAGE_STEP_META = {
+			account: {
+				step: 1,
+				step_name: "elementor account"
+			},
+			hello: {
+				step: 2,
+				step_name: "hello theme"
+			},
+			chooseFeatures: {
+				step: 3,
+				step_name: "choose features"
+			},
+			goodToGo: {
+				step: 4,
+				step_name: "good to go"
+			},
+			choosePath: { step_name: "choose path" }
+		};
+		SECTION_BY_PAGE_ID = {
+			account: SECTIONS.ACCOUNT,
+			choosePath: SECTIONS.CHOOSE_PATH,
+			hello: SECTIONS.HELLO_THEME,
+			chooseFeatures: SECTIONS.CHOOSE_FEATURES,
+			goodToGo: SECTIONS.GOOD_TO_GO
+		};
+		FLOW_VARIANT_SPEC = {
+			existing: "existing",
+			choice_after_theme: "choice after theme",
+			choice_after_connect: "choice after connect"
+		};
+		CHOOSE_PATH_STEP_BY_VARIANT = {
+			choice_after_connect: "1.5",
+			choice_after_theme: "2.5"
+		};
+	}));
+
+//#endregion
+//#region app/modules/onboarding/assets/js/utils/modules/ga4/ga4-client.js
+	function ownKeys$4(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -29781,53 +30138,301 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		return t;
 	}
-	function _objectSpread$2(e) {
+	function _objectSpread$4(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$2(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$4(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$2(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$4(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
 		return e;
 	}
-	function _classPrivateFieldInitSpec(e, t, a) {
-		_checkPrivateRedeclaration(e, t), t.set(e, a);
+	function getEditorEventsConfig() {
+		var _elementorCommon;
+		return ((_elementorCommon = elementorCommon) === null || _elementorCommon === void 0 || (_elementorCommon = _elementorCommon.config) === null || _elementorCommon === void 0 ? void 0 : _elementorCommon.editor_events) || null;
 	}
-	function _checkPrivateRedeclaration(e, t) {
-		if (t.has(e)) throw new TypeError("Cannot initialize the same private elements twice on an object");
+	function isGa4Enabled() {
+		var config = getEditorEventsConfig();
+		return !!(config !== null && config !== void 0 && config.ga4_enabled && config !== null && config !== void 0 && config.ga4_proxy_host);
 	}
-	function _classPrivateFieldSet(s, a, r) {
-		return s.set(_assertClassBrand(s, a), r), r;
+	function safeGetItem(storage, key) {
+		try {
+			return storage.getItem(key);
+		} catch (error) {
+			return null;
+		}
 	}
-	function _classPrivateFieldGet(s, a) {
-		return s.get(_assertClassBrand(s, a));
+	function safeSetItem(storage, key, value) {
+		try {
+			storage.setItem(key, value);
+		} catch (error) {}
 	}
-	function _assertClassBrand(e, t, n) {
-		if ("function" == typeof e ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
-		throw new TypeError("Private element is not present on this object");
+	function generateUuid() {
+		var _crypto;
+		if ("function" === typeof ((_crypto = crypto) === null || _crypto === void 0 ? void 0 : _crypto.randomUUID)) return crypto.randomUUID();
+		var bytes = /* @__PURE__ */ new Uint8Array(16);
+		crypto.getRandomValues(bytes);
+		bytes[6] = bytes[6] % 16 + 64;
+		bytes[8] = bytes[8] % 64 + 128;
+		var hex = Array.from(bytes, function(byte) {
+			return byte.toString(16).padStart(2, "0");
+		}).join("");
+		return "".concat(hex.slice(0, 8), "-").concat(hex.slice(8, 12), "-").concat(hex.slice(12, 16), "-").concat(hex.slice(16, 20), "-").concat(hex.slice(20));
 	}
-	var _hasAttemptedSessionRecording, onboardingTracker;
-	var init_onboarding_tracker = __esmMin((() => {
+	function readMixpanelDeviceId() {
+		try {
+			var _getEditorEventsConfi;
+			var _elementorCommon2;
+			var _elementorCommon2$get;
+			var _instance$get_propert;
+			var instance = ((_getEditorEventsConfi = getEditorEventsConfig()) === null || _getEditorEventsConfi === void 0 ? void 0 : _getEditorEventsConfi.mixpanelInstance) || ((_elementorCommon2 = elementorCommon) === null || _elementorCommon2 === void 0 || (_elementorCommon2 = _elementorCommon2.eventsManager) === null || _elementorCommon2 === void 0 || (_elementorCommon2$get = _elementorCommon2.getMixpanelInstance) === null || _elementorCommon2$get === void 0 ? void 0 : _elementorCommon2$get.call(_elementorCommon2));
+			return (instance === null || instance === void 0 || (_instance$get_propert = instance.get_property) === null || _instance$get_propert === void 0 ? void 0 : _instance$get_propert.call(instance, "$device_id")) || null;
+		} catch (error) {
+			return null;
+		}
+	}
+	/**
+	* A stable GA client_id. First call seeds it from the Mixpanel $device_id (or a fresh UUID) and
+	* persists it; every later call reuses the stored value even if Mixpanel becomes available later,
+	* because a stable id matters more than matching Mixpanel.
+	*/
+	function getClientId() {
+		var stored = safeGetItem(localStorage, CLIENT_ID_KEY);
+		if (stored) return stored;
+		var clientId = readMixpanelDeviceId() || generateUuid();
+		safeSetItem(localStorage, CLIENT_ID_KEY, clientId);
+		return clientId;
+	}
+	/**
+	* One numeric session id (Unix seconds) for the whole onboarding, held in sessionStorage.
+	*/
+	function getSessionId() {
+		var stored = safeGetItem(sessionStorage, SESSION_ID_KEY);
+		if (stored) return stored;
+		var sessionId = String(Math.floor(Date.now() / 1e3));
+		safeSetItem(sessionStorage, SESSION_ID_KEY, sessionId);
+		return sessionId;
+	}
+	/**
+	* Milliseconds of engagement since the previous event in this page session. First event is 1;
+	* every value is a positive integer, as GA4 requires.
+	*/
+	function nextEngagementTimeMsec() {
+		var now = Date.now();
+		var delta = lastEventTime ? Math.max(1, now - lastEventTime) : 1;
+		lastEventTime = now;
+		return delta;
+	}
+	function post(proxyHost, body) {
+		try {
+			var _navigator;
+			if ("function" === typeof ((_navigator = navigator) === null || _navigator === void 0 ? void 0 : _navigator.sendBeacon)) {
+				var blob = new Blob([body], { type: "application/json" });
+				if (navigator.sendBeacon(proxyHost, blob)) return true;
+			}
+			if ("function" === typeof fetch) {
+				fetch(proxyHost, {
+					method: "POST",
+					body,
+					keepalive: true,
+					credentials: "same-origin",
+					headers: { "Content-Type": "application/json" }
+				}).catch(function() {});
+				return true;
+			}
+		} catch (error) {}
+		return false;
+	}
+	function sendEvent(name) {
+		var params = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+		if (!isGa4Enabled()) return false;
+		var proxyHost = getEditorEventsConfig().ga4_proxy_host;
+		return post(proxyHost, JSON.stringify({
+			client_id: getClientId(),
+			events: [{
+				name,
+				params: _objectSpread$4({
+					session_id: getSessionId(),
+					engagement_time_msec: nextEngagementTimeMsec(),
+					funnel: "onboarding wizard"
+				}, params)
+			}]
+		}));
+	}
+	var CLIENT_ID_KEY, SESSION_ID_KEY, lastEventTime;
+	var init_ga4_client = __esmMin((() => {
 		init_defineProperty$1();
+		__name(ownKeys$4, "ownKeys");
+		__name(_objectSpread$4, "_objectSpread");
+		CLIENT_ID_KEY = "elementor_onboarding_ga4_client_id";
+		SESSION_ID_KEY = "elementor_onboarding_ga4_session_id";
+		lastEventTime = 0;
+	}));
+
+//#endregion
+//#region app/modules/onboarding/assets/js/utils/modules/ga4/ga4-tracker.js
+	function buildPageLocation(pageUrlRaw) {
+		try {
+			var _window$location = window.location;
+			var origin = _window$location.origin;
+			var pathname = _window$location.pathname;
+			var search = _window$location.search;
+			var base = "".concat(origin).concat(pathname).concat(search);
+			return pageUrlRaw ? "".concat(base).concat(pageUrlRaw) : base;
+		} catch (error) {
+			return pageUrlRaw || "";
+		}
+	}
+	function markPageViewOnce(stepKey) {
+		try {
+			var raw = sessionStorage.getItem(PAGE_VIEW_SENT_KEY);
+			var seen = raw ? JSON.parse(raw) : [];
+			if (!Array.isArray(seen)) return true;
+			if (seen.includes(stepKey)) return false;
+			seen.push(stepKey);
+			sessionStorage.setItem(PAGE_VIEW_SENT_KEY, JSON.stringify(seen));
+			return true;
+		} catch (error) {
+			return true;
+		}
+	}
+	function resolveStepContext(pageId) {
+		var variant = getFlowVariant();
+		var meta = PAGE_STEP_META[pageId] || {};
+		return {
+			step: "choosePath" === pageId ? CHOOSE_PATH_STEP_BY_VARIANT[variant] : meta.step,
+			step_name: meta.step_name,
+			flow_variant: FLOW_VARIANT_SPEC[variant] || FLOW_VARIANT_SPEC.existing
+		};
+	}
+	function trackPageView(step) {
+		if (!isGa4Enabled()) return false;
+		var page = STEP_PAGES[step];
+		if (!page) return false;
+		if (!markPageViewOnce("step:".concat(page.step))) return false;
+		return sendEvent(GA4_EVENTS.PAGE_VIEW, {
+			type: EVENT_TYPES.VIEW,
+			section: page.section,
+			element_name: page.element_name,
+			outcome: page.outcome,
+			step: page.step,
+			step_name: page.step_name,
+			page_location: buildPageLocation(page.page_url_raw),
+			page_url_raw: page.page_url_raw
+		});
+	}
+	function trackChoosePathView() {
+		if (!isGa4Enabled()) return false;
+		var variant = getFlowVariant();
+		var step = CHOOSE_PATH_STEP_BY_VARIANT[variant];
+		if (!step) return false;
+		if (!markPageViewOnce("choosePath:".concat(step))) return false;
+		return sendEvent(GA4_EVENTS.PAGE_VIEW, {
+			type: EVENT_TYPES.VIEW,
+			section: CHOOSE_PATH_PAGE.section,
+			element_name: CHOOSE_PATH_PAGE.element_name,
+			outcome: CHOOSE_PATH_PAGE.outcome,
+			step,
+			step_name: CHOOSE_PATH_PAGE.step_name,
+			flow_variant: FLOW_VARIANT_SPEC[variant],
+			page_location: buildPageLocation(CHOOSE_PATH_PAGE.page_url_raw),
+			page_url_raw: CHOOSE_PATH_PAGE.page_url_raw
+		});
+	}
+	function trackClick(pageId) {
+		var descriptor = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+		if (!isGa4Enabled()) return false;
+		var context = resolveStepContext(pageId);
+		var params = {
+			type: descriptor.type || EVENT_TYPES.UI,
+			section: descriptor.section || SECTION_BY_PAGE_ID[pageId],
+			element_name: descriptor.element_name,
+			outcome: descriptor.outcome,
+			step: context.step,
+			step_name: context.step_name
+		};
+		if (descriptor.english_text) params.english_text = descriptor.english_text;
+		if (descriptor.level_1) params.level_1 = descriptor.level_1;
+		if (descriptor.additional_description) params.additional_description = descriptor.additional_description;
+		if (descriptor.includeFlowVariant) params.flow_variant = context.flow_variant;
+		return sendEvent(GA4_EVENTS.ELEMENT_CLICK, params);
+	}
+	function skipOutcome(pageId, state) {
+		var next = getNextStep(pageId, state);
+		return "skip to ".concat(SECTION_BY_PAGE_ID[next] || "dashboard");
+	}
+	function backOutcome(pageId, state) {
+		var prev = getPrevStep(pageId, state);
+		return prev ? "back to ".concat(SECTION_BY_PAGE_ID[prev]) : null;
+	}
+	function continueSetupOutcome(state) {
+		var next = getNextStep("choosePath", state);
+		return "continue to ".concat(SECTION_BY_PAGE_ID[next] || "hello theme");
+	}
+	var PAGE_VIEW_SENT_KEY, Ga4Tracker;
+	var init_ga4_tracker = __esmMin((() => {
+		init_flow_config();
+		init_flow();
+		init_ga4_events_spec();
+		init_ga4_client();
+		PAGE_VIEW_SENT_KEY = "elementor_onboarding_ga4_pageviews";
+		Ga4Tracker = {
+			resolveStepContext,
+			trackPageView,
+			trackChoosePathView,
+			trackClick,
+			skipOutcome,
+			backOutcome,
+			continueSetupOutcome
+		};
+	}));
+
+//#endregion
+//#region app/modules/onboarding/assets/js/utils/modules/onboarding-tracker.js
+	function ownKeys$3(e, r) {
+		var t = Object.keys(e);
+		if (Object.getOwnPropertySymbols) {
+			var o = Object.getOwnPropertySymbols(e);
+			r && (o = o.filter(function(r) {
+				return Object.getOwnPropertyDescriptor(e, r).enumerable;
+			})), t.push.apply(t, o);
+		}
+		return t;
+	}
+	function _objectSpread$3(e) {
+		for (var r = 1; r < arguments.length; r++) {
+			var t = null != arguments[r] ? arguments[r] : {};
+			r % 2 ? ownKeys$3(Object(t), !0).forEach(function(r) {
+				_defineProperty$1(e, r, t[r]);
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$3(Object(t)).forEach(function(r) {
+				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+			});
+		}
+		return e;
+	}
+	var onboardingTracker;
+	var init_onboarding_tracker = __esmMin((() => {
 		init_toConsumableArray();
 		init_typeof$1();
+		init_defineProperty$1();
 		init_classCallCheck();
 		init_createClass();
 		init_storage_manager();
 		init_event_dispatcher();
 		init_onboarding_event_names();
+		init_flow();
+		init_flow_config();
 		init_event_queue();
 		init_timing_manager();
 		init_post_onboarding_tracker();
-		__name(ownKeys$2, "ownKeys");
-		__name(_objectSpread$2, "_objectSpread");
-		_hasAttemptedSessionRecording = /*#__PURE__*/ new WeakMap();
+		init_ga4_tracker();
+		__name(ownKeys$3, "ownKeys");
+		__name(_objectSpread$3, "_objectSpread");
 		onboardingTracker = new (/* @__PURE__ */ function() {
 			function OnboardingTracker() {
 				_classCallCheck(this, OnboardingTracker);
-				_classPrivateFieldInitSpec(this, _hasAttemptedSessionRecording, false);
 				this.initializeEventListeners();
 			}
 			return _createClass(OnboardingTracker, [
@@ -29840,27 +30445,6 @@ searchFilter: function searchFilter(data, queryParams) {
 							if (event.target.closest(".e-onboarding__cards-grid")) _this.handleStep4CardClick(event);
 						}, true);
 						this.setupUrlChangeDetection();
-						this.setupSessionRecordingCleanup();
-					}
-				},
-				{
-					key: "setupSessionRecordingCleanup",
-					value: function setupSessionRecordingCleanup() {
-						this.handleBeforeUnload = this.handleBeforeUnload.bind(this);
-						window.addEventListener("beforeunload", this.handleBeforeUnload);
-					}
-				},
-				{
-					key: "handleBeforeUnload",
-					value: function handleBeforeUnload() {
-						this.stopSessionRecordingIfNeeded();
-					}
-				},
-				{
-					key: "onDestroy",
-					value: function onDestroy() {
-						this.stopSessionRecordingIfNeeded();
-						window.removeEventListener("beforeunload", this.handleBeforeUnload);
 					}
 				},
 				{
@@ -29975,7 +30559,7 @@ searchFilter: function searchFilter(data, queryParams) {
 					key: "trackStepViewed",
 					value: function trackStepViewed(stepNumber) {
 						if (!stepNumber || stepNumber > 4) return;
-						EventDispatcher.trackEvent(ONBOARDING_EVENTS.STEP_VIEWED, {
+						var payload = {
 							interaction_type: "step_load",
 							target_type: "loaded",
 							target_name: STEP_TARGET_NAMES[stepNumber],
@@ -29984,7 +30568,128 @@ searchFilter: function searchFilter(data, queryParams) {
 							target_location: "onboarding",
 							location_l1: stepLocationL1(stepNumber),
 							interaction_description: "onboarding step loaded"
-						}, "step_viewed_".concat(stepNumber));
+						};
+						if (4 === stepNumber) payload.metadata = { show_website_templates: shouldShowWebsiteTemplates() };
+						EventDispatcher.trackEvent(ONBOARDING_EVENTS.STEP_VIEWED, payload, "step_viewed_".concat(stepNumber));
+					}
+				},
+				{
+					key: "getChoosePathOptionsMetadata",
+					value: function getChoosePathOptionsMetadata() {
+						var mcpAvailable = isMcpAvailable();
+						var showAgentReady = shouldShowAgentReady();
+						var optionsDisplayed = [];
+						if (mcpAvailable) optionsDisplayed.push("connect_ai_tool");
+						if (showAgentReady) optionsDisplayed.push("agent_ready");
+						optionsDisplayed.push("continue_setup");
+						return {
+							options_displayed: optionsDisplayed,
+							show_agent_ready: showAgentReady,
+							mcp_available: mcpAvailable
+						};
+					}
+				},
+				{
+					key: "getStepNameForTracking",
+					value: function getStepNameForTracking(pageIdOrStepNumber) {
+						if (this.isNumericPageId(pageIdOrStepNumber) || this.isStringNumericPageId(pageIdOrStepNumber)) {
+							var _STEP_TARGET_NAMES$th;
+							return (_STEP_TARGET_NAMES$th = STEP_TARGET_NAMES[this.getStepNumber(pageIdOrStepNumber)]) !== null && _STEP_TARGET_NAMES$th !== void 0 ? _STEP_TARGET_NAMES$th : null;
+						}
+						return getStepNameForPageId(pageIdOrStepNumber);
+					}
+				},
+				{
+					key: "trackChoosePathViewed",
+					value: function trackChoosePathViewed(state) {
+						var isRevisit = StorageManager.exists(ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_REVISIT);
+						StorageManager.remove(ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_REVISIT);
+						EventDispatcher.trackEvent(ONBOARDING_EVENTS.STEP_VIEWED, {
+							interaction_type: "step_load",
+							target_type: "loaded",
+							target_name: "choose_path",
+							interaction_result: "step_load",
+							target_value: "choose_path",
+							target_location: "onboarding",
+							location_l1: "choose_path",
+							interaction_description: "onboarding step loaded",
+							metadata: _objectSpread$3(_objectSpread$3({ preceding_step: this.getStepNameForTracking(getPrevStep(STEP_CHOOSE_PATH, state !== null && state !== void 0 ? state : {})) }, this.getChoosePathOptionsMetadata()), {}, { is_revisit: isRevisit })
+						});
+					}
+				},
+				{
+					key: "markChoosePathRevisit",
+					value: function markChoosePathRevisit() {
+						StorageManager.setString(ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_REVISIT, "true");
+					}
+				},
+				{
+					key: "trackPathSelected",
+					value: function trackPathSelected(path) {
+						var nextPageId = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : null;
+						var options = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
+						var isHandoff = "connect_ai_tool" === path || "agent_ready" === path;
+						var destination = this.getStepNameForTracking(nextPageId);
+						if ("connect_ai_tool" === path) destination = "mcp";
+						else if ("agent_ready" === path) destination = "agent_readiness";
+						StorageManager.setString(ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_SELECTED, path);
+						EventDispatcher.trackEvent(ONBOARDING_EVENTS.PATH_SELECTED, {
+							interaction_type: "click",
+							target_type: "card",
+							target_name: path,
+							interaction_result: "path_selected",
+							target_value: path,
+							target_location: "onboarding",
+							location_l1: "choose_path",
+							metadata: _objectSpread$3({
+								selected_path: path,
+								destination,
+								is_handoff: isHandoff
+							}, this.getChoosePathOptionsMetadata())
+						}, null, options);
+					}
+				},
+				{
+					key: "clearSelectedPath",
+					value: function clearSelectedPath() {
+						StorageManager.remove(ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_SELECTED);
+					}
+				},
+				{
+					key: "trackChoosePathHandoff",
+					value: function trackChoosePathHandoff(path) {
+						var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+						this.trackPathSelected(path, null, options);
+						this.trackOnboardingSummary(STEP_CHOOSE_PATH, options);
+					}
+				},
+				{
+					key: "trackChoosePathBypassed",
+					value: function trackChoosePathBypassed(nextPageId) {
+						if (StorageManager.exists(ONBOARDING_STORAGE_KEYS.STEP_BYPASSED_SENT)) return;
+						StorageManager.setString(ONBOARDING_STORAGE_KEYS.STEP_BYPASSED_SENT, "true");
+						this.clearSelectedPath();
+						EventDispatcher.trackEvent(ONBOARDING_EVENTS.STEP_BYPASSED, {
+							interaction_type: "auto",
+							target_type: "step",
+							target_name: "choose_path",
+							interaction_result: "step_bypassed",
+							target_value: "choose_path",
+							target_location: "onboarding",
+							location_l1: "choose_path",
+							metadata: {
+								reason: "no_options",
+								mcp_available: isMcpAvailable(),
+								show_agent_ready: shouldShowAgentReady(),
+								destination: this.getStepNameForTracking(nextPageId)
+							}
+						});
+					}
+				},
+				{
+					key: "trackBypassIfNeeded",
+					value: function trackBypassIfNeeded(fromPageId, toPageId) {
+						if (isChoosePathBypassedBetween(fromPageId, toPageId)) this.trackChoosePathBypassed(toPageId);
 					}
 				},
 				{
@@ -30036,49 +30741,51 @@ searchFilter: function searchFilter(data, queryParams) {
 				{
 					key: "trackSkipClicked",
 					value: function trackSkipClicked(currentStep) {
-						var stepNumber = this.getStepNumber(currentStep);
 						EventDispatcher.trackEvent(ONBOARDING_EVENTS.SKIP_CLICKED, {
 							interaction_type: "click",
 							target_type: "button",
 							target_name: "skip",
 							interaction_result: "skip_step",
-							target_value: stepLocationL1(stepNumber),
+							target_value: this.getStepLocation(currentStep),
 							target_location: "onboarding_navigation",
 							location_l1: "footer",
-							location_l2: stepLocationL1(stepNumber)
+							location_l2: this.getStepLocation(currentStep)
 						});
 					}
 				},
 				{
 					key: "trackBackClicked",
-					value: function trackBackClicked(currentStep) {
-						var stepNumber = this.getStepNumber(currentStep);
+					value: function trackBackClicked(currentPageId) {
+						var toPageId = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : null;
 						EventDispatcher.trackEvent(ONBOARDING_EVENTS.BACK_CLICKED, {
 							interaction_type: "click",
 							target_type: "button",
 							target_name: "back",
 							interaction_result: "redirect_back",
-							target_value: stepLocationL1(stepNumber),
+							target_value: this.getStepLocation(currentPageId),
 							target_location: "onboarding_navigation",
 							location_l1: "footer",
-							location_l2: stepLocationL1(stepNumber)
+							location_l2: this.getStepLocation(currentPageId),
+							metadata: {
+								from_step: this.getStepNameForTracking(currentPageId),
+								to_step: this.getStepNameForTracking(toPageId)
+							}
 						});
 					}
 				},
 				{
 					key: "trackUpgradeClicked",
 					value: function trackUpgradeClicked(currentStep, upgradeClicked) {
-						var stepNumber = this.getStepNumber(currentStep);
 						var locationL2 = "on_tooltip" === upgradeClicked ? "tooltip" : "header";
 						EventDispatcher.trackEvent(ONBOARDING_EVENTS.UPGRADE_CLICKED, {
 							interaction_type: "click",
 							target_type: "button",
 							target_name: "upgrade",
 							interaction_result: "pricing_page_opened",
-							target_value: stepLocationL1(stepNumber),
+							target_value: this.getStepLocation(currentStep),
 							target_location: "onboarding_navigation",
 							location_l1: locationL2,
-							location_l2: stepLocationL1(stepNumber)
+							location_l2: this.getStepLocation(currentStep)
 						});
 					}
 				},
@@ -30091,12 +30798,12 @@ searchFilter: function searchFilter(data, queryParams) {
 							target_type: "button",
 							target_name: "exit",
 							interaction_result: "exit_onboarding",
-							target_value: stepLocationL1(stepNumber),
+							target_value: this.getStepLocation(currentStep),
 							target_location: "onboarding_navigation",
 							location_l1: "header",
-							location_l2: stepLocationL1(stepNumber)
+							location_l2: this.getStepLocation(currentStep)
 						});
-						this.trackOnboardingSummary(stepNumber);
+						this.trackOnboardingSummary(stepNumber !== null && stepNumber !== void 0 ? stepNumber : currentStep);
 						clearEventQueue();
 					}
 				},
@@ -30183,7 +30890,8 @@ searchFilter: function searchFilter(data, queryParams) {
 				{
 					key: "trackOnboardingSummary",
 					value: function trackOnboardingSummary() {
-						var lastStepNumber = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : 4;
+						var lastStep = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : 4;
+						var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
 						var metadata = { summary: this.buildSummaryMetadata() };
 						EventDispatcher.trackEvent(ONBOARDING_EVENTS.SUMMARY, {
 							interaction_type: "onboarding_complete",
@@ -30192,10 +30900,10 @@ searchFilter: function searchFilter(data, queryParams) {
 							interaction_result: "onboarding_final_choices",
 							target_location: "onboarding",
 							location_l1: "summary",
-							location_l2: stepLocationL1(lastStepNumber),
+							location_l2: this.getStepLocation(lastStep),
 							interaction_description: "trigger event upon onboarding completion or when flow is closed abruptly",
 							metadata
-						}, "core_onboarding_summary");
+						}, "core_onboarding_summary", options);
 					}
 				},
 				{
@@ -30203,11 +30911,13 @@ searchFilter: function searchFilter(data, queryParams) {
 					value: function buildSummaryMetadata() {
 						var _elementorCommon$conf;
 						var _this3 = this;
+						var _handoffByPath$select;
 						var isGuest = StorageManager.getArray(ONBOARDING_STORAGE_KEYS.STEP1_ACTIONS).some(function(action) {
 							return action.action && action.action.includes("guest");
 						});
 						var isConnected = ((_elementorCommon$conf = elementorCommon.config.library_connect) === null || _elementorCommon$conf === void 0 ? void 0 : _elementorCommon$conf.is_connected) || false;
 						var siteStarter = StorageManager.getObject(ONBOARDING_STORAGE_KEYS.STEP4_SITE_STARTER_CHOICE);
+						var selectedPath = StorageManager.getString(ONBOARDING_STORAGE_KEYS.CHOOSE_PATH_SELECTED);
 						return [
 							{
 								key: "login_type",
@@ -30231,6 +30941,17 @@ searchFilter: function searchFilter(data, queryParams) {
 								].filter(function(step) {
 									return StorageManager.exists(_this3.getEndStateSentKey(step));
 								}).length
+							},
+							{
+								key: "selected_path",
+								value: selectedPath || null
+							},
+							{
+								key: "handoff",
+								value: (_handoffByPath$select = {
+									connect_ai_tool: "mcp",
+									agent_ready: "agent_readiness"
+								}[selectedPath]) !== null && _handoffByPath$select !== void 0 ? _handoffByPath$select : "none"
 							}
 						];
 					}
@@ -30446,7 +31167,7 @@ searchFilter: function searchFilter(data, queryParams) {
 						var actualStorageKey = storageKey || (stepConfig ? stepConfig.storageKey : null);
 						if (!actualStorageKey) return;
 						var existingActions = StorageManager.getArray(actualStorageKey);
-						var actionData = _objectSpread$2({
+						var actionData = _objectSpread$3({
 							action,
 							timestamp: TimingManager.getCurrentTime()
 						}, additionalData);
@@ -30489,13 +31210,19 @@ searchFilter: function searchFilter(data, queryParams) {
 							}
 						}, endStateSentKey);
 						if (ONBOARDING_STEP_NAMES.SITE_STARTER === stepName) {
-							this.stopSessionRecordingIfNeeded();
 							this.trackOnboardingSummary(stepNumber);
 							clearEventQueue();
 						}
 						StorageManager.remove(storageKey);
 						StorageManager.setString(endStateSentKey, "true");
 						TimingManager.clearStepStartTime(stepNumber);
+					}
+				},
+				{
+					key: "getStepLocation",
+					value: function getStepLocation(pageIdOrStepNumber) {
+						if ("choosePath" === pageIdOrStepNumber) return "choose_path";
+						return stepLocationL1(this.getStepNumber(pageIdOrStepNumber));
 					}
 				},
 				{
@@ -30852,60 +31579,14 @@ searchFilter: function searchFilter(data, queryParams) {
 					}
 				},
 				{
-					key: "startSessionRecordingIfNeeded",
-					value: function startSessionRecordingIfNeeded() {
-						var _elementorCommon;
-						var _elementorCommon2;
-						var _elementorCommon2$fea;
-						var _this8 = this;
-						if (_classPrivateFieldGet(_hasAttemptedSessionRecording, this)) return;
-						if (!((_elementorCommon = elementorCommon) !== null && _elementorCommon !== void 0 && (_elementorCommon = _elementorCommon.config) !== null && _elementorCommon !== void 0 && (_elementorCommon = _elementorCommon.editor_events) !== null && _elementorCommon !== void 0 && (_elementorCommon = _elementorCommon.session_replays) !== null && _elementorCommon !== void 0 && _elementorCommon.coreOnboarding)) return;
-						var featureFlagPromise = (_elementorCommon2 = elementorCommon) === null || _elementorCommon2 === void 0 || (_elementorCommon2 = _elementorCommon2.eventsManager) === null || _elementorCommon2 === void 0 || (_elementorCommon2$fea = _elementorCommon2.featureFlagIsActive) === null || _elementorCommon2$fea === void 0 ? void 0 : _elementorCommon2$fea.call(_elementorCommon2, "core-onboarding-session-replays");
-						if (!featureFlagPromise) return;
-						_classPrivateFieldSet(_hasAttemptedSessionRecording, this, true);
-						featureFlagPromise.then(function(isFeatureFlagActive) {
-							if (!isFeatureFlagActive) return;
-							_this8.startSessionRecording();
-						}).catch(function() {});
-					}
-				},
-				{
-					key: "startSessionRecording",
-					value: function startSessionRecording() {
-						var _elementorCommon3;
-						var _elementorCommon3$isS;
-						var _elementorCommon$even;
-						EventDispatcher.trackEvent(ONBOARDING_EVENTS.SESSION_REPLAY_START, {
-							interaction_type: "load",
-							target_type: "loaded",
-							target_name: "session_replay",
-							interaction_result: "session_replay_started",
-							target_location: "onboarding",
-							location_l1: "1"
-						}, "core_onboarding_session_replay_start");
-						if (!EventDispatcher.canSendEvents()) return;
-						if ((_elementorCommon3 = elementorCommon) !== null && _elementorCommon3 !== void 0 && (_elementorCommon3 = _elementorCommon3.eventsManager) !== null && _elementorCommon3 !== void 0 && (_elementorCommon3$isS = _elementorCommon3.isSessionRecordingInProgress) !== null && _elementorCommon3$isS !== void 0 && _elementorCommon3$isS.call(_elementorCommon3)) return;
-						(_elementorCommon$even = elementorCommon.eventsManager) === null || _elementorCommon$even === void 0 || _elementorCommon$even.startSessionRecording();
-					}
-				},
-				{
-					key: "stopSessionRecordingIfNeeded",
-					value: function stopSessionRecordingIfNeeded() {
-						var _elementorCommon$even2;
-						if (!_classPrivateFieldGet(_hasAttemptedSessionRecording, this)) return;
-						(_elementorCommon$even2 = elementorCommon.eventsManager) === null || _elementorCommon$even2 === void 0 || _elementorCommon$even2.stopSessionRecording();
-						_classPrivateFieldSet(_hasAttemptedSessionRecording, this, false);
-					}
-				},
-				{
 					key: "onStepLoad",
 					value: function onStepLoad(currentStep) {
 						var stepNumber = this.getStepNumber(currentStep);
 						TimingManager.trackStepStartTime(stepNumber);
 						this.trackStepViewed(stepNumber);
+						Ga4Tracker.trackPageView(stepNumber);
 						if (1 === stepNumber || "account" === currentStep) this.sendExperimentStarted(101);
 						if (2 === stepNumber || "hello" === currentStep || "hello_biz" === currentStep) {
-							this.startSessionRecordingIfNeeded();
 							this.sendExperimentStarted(201);
 							this.sendExperimentStarted(202);
 						}
@@ -31142,16 +31823,16 @@ searchFilter: function searchFilter(data, queryParams) {
 		]);
 		return null;
 	}
-	var import_prop_types$17;
+	var import_prop_types$18;
 	var init_connect = __esmMin((() => {
-		import_prop_types$17 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$18 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_context();
 		init_onboarding_event_tracking();
 		init_event_dispatcher();
 		Connect.propTypes = {
-			buttonRef: import_prop_types$17.default.object.isRequired,
-			successCallback: import_prop_types$17.default.func,
-			errorCallback: import_prop_types$17.default.func
+			buttonRef: import_prop_types$18.default.object.isRequired,
+			successCallback: import_prop_types$18.default.func,
+			errorCallback: import_prop_types$18.default.func
 		};
 	}));
 
@@ -31160,10 +31841,10 @@ searchFilter: function searchFilter(data, queryParams) {
 	function Checklist(props) {
 		return /*#__PURE__*/ react.default.createElement("ul", { className: "e-onboarding__checklist" }, props.children);
 	}
-	var import_prop_types$16;
+	var import_prop_types$17;
 	var init_checklist = __esmMin((() => {
-		import_prop_types$16 = /* @__PURE__ */ __toESM(require_prop_types());
-		Checklist.propTypes = { children: import_prop_types$16.default.any.isRequired };
+		import_prop_types$17 = /* @__PURE__ */ __toESM(require_prop_types());
+		Checklist.propTypes = { children: import_prop_types$17.default.any.isRequired };
 	}));
 
 //#endregion
@@ -31171,10 +31852,10 @@ searchFilter: function searchFilter(data, queryParams) {
 	function ChecklistItem(props) {
 		return /*#__PURE__*/ react.default.createElement("li", { className: "e-onboarding__checklist-item" }, /*#__PURE__*/ react.default.createElement("i", { className: "eicon-check-circle" }), props.children);
 	}
-	var import_prop_types$15;
+	var import_prop_types$16;
 	var init_checklist_item = __esmMin((() => {
-		import_prop_types$15 = /* @__PURE__ */ __toESM(require_prop_types());
-		ChecklistItem.propTypes = { children: import_prop_types$15.default.string };
+		import_prop_types$16 = /* @__PURE__ */ __toESM(require_prop_types());
+		ChecklistItem.propTypes = { children: import_prop_types$16.default.string };
 	}));
 
 //#endregion
@@ -31191,21 +31872,21 @@ searchFilter: function searchFilter(data, queryParams) {
 		if (buttonSettings.href) return /*#__PURE__*/ react.default.createElement("a", _extends({ ref: elRef }, buttonProps), buttonSettings.text);
 		return /*#__PURE__*/ react.default.createElement("div", _extends({ ref: elRef }, buttonProps), buttonSettings.text);
 	}
-	var import_prop_types$14, _excluded;
+	var import_prop_types$15, _excluded;
 	var init_button = __esmMin((() => {
-		import_prop_types$14 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$15 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_extends();
 		init_objectWithoutProperties();
 		_excluded = ["elRef"];
 		Button.propTypes = {
-			buttonSettings: import_prop_types$14.default.object.isRequired,
-			type: import_prop_types$14.default.string
+			buttonSettings: import_prop_types$15.default.object.isRequired,
+			type: import_prop_types$15.default.string
 		};
 	}));
 
 //#endregion
 //#region app/modules/onboarding/assets/js/utils/utils.js
-	function ownKeys$1(e, r) {
+	function ownKeys$2(e, r) {
 		var t = Object.keys(e);
 		if (Object.getOwnPropertySymbols) {
 			var o = Object.getOwnPropertySymbols(e);
@@ -31215,12 +31896,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		}
 		return t;
 	}
-	function _objectSpread$1(e) {
+	function _objectSpread$2(e) {
 		for (var r = 1; r < arguments.length; r++) {
 			var t = null != arguments[r] ? arguments[r] : {};
-			r % 2 ? ownKeys$1(Object(t), !0).forEach(function(r) {
+			r % 2 ? ownKeys$2(Object(t), !0).forEach(function(r) {
 				_defineProperty$1(e, r, t[r]);
-			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$1(Object(t)).forEach(function(r) {
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$2(Object(t)).forEach(function(r) {
 				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
 			});
 		}
@@ -31231,74 +31912,90 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_toConsumableArray();
 		init_defineProperty$1();
 		init_onboarding_event_tracking();
-		__name(ownKeys$1, "ownKeys");
-		__name(_objectSpread$1, "_objectSpread");
+		__name(ownKeys$2, "ownKeys");
+		__name(_objectSpread$2, "_objectSpread");
 		optionsWithoutOne = [
 			{
 				plan: "essential",
-				text: (0, _wordpress_i18n.__)("Templates & Theme Builder", "elementor")
+				text: (0, _wordpress_i18n.__)("Templates & Theme Builder", "elementor"),
+				englishText: "Templates & Theme Builder"
 			},
 			{
 				plan: "advanced",
-				text: (0, _wordpress_i18n.__)("WooCommerce Builder", "elementor")
+				text: (0, _wordpress_i18n.__)("WooCommerce Builder", "elementor"),
+				englishText: "WooCommerce Builder"
 			},
 			{
 				plan: "essential",
-				text: (0, _wordpress_i18n.__)("Lead Collection & Form Builder", "elementor")
+				text: (0, _wordpress_i18n.__)("Lead Collection & Form Builder", "elementor"),
+				englishText: "Lead Collection & Form Builder"
 			},
 			{
 				plan: "essential",
-				text: (0, _wordpress_i18n.__)("Dynamic Content", "elementor")
+				text: (0, _wordpress_i18n.__)("Dynamic Content", "elementor"),
+				englishText: "Dynamic Content"
 			},
 			{
 				plan: "advanced",
-				text: (0, _wordpress_i18n.__)("Popup Builder", "elementor")
+				text: (0, _wordpress_i18n.__)("Popup Builder", "elementor"),
+				englishText: "Popup Builder"
 			},
 			{
 				plan: "advanced",
-				text: (0, _wordpress_i18n.__)("Custom Code & CSS", "elementor")
+				text: (0, _wordpress_i18n.__)("Custom Code & CSS", "elementor"),
+				englishText: "Custom Code & CSS"
 			},
 			{
 				plan: "essential",
-				text: (0, _wordpress_i18n.__)("Motion Effects & Animations", "elementor")
+				text: (0, _wordpress_i18n.__)("Motion Effects & Animations", "elementor"),
+				englishText: "Motion Effects & Animations"
 			},
 			{
 				plan: "advanced",
-				text: (0, _wordpress_i18n.__)("Notes & Collaboration", "elementor")
+				text: (0, _wordpress_i18n.__)("Notes & Collaboration", "elementor"),
+				englishText: "Notes & Collaboration"
 			}
 		];
 		optionsWithOne = [
 			{
 				plan: "essential",
-				text: (0, _wordpress_i18n.__)("Theme Builder", "elementor")
+				text: (0, _wordpress_i18n.__)("Theme Builder", "elementor"),
+				englishText: "Theme Builder"
 			},
 			{
 				plan: "one",
-				text: (0, _wordpress_i18n.__)("AI for code, images, & layouts", "elementor")
+				text: (0, _wordpress_i18n.__)("AI for code, images, & layouts", "elementor"),
+				englishText: "AI for code, images, & layouts"
 			},
 			{
 				plan: "essential",
-				text: (0, _wordpress_i18n.__)("Lead Collection", "elementor")
+				text: (0, _wordpress_i18n.__)("Lead Collection", "elementor"),
+				englishText: "Lead Collection"
 			},
 			{
 				plan: "one",
-				text: (0, _wordpress_i18n.__)("Image optimization", "elementor")
+				text: (0, _wordpress_i18n.__)("Image optimization", "elementor"),
+				englishText: "Image optimization"
 			},
 			{
 				plan: "advanced",
-				text: (0, _wordpress_i18n.__)("Custom Code & CSS", "elementor")
+				text: (0, _wordpress_i18n.__)("Custom Code & CSS", "elementor"),
+				englishText: "Custom Code & CSS"
 			},
 			{
 				plan: "one",
-				text: (0, _wordpress_i18n.__)("Accessibility scans and fixes", "elementor")
+				text: (0, _wordpress_i18n.__)("Accessibility scans and fixes", "elementor"),
+				englishText: "Accessibility scans and fixes"
 			},
 			{
 				plan: "one",
-				text: (0, _wordpress_i18n.__)("Email deliverability", "elementor")
+				text: (0, _wordpress_i18n.__)("Email deliverability", "elementor"),
+				englishText: "Email deliverability"
 			},
 			{
 				plan: "advanced",
-				text: (0, _wordpress_i18n.__)("WooCommerce Builder", "elementor")
+				text: (0, _wordpress_i18n.__)("WooCommerce Builder", "elementor"),
+				englishText: "WooCommerce Builder"
 			}
 		];
 		getOptions = function getOptions() {
@@ -31311,8 +32008,8 @@ searchFilter: function searchFilter(data, queryParams) {
 			var selectedFeatures = _ref.selectedFeatures;
 			var setSelectedFeatures = _ref.setSelectedFeatures;
 			var tier = id.split("-")[0];
-			if (checked) setSelectedFeatures(_objectSpread$1(_objectSpread$1({}, selectedFeatures), {}, _defineProperty$1({}, tier, [].concat(_toConsumableArray(selectedFeatures[tier]), [text]))));
-			else setSelectedFeatures(_objectSpread$1(_objectSpread$1({}, selectedFeatures), {}, _defineProperty$1({}, tier, selectedFeatures[tier].filter(function(item) {
+			if (checked) setSelectedFeatures(_objectSpread$2(_objectSpread$2({}, selectedFeatures), {}, _defineProperty$1({}, tier, [].concat(_toConsumableArray(selectedFeatures[tier]), [text]))));
+			else setSelectedFeatures(_objectSpread$2(_objectSpread$2({}, selectedFeatures), {}, _defineProperty$1({}, tier, selectedFeatures[tier].filter(function(item) {
 				return item !== text;
 			}))));
 		};
@@ -31410,6 +32107,14 @@ searchFilter: function searchFilter(data, queryParams) {
 				var stepNumber = OnboardingEventTracking.getStepNumber(state.currentStep);
 				OnboardingEventTracking.cancelDelayedNoClickEvent();
 				if (stepNumber) OnboardingEventTracking.sendTopUpgrade(stepNumber, "on_tooltip");
+				Ga4Tracker.trackClick(state.currentStep, {
+					type: "cta",
+					section: "top bar",
+					element_name: "upgrade",
+					outcome: "go to pricing page",
+					english_text: "Upgrade Now",
+					includeFlowVariant: true
+				});
 				elementorCommon.events.dispatchEvent({
 					event: "get elementor pro",
 					version: "",
@@ -31432,19 +32137,20 @@ searchFilter: function searchFilter(data, queryParams) {
 			rel: "opener"
 		}, (0, _wordpress_i18n.__)("Already have Elementor Pro?", "elementor")))));
 	}
-	var import_prop_types$13;
+	var import_prop_types$14;
 	var init_go_pro_popover = __esmMin((() => {
 		init_context();
 		init_popover_dialog();
 		init_checklist();
 		init_checklist_item();
 		init_button();
-		import_prop_types$13 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$14 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_onboarding_event_tracking();
 		init_utils();
+		init_ga4_tracker();
 		GoProPopover.propTypes = {
-			buttonsConfig: import_prop_types$13.default.array.isRequired,
-			goProButtonRef: import_prop_types$13.default.object
+			buttonsConfig: import_prop_types$14.default.array.isRequired,
+			goProButtonRef: import_prop_types$14.default.object
 		};
 	}));
 
@@ -31456,6 +32162,14 @@ searchFilter: function searchFilter(data, queryParams) {
 		var trackXButtonExit = function trackXButtonExit() {
 			var stepNumber = OnboardingEventTracking.getStepNumber(state.currentStep);
 			OnboardingEventTracking.sendExitButtonEvent(stepNumber || state.currentStep);
+			Ga4Tracker.trackClick(state.currentStep, {
+				type: "ui",
+				section: "top bar",
+				element_name: "close button",
+				outcome: "exit onboarding",
+				english_text: "Close",
+				includeFlowVariant: true
+			});
 		};
 		return /*#__PURE__*/ react.default.createElement(Grid$14, {
 			container: true,
@@ -31486,19 +32200,20 @@ searchFilter: function searchFilter(data, queryParams) {
 			goProButtonRef: props.goProButtonRef
 		}));
 	}
-	var import_prop_types$12;
+	var import_prop_types$13;
 	var init_header = __esmMin((() => {
-		import_prop_types$12 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$13 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_context();
 		init_grid();
 		init_go_pro_popover();
 		init_header_buttons();
 		init_use_page_title();
 		init_onboarding_event_tracking();
+		init_ga4_tracker();
 		Header.propTypes = {
-			title: import_prop_types$12.default.string,
-			buttons: import_prop_types$12.default.arrayOf(import_prop_types$12.default.object),
-			goProButtonRef: import_prop_types$12.default.object
+			title: import_prop_types$13.default.string,
+			buttons: import_prop_types$13.default.arrayOf(import_prop_types$13.default.object),
+			goProButtonRef: import_prop_types$13.default.object
 		};
 		Header.defaultProps = { buttons: [] };
 	}));
@@ -31524,17 +32239,17 @@ searchFilter: function searchFilter(data, queryParams) {
 			"data-item-count": !stepCompleted ? itemIndex : null
 		}, stepCompleted ? /*#__PURE__*/ react.default.createElement("i", { className: "eicon-check" }) : ""), props.title);
 	}
-	var import_prop_types$11;
+	var import_prop_types$12;
 	var init_progress_bar_item = __esmMin((() => {
-		import_prop_types$11 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$12 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_context();
 		init_onboarding_event_tracking();
 		ProgressBarItem.propTypes = {
-			index: import_prop_types$11.default.number.isRequired,
-			id: import_prop_types$11.default.string.isRequired,
-			title: import_prop_types$11.default.string.isRequired,
-			route: import_prop_types$11.default.string,
-			onClick: import_prop_types$11.default.func
+			index: import_prop_types$12.default.number.isRequired,
+			id: import_prop_types$12.default.string.isRequired,
+			title: import_prop_types$12.default.string.isRequired,
+			route: import_prop_types$12.default.string,
+			onClick: import_prop_types$12.default.func
 		};
 	}));
 
@@ -31580,7 +32295,7 @@ searchFilter: function searchFilter(data, queryParams) {
 			if (state.steps[itemConfig.id]) itemConfig.onClick = function() {
 				var currentStepNumber = OnboardingEventTracking.getStepNumber(state.currentStep);
 				var nextStepNumber = OnboardingEventTracking.getStepNumber(itemConfig.id);
-				if (nextStepNumber < currentStepNumber) OnboardingEventTracking.trackBackClicked(state.currentStep);
+				if (nextStepNumber < currentStepNumber) OnboardingEventTracking.trackBackClicked(state.currentStep, itemConfig.id);
 				if (4 === currentStepNumber) {
 					OnboardingEventTracking.trackStepAction(4, "stepper_clicks", {
 						from_step: currentStepNumber,
@@ -31682,6 +32397,14 @@ searchFilter: function searchFilter(data, queryParams) {
 					currentStep: stepNumber,
 					createAccountClicked: "topbar"
 				});
+				Ga4Tracker.trackClick(props.pageId || state.currentStep, {
+					type: "cta",
+					section: "top bar",
+					element_name: "create account",
+					outcome: "opening create account",
+					english_text: "Create Account",
+					includeFlowVariant: true
+				});
 				elementorCommon.events.dispatchEvent({
 					event: "create account",
 					version: "",
@@ -31742,11 +32465,14 @@ searchFilter: function searchFilter(data, queryParams) {
 			title: (0, _wordpress_i18n.__)("Getting Started", "elementor"),
 			buttons: headerButtons,
 			goProButtonRef
-		}), /*#__PURE__*/ react.default.createElement("div", { className: "eps-app__main e-onboarding__page-" + props.pageId }, /*#__PURE__*/ react.default.createElement(Content, { className: "e-onboarding__content" }, /*#__PURE__*/ react.default.createElement(ProgressBar, null), props.children))));
+		}), /*#__PURE__*/ react.default.createElement("div", { className: "eps-app__main e-onboarding__page-" + props.pageId }, /*#__PURE__*/ react.default.createElement(Content, { className: "e-onboarding__content" }, isChoosePathFlow() ? /*#__PURE__*/ react.default.createElement("div", {
+			className: "e-onboarding__progress-bar e-onboarding__progress-bar--placeholder",
+			"aria-hidden": "true"
+		}) : /*#__PURE__*/ react.default.createElement(ProgressBar, null), props.children))));
 	}
-	var import_prop_types$10;
+	var import_prop_types$11;
 	var init_layout = __esmMin((() => {
-		import_prop_types$10 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$11 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_context();
 		init_header();
 		init_progress_bar();
@@ -31754,11 +32480,13 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_connect();
 		init_onboarding_event_tracking();
 		init_utils();
+		init_flow();
+		init_ga4_tracker();
 		Layout.propTypes = {
-			pageId: import_prop_types$10.default.string.isRequired,
-			nextStep: import_prop_types$10.default.string,
-			className: import_prop_types$10.default.string,
-			children: import_prop_types$10.default.any.isRequired
+			pageId: import_prop_types$11.default.string.isRequired,
+			nextStep: import_prop_types$11.default.string,
+			className: import_prop_types$11.default.string,
+			children: import_prop_types$11.default.any.isRequired
 		};
 	}));
 
@@ -31767,15 +32495,16 @@ searchFilter: function searchFilter(data, queryParams) {
 	function Notice(props) {
 		return /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__notice e-onboarding__notice--".concat(props.noticeState.type) }, /*#__PURE__*/ react.default.createElement("i", { className: props.noticeState.icon }), /*#__PURE__*/ react.default.createElement("span", { className: "e-onboarding__notice-text" }, props.noticeState.message));
 	}
-	var import_prop_types$9;
+	var import_prop_types$10;
 	var init_notice = __esmMin((() => {
-		import_prop_types$9 = /* @__PURE__ */ __toESM(require_prop_types());
-		Notice.propTypes = { noticeState: import_prop_types$9.default.object };
+		import_prop_types$10 = /* @__PURE__ */ __toESM(require_prop_types());
+		Notice.propTypes = { noticeState: import_prop_types$10.default.object };
 	}));
 
 //#endregion
 //#region app/modules/onboarding/assets/js/components/skip-button.js
 	function SkipButton(props) {
+		var _button$englishText;
 		var button = props.button;
 		var className = props.className;
 		var _useContext = (0, react.useContext)(OnboardingContext);
@@ -31786,15 +32515,27 @@ searchFilter: function searchFilter(data, queryParams) {
 			var mutatedState = JSON.parse(JSON.stringify(state));
 			mutatedState.steps[state.currentStep] = "skipped";
 			updateState(mutatedState);
-			if (state.nextStep) navigate("onboarding/" + state.nextStep);
+			if (state.nextStep) {
+				OnboardingEventTracking.trackBypassIfNeeded(state.currentStep, state.nextStep);
+				navigate("onboarding/" + state.nextStep);
+			}
 		};
+		var ga4EnglishText = (_button$englishText = button.englishText) !== null && _button$englishText !== void 0 ? _button$englishText : "Skip";
 		delete button.action;
+		delete button.englishText;
 		button.onClick = function(event) {
 			var stepNumber = OnboardingEventTracking.getStepNumber(state.currentStep);
 			if (2 === stepNumber) OnboardingEventTracking.sendThemeMarked();
 			OnboardingEventTracking.trackStepAction(stepNumber, "skipped");
 			OnboardingEventTracking.sendStepEndState(stepNumber);
-			OnboardingEventTracking.sendEventOrStore("SKIP", { currentStep: stepNumber });
+			OnboardingEventTracking.sendEventOrStore("SKIP", { currentStep: null === stepNumber ? state.currentStep : stepNumber });
+			Ga4Tracker.trackClick(state.currentStep, {
+				type: "ui",
+				element_name: "skip",
+				outcome: Ga4Tracker.skipOutcome(state.currentStep, state),
+				english_text: ga4EnglishText,
+				includeFlowVariant: true
+			});
 			if (4 === stepNumber) OnboardingEventTracking.sendEventOrStore("EXIT", {
 				currentStep: stepNumber,
 				exitType: "skip_button"
@@ -31820,16 +32561,76 @@ searchFilter: function searchFilter(data, queryParams) {
 			type: "skip"
 		});
 	}
-	var import_prop_types$8;
+	var import_prop_types$9;
 	var init_skip_button = __esmMin((() => {
-		import_prop_types$8 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$9 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_context();
 		init_es$1();
 		init_button();
 		init_onboarding_event_tracking();
+		init_ga4_tracker();
 		SkipButton.propTypes = {
-			button: import_prop_types$8.default.object.isRequired,
-			className: import_prop_types$8.default.string
+			button: import_prop_types$9.default.object.isRequired,
+			className: import_prop_types$9.default.string
+		};
+	}));
+
+//#endregion
+//#region app/modules/onboarding/assets/js/components/back-button.js
+	function BackButton(_ref) {
+		var pageId = _ref.pageId;
+		var _ref$disabled = _ref.disabled;
+		var disabled = _ref$disabled === void 0 ? false : _ref$disabled;
+		var state = (0, react.useContext)(OnboardingContext).state;
+		var navigate = useNavigate();
+		var currentStep = pageId || state.currentStep;
+		var prevStep = getPrevStep(currentStep, state);
+		if (!prevStep) return null;
+		var onActivate = function onActivate() {
+			if (disabled) return;
+			if ("choosePath" === prevStep) OnboardingEventTracking.markChoosePathRevisit();
+			OnboardingEventTracking.trackBackClicked(currentStep, prevStep);
+			Ga4Tracker.trackClick(currentStep, {
+				type: "ui",
+				element_name: "back",
+				outcome: Ga4Tracker.backOutcome(currentStep, state),
+				english_text: "Back",
+				includeFlowVariant: true
+			});
+			navigate("onboarding/" + prevStep);
+		};
+		var className = disabled ? "e-onboarding__button-back e-onboarding__button-skip--disabled" : "e-onboarding__button-back";
+		var button = {
+			text: (0, _wordpress_i18n.__)("Back", "elementor"),
+			className,
+			role: "button",
+			tabIndex: disabled ? -1 : 0,
+			"aria-disabled": disabled,
+			onClick: onActivate,
+			onKeyDown: function onKeyDown(event) {
+				if ("Enter" === event.key || " " === event.key) {
+					event.preventDefault();
+					onActivate();
+				}
+			}
+		};
+		return /*#__PURE__*/ react.default.createElement(Button, {
+			buttonSettings: button,
+			type: "skip"
+		});
+	}
+	var import_prop_types$8;
+	var init_back_button = __esmMin((() => {
+		import_prop_types$8 = /* @__PURE__ */ __toESM(require_prop_types());
+		init_context();
+		init_es$1();
+		init_button();
+		init_flow();
+		init_onboarding_event_tracking();
+		init_ga4_tracker();
+		BackButton.propTypes = {
+			pageId: import_prop_types$8.default.string,
+			disabled: import_prop_types$8.default.bool
 		};
 	}));
 
@@ -31839,9 +32640,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		var actionButton = _ref.actionButton;
 		var skipButton = _ref.skipButton;
 		var className = _ref.className;
+		var backButton = _ref.backButton;
+		var pageId = _ref.pageId;
+		var backButtonDisabled = _ref.backButtonDisabled;
 		var classNames = "e-onboarding__footer";
 		if (className) classNames += " " + className;
-		return /*#__PURE__*/ react.default.createElement(Grid$14, {
+		if (!backButton) return /*#__PURE__*/ react.default.createElement(Grid$14, {
 			container: true,
 			alignItems: "center",
 			justify: "space-between",
@@ -31850,6 +32654,18 @@ searchFilter: function searchFilter(data, queryParams) {
 			buttonSettings: actionButton,
 			type: "action"
 		}), skipButton && /*#__PURE__*/ react.default.createElement(SkipButton, { button: skipButton }));
+		return /*#__PURE__*/ react.default.createElement(Grid$14, {
+			container: true,
+			alignItems: "center",
+			justify: "space-between",
+			className: classNames
+		}, /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__footer-start" }, /*#__PURE__*/ react.default.createElement(BackButton, {
+			pageId,
+			disabled: backButtonDisabled
+		}), actionButton && /*#__PURE__*/ react.default.createElement(Button, {
+			buttonSettings: actionButton,
+			type: "action"
+		})), skipButton && /*#__PURE__*/ react.default.createElement(SkipButton, { button: skipButton }));
 	}
 	var import_prop_types$7;
 	var init_footer_buttons = __esmMin((() => {
@@ -31857,10 +32673,14 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_grid();
 		init_button();
 		init_skip_button();
+		init_back_button();
 		FooterButtons.propTypes = {
 			actionButton: import_prop_types$7.default.object,
 			skipButton: import_prop_types$7.default.object,
-			className: import_prop_types$7.default.string
+			className: import_prop_types$7.default.string,
+			backButton: import_prop_types$7.default.bool,
+			pageId: import_prop_types$7.default.string,
+			backButtonDisabled: import_prop_types$7.default.bool
 		};
 	}));
 
@@ -31880,7 +32700,10 @@ searchFilter: function searchFilter(data, queryParams) {
 			return /*#__PURE__*/ react.default.createElement(react.default.Fragment, null, props.noticeState && /*#__PURE__*/ react.default.createElement(Notice, { noticeState: props.noticeState }), state.proNotice && /*#__PURE__*/ react.default.createElement(Notice, { noticeState: state.proNotice }));
 		}() : /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__notice-empty-spacer" })), /*#__PURE__*/ react.default.createElement(FooterButtons, {
 			actionButton: props.actionButton,
-			skipButton: props.skipButton
+			skipButton: props.skipButton,
+			backButton: props.backButton,
+			pageId: props.pageId,
+			backButtonDisabled: props.backButtonDisabled
 		}));
 	}
 	var import_prop_types$6;
@@ -31897,6 +32720,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			image: import_prop_types$6.default.string,
 			actionButton: import_prop_types$6.default.object,
 			skipButton: import_prop_types$6.default.object,
+			backButton: import_prop_types$6.default.bool,
+			pageId: import_prop_types$6.default.string,
+			backButtonDisabled: import_prop_types$6.default.bool,
 			noticeState: import_prop_types$6.default.any
 		};
 	}));
@@ -32014,6 +32840,12 @@ searchFilter: function searchFilter(data, queryParams) {
 				currentStep: 1,
 				createAccountClicked: "main_cta"
 			});
+			Ga4Tracker.trackClick(pageId, {
+				type: "cta",
+				element_name: "connect for free",
+				outcome: "opening connect account",
+				english_text: "Connect your account"
+			});
 		};
 		var handleGuestClick = function handleGuestClick() {
 			OnboardingEventTracking.trackStepAction(1, "skip");
@@ -32021,6 +32853,7 @@ searchFilter: function searchFilter(data, queryParams) {
 			OnboardingEventTracking.sendStepEndState(1);
 			OnboardingEventTracking.sendEventOrStore("AB_101_START_AS_FREE_USER", { currentStep: 1 });
 			updateState(getStateObjectToUpdate(state, "steps", pageId, "skipped"));
+			OnboardingEventTracking.trackBypassIfNeeded(pageId, nextStep);
 			navigate("onboarding/" + nextStep);
 		};
 		var actionButtonRef = (0, react.useRef)();
@@ -32062,6 +32895,7 @@ searchFilter: function searchFilter(data, queryParams) {
 		import_prop_types$4 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_connect();
 		init_onboarding_event_tracking();
+		init_ga4_tracker();
 		AccountContentB.propTypes = {
 			state: import_prop_types$4.default.shape({ isLibraryConnected: import_prop_types$4.default.bool }).isRequired,
 			connectSuccessCallback: import_prop_types$4.default.func.isRequired,
@@ -32086,9 +32920,9 @@ searchFilter: function searchFilter(data, queryParams) {
 		var _useState2 = _slicedToArray((0, react.useState)(null), 2);
 		var noticeState = _useState2[0];
 		var setNoticeState = _useState2[1];
-		var nextStep = getNextStep();
-		var navigate = useNavigate();
 		var pageId = "account";
+		var nextStep = getNextStep(pageId, state);
+		var navigate = useNavigate();
 		var actionButtonRef = (0, react.useRef)();
 		var alreadyHaveAccountLinkRef = (0, react.useRef)();
 		(0, react.useEffect)(function() {
@@ -32112,6 +32946,7 @@ searchFilter: function searchFilter(data, queryParams) {
 			var _accountScreen$skipCt;
 			skipButton = {
 				text: (_accountScreen$skipCt = accountScreen === null || accountScreen === void 0 ? void 0 : accountScreen.skipCtaLabel) !== null && _accountScreen$skipCt !== void 0 ? _accountScreen$skipCt : (0, _wordpress_i18n.__)("Skip setup", "elementor"),
+				englishText: "Skip setup",
 				action: function action() {
 					var _elementorCommon$even2;
 					OnboardingEventTracking.trackStepAction(1, "skip");
@@ -32124,6 +32959,7 @@ searchFilter: function searchFilter(data, queryParams) {
 						step_name: "account_setup"
 					});
 					updateState(getStateObjectToUpdate(state, "steps", pageId, "skipped"));
+					OnboardingEventTracking.trackBypassIfNeeded(pageId, nextStep);
 					navigate("onboarding/" + nextStep);
 				}
 			};
@@ -32174,6 +33010,7 @@ searchFilter: function searchFilter(data, queryParams) {
 					}
 				});
 				updateState(getStateObjectToUpdate(state, "steps", pageId, "completed"));
+				OnboardingEventTracking.trackBypassIfNeeded(pageId, nextStep);
 				navigate("onboarding/" + nextStep);
 			};
 		} else {
@@ -32187,6 +33024,12 @@ searchFilter: function searchFilter(data, queryParams) {
 				OnboardingEventTracking.sendEventOrStore("CREATE_MY_ACCOUNT", {
 					currentStep: 1,
 					createAccountClicked: "main_cta"
+				});
+				Ga4Tracker.trackClick(pageId, {
+					type: "cta",
+					element_name: "connect for free",
+					outcome: "opening connect account",
+					english_text: "Start setup"
 				});
 				safeDispatchEvent("new_account_connect", {
 					location: "plugin_onboarding",
@@ -32217,12 +33060,9 @@ searchFilter: function searchFilter(data, queryParams) {
 				message: "Alrighty - your account is connected."
 			});
 			OnboardingEventTracking.sendStepEndState(1);
+			OnboardingEventTracking.trackBypassIfNeeded(pageId, nextStep);
 			navigate("onboarding/" + nextStep);
 		};
-		function getNextStep() {
-			if (!state.isHelloThemeActivated) return "hello";
-			return elementorAppConfig.onboarding.experiment ? "chooseFeatures" : "siteName";
-		}
 		var connectFailureCallback = function connectFailureCallback() {
 			elementorCommon.events.dispatchEvent({
 				event: "indication prompt",
@@ -32240,6 +33080,7 @@ searchFilter: function searchFilter(data, queryParams) {
 				icon: "eicon-warning",
 				message: (0, _wordpress_i18n.__)("Oops, the connection failed. Try again.", "elementor")
 			});
+			OnboardingEventTracking.trackBypassIfNeeded(pageId, nextStep);
 			navigate("onboarding/" + nextStep);
 		};
 		var ContentComponent = "B" === experiment101Variant ? AccountContentB : AccountContentA;
@@ -32267,6 +33108,12 @@ searchFilter: function searchFilter(data, queryParams) {
 				var _elementorCommon$even4;
 				OnboardingEventTracking.trackStepAction(1, "connect");
 				OnboardingEventTracking.sendEventOrStore("STEP1_CLICKED_CONNECT", { currentStep: state.currentStep });
+				Ga4Tracker.trackClick(pageId, {
+					type: "ui",
+					element_name: "sign in",
+					outcome: "opening sign in",
+					english_text: "Click here to connect"
+				});
 				safeDispatchEvent("existing_account_connect", {
 					location: "plugin_onboarding",
 					trigger: ((_elementorCommon$even4 = elementorCommon.eventsManager) === null || _elementorCommon$even4 === void 0 || (_elementorCommon$even4 = _elementorCommon$even4.config) === null || _elementorCommon$even4 === void 0 || (_elementorCommon$even4 = _elementorCommon$even4.triggers) === null || _elementorCommon$even4 === void 0 ? void 0 : _elementorCommon$even4.click) || "click",
@@ -32291,7 +33138,9 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_account_content_b();
 		init_utils();
 		init_onboarding_event_tracking();
+		init_flow();
 		init_account_screen_config();
+		init_ga4_tracker();
 	}));
 
 //#endregion
@@ -32300,12 +33149,18 @@ searchFilter: function searchFilter(data, queryParams) {
 		var actionButton = _ref.actionButton;
 		var skipButton = _ref.skipButton;
 		var noticeState = _ref.noticeState;
+		var backButton = _ref.backButton;
+		var pageId = _ref.pageId;
+		var backButtonDisabled = _ref.backButtonDisabled;
 		return /*#__PURE__*/ react.default.createElement(PageContentLayout, {
 			image: elementorCommon.config.urls.assets + "images/app/onboarding/Illustration_Hello.svg",
 			title: (0, _wordpress_i18n.__)("Every site starts with a theme.", "elementor"),
 			actionButton,
 			skipButton,
-			noticeState
+			noticeState,
+			backButton,
+			pageId,
+			backButtonDisabled
 		}, /*#__PURE__*/ react.default.createElement("p", null, (0, _wordpress_i18n.__)("Hello is Elementor's official blank canvas theme optimized to build your website exactly the way you want.", "elementor")), !elementorAppConfig.onboarding.experiment && /*#__PURE__*/ react.default.createElement("p", null, (0, _wordpress_i18n.__)("Here's why:", "elementor")), /*#__PURE__*/ react.default.createElement("ul", { className: "e-onboarding__feature-list" }, /*#__PURE__*/ react.default.createElement("li", null, (0, _wordpress_i18n.__)("Light-weight and fast loading", "elementor")), /*#__PURE__*/ react.default.createElement("li", null, (0, _wordpress_i18n.__)("Great for SEO", "elementor")), /*#__PURE__*/ react.default.createElement("li", null, (0, _wordpress_i18n.__)("Already being used by 1M+ web creators", "elementor"))));
 	}
 	var import_prop_types$3;
@@ -32315,7 +33170,10 @@ searchFilter: function searchFilter(data, queryParams) {
 		ThemeSelectionContentA.propTypes = {
 			actionButton: import_prop_types$3.default.object.isRequired,
 			skipButton: import_prop_types$3.default.object.isRequired,
-			noticeState: import_prop_types$3.default.object
+			noticeState: import_prop_types$3.default.object,
+			backButton: import_prop_types$3.default.bool,
+			pageId: import_prop_types$3.default.string,
+			backButtonDisabled: import_prop_types$3.default.bool
 		};
 	}));
 
@@ -32330,11 +33188,9 @@ searchFilter: function searchFilter(data, queryParams) {
 		var activateHelloThemeAjaxState = _useAjax.ajaxState;
 		var setActivateHelloThemeAjaxState = _useAjax.setAjax;
 		var _useState2 = _slicedToArray((0, react.useState)(false), 2);
-		var helloInstalledInOnboarding = _useState2[0];
-		var setHelloInstalledInOnboarding = _useState2[1];
-		var _useState4 = _slicedToArray((0, react.useState)(false), 2);
-		var isInstalling = _useState4[0];
-		var setIsInstalling = _useState4[1];
+		var isInstalling = _useState2[0];
+		var setIsInstalling = _useState2[1];
+		var helloInstalledInSession = state.helloInstalledInSession;
 		var noticeStateSuccess = (0, react.useMemo)(function() {
 			return {
 				type: "success",
@@ -32342,21 +33198,23 @@ searchFilter: function searchFilter(data, queryParams) {
 				message: (0, _wordpress_i18n.__)("Your site's got Hello theme. High-five!", "elementor")
 			};
 		}, []);
-		var _useState6 = _slicedToArray((0, react.useState)(state.isHelloThemeActivated ? noticeStateSuccess : null), 2);
-		var noticeState = _useState6[0];
-		var setNoticeState = _useState6[1];
-		var _useState8 = _slicedToArray((0, react.useState)([]), 2);
-		var activeTimeouts = _useState8[0];
-		var setActiveTimeouts = _useState8[1];
+		var _useState4 = _slicedToArray((0, react.useState)(state.isHelloThemeActivated ? noticeStateSuccess : null), 2);
+		var noticeState = _useState4[0];
+		var setNoticeState = _useState4[1];
+		var _useState6 = _slicedToArray((0, react.useState)([]), 2);
+		var activeTimeouts = _useState6[0];
+		var setActiveTimeouts = _useState6[1];
 		var navigate = useNavigate();
 		var pageId = "hello";
-		var nextStep = elementorAppConfig.onboarding.experiment ? "chooseFeatures" : "siteName";
+		var nextStep = getNextStep(pageId, state);
+		var hasAutoSkippedRef = (0, react.useRef)(false);
 		var goToNextScreen = (0, react.useCallback)(function() {
-			return navigate("onboarding/" + nextStep);
+			OnboardingEventTracking.trackBypassIfNeeded(pageId, nextStep);
+			navigate("onboarding/" + nextStep);
 		}, [navigate, nextStep]);
-		var _useState0 = _slicedToArray((0, react.useState)(getContinueButtonText(state.isHelloThemeActivated)), 2);
-		var actionButtonText = _useState0[0];
-		var setActionButtonText = _useState0[1];
+		var _useState8 = _slicedToArray((0, react.useState)(getContinueButtonText(state.isHelloThemeActivated)), 2);
+		var actionButtonText = _useState8[0];
+		var setActionButtonText = _useState8[1];
 		/**
 		* Setup
 		*
@@ -32364,16 +33222,28 @@ searchFilter: function searchFilter(data, queryParams) {
 		* and skipped.
 		*/
 		(0, react.useEffect)(function() {
-			if (!helloInstalledInOnboarding && state.isHelloThemeActivated) {
+			if (isChoosePathFlow() && !helloInstalledInSession && state.isHelloThemeActivated) {
+				if (!hasAutoSkippedRef.current) {
+					hasAutoSkippedRef.current = true;
+					updateState(getStateObjectToUpdate(state, "steps", pageId, "completed"));
+					OnboardingEventTracking.trackBypassIfNeeded(pageId, nextStep);
+					navigate("onboarding/" + nextStep, { replace: true });
+				}
+				return;
+			}
+			if (!helloInstalledInSession && state.isHelloThemeActivated) {
 				updateState(getStateObjectToUpdate(state, "steps", pageId, "completed"));
 				goToNextScreen();
+				return;
 			}
 			OnboardingEventTracking.setupAllUpgradeButtons(state.currentStep);
 			OnboardingEventTracking.onStepLoad(2);
 		}, [
 			getStateObjectToUpdate,
 			goToNextScreen,
-			helloInstalledInOnboarding,
+			helloInstalledInSession,
+			navigate,
+			nextStep,
 			pageId,
 			state,
 			updateState
@@ -32408,8 +33278,8 @@ searchFilter: function searchFilter(data, queryParams) {
 			setActionButtonText((0, _wordpress_i18n.__)("Next", "elementor"));
 			var stateToUpdate = getStateObjectToUpdate(state, "steps", pageId, "completed");
 			stateToUpdate.isHelloThemeActivated = true;
+			stateToUpdate.helloInstalledInSession = true;
 			updateState(stateToUpdate);
-			setHelloInstalledInOnboarding(true);
 			OnboardingEventTracking.sendThemeInstalled("hello");
 			OnboardingEventTracking.sendStepEndState(2);
 			goToNextScreen();
@@ -32484,6 +33354,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		};
 		else actionButton.onClick = function() {
 			sendNextButtonEvent();
+			Ga4Tracker.trackClick(pageId, {
+				type: "cta",
+				element_name: "continue with hello theme",
+				outcome: "installing hello theme",
+				english_text: "Continue with Hello Theme"
+			});
 			if (state.isHelloThemeInstalled && !state.isHelloThemeActivated) activateHelloTheme();
 			else if (!state.isHelloThemeInstalled) installHelloTheme();
 			else {
@@ -32555,7 +33431,10 @@ searchFilter: function searchFilter(data, queryParams) {
 		}, /*#__PURE__*/ react.default.createElement(ThemeSelectionContentA, {
 			actionButton,
 			skipButton,
-			noticeState
+			noticeState,
+			backButton: isChoosePathFlow(),
+			pageId,
+			backButtonDisabled: isInstalling
 		}), /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__footnote" }, (0, _wordpress_i18n.__)("You can switch your theme later on", "elementor")));
 	}
 	var HELLO_THEME_SLUG, getContinueButtonText;
@@ -32567,11 +33446,237 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_layout();
 		init_theme_selection_content_a();
 		init_onboarding_event_tracking();
+		init_flow();
+		init_ga4_tracker();
 		HELLO_THEME_SLUG = "hello-elementor";
 		getContinueButtonText = function getContinueButtonText(isHelloThemeActivated) {
 			if (isHelloThemeActivated) return (0, _wordpress_i18n.__)("Next", "elementor");
 			return (0, _wordpress_i18n.__)("Continue with Hello Theme", "elementor");
 		};
+	}));
+
+//#endregion
+//#region app/modules/onboarding/assets/js/components/card.js
+	function Card(_ref) {
+		var image = _ref.image;
+		var imageAlt = _ref.imageAlt;
+		var title = _ref.title;
+		var text = _ref.text;
+		var link = _ref.link;
+		var clickAction = _ref.clickAction;
+		var _ref$target = _ref.target;
+		var target = _ref$target === void 0 ? "_self" : _ref$target;
+		return /*#__PURE__*/ react.default.createElement("a", {
+			target,
+			className: "e-onboarding__card",
+			href: link,
+			onClick: function onClick(event) {
+				if (clickAction) clickAction(event);
+			}
+		}, /*#__PURE__*/ react.default.createElement("img", {
+			className: "e-onboarding__card-image",
+			src: image,
+			alt: imageAlt
+		}), !!title && /*#__PURE__*/ react.default.createElement(react.default.Fragment, null, /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__card-text" }, title), /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__card-text-small" }, text)), !title && /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__card-text" }, text));
+	}
+	var import_prop_types$2;
+	var init_card = __esmMin((() => {
+		import_prop_types$2 = /* @__PURE__ */ __toESM(require_prop_types());
+		Card.propTypes = {
+			image: import_prop_types$2.default.string.isRequired,
+			imageAlt: import_prop_types$2.default.string.isRequired,
+			title: import_prop_types$2.default.string,
+			text: import_prop_types$2.default.string.isRequired,
+			link: import_prop_types$2.default.string.isRequired,
+			clickAction: import_prop_types$2.default.func,
+			target: import_prop_types$2.default.string
+		};
+	}));
+
+//#endregion
+//#region app/modules/onboarding/assets/js/utils/use-button-action.js
+	function useButtonAction(pageId, nextPage) {
+		var _useContext = (0, react.useContext)(OnboardingContext);
+		var state = _useContext.state;
+		var updateState = _useContext.updateState;
+		var getStateObjectToUpdate = _useContext.getStateObjectToUpdate;
+		var navigate = useNavigate();
+		return {
+			state,
+			handleAction: function handleAction(action) {
+				updateState(getStateObjectToUpdate(state, "steps", pageId, action));
+				navigate("onboarding/" + nextPage);
+			}
+		};
+	}
+	var init_use_button_action = __esmMin((() => {
+		init_context();
+		init_es$1();
+	}));
+
+//#endregion
+//#region app/modules/onboarding/assets/js/pages/choose-path.js
+	function ownKeys$1(e, r) {
+		var t = Object.keys(e);
+		if (Object.getOwnPropertySymbols) {
+			var o = Object.getOwnPropertySymbols(e);
+			r && (o = o.filter(function(r) {
+				return Object.getOwnPropertyDescriptor(e, r).enumerable;
+			})), t.push.apply(t, o);
+		}
+		return t;
+	}
+	function _objectSpread$1(e) {
+		for (var r = 1; r < arguments.length; r++) {
+			var t = null != arguments[r] ? arguments[r] : {};
+			r % 2 ? ownKeys$1(Object(t), !0).forEach(function(r) {
+				_defineProperty$1(e, r, t[r]);
+			}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$1(Object(t)).forEach(function(r) {
+				Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+			});
+		}
+		return e;
+	}
+	function getMcpUrl() {
+		return elementorAppConfig.admin_url + "admin.php?page=elementor-mcp&source=onboarding&utm_source=onboarding-wizard&utm_medium=wp-dash&utm_campaign=choose-path&utm_content=connect-ai-tool";
+	}
+	function getAgentReadinessUrl() {
+		return elementorAppConfig.admin_url + "admin.php?page=elementor-agents-ready&source=onboarding&flow_variant=" + getFlowVariant() + "&utm_source=onboarding-wizard&utm_medium=wp-dash&utm_campaign=choose-path&utm_content=check-agent-readiness";
+	}
+	function ChoosePath() {
+		var pageId = STEP_CHOOSE_PATH;
+		var flowState = (0, react.useContext)(OnboardingContext).state;
+		var navigate = useNavigate();
+		var isEnabled = isChoosePathFlow();
+		var hasOptions = hasChoosePathOptions();
+		var nextStep = getNextStep(pageId, flowState);
+		var _useButtonAction = useButtonAction(pageId, nextStep);
+		var state = _useButtonAction.state;
+		var handleAction = _useButtonAction.handleAction;
+		var imagesUrl = elementorCommon.config.urls.assets + IMAGES_PATH;
+		var viewTrackedRef = (0, react.useRef)(false);
+		var handoffStartedRef = (0, react.useRef)(false);
+		(0, react.useEffect)(function() {
+			if (!isEnabled || !hasOptions || viewTrackedRef.current) return;
+			viewTrackedRef.current = true;
+			OnboardingEventTracking.trackChoosePathViewed(flowState);
+			Ga4Tracker.trackChoosePathView();
+		}, [
+			isEnabled,
+			hasOptions,
+			flowState
+		]);
+		(0, react.useEffect)(function() {
+			if (!isEnabled) navigate("onboarding/account", { replace: true });
+			else if (!hasOptions) {
+				OnboardingEventTracking.trackChoosePathBypassed(nextStep);
+				navigate("onboarding/" + nextStep, { replace: true });
+			}
+		}, [
+			isEnabled,
+			hasOptions,
+			nextStep,
+			navigate
+		]);
+		if (!isEnabled || !hasOptions) return null;
+		var handoffClick = function handoffClick(path, url) {
+			return function(event) {
+				if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || 0 !== event.button) return;
+				event.preventDefault();
+				if (handoffStartedRef.current) return;
+				handoffStartedRef.current = true;
+				OnboardingEventTracking.trackChoosePathHandoff(path, {
+					transport: "sendBeacon",
+					send_immediately: true
+				});
+				var ga4Card = "connect_ai_tool" === path ? {
+					element_name: "connect an ai tool",
+					outcome: "go to mcp page",
+					english_text: "Connect an AI tool"
+				} : {
+					element_name: "check agent readiness",
+					outcome: "go to agent readiness",
+					english_text: "Check Agent Readiness"
+				};
+				Ga4Tracker.trackClick(pageId, _objectSpread$1(_objectSpread$1({ type: "cta" }, ga4Card), {}, { includeFlowVariant: true }));
+				setTimeout(function() {
+					window.top.location = url;
+				}, HANDOFF_NAVIGATION_DELAY);
+			};
+		};
+		var skipButton;
+		if ("completed" !== state.steps[pageId]) skipButton = {
+			text: (0, _wordpress_i18n.__)("Skip", "elementor"),
+			action: function action() {
+				OnboardingEventTracking.clearSelectedPath();
+				handleAction("skipped");
+			}
+		};
+		return /*#__PURE__*/ react.default.createElement(Layout, {
+			pageId,
+			nextStep
+		}, /*#__PURE__*/ react.default.createElement("h1", { className: "e-onboarding__page-content-section-title" }, (0, _wordpress_i18n.__)("How would you like to continue?", "elementor")), /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__page-content-section-text" }, (0, _wordpress_i18n.__)("Choose what you want to do next with Elementor.", "elementor")), /*#__PURE__*/ react.default.createElement(Grid$14, {
+			container: true,
+			className: "e-onboarding__choose-path-cards"
+		}, isMcpAvailable() && /*#__PURE__*/ react.default.createElement(Card, {
+			image: imagesUrl + "Choose_Path_AI_Tool.svg",
+			imageAlt: "",
+			title: (0, _wordpress_i18n.__)("Connect an AI tool", "elementor"),
+			text: (0, _wordpress_i18n.__)("Build and edit your site with AI tools like Codex and Claude.", "elementor"),
+			link: getMcpUrl(),
+			clickAction: handoffClick("connect_ai_tool", getMcpUrl()),
+			target: "_top"
+		}), shouldShowAgentReady() && /*#__PURE__*/ react.default.createElement(Card, {
+			image: imagesUrl + "Choose_Path_Agent_Readiness.svg",
+			imageAlt: "",
+			title: (0, _wordpress_i18n.__)("Check Agent Readiness", "elementor"),
+			text: (0, _wordpress_i18n.__)("See how easily AI agents can find, read, and act on your site.", "elementor"),
+			link: getAgentReadinessUrl(),
+			clickAction: handoffClick("agent_ready", getAgentReadinessUrl()),
+			target: "_top"
+		}), /*#__PURE__*/ react.default.createElement(Card, {
+			image: imagesUrl + "Choose_Path_Continue_Setup.svg",
+			imageAlt: "",
+			title: (0, _wordpress_i18n.__)("Continue setup", "elementor"),
+			text: (0, _wordpress_i18n.__)("Finish setup and start building in the Editor.", "elementor"),
+			link: "#",
+			clickAction: function clickAction(event) {
+				event.preventDefault();
+				OnboardingEventTracking.trackPathSelected("continue_setup", nextStep);
+				Ga4Tracker.trackClick(pageId, {
+					type: "cta",
+					element_name: "continue setup",
+					outcome: Ga4Tracker.continueSetupOutcome(flowState),
+					english_text: "Continue setup",
+					includeFlowVariant: true
+				});
+				handleAction("completed");
+			}
+		})), /*#__PURE__*/ react.default.createElement(FooterButtons, {
+			skipButton,
+			backButton: true,
+			pageId,
+			className: "e-onboarding__choose-path-footer"
+		}));
+	}
+	var IMAGES_PATH, HANDOFF_NAVIGATION_DELAY;
+	var init_choose_path = __esmMin((() => {
+		init_defineProperty$1();
+		init_es$1();
+		init_grid();
+		init_layout();
+		init_card();
+		init_footer_buttons();
+		init_use_button_action();
+		init_context();
+		init_flow();
+		init_onboarding_event_tracking();
+		init_flow_config();
+		init_ga4_tracker();
+		__name(ownKeys$1, "ownKeys");
+		__name(_objectSpread$1, "_objectSpread");
+		IMAGES_PATH = "images/app/onboarding/";
+		HANDOFF_NAVIGATION_DELAY = 100;
 	}));
 
 //#endregion
@@ -32952,44 +34057,6 @@ searchFilter: function searchFilter(data, queryParams) {
 	}));
 
 //#endregion
-//#region app/modules/onboarding/assets/js/components/card.js
-	function Card(_ref) {
-		var image = _ref.image;
-		var imageAlt = _ref.imageAlt;
-		var title = _ref.title;
-		var text = _ref.text;
-		var link = _ref.link;
-		var clickAction = _ref.clickAction;
-		var _ref$target = _ref.target;
-		var target = _ref$target === void 0 ? "_self" : _ref$target;
-		return /*#__PURE__*/ react.default.createElement("a", {
-			target,
-			className: "e-onboarding__card",
-			href: link,
-			onClick: function onClick() {
-				if (clickAction) clickAction();
-			}
-		}, /*#__PURE__*/ react.default.createElement("img", {
-			className: "e-onboarding__card-image",
-			src: image,
-			alt: imageAlt
-		}), !!title && /*#__PURE__*/ react.default.createElement(react.default.Fragment, null, /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__card-text" }, title), /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__card-text-small" }, text)), !title && /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__card-text" }, text));
-	}
-	var import_prop_types$2;
-	var init_card = __esmMin((() => {
-		import_prop_types$2 = /* @__PURE__ */ __toESM(require_prop_types());
-		Card.propTypes = {
-			image: import_prop_types$2.default.string.isRequired,
-			imageAlt: import_prop_types$2.default.string.isRequired,
-			title: import_prop_types$2.default.string,
-			text: import_prop_types$2.default.string.isRequired,
-			link: import_prop_types$2.default.string.isRequired,
-			clickAction: import_prop_types$2.default.func,
-			target: import_prop_types$2.default.string
-		};
-	}));
-
-//#endregion
 //#region app/modules/onboarding/assets/js/components/good-to-go-content-a.js
 	function ownKeys(e, r) {
 		var t = Object.keys(e);
@@ -33014,8 +34081,11 @@ searchFilter: function searchFilter(data, queryParams) {
 	}
 	function GoodToGoContentA(_ref) {
 		var skipButton = _ref.skipButton;
+		var backButton = _ref.backButton;
+		var pageId = _ref.pageId;
 		var kitLibraryLink = elementorAppConfig.onboarding.urls.kitLibrary + "&referrer=onboarding";
-		return /*#__PURE__*/ react.default.createElement(react.default.Fragment, null, /*#__PURE__*/ react.default.createElement("h1", { className: "e-onboarding__page-content-section-title" }, elementorAppConfig.onboarding.experiment ? (0, _wordpress_i18n.__)("Welcome aboard! What's next?", "elementor") : (0, _wordpress_i18n.__)("That's a wrap! What's next?", "elementor")), /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__page-content-section-text" }, (0, _wordpress_i18n.__)("There are two ways to get started with Elementor:", "elementor")), /*#__PURE__*/ react.default.createElement(Grid$14, {
+		var showWebsiteTemplates = shouldShowWebsiteTemplates();
+		return /*#__PURE__*/ react.default.createElement(react.default.Fragment, null, /*#__PURE__*/ react.default.createElement("h1", { className: "e-onboarding__page-content-section-title" }, elementorAppConfig.onboarding.experiment ? (0, _wordpress_i18n.__)("Welcome aboard! What's next?", "elementor") : (0, _wordpress_i18n.__)("That's a wrap! What's next?", "elementor")), /*#__PURE__*/ react.default.createElement("div", { className: "e-onboarding__page-content-section-text" }, showWebsiteTemplates ? (0, _wordpress_i18n.__)("There are two ways to get started with Elementor:", "elementor") : (0, _wordpress_i18n.__)("Start with a blank canvas in the Elementor Editor.", "elementor")), /*#__PURE__*/ react.default.createElement(Grid$14, {
 			container: true,
 			alignItems: "center",
 			justify: "space-between",
@@ -33028,8 +34098,14 @@ searchFilter: function searchFilter(data, queryParams) {
 			link: elementorAppConfig.onboarding.urls.createNewPage,
 			clickAction: function clickAction() {
 				OnboardingEventTracking.handleSiteStarterChoice("blank_canvas");
+				Ga4Tracker.trackClick(pageId, {
+					type: "cta",
+					element_name: "edit blank canvas",
+					outcome: "open elementor editor",
+					english_text: "Edit a blank canvas with the Elementor Editor"
+				});
 			}
-		}), /*#__PURE__*/ react.default.createElement(Card, {
+		}), showWebsiteTemplates && /*#__PURE__*/ react.default.createElement(Card, {
 			name: "template",
 			image: elementorCommon.config.urls.assets + "images/app/onboarding/Library.svg",
 			imageAlt: (0, _wordpress_i18n.__)("Click here to go to Elementor's Website Templates", "elementor"),
@@ -33037,11 +34113,19 @@ searchFilter: function searchFilter(data, queryParams) {
 			link: kitLibraryLink,
 			clickAction: function clickAction() {
 				OnboardingEventTracking.handleSiteStarterChoice("kit_library");
+				Ga4Tracker.trackClick(pageId, {
+					type: "cta",
+					element_name: "choose template",
+					outcome: "go to template library",
+					english_text: "Choose a professionally-designed template or import your own"
+				});
 				location.href = kitLibraryLink;
 				location.reload();
 			}
 		})), /*#__PURE__*/ react.default.createElement(FooterButtons, {
 			skipButton: _objectSpread(_objectSpread({}, skipButton), {}, { target: "_self" }),
+			backButton,
+			pageId,
 			className: "e-onboarding__good-to-go-footer"
 		}));
 	}
@@ -33053,7 +34137,13 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_card();
 		init_footer_buttons();
 		init_onboarding_event_tracking();
-		GoodToGoContentA.propTypes = { skipButton: import_prop_types$1.default.object.isRequired };
+		init_flow_config();
+		init_ga4_tracker();
+		GoodToGoContentA.propTypes = {
+			skipButton: import_prop_types$1.default.object.isRequired,
+			backButton: import_prop_types$1.default.bool,
+			pageId: import_prop_types$1.default.string
+		};
 	}));
 
 //#endregion
@@ -33068,11 +34158,16 @@ searchFilter: function searchFilter(data, queryParams) {
 			text: (0, _wordpress_i18n.__)("Skip", "elementor"),
 			href: elementorAppConfig.onboarding.urls.createNewPage
 		};
-		return /*#__PURE__*/ react.default.createElement(Layout, { pageId }, /*#__PURE__*/ react.default.createElement(GoodToGoContentA, { skipButton }));
+		return /*#__PURE__*/ react.default.createElement(Layout, { pageId }, /*#__PURE__*/ react.default.createElement(GoodToGoContentA, {
+			skipButton,
+			backButton: isChoosePathFlow(),
+			pageId
+		}));
 	}
 	var init_good_to_go = __esmMin((() => {
 		init_layout();
 		init_good_to_go_content_a();
+		init_flow();
 		init_onboarding_event_tracking();
 	}));
 
@@ -33210,27 +34305,6 @@ searchFilter: function searchFilter(data, queryParams) {
 	}));
 
 //#endregion
-//#region app/modules/onboarding/assets/js/utils/use-button-action.js
-	function useButtonAction(pageId, nextPage) {
-		var _useContext = (0, react.useContext)(OnboardingContext);
-		var state = _useContext.state;
-		var updateState = _useContext.updateState;
-		var getStateObjectToUpdate = _useContext.getStateObjectToUpdate;
-		var navigate = useNavigate();
-		return {
-			state,
-			handleAction: function handleAction(action) {
-				updateState(getStateObjectToUpdate(state, "steps", pageId, action));
-				navigate("onboarding/" + nextPage);
-			}
-		};
-	}
-	var init_use_button_action = __esmMin((() => {
-		init_context();
-		init_es$1();
-	}));
-
-//#endregion
 //#region app/modules/onboarding/assets/js/pages/choose-features.js
 	function ChooseFeatures() {
 		var _elementorAppConfig$o;
@@ -33255,8 +34329,12 @@ searchFilter: function searchFilter(data, queryParams) {
 		var _useState4 = _slicedToArray((0, react.useState)(tiers.essential), 2);
 		var tierName = _useState4[0];
 		var setTierName = _useState4[1];
+		var _useState6 = _slicedToArray((0, react.useState)("essential"), 2);
+		var tierKey = _useState6[0];
+		var setTierKey = _useState6[1];
 		var pageId = "chooseFeatures";
-		var nextStep = "goodToGo";
+		var flowState = (0, react.useContext)(OnboardingContext).state;
+		var nextStep = getNextStep(pageId, flowState);
 		var _useButtonAction = useButtonAction(pageId, nextStep);
 		var state = _useButtonAction.state;
 		var handleAction = _useButtonAction.handleAction;
@@ -33279,6 +34357,19 @@ searchFilter: function searchFilter(data, queryParams) {
 				});
 				OnboardingEventTracking.sendUpgradeNowStep3(selectedFeatures, state.currentStep);
 				OnboardingEventTracking.sendStepEndState(3);
+				var selectedTexts = [].concat(_toConsumableArray(selectedFeatures.one), _toConsumableArray(selectedFeatures.essential), _toConsumableArray(selectedFeatures.advanced));
+				Ga4Tracker.trackClick(pageId, {
+					type: "cta",
+					element_name: "upgrade now",
+					outcome: "go to pricing page",
+					english_text: "Upgrade Now",
+					level_1: tierKey,
+					additional_description: options.filter(function(option) {
+						return selectedTexts.includes(option.text);
+					}).map(function(option) {
+						return option.englishText.toLowerCase();
+					}).join(", ")
+				});
 				setAjax({ data: {
 					action: "elementor_save_onboarding_features",
 					data: JSON.stringify({ features: selectedFeatures })
@@ -33293,7 +34384,7 @@ searchFilter: function searchFilter(data, queryParams) {
 				OnboardingEventTracking.trackStepAction(3, "skipped");
 				OnboardingEventTracking.trackProFeaturesSelected(selectedFeatures, false);
 				OnboardingEventTracking.sendStepEndState(3);
-				setAjax({ data: {
+				if (isFeatureSelected(selectedFeatures)) setAjax({ data: {
 					action: "elementor_save_onboarding_features",
 					data: JSON.stringify({ features: selectedFeatures })
 				} });
@@ -33302,9 +34393,16 @@ searchFilter: function searchFilter(data, queryParams) {
 		};
 		if (!isFeatureSelected(selectedFeatures)) actionButton.className = "e-onboarding__button--disabled";
 		(0, react.useEffect)(function() {
-			if (isEditorOneActive && selectedFeatures.one && selectedFeatures.one.length > 0) setTierName(tiers.one);
-			else if (selectedFeatures.advanced && selectedFeatures.advanced.length > 0) setTierName(tiers.advanced);
-			else setTierName(tiers.essential);
+			if (isEditorOneActive && selectedFeatures.one && selectedFeatures.one.length > 0) {
+				setTierName(tiers.one);
+				setTierKey("one");
+			} else if (selectedFeatures.advanced && selectedFeatures.advanced.length > 0) {
+				setTierName(tiers.advanced);
+				setTierKey("advanced");
+			} else {
+				setTierName(tiers.essential);
+				setTierKey("essential");
+			}
 		}, [
 			selectedFeatures,
 			isEditorOneActive,
@@ -33326,7 +34424,9 @@ searchFilter: function searchFilter(data, queryParams) {
 			image: elementorCommon.config.urls.assets + "images/app/onboarding/Illustration_Setup.svg",
 			title: pageHeading,
 			actionButton,
-			skipButton
+			skipButton,
+			backButton: isChoosePathFlow(),
+			pageId
 		}, /*#__PURE__*/ react.default.createElement("p", null, pageSubheading), /*#__PURE__*/ react.default.createElement("form", { className: "e-onboarding__choose-features-section" }, options.map(function(option, index) {
 			var itemId = "".concat(option.plan, "-").concat(index);
 			return /*#__PURE__*/ react.default.createElement("label", {
@@ -33337,12 +34437,20 @@ searchFilter: function searchFilter(data, queryParams) {
 				className: "e-onboarding__choose-features-section__checkbox",
 				type: "checkbox",
 				onChange: function onChange(event) {
-					return setSelectedFeatureList({
-						checked: event.currentTarget.checked,
+					var checked = event.currentTarget.checked;
+					setSelectedFeatureList({
+						checked,
 						id: event.target.value,
 						text: option.text,
 						selectedFeatures,
 						setSelectedFeatures
+					});
+					Ga4Tracker.trackClick(pageId, {
+						type: "ui",
+						element_name: "feature checkbox",
+						outcome: checked ? "select feature" : "unselect feature",
+						english_text: option.englishText,
+						level_1: option.englishText.toLowerCase()
 					});
 				},
 				id: itemId,
@@ -33351,6 +34459,7 @@ searchFilter: function searchFilter(data, queryParams) {
 		})), /*#__PURE__*/ react.default.createElement("p", { className: "e-onboarding__choose-features-section__message" }, isFeatureSelected(selectedFeatures) && /*#__PURE__*/ react.default.createElement(Message, { tier: tierName }))));
 	}
 	var init_choose_features = __esmMin((() => {
+		init_toConsumableArray();
 		init_slicedToArray();
 		init_use_ajax();
 		init_message();
@@ -33358,7 +34467,10 @@ searchFilter: function searchFilter(data, queryParams) {
 		init_layout();
 		init_page_content_layout();
 		init_use_button_action();
+		init_context();
+		init_flow();
 		init_onboarding_event_tracking();
+		init_ga4_tracker();
 	}));
 
 //#endregion
@@ -33385,13 +34497,14 @@ searchFilter: function searchFilter(data, queryParams) {
 				if (hasDarkMode) document.body.classList.add(darkThemeClassName);
 			};
 		}, []);
-		return /*#__PURE__*/ react.default.createElement(ContextProvider, null, /*#__PURE__*/ react.default.createElement(LocationProvider, { history: _elementor_router.default.appHistory }, /*#__PURE__*/ react.default.createElement(Router, null, /*#__PURE__*/ react.default.createElement(Account, { default: true }), /*#__PURE__*/ react.default.createElement(HelloTheme, { path: "hello" }), /*#__PURE__*/ react.default.createElement(ChooseFeatures, { path: "chooseFeatures" }), /*#__PURE__*/ react.default.createElement(SiteName, { path: "siteName" }), /*#__PURE__*/ react.default.createElement(SiteLogo, { path: "siteLogo" }), /*#__PURE__*/ react.default.createElement(GoodToGo, { path: "goodToGo" }), /*#__PURE__*/ react.default.createElement(UploadAndInstallPro, { path: "uploadAndInstallPro" }))));
+		return /*#__PURE__*/ react.default.createElement(ContextProvider, null, /*#__PURE__*/ react.default.createElement(LocationProvider, { history: _elementor_router.default.appHistory }, /*#__PURE__*/ react.default.createElement(Router, null, /*#__PURE__*/ react.default.createElement(Account, { default: true }), /*#__PURE__*/ react.default.createElement(HelloTheme, { path: "hello" }), /*#__PURE__*/ react.default.createElement(ChoosePath, { path: "choosePath" }), /*#__PURE__*/ react.default.createElement(ChooseFeatures, { path: "chooseFeatures" }), /*#__PURE__*/ react.default.createElement(SiteName, { path: "siteName" }), /*#__PURE__*/ react.default.createElement(SiteLogo, { path: "siteLogo" }), /*#__PURE__*/ react.default.createElement(GoodToGo, { path: "goodToGo" }), /*#__PURE__*/ react.default.createElement(UploadAndInstallPro, { path: "uploadAndInstallPro" }))));
 	}
 	var init_app = __esmMin((() => {
 		init_es$1();
 		init_context();
 		init_account();
 		init_hello_theme();
+		init_choose_path();
 		init_site_name();
 		init_site_logo();
 		init_good_to_go();

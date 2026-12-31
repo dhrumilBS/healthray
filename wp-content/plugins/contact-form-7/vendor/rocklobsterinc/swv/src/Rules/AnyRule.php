@@ -9,11 +9,13 @@ final class AnyRule extends CompositeRule
 {
     const RULE_NAME = "any";
 
+    const DESCRIPTION = "An `any` rule verifies that at least one child rule in the `rules` property that matches the current context passes validation. Child rules are evaluated in order from the top; if any rule passes, the iteration terminates at that point.";
+
     /**
      * Rule properties.
      */
-    public readonly string $field;
-    public readonly string $error;
+    public readonly ?string $field;
+    public readonly ?string $error;
 
     /**
      * Constructor.
@@ -22,8 +24,8 @@ final class AnyRule extends CompositeRule
      */
     public function __construct(array $properties = [])
     {
-        $this->field = $properties["field"] ?? "";
-        $this->error = $properties["error"] ?? "";
+        $this->field = $properties["field"] ?? null;
+        $this->error = $properties["error"] ?? null;
     }
 
     /**
@@ -85,11 +87,13 @@ final class AnyRule extends CompositeRule
             $rules[] = $rule->toArray();
         }
 
-        return [
+        $output = [
             "rule" => self::RULE_NAME,
             "field" => $this->field,
             "error" => $this->error,
             "rules" => $rules,
         ];
+
+        return array_filter($output, fn($value) => isset($value));
     }
 }

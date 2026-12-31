@@ -5,5 +5,5 @@ return [
 		'react-dom',
 		'wp-i18n',
 	],
-	'version' => '1794468465345',
+	'version' => '1798622490897',
 ];

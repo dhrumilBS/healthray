@@ -3,7 +3,7 @@ Tags: contact form 7, cf7 redirect, redirect, mailchimp, webhook
 Contributors: codeinwp, themeisle, yuvalsabar, regevlio
 Requires at least: 5.2.0
 Tested up to: 7.2
-Stable tag: 3.2.20
+Stable tag: 3.2.21
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -158,6 +158,17 @@ Please follow the reporting protocols outlined on our [Security Page](https://th
 5. Save Entries Action
 
 == Changelog ==
+
+#####   Version 3.2.21 (2026-12-28)
+
+- Fixed the survey script error in the Contact Form 7 editor.
+- Fixed classic form submissions running each action twice.
+- Fixed the password tag generator inserting no tag
+- Fixed the Entries screen failing when Contact Form 7 is inactive.
+- Fixed missing FireScript license controls on legacy sites with the add-on active.
+
+
+
 
 #####   Version 3.2.20 (2026-12-11)
 

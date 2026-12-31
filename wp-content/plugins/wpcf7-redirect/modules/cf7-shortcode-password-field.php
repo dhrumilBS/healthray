@@ -191,12 +191,11 @@ add_action( 'wpcf7_admin_init', 'wpcf7_add_tag_generator_password', 15, 0 );
  */
 function wpcf7_add_tag_generator_password() {
 	$tag_generator = WPCF7_TagGenerator::get_instance();
-	// Use the new syntax for the tag generator.
-	if ( version_compare( WPCF7_VERSION, '5.4', '>=' ) ) {
+	if ( class_exists( 'WPCF7_TagGeneratorGenerator' ) ) {
 		$tag_generator->add(
 			'password',
 			__( 'password', 'wpcf7-redirect' ),
-			'wpcf7_tag_generator_password',
+			'wpcf7r_tag_generator_password_v2',
 			array(
 				'version' => '2',
 			)
@@ -209,6 +208,46 @@ function wpcf7_add_tag_generator_password() {
 			'wpcf7_tag_generator_password'
 		);
 	}
+}
+
+/**
+ * Generates the version 2 password form tag UI.
+ *
+ * @param WPCF7_ContactForm                  $contact_form Current contact form object.
+ * @param array{id: string, content: string} $args Tag generator arguments.
+ * @return void
+ */
+function wpcf7r_tag_generator_password_v2( $contact_form, $args ) {
+	$tgg = new WPCF7_TagGeneratorGenerator( $args['content'] );
+	?>
+	<header class="description-box">
+		<h3><?php esc_html_e( 'Password field form-tag generator', 'wpcf7-redirect' ); ?></h3>
+		<p><?php esc_html_e( 'Generate a form-tag for a single-line password input field.', 'wpcf7-redirect' ); ?></p>
+	</header>
+	<div class="control-box">
+		<?php
+		$tgg->print(
+			'field_type',
+			array(
+				'with_required'  => true,
+				'select_options' => array(
+					'password' => __( 'Password field', 'wpcf7-redirect' ),
+				),
+			)
+		);
+		$tgg->print( 'field_name' );
+		$tgg->print( 'id_attr' );
+		$tgg->print( 'class_attr' );
+		$tgg->print( 'default_value', array( 'with_placeholder' => true ) );
+		?>
+	</div>
+	<footer class="insert-box">
+		<?php
+		$tgg->print( 'insert_box_content' );
+		$tgg->print( 'mail_tag_tip' );
+		?>
+	</footer>
+	<?php
 }
 
 /**

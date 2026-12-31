@@ -166,7 +166,7 @@ class Plugins extends \WP_REST_Plugins_Controller {
 							'type' => 'boolean',
 							'required' => false,
 							'default' => true,
-							'description' => 'Force migration even if the plugin is already connected.',
+							'description' => 'Force migration even if the plugin is already connected. Does not apply to Elementor Pro, which always replaces an existing license.',
 						],
 					],
 				],

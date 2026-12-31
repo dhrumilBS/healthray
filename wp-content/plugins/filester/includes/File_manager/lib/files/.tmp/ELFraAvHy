@@ -1,0 +1,71 @@
+/* Healthray: Contact page (/contact/, temp-contact.php). Scoped to .hr-ct. Brand colours from css/brand.css, no fonts. */
+.hr-ct{color:var(--hr-ink);line-height:1.6}
+.hr-ct *{box-sizing:border-box}
+.hr-ct h1,.hr-ct h2,.hr-ct p,.hr-ct ul,.hr-ct address{margin:0}
+.hr-ct .ct-in{width:min(1180px,100% - 40px);margin-inline:auto}
+.hr-ct .nw{white-space:nowrap}
+
+/* Hero: words and numbers left, form right */
+.hr-ct .ct-hero{background:var(--hr-hero-bg);color:#dce6f5}
+.hr-ct .ct-hero .ct-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-block:64px}
+.hr-ct .ct-eb{font-size:16px;font-weight:800;color:#8fb4ff;margin-bottom:10px}
+.hr-ct h1{font-size:50px;font-weight:800;line-height:1.08;letter-spacing:-.02em;color:#fff;margin-bottom:16px}
+.hr-ct .ct-lead{font-size:19px;color:#e4ebf7;max-width:30em}
+.hr-ct .ct-ways{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.hr-ct .ct-ways li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:17px}
+.hr-ct .ct-ways svg{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:#8fb4ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hr-ct .ct-ways b{color:#fff;font-weight:700;margin-right:4px}
+.hr-ct .ct-ways a{color:#fff;font-weight:800;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:4px}
+.hr-ct .ct-ways a:hover{text-decoration-color:#fff}
+.hr-ct .ct-proof{margin-top:22px;font-size:15px;color:#b9c7e2}
+
+.hr-ct .ct-card{background:var(--hr-surface);color:var(--hr-ink-soft);border-radius:20px;padding:28px;box-shadow:0 24px 60px rgba(5,12,32,.35)}
+.hr-ct .ct-card h2{font-size:26px;font-weight:800;line-height:1.25;color:var(--hr-ink);margin-bottom:6px}
+.hr-ct .ct-card > p{font-size:15px;margin-bottom:14px}
+.hr-ct .ct-card .ct-small{margin:12px 0 0;font-size:14px;text-align:center;color:var(--hr-ink-soft)}
+.hr-ct .ct-card textarea{min-height:96px;height:96px;resize:vertical}
+
+/* What happens next: 3 numbered steps, plain text, no boxes */
+.hr-ct .ct-next{background:var(--hr-surface);border-bottom:1px solid var(--hr-line)}
+.hr-ct .ct-next .ct-in{padding-block:56px 48px}
+.hr-ct .ct-next h2{font-size:32px;font-weight:800;color:var(--hr-ink);text-align:center;margin-bottom:28px}
+.hr-ct .ct-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;counter-reset:ct}
+.hr-ct .ct-steps li{counter-increment:ct;position:relative;padding-left:52px}
+.hr-ct .ct-steps li::before{content:counter(ct);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--hr-blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.hr-ct .ct-steps b{display:block;font-size:19px;color:var(--hr-ink);margin:4px 0 4px}
+.hr-ct .ct-steps span{font-size:16px;color:var(--hr-ink-soft)}
+
+/* Other ways in: plain text columns, no boxes */
+.hr-ct .ct-more{background:var(--hr-surface)}
+.hr-ct .ct-more .ct-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;padding-block:56px}
+.hr-ct .ct-col h2{font-size:21px;font-weight:800;color:var(--hr-ink);margin-bottom:8px}
+.hr-ct .ct-col p,.hr-ct .ct-col address{font-size:16px;font-style:normal;color:var(--hr-ink-soft)}
+.hr-ct .ct-col address{margin-bottom:6px}
+.hr-ct .ct-link{display:inline-block;margin-top:10px;font-weight:800;color:var(--hr-blue);text-decoration:none}
+.hr-ct .ct-link::after{content:" \2192"}
+.hr-ct .ct-link:hover{color:var(--hr-blue-dark);text-decoration:underline;text-underline-offset:4px}
+
+/* Questions: shared FAQ design (css/faq.css) */
+.hr-ct .ct-faq{background:var(--hr-tint)}
+.hr-ct .ct-faq .ct-in{max-width:820px;padding-block:56px 64px}
+.hr-ct .ct-faq h2{font-size:32px;font-weight:800;color:var(--hr-ink);text-align:center;margin-bottom:24px}
+.hr-ct .ct-faq a{color:var(--hr-blue);font-weight:700}
+
+@media (max-width:991px){
+	.hr-ct .ct-hero .ct-in{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:44px}
+	.hr-ct h1{font-size:38px}
+	.hr-ct .ct-steps{grid-template-columns:minmax(0,1fr);gap:22px}
+	.hr-ct .ct-next .ct-in{padding-block:44px 40px}
+	.hr-ct .ct-more .ct-in{grid-template-columns:minmax(0,1fr);gap:0;padding-block:24px}
+	.hr-ct .ct-col{padding-block:22px;border-bottom:1px solid var(--hr-line)}
+	.hr-ct .ct-col:last-child{border-bottom:0}
+}
+@media (max-width:600px){
+	.hr-ct .ct-in{width:calc(100% - 32px)}
+	.hr-ct h1{font-size:32px}
+	.hr-ct .ct-lead{font-size:17px}
+	.hr-ct .ct-ways li{font-size:16px}
+	.hr-ct .ct-card{padding:22px;border-radius:18px}
+	.hr-ct .ct-card h2{font-size:22px}
+	.hr-ct .ct-faq h2,.hr-ct .ct-next h2{font-size:26px}
+}

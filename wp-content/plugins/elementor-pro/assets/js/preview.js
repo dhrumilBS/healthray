@@ -1,4 +1,4 @@
-/*! elementor-pro - v4.3.0 - 13-10-2026 */
+/*! elementor-pro - v4.4.0 - 08-12-2026 */
 (function(_wordpress_i18n) {
 	//#endregion
 	//#region assets/dev/js/preview/utils/document-handle.js

@@ -1,0 +1,274 @@
+(function () {
+	'use strict';
+
+	// Settings from temp-ppc-ng.php (SETTINGS block).
+	var HR = window.hrPpcNg || {};
+	var q;
+	try {
+		q = new URLSearchParams(location.search);
+	} catch (e) {
+		q = null;
+	}
+
+	function track(event, sendTo, data) {
+		window.dataLayer = window.dataLayer || [];
+		window.dataLayer.push(Object.assign({ event: event }, data || {}));
+		if (sendTo && typeof window.gtag === 'function') {
+			window.gtag('event', 'conversion', { send_to: sendTo });
+		}
+	}
+
+	/* 1. Ad match: the label and headline follow the ad group (?kw=hms|emr|clinic|billing, else guessed from utm_term). */
+	var V = {
+		hms: { e: 'Hospital management software for Nigeria' },
+		emr: { e: 'EMR software in Nigeria', h: 'Patient records, billing and HMO claims, <span>all in one simple system.</span>', s: 'Doctors see every patient’s history on one screen. Tests and drugs they order go straight to the bill and the HMO claim. It runs online, so there’s no server to buy.' },
+		clinic: { e: 'Clinic management software in Nigeria', h: 'Run your clinic from one screen. <span>Get your HMO claims paid.</span>', s: 'Appointments, patient records, prescriptions, billing and HMO claims in one simple system. It runs online, so there’s no server to buy. Most clinics start in under two weeks.' },
+		billing: { e: 'Hospital billing software in Nigeria', h: 'Bill every service. <span>Get your HMO claims paid.</span>', s: 'Everything the doctor orders goes on the bill. See what each cashier collected by cash, POS and transfer, and what each HMO still owes you.' }
+	};
+	var kw = (q && q.get('kw') || '').toLowerCase();
+	var term = (q && q.get('utm_term') || '').toLowerCase();
+	if (!V[kw]) {
+		kw = /emr|ehr|electronic|medical record|health record/.test(term) ? 'emr'
+			: /clinic|practice/.test(term) ? 'clinic'
+				: /billing|accounting|hmo|claim|nhia/.test(term) ? 'billing'
+					: 'hms';
+	}
+	(function () {
+		var v = V[kw];
+		var eyebrow = document.getElementById('kwEyebrow');
+		var h1 = document.getElementById('kwH1');
+		var sub = document.getElementById('kwSub');
+		if (eyebrow) {
+			eyebrow.textContent = v.e;
+		}
+		if (v.h && h1) {
+			h1.innerHTML = v.h;
+		}
+		if (v.s && sub) {
+			sub.textContent = v.s;
+		}
+	})();
+
+	/* 2. WhatsApp buttons: only shown when a Nigerian number is set. */
+	(function () {
+		var num = String(HR.waNumber || '').replace(/\D/g, '');
+		if (!/^234\d{10}$/.test(num)) {
+			return;
+		}
+		var href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(HR.waText || '');
+		document.querySelectorAll('.ppc-ng .js-wa').forEach(function (a) {
+			a.href = href;
+			a.hidden = false;
+			a.addEventListener('click', function () {
+				track('hr_whatsapp_click', HR.adsConversionWa);
+			});
+		});
+	})();
+
+	/* 3. Lead conversion: CF7 sent (hero card or popup). */
+	document.addEventListener('wpcf7mailsent', function () {
+		track('hr_lead_submit', HR.adsConversion, { kw_variant: kw });
+	});
+
+	/* 4. Mobile action bar: hidden while the hero form, the final CTA or the footer is on screen. */
+	(function () {
+		var bar = document.getElementById('mbar');
+		var targets = [
+			document.getElementById('demo'),
+			document.querySelector('.ppc-ng .final'),
+			document.querySelector('.ppc-ng .foot')
+		].filter(Boolean);
+		if (!bar || !targets.length || !('IntersectionObserver' in window)) {
+			return;
+		}
+		var onScreen = [];
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (e) {
+				var i = onScreen.indexOf(e.target);
+				if (e.isIntersecting && i < 0) {
+					onScreen.push(e.target);
+				} else if (!e.isIntersecting && i > -1) {
+					onScreen.splice(i, 1);
+				}
+			});
+			bar.classList.toggle('away', onScreen.length > 0);
+		}, { threshold: 0.25 });
+		targets.forEach(function (t) {
+			io.observe(t);
+		});
+	})();
+
+	/* 5. Header: hidden while scrolling down, shown again as soon as the visitor scrolls up (and always near the top). */
+	(function () {
+		var header = document.querySelector('.ppc-ng .top');
+		if (!header) {
+			return;
+		}
+		var MIN_DELTA = 8; // ignore tiny moves (touch jitter, iOS bounce)
+		var lastY = window.scrollY;
+		var ticking = false;
+
+		function update() {
+			ticking = false;
+			var y = Math.max(0, window.scrollY);
+			var delta = y - lastY;
+			if (Math.abs(delta) < MIN_DELTA) {
+				return;
+			}
+			header.classList.toggle('is-hidden', delta > 0 && y > header.offsetHeight);
+			lastY = y;
+		}
+
+		window.addEventListener('scroll', function () {
+			if (!ticking) {
+				ticking = true;
+				window.requestAnimationFrame(update);
+			}
+		}, { passive: true });
+
+		// Keyboard users: show the header when focus moves into it.
+		header.addEventListener('focusin', function () {
+			header.classList.remove('is-hidden');
+		});
+	})();
+
+	/* 6. FAQ: one answer open at a time. Native via <details name>; this covers older browsers. */
+	(function () {
+		var items = Array.prototype.slice.call(document.querySelectorAll('.ppc-ng .faq details'));
+		items.forEach(function (d) {
+			d.addEventListener('toggle', function () {
+				if (!d.open) {
+					return;
+				}
+				items.forEach(function (other) {
+					if (other !== d) {
+						other.open = false;
+					}
+				});
+			});
+		});
+	})();
+})();
+
+/* 7. Stepper form (hero card and popup): pick a bed size, then the contact fields. */
+document.addEventListener('DOMContentLoaded', function () {
+	const forms = document.querySelectorAll('.lead-form.hr-demo-form');
+	const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	/*
+	 * After a step change, keep the page still. Scroll only when the top of the form card is
+	 * hidden (above the screen or under the sticky header), and then just enough to show it.
+	 * Not used in the popup: it is fixed on screen and scrolls on its own.
+	 */
+	function keepCardInView(form) {
+		const card = form.closest('.form-card');
+		if (!card || form.closest('#myPopup')) {
+			return;
+		}
+		const header = document.querySelector('.ppc-ng .top');
+		const headerH = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+		const top = card.getBoundingClientRect().top;
+		if (top < headerH) {
+			window.scrollBy({ top: top - headerH - 12, behavior: reduceMotion ? 'auto' : 'smooth' });
+		}
+	}
+
+	forms.forEach(function (form) {
+		const step1 = form.querySelector('.hr-step-1');
+		const step2 = form.querySelector('.hr-step-2');
+		// By name, not #bed_size: CF7 drops the id on the second copy of the form (the popup).
+		const bedInput = form.querySelector('[name="bed_size"]');
+		const selectedBed = form.querySelector('.hr-selected-bed-value');
+		if (!step1 || !step2) {
+			return;
+		}
+
+		form.querySelectorAll('.hr-bed-option').forEach(function (option) {
+			option.addEventListener('click', function () {
+				const bedValue = this.getAttribute('data-bed');
+				if (!bedValue) {
+					return;
+				}
+				if (bedInput) {
+					bedInput.value = bedValue;
+				}
+				if (selectedBed) {
+					selectedBed.textContent = bedValue;
+				}
+				step1.style.display = 'none';
+				step2.style.display = 'block';
+				keepCardInView(form);
+			});
+		});
+
+		form.querySelectorAll('.hr-back-step, .hr-change-bed').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				step2.style.display = 'none';
+				step1.style.display = 'block';
+				keepCardInView(form);
+			});
+		});
+	});
+});
+
+/*
+ * 7. Mobile number: the campaign runs in Nigeria only. "+234" sits in its own box in front of the
+ * field, and the field takes just the 10-digit number. "+234 " is added to the value CF7 sends
+ * (formdata event), so the server check (cf7_country_rules() in functions.php) gets "+234 8031234567".
+ * Pasted or autofilled full numbers keep their last 10 digits ("+234 803 123 4567",
+ * "2348031234567", "08031234567" all become "8031234567").
+ */
+(function () {
+	'use strict';
+
+	var CODE = '+234';
+	var MAX = 10;
+	var inputs = document.querySelectorAll('.lead-form.hr-demo-form input[name="your-number"]');
+	if (!inputs.length) {
+		return;
+	}
+
+	function digitsOnly(value) {
+		var d = value.replace(/\D/g, '').replace(/^0+/, '');
+		return d.length > MAX ? d.slice(-MAX) : d;
+	}
+
+	inputs.forEach(function (input) {
+		var form = input.closest('form');
+
+		var box = document.createElement('span');
+		box.className = 'hr-phone';
+		var cc = document.createElement('span');
+		cc.className = 'hr-cc';
+		cc.textContent = CODE;
+		cc.setAttribute('aria-hidden', 'true');
+		input.parentNode.insertBefore(box, input);
+		box.appendChild(cc);
+		box.appendChild(input);
+
+		input.value = digitsOnly(input.value);
+		input.placeholder = '803 123 4567';
+		input.setAttribute('inputmode', 'numeric');
+		input.setAttribute('aria-label', 'Mobile number, Nigeria ' + CODE);
+
+		// Typing stops at 10 digits; a paste or autofill keeps the last 10.
+		input.addEventListener('input', function (e) {
+			var next;
+			if (e.inputType === 'insertText') {
+				next = input.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, MAX);
+			} else {
+				next = digitsOnly(input.value);
+			}
+			if (next !== input.value) {
+				input.value = next;
+			}
+		});
+
+		if (form) {
+			form.addEventListener('formdata', function (e) {
+				var d = digitsOnly(input.value);
+				e.formData.set('your-number', d ? CODE + ' ' + d : '');
+			});
+		}
+	});
+})();

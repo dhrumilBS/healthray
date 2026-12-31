@@ -1009,6 +1009,14 @@ class WPCF7r_Utils {
 				);
 			}
 
+			if ( ! function_exists( 'wpcf7_plugin_path' ) ) {
+				wp_die(
+					esc_html__( 'Contact Form 7 must be active to preview this action.', 'wpcf7-redirect' ),
+					'',
+					array( 'response' => 503 )
+				);
+			}
+
 			$action = WPCF7R_Action::get_action( $action_id );
 
 			$action->dynamic_params['popup-template'] = isset( $_GET['template'] ) ? sanitize_text_field( wp_unslash( $_GET['template'] ) ) : '';
@@ -1023,6 +1031,13 @@ class WPCF7r_Utils {
 	public function get_action_template() {
 		$response = array();
 		if ( current_user_can( 'wpcf7_edit_contact_form' ) && wpcf7_validate_nonce() ) {
+			if ( ! class_exists( 'WPCF7_ContactForm' ) ) {
+				wp_send_json_error(
+					array( 'message' => __( 'Contact Form 7 must be active to load this action template.', 'wpcf7-redirect' ) ),
+					503
+				);
+			}
+
 			$data = isset( $_POST['data'] ) ? $_POST['data'] : '';
 
 			if ( isset( $data['action_id'] ) ) {

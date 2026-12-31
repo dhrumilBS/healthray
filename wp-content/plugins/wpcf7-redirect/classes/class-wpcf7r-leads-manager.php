@@ -61,7 +61,11 @@ class WPCF7R_Leads_Manager {
 				'methods'             => 'GET',
 				'callback'            => array( 'WPCF7R_Leads_Manager', 'export_entries' ),
 				'permission_callback' => function () {
-					return current_user_can( 'wpcf7_edit_contact_form' );
+					if ( class_exists( 'WPCF7_ContactForm' ) ) {
+						return current_user_can( 'wpcf7_edit_contact_form' );
+					}
+
+					return current_user_can( 'wpcf7_edit_contact_form' ) || current_user_can( 'manage_options' );
 				},
 			)
 		);

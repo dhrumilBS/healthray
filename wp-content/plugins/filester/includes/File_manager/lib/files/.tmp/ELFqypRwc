@@ -1,0 +1,383 @@
+<?php
+/**
+ * Author template – Healthray (2026 design refresh)
+ * Drop-in replacement for author.php
+ */
+$author       = get_queried_object();
+$author_id    = $author->ID;
+$avatar_url   = get_avatar_url($author_id, ['size' => 250]);
+$display_name = esc_html($author->display_name);
+$position     = esc_html(get_the_author_meta('user_position', $author_id));
+$description  = get_user_meta($author_id, 'user_description', true);
+$linkedin     = get_the_author_meta('linkedin', $author_id);
+$youtube      = get_the_author_meta('youtube', $author_id);
+$twitter      = get_the_author_meta('twitter', $author_id);
+
+// Recent posts
+$recent_posts_query = new WP_Query([
+	'author'         => $author_id,
+	'posts_per_page' => 3,
+	'post_status'    => 'publish',
+	'no_found_rows'  => true,
+]);
+
+// Person schema (SEO / E-E-A-T)
+$schema = [
+	'@context' => 'https://schema.org',
+	'@type'    => 'ProfilePage',
+	'mainEntity' => [
+		'@type'    => 'Person',
+		'name'     => $author->display_name,
+		'url'      => get_author_posts_url($author_id),
+		'image'    => $avatar_url,
+		'jobTitle' => wp_strip_all_tags($position),
+		'worksFor' => [
+			'@type' => 'Organization',
+			'name'  => 'Healthray Technologies Pvt. Ltd.',
+			'url'   => home_url('/'),
+		],
+		'sameAs'   => array_values(array_filter([$linkedin, $youtube, $twitter])),
+	],
+];
+?>
+
+<style>
+/* ===== Healthray author page – scoped styles ===== */
+.hr-author-template{
+	--hr-primary:#0e60a8;
+	--hr-primary-dark:#0a4a85;
+	--hr-navy:#0a2540;
+	--hr-accent:#12a594;
+	--hr-bg:#f4f8fc;
+	--hr-card:#ffffff;
+	--hr-text:#1b2a3b;
+	--hr-muted:#5b6b7e;
+	--hr-border:#e2eaf3;
+	--hr-radius:16px;
+	--hr-shadow:0 6px 24px rgba(10,37,64,.08);
+	font-family:inherit;color:var(--hr-text);background:var(--hr-bg);
+}
+.hr-author-template *{box-sizing:border-box}
+.hr-author-container{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hr-author-hero{
+	position:relative;overflow:hidden;color:#fff;
+	background:linear-gradient(135deg,var(--hr-navy) 0%,var(--hr-primary) 100%);
+	padding:28px 0 64px;
+}
+.hr-author-hero::before{
+	content:"";position:absolute;inset:0;opacity:.14;
+	background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px;
+}
+.hr-author-hero::after{
+	content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+	background:radial-gradient(circle,rgba(18,165,148,.45),transparent 70%);
+}
+.hr-author-hero__inner{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 20px}
+.hr-author-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:rgba(255,255,255,.75);margin-bottom:36px}
+.hr-author-breadcrumb a{color:#fff;text-decoration:none}
+.hr-author-breadcrumb a:hover{text-decoration:underline}
+.hr-author-breadcrumb__current{color:#fff;font-weight:600}
+
+.hr-author-profile-row{display:flex;gap:32px;align-items:center}
+.hr-author-avatar-wrap{position:relative;flex:0 0 auto}
+.hr-author-avatar-ring{
+	width:160px;height:160px;border-radius:50%;padding:5px;
+	background:linear-gradient(135deg,#fff,var(--hr-accent));box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.hr-author-avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#fff;border:4px solid #fff}
+.hr-author-avatar-badge{
+	position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;
+	background:var(--hr-accent);border:3px solid #fff;display:flex;align-items:center;justify-content:center;
+}
+.hr-author-avatar-badge svg{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.hr-author-eyebrow{
+	display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+	background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+	font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+}
+.hr-author-role-dot{width:8px;height:8px;border-radius:50%;background:#4be3cf;box-shadow:0 0 0 4px rgba(75,227,207,.25)}
+.hr-author-name{margin:14px 0 6px;font-size:clamp(28px,4vw,42px);line-height:1.15;font-weight:800;color:#fff}
+.hr-author-position{margin:0 0 18px;font-size:17px;color:rgba(255,255,255,.88)}
+.hr-author-socials{display:flex;flex-wrap:wrap;gap:10px}
+.hr-author-social-btn{
+	display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+	background:#fff;color:var(--hr-primary);font-size:14px;font-weight:600;text-decoration:none;
+	transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.hr-author-social-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.hr-author-social-btn--linkedin:hover{background:#0a66c2;color:#fff}
+.hr-author-social-btn--youtube:hover{background:#e62117;color:#fff}
+.hr-author-social-btn--twitter:hover{background:#000;color:#fff}
+
+/* Sections */
+.hr-author-section{padding:56px 0 0}
+.hr-author-section-label{
+	display:inline-block;margin-bottom:10px;font-size:12px;font-weight:700;letter-spacing:.08em;
+	text-transform:uppercase;color:var(--hr-accent);
+}
+.hr-author-section-title{margin:0 0 6px;font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--hr-navy)}
+.hr-author-bio-card{
+	background:var(--hr-card);border:1px solid var(--hr-border);border-left:5px solid var(--hr-primary);
+	border-radius:var(--hr-radius);padding:28px 30px;box-shadow:var(--hr-shadow);
+}
+.hr-author-bio-body{font-size:16px;line-height:1.8;color:var(--hr-text)}
+.hr-author-bio-body p:first-child{margin-top:0}
+.hr-author-bio-body p:last-child{margin-bottom:0}
+
+/* Articles */
+.hr-author-articles-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.hr-author-view-all{
+	display:inline-flex;align-items:center;gap:8px;color:var(--hr-primary);font-weight:700;font-size:14px;text-decoration:none;
+}
+.hr-author-view-all:hover{color:var(--hr-primary-dark)}
+.hr-author-view-all svg,.hr-author-article-read-more svg{transition:transform .2s}
+.hr-author-view-all:hover svg,.hr-author-article-read-more:hover svg{transform:translateX(3px)}
+.hr-author-articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hr-author-article-card{
+	display:flex;flex-direction:column;background:var(--hr-card);border:1px solid var(--hr-border);
+	border-radius:var(--hr-radius);overflow:hidden;box-shadow:var(--hr-shadow);transition:transform .25s,box-shadow .25s;
+}
+.hr-author-article-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,37,64,.14)}
+.hr-author-article-thumb-link{display:block;aspect-ratio:16/10;overflow:hidden}
+.hr-author-article-thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.hr-author-article-card:hover .hr-author-article-thumb{transform:scale(1.04)}
+.hr-author-article-thumb-placeholder{
+	aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;
+	background:linear-gradient(135deg,#e8f1fb,#f4f8fc);
+}
+.hr-author-article-body{display:flex;flex-direction:column;flex:1;padding:20px}
+.hr-author-article-cat{
+	align-self:flex-start;padding:4px 12px;border-radius:999px;background:#e7f6f4;color:#0b7c6f;
+	font-size:12px;font-weight:700;text-decoration:none;margin-bottom:12px;
+}
+.hr-author-article-title{margin:0 0 10px;font-size:18px;line-height:1.4;font-weight:700}
+.hr-author-article-title a{color:var(--hr-navy);text-decoration:none}
+.hr-author-article-title a:hover{color:var(--hr-primary)}
+.hr-author-article-excerpt{margin:0 0 16px;font-size:14px;line-height:1.65;color:var(--hr-muted)}
+.hr-author-article-footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--hr-border)}
+.hr-author-article-date{font-size:13px;color:var(--hr-muted)}
+.hr-author-article-read-more{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--hr-primary);text-decoration:none}
+
+/* Trust strip */
+.hr-author-trust{padding:56px 0 0;text-align:center}
+.hr-author-trust p{margin:0 0 14px;font-size:14px;color:var(--hr-muted)}
+.hr-author-trust__badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hr-author-trust__badges span{
+	padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--hr-border);
+	font-size:13px;font-weight:600;color:var(--hr-navy);
+}
+
+/* CTA */
+.hr-author-cta-section{padding:56px 0 72px}
+.hr-author-cta-card{
+	position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;
+	padding:44px;border-radius:24px;color:#fff;
+	background:linear-gradient(135deg,var(--hr-navy) 0%,var(--hr-primary) 100%);
+}
+.hr-author-cta-card::before{
+	content:"";position:absolute;inset:0;opacity:.12;
+	background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px;
+}
+.hr-author-cta-deco{position:absolute;right:-90px;bottom:-110px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(18,165,148,.5),transparent 70%)}
+.hr-author-cta-text,.hr-author-cta-action{position:relative;z-index:1}
+.hr-author-cta-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7ff0df}
+.hr-author-cta-title{margin:10px 0 12px;font-size:clamp(24px,3vw,32px);line-height:1.25;font-weight:800;color:#fff}
+.hr-author-cta-sub{margin:0 0 18px;color:rgba(255,255,255,.88);font-size:16px;line-height:1.6}
+.hr-author-cta-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.hr-author-cta-list li{display:flex;gap:10px;align-items:flex-start}
+.hr-author-cta-list li::before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--hr-accent);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.hr-author-cta-action{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:26px;text-align:center;backdrop-filter:blur(6px)}
+.hr-author-cta-btns{display:flex;flex-direction:column;gap:12px}
+.hr-author-cta-btn{display:block;padding:14px 22px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.hr-author-cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.25)}
+.hr-author-cta-btn--primary{background:#fff;color:var(--hr-primary)}
+.hr-author-cta-btn--secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.hr-author-cta-note{margin:14px 0 0;font-size:13px;color:rgba(255,255,255,.8)}
+
+/* Responsive */
+@media (max-width:991px){
+	.hr-author-articles-grid{grid-template-columns:repeat(2,1fr)}
+	.hr-author-cta-card{grid-template-columns:1fr;padding:32px}
+}
+@media (max-width:640px){
+	.hr-author-hero{padding-bottom:48px}
+	.hr-author-profile-row{flex-direction:column;text-align:center}
+	.hr-author-socials{justify-content:center}
+	.hr-author-breadcrumb{justify-content:center}
+	.hr-author-avatar-ring{width:136px;height:136px}
+	.hr-author-articles-grid{grid-template-columns:1fr}
+	.hr-author-bio-card{padding:22px}
+	.hr-author-cta-card{padding:26px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+	.hr-author-template *{transition:none!important}
+}
+</style>
+
+<script type="application/ld+json"><?php echo wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
+
+<div class="hr-author-template">
+
+	<!-- ============ HERO ============ -->
+	<section class="hr-author-hero" aria-label="Author profile">
+		<div class="hr-author-hero__inner">
+
+			<nav class="hr-author-breadcrumb" aria-label="Breadcrumb">
+				<a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
+				<span aria-hidden="true">›</span>
+				<a href="<?php echo esc_url(home_url('/blog/')); ?>">Blog</a>
+				<span aria-hidden="true">›</span>
+				<span class="hr-author-breadcrumb__current"><?php echo $display_name; ?></span>
+			</nav>
+
+			<div class="hr-author-profile-row">
+
+				<div class="hr-author-avatar-wrap">
+					<div class="hr-author-avatar-ring">
+						<img src="<?php echo esc_url($avatar_url); ?>" width="160" height="160" alt="<?php echo esc_attr($author->display_name); ?>" decoding="async" fetchpriority="high" class="hr-author-avatar-img" />
+					</div>
+					<div class="hr-author-avatar-badge" aria-hidden="true">
+						<svg viewBox="0 0 10 10" width="14" height="14"><path d="M1.5 5.5L3.5 7.5L8.5 2.5" /></svg>
+					</div>
+				</div>
+
+				<div class="hr-author-meta">
+					<div class="hr-author-eyebrow"><span class="hr-author-role-dot"></span>Healthray Expert Author</div>
+					<h1 class="hr-author-name"><?php echo $display_name; ?></h1>
+
+					<?php if ($position) : ?>
+						<p class="hr-author-position"><?php echo $position; ?></p>
+					<?php endif; ?>
+
+					<div class="hr-author-socials">
+						<?php if ($linkedin) : ?>
+							<a href="<?php echo esc_url($linkedin); ?>" target="_blank" rel="nofollow noopener noreferrer" class="hr-author-social-btn hr-author-social-btn--linkedin" aria-label="<?php echo esc_attr("LinkedIn profile of {$author->display_name}"); ?>">
+								<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002A2 2 0 0 1 6.94 5zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-3.96 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" /></svg>
+								LinkedIn
+							</a>
+						<?php endif; ?>
+
+						<?php if ($youtube) : ?>
+							<a href="<?php echo esc_url($youtube); ?>" target="_blank" rel="nofollow noopener noreferrer" class="hr-author-social-btn hr-author-social-btn--youtube" aria-label="<?php echo esc_attr("YouTube channel of {$author->display_name}"); ?>">
+								<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.3 5 12 5 12 5s-4.3 0-7 .1c-.4 0-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.3.9C6.9 19 12 19 12 19s4.3 0 7-.2c.4 0 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.5V9l5.3 2.8-5.3 2.7z" /></svg>
+								YouTube
+							</a>
+						<?php endif; ?>
+
+						<?php if ($twitter) : ?>
+							<a href="<?php echo esc_url($twitter); ?>" target="_blank" rel="nofollow noopener noreferrer" class="hr-author-social-btn hr-author-social-btn--twitter" aria-label="<?php echo esc_attr("X (Twitter) profile of {$author->display_name}"); ?>">
+								<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+								X / Twitter
+							</a>
+						<?php endif; ?>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ BIO ============ -->
+	<?php if ($description) : ?>
+		<section class="hr-author-section" aria-labelledby="hr-author-bio-heading">
+			<div class="hr-author-container">
+				<span class="hr-author-section-label">Professional Background</span>
+				<h2 class="hr-author-section-title" id="hr-author-bio-heading" style="margin-bottom:18px;">About <?php echo $display_name; ?></h2>
+				<div class="hr-author-bio-card">
+					<div class="hr-author-bio-body">
+						<?php echo wp_kses_post($description); ?>
+					</div>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<!-- ============ RECENT ARTICLES ============ -->
+	<?php if ($recent_posts_query->have_posts()) : ?>
+		<section class="hr-author-section" aria-labelledby="hr-author-articles-heading">
+			<div class="hr-author-container">
+				<div class="hr-author-articles-header">
+					<div>
+						<span class="hr-author-section-label">Latest Content</span>
+						<h2 class="hr-author-section-title" id="hr-author-articles-heading"><?php echo $display_name; ?>&rsquo;s Recent Articles</h2>
+					</div>
+					<a href="<?php echo esc_url(home_url('/blog/')); ?>" class="hr-author-view-all">
+						Explore all blogs
+						<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+					</a>
+				</div>
+
+				<div class="hr-author-articles-grid">
+					<?php while ($recent_posts_query->have_posts()) : $recent_posts_query->the_post(); ?>
+						<article class="hr-author-article-card" itemscope itemtype="https://schema.org/BlogPosting">
+							<?php if (has_post_thumbnail()) : ?>
+								<a href="<?php the_permalink(); ?>" class="hr-author-article-thumb-link" tabindex="-1" aria-hidden="true">
+									<?php the_post_thumbnail('medium', ['class' => 'hr-author-article-thumb', 'loading' => 'lazy', 'itemprop' => 'image']); ?>
+								</a>
+							<?php else : ?>
+								<div class="hr-author-article-thumb-placeholder" aria-hidden="true">
+									<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0e60a8" stroke-width="1.5"><rect x="6" y="10" width="36" height="28" rx="4" /><path d="M6 32l10-10 6 6 8-10 12 12" /></svg>
+								</div>
+							<?php endif; ?>
+
+							<div class="hr-author-article-body">
+								<?php $cats = get_the_category(); if ($cats) : ?>
+									<a href="<?php echo esc_url(get_category_link($cats[0]->term_id)); ?>" class="hr-author-article-cat" itemprop="articleSection"><?php echo esc_html($cats[0]->name); ?></a>
+								<?php endif; ?>
+								<h3 class="hr-author-article-title" itemprop="headline"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+								<p class="hr-author-article-excerpt"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 18, '…')); ?></p>
+								<div class="hr-author-article-footer">
+									<time class="hr-author-article-date" datetime="<?php echo esc_attr(get_the_date('c')); ?>" itemprop="datePublished"><?php echo esc_html(get_the_date('M j, Y')); ?></time>
+									<a href="<?php the_permalink(); ?>" class="hr-author-article-read-more">Read more
+										<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+									</a>
+								</div>
+							</div>
+						</article>
+					<?php endwhile; wp_reset_postdata(); ?>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<!-- ============ TRUST STRIP ============ -->
+	<section class="hr-author-trust" aria-label="Certifications and standards">
+		<div class="hr-author-container">
+			<p>Certified &amp; compliant with Indian and global health standards</p>
+			<div class="hr-author-trust__badges">
+				<span>NHA Approved</span><span>ABDM Compliant</span><span>HIPAA</span><span>FHIR</span><span>SNOMED CT</span><span>ICD-10/11</span><span>CERT-In</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ CTA ============ -->
+	<section class="hr-author-cta-section" aria-label="Contact Healthray">
+		<div class="hr-author-container">
+			<div class="hr-author-cta-card">
+				<div class="hr-author-cta-deco" aria-hidden="true"></div>
+
+				<div class="hr-author-cta-text">
+					<span class="hr-author-cta-kicker">AI-powered · ABDM compliant · Safe &amp; Secure</span>
+					<h3 class="hr-author-cta-title">See your hospital on Healthray</h3>
+					<p class="hr-author-cta-sub">A 30-minute demo on your own workflows &ndash; OPD, billing, pharmacy and ABHA &ndash; with India&rsquo;s cloud HMS trusted by 2,500+ hospitals.</p>
+					<ul class="hr-author-cta-list">
+						<li>Free, no-obligation walkthrough with a product specialist</li>
+						<li>Data migration &amp; staff training included in every plan</li>
+						<li>Support in English, Hindi and Gujarati</li>
+					</ul>
+				</div>
+
+				<div class="hr-author-cta-action">
+					<div class="hr-author-cta-btns">
+						<a href="https://calendly.com/healthray/healthray-technologies-lead-meeting" class="hr-author-cta-btn hr-author-cta-btn--primary" target="_blank" rel="noopener noreferrer">Book a Free Demo</a>
+						<a href="<?php echo esc_url(home_url('/contact/')); ?>" class="hr-author-cta-btn hr-author-cta-btn--secondary">Contact Us</a>
+					</div>
+					<p class="hr-author-cta-note">Our team replies within one business day.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</div>

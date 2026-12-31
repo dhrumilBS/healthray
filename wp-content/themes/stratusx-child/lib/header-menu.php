@@ -61,7 +61,7 @@ function hr_header_menu()
 					'links' => array(
 						array('label' => 'OPD Management', 'url' => '/modules/opd-management/'),
 						array('label' => 'IPD Management', 'url' => '/modules/ipd-management/'),
-						array('label' => 'Hospital Billing', 'url' => '/modules/hospital-billing/'),
+						array('label' => 'Hospital Billing', 'url' => '/medical-billing-software/'),
 						array('label' => 'TPA & Insurance', 'url' => '/modules/tpa-insurance-claims/'),
 						array('label' => 'All modules & apps →', 'url' => '/modules/', 'more' => true),
 					),

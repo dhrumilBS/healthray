@@ -1,4 +1,4 @@
-/*! elementor-pro - v4.3.0 - 13-10-2026 */
+/*! elementor-pro - v4.4.0 - 08-12-2026 */
 (function() {
 	//#endregion
 	//#region \0component-scss:/home/runner/work/elementor-pro/elementor-pro/modules/page-transitions/assets/js/frontend/components/page-transition/page-transition.component.scss.js

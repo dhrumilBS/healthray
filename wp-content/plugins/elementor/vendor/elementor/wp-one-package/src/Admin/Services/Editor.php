@@ -46,6 +46,12 @@ class Editor {
 	private static ?Editor $instance = null;
 
 	/**
+	 * Whether the license key is currently being changed by this class
+	 * @var bool
+	 */
+	private bool $is_updating_license_key = false;
+
+	/**
 	 * Get instance
 	 * @return Editor|null
 	 */
@@ -68,6 +74,27 @@ class Editor {
 
 		// Filter additional connect info
 		add_filter( 'elementor/connect/additional-connect-info', [ $this, 'filter_additional_connect_info' ], 10, 2 );
+
+		// Watch for external changes to the license key
+		add_action( 'add_option_' . self::LICENSE_KEY_OPTION_NAME, [ $this, 'on_license_key_updated' ], 10, 0 );
+		add_action( 'update_option_' . self::LICENSE_KEY_OPTION_NAME, [ $this, 'on_license_key_updated' ], 10, 0 );
+		add_action( 'delete_option_' . self::LICENSE_KEY_OPTION_NAME, [ $this, 'on_license_key_updated' ], 10, 0 );
+	}
+
+	/**
+	 * Runs when the license key is added, updated or deleted outside of this class
+	 * @return void
+	 */
+	public function on_license_key_updated(): void {
+		if ( $this->is_updating_license_key ) {
+			return;
+		}
+
+		try {
+			Migration::delete_migrated_plugin( SupportedPlugins::ELEMENTOR_PRO );
+		} catch ( \Throwable $th ) {
+			$this->logger->error( $th->getMessage() );
+		}
 	}
 
 	/**
@@ -118,17 +145,21 @@ class Editor {
 	public function update_editor_data( string $connect_type, bool $deactivate_license = false ): void {
 		self::validate_connect_type( $connect_type );
 
-		$client_id = Utils::get_one_connect()->data()->get_client_id();
+		$facade = Utils::get_one_connect();
+
+		$client_id = $facade->data()->get_client_id();
 		if ( ! $client_id ) {
 			throw new \RuntimeException( 'Client ID is not set' );
 		}
 
-		$owner_id = Utils::get_one_connect()->data()->get_owner_user_id();
+		$owner_id = $facade->data()->get_owner_user_id();
 		if ( ! $owner_id ) {
 			throw new \RuntimeException( 'Owner user ID is not set' );
 		}
 
 		try {
+			$facade->service()->renew_access_token( GrantTypes::REFRESH_TOKEN );
+
 			$response = Utils::get_api_client()->request(
 				$this->get_editor_data_url( $client_id ),
 				[
@@ -147,16 +178,31 @@ class Editor {
 				}
 			);
 
+			// Don't overwrite the stored connection with an empty one
+			$connect_data = (array) ( $response['connectData'] ?? [] );
+			if ( ! $connect_data ) {
+				throw new \RuntimeException( 'Editor connect data is missing.' );
+			}
+
+			// Don't delete the stored license key without a replacement
+			if ( self::CONNECT_APP_ACTIVATE === $connect_type && empty( $response['licenseKey'] ) ) {
+				throw new \RuntimeException( 'Editor license key is missing.' );
+			}
+
+			$this->is_updating_license_key = true;
+
+			// Delete API requests lock option
+			delete_option( self::API_REQUESTS_LOCK_OPTION_NAME );
+
 			// Delete license key and data if license is being deactivated
 			if ( $deactivate_license ) {
 				delete_option( self::LICENSE_KEY_OPTION_NAME );
 				delete_option( self::LICENSE_DATA_OPTION_NAME );
 				delete_option( self::LICENSE_DATA_FALLBACK_OPTION_NAME );
-				delete_option( self::API_REQUESTS_LOCK_OPTION_NAME );
 			}
 
 			// Update common data user option
-			update_user_option( $owner_id, self::COMMON_DATA_USER_OPTION_NAME, (array) $response['connectData'] );
+			update_user_option( $owner_id, self::COMMON_DATA_USER_OPTION_NAME, $connect_data );
 
 			// Update license key if it exists
 			if ( isset( $response['licenseKey'] ) ) {
@@ -164,6 +210,9 @@ class Editor {
 			}
 		} catch ( \Throwable $th ) {
 			$this->logger->error( $th->getMessage() );
+			throw $th;
+		} finally {
+			$this->is_updating_license_key = false;
 		}
 	}
 
@@ -188,12 +237,16 @@ class Editor {
 				]
 			);
 
+			$this->is_updating_license_key = true;
+
 			delete_option( self::LICENSE_KEY_OPTION_NAME );
 			delete_option( self::LICENSE_DATA_OPTION_NAME );
 			delete_option( self::LICENSE_DATA_FALLBACK_OPTION_NAME );
 			delete_option( self::API_REQUESTS_LOCK_OPTION_NAME );
 		} catch ( \Throwable $th ) {
 			$this->logger->error( $th->getMessage() );
+		} finally {
+			$this->is_updating_license_key = false;
 		}
 	}
 

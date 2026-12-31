@@ -208,7 +208,7 @@ class WPCF7R_Action {
 			// Get conditional logic blocks.
 			$this->logic_blocks = $this->get( 'blocks' );
 			// Save submission data reference.
-			$this->wpcf7_submission = WPCF7_Submission::get_instance();
+			$this->wpcf7_submission = class_exists( 'WPCF7_Submission' ) ? WPCF7_Submission::get_instance() : null;
 		}
 	}
 
@@ -515,14 +515,18 @@ class WPCF7R_Action {
 			)
 		);
 
-		$token = self::mask_submitted_brackets();
+		if ( function_exists( 'wpcf7_mail_replace_tags' ) ) {
+			$token = self::mask_submitted_brackets();
 
-		$replaced_tags = wpcf7_mail_replace_tags( $content, $args );
+			$replaced_tags = wpcf7_mail_replace_tags( $content, $args );
 
-		self::unhook_submitted_brackets_mask();
+			self::unhook_submitted_brackets_mask();
 
-		$replaced_tags = do_shortcode( $replaced_tags );
-		$replaced_tags = self::unmask_submitted_brackets( $replaced_tags, $token );
+			$replaced_tags = do_shortcode( $replaced_tags );
+			$replaced_tags = self::unmask_submitted_brackets( $replaced_tags, $token );
+		} else {
+			$replaced_tags = do_shortcode( is_string( $content ) ? $content : '' );
+		}
 
 		$replaced_tags = $this->replace_lead_id_tag( $replaced_tags );
 

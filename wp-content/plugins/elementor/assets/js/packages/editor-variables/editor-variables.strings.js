@@ -91,7 +91,8 @@ __( 'Drop shadow:', 'elementor' );
 __( 'Move:', 'elementor' );
 __( 'Create variable', 'elementor' );
 __( 'Variables Manager', 'elementor' );
-__( 'Variables', 'elementor' );
+/* translators: %s: Variable Type. */
+__( '%s variables', 'elementor' );
 __( 'Search', 'elementor' );
 /* translators: %s: Variable Type. */
 __( 'Upgrade to continue creating and editing %s variables.', 'elementor' );

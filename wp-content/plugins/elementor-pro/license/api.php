@@ -146,14 +146,14 @@ class API {
 		update_option( $cache_key, $data, false );
 	}
 
-	private static function get_transient( $cache_key ) {
+	private static function get_transient( $cache_key, $expire_for_all_users = false ) {
 		$cache = self::$transient_data[ $cache_key ] ?? get_option( $cache_key );
 
 		if ( empty( $cache['timeout'] ) ) {
 			return false;
 		}
 
-		if ( current_time( 'timestamp' ) > $cache['timeout'] && is_user_logged_in() ) {
+		if ( current_time( 'timestamp' ) > $cache['timeout'] && ( $expire_for_all_users || is_user_logged_in() ) ) {
 			return false;
 		}
 
@@ -250,7 +250,7 @@ class API {
 	public static function get_version( $force_update = true, $additional_status = '' ) {
 		$cache_key = self::TRANSIENT_KEY_PREFIX . ELEMENTOR_PRO_VERSION;
 
-		$info_data = self::get_transient( $cache_key );
+		$info_data = self::get_transient( $cache_key, true );
 
 		if ( $force_update || false === $info_data ) {
 			if ( self::is_request_running( 'get_version' ) ) {

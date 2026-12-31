@@ -1,0 +1,1124 @@
+<?php
+/**
+ * Template Name: Healthray Nigeria PPC - Hospital Software
+ * Template Post Type: page
+ *
+ * Google Ads landing page for hospitals in Nigeria (based on landing page v6).
+ *
+ * HOW TO USE
+ * 1. Upload this file to your active theme folder (ideally a child theme), e.g. /wp-content/themes/your-child-theme/
+ * 2. Pages > Add New. Pick "Healthray Nigeria PPC - Hospital Software" under Page Attributes > Template. Publish.
+ * 3. Fill in the SETTINGS below (lead email, WhatsApp number, Google Ads conversion).
+ * 4. If you use a page cache plugin, exclude this page from the cache.
+ *
+ * The page does not load the theme header, menu or footer (no exits from an ads page).
+ * wp_head() and wp_footer() are kept so tracking plugins (GTM, Site Kit, pixels) still work.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/* ===================== SETTINGS ===================== */
+$hr_settings = array(
+	// Who receives each demo request. Separate several emails with commas.
+	'lead_emails'       => get_option( 'admin_email' ),
+	// Optional: CRM / Zapier / Make webhook URL. Each lead is also sent here as JSON. Leave empty to skip.
+	'webhook_url'       => '',
+	// WhatsApp number, international format, digits only, e.g. '2348012345678'. Empty = WhatsApp buttons hidden.
+	'whatsapp_number'   => '',
+	'whatsapp_text'     => 'Hello Healthray, I would like a demo of your hospital software for my hospital.',
+	// Google Ads conversion for the form, e.g. 'AW-123456789/AbCdEfGhIjk'. Empty = not fired (GTM event still fires).
+	'ads_conversion'    => '',
+	// Google Ads conversion for WhatsApp clicks (optional).
+	'ads_conversion_wa' => '',
+	// Remove the theme's CSS on this page so it can't clash with the page design.
+	'strip_theme_css'   => true,
+	// Keep a backup copy of the last 1000 leads in the database (wp_options: hr_ng_leads).
+	'store_leads'       => true,
+);
+/* ==================================================== */
+
+/* ---------- Lead form handler (the page posts the form back to itself) ---------- */
+if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['hr_lead'] ) ) {
+
+	$field = function ( $key, $max = 200 ) {
+		return isset( $_POST[ $key ] ) ? mb_substr( sanitize_text_field( wp_unslash( $_POST[ $key ] ) ), 0, $max ) : '';
+	};
+
+	// Spam checks: hidden honeypot field, minimum time on page, max 5 requests per IP per hour.
+	if ( '' !== $field( 'hr_website' ) ) {
+		wp_send_json_success(); // Pretend success to bots.
+	}
+	$ts = (int) $field( 'hr_ts', 12 );
+	if ( $ts && ( time() - $ts ) < 3 ) {
+		wp_send_json_error( array( 'message' => 'Please try again.' ), 400 );
+	}
+	$ip      = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$rl_key  = 'hr_ng_rl_' . md5( $ip );
+	$rl_hits = (int) get_transient( $rl_key );
+	if ( $rl_hits >= 5 ) {
+		wp_send_json_error( array( 'message' => 'Too many requests. Please try again later.' ), 429 );
+	}
+	set_transient( $rl_key, $rl_hits + 1, HOUR_IN_SECONDS );
+
+	// Validate.
+	$name     = $field( 'name', 100 );
+	$hospital = $field( 'hospital', 150 );
+	$city     = $field( 'city', 80 );
+	$beds     = $field( 'beds', 60 );
+	$allowed_beds = array( 'Clinic / OPD only', '1-20 beds', '21-50 beds', '51-150 beds', '150+ beds / group', 'Diagnostic lab / imaging centre' );
+	$digits   = preg_replace( '/\D/', '', $field( 'mobile', 20 ) );
+	if ( 0 === strpos( $digits, '234' ) ) {
+		$digits = substr( $digits, 3 );
+	}
+	if ( 11 === strlen( $digits ) && '0' === $digits[0] ) {
+		$digits = substr( $digits, 1 );
+	}
+	if ( mb_strlen( $name ) < 2 || mb_strlen( $hospital ) < 2 || ! preg_match( '/^[789][01]\d{8}$/', $digits ) || ! in_array( $beds, $allowed_beds, true ) ) {
+		wp_send_json_error( array( 'message' => 'Please check your details and try again.' ), 400 );
+	}
+
+	$lead = array(
+		'date'         => current_time( 'mysql' ),
+		'name'         => $name,
+		'mobile'       => '+234' . $digits,
+		'hospital'     => $hospital,
+		'city'         => $city,
+		'beds'         => $beds,
+		'country'      => 'Nigeria',
+		'kw_variant'   => $field( 'kw_variant', 20 ),
+		'utm_source'   => $field( 'utm_source' ),
+		'utm_campaign' => $field( 'utm_campaign' ),
+		'utm_term'     => $field( 'utm_term' ),
+		'gclid'        => $field( 'gclid', 300 ),
+		'page_url'     => esc_url_raw( $field( 'page_url', 500 ) ),
+	);
+
+	// 1. Email.
+	$lines = array();
+	foreach ( $lead as $k => $v ) {
+		if ( '' !== $v ) {
+			$lines[] = ucwords( str_replace( '_', ' ', $k ) ) . ': ' . $v;
+		}
+	}
+	$to   = array_filter( array_map( 'trim', explode( ',', (string) $hr_settings['lead_emails'] ) ) );
+	$sent = $to ? wp_mail( $to, 'New Nigeria demo request: ' . $hospital . ' (' . $beds . ')', implode( "\n", $lines ) ) : false;
+
+	// 2. Webhook (CRM).
+	if ( ! empty( $hr_settings['webhook_url'] ) ) {
+		wp_remote_post( $hr_settings['webhook_url'], array(
+			'timeout'  => 5,
+			'blocking' => false,
+			'headers'  => array( 'Content-Type' => 'application/json' ),
+			'body'     => wp_json_encode( $lead ),
+		) );
+	}
+
+	// 3. Backup copy in the database.
+	if ( $hr_settings['store_leads'] ) {
+		$stored   = get_option( 'hr_ng_leads', array() );
+		$stored   = is_array( $stored ) ? $stored : array();
+		$stored[] = $lead;
+		if ( count( $stored ) > 1000 ) {
+			$stored = array_slice( $stored, -1000 );
+		}
+		update_option( 'hr_ng_leads', $stored, false );
+	}
+
+	if ( ! $sent && empty( $hr_settings['webhook_url'] ) && ! $hr_settings['store_leads'] ) {
+		wp_send_json_error( array( 'message' => 'Could not send. Please try again.' ), 500 );
+	}
+	wp_send_json_success();
+}
+
+/* ---------- Page setup ---------- */
+show_admin_bar( false );
+remove_action( 'wp_head', '_wp_render_title_tag', 1 ); // This page sets its own <title>.
+if ( $hr_settings['strip_theme_css'] ) {
+	add_action( 'wp_enqueue_scripts', function () {
+		$keep = array( 'admin-bar' );
+		foreach ( wp_styles()->queue as $handle ) {
+			if ( ! in_array( $handle, $keep, true ) ) {
+				wp_dequeue_style( $handle );
+			}
+		}
+		wp_dequeue_style( 'global-styles' );
+		wp_dequeue_style( 'wp-block-library' );
+		wp_dequeue_style( 'classic-theme-styles' );
+	}, 9999 );
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+	remove_action( 'wp_body_open', 'wp_global_styles_render_svg_filters' );
+}
+
+$hr_js = array(
+	'waNumber'       => preg_replace( '/\D/', '', (string) $hr_settings['whatsapp_number'] ),
+	'waText'         => (string) $hr_settings['whatsapp_text'],
+	'adsConversion'  => (string) $hr_settings['ads_conversion'],
+	'adsConversionWa'=> (string) $hr_settings['ads_conversion_wa'],
+	'postUrl'        => get_permalink(),
+);
+?>
+
+<!-- Tracking (GTM, Google Ads, pixels) loads through wp_head() from your plugins. -->
+<style>
+:root{
+  color-scheme: light;
+  --midnight:#0D1B3E; --navy:#1B3C74; --blue:#0F68EA; --blue-dark:#0B57C8;
+  --coral:#F96D64; --green:#10B981; --green-ink:#047857; --green-pale:#D1FAE5;
+  --amber-ink:#B45309; --amber-pale:#FEF3C7; --red-ink:#B42318; --red-pale:#FEE4E2;
+  --wa:#1FA855; --wa-dark:#178A45;
+  --ink:#0F172A; --ink-2:#1E293B; --slate:#475569; --muted:#6C8093;
+  --line:#E2E8F0; --line-blue:#CFDCFA; --tint:#EFF4FF; --wash:#F8FAFF; --white:#FFFFFF;
+  --font:"Mulish", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r:12px; --r-card:18px;
+  --shadow-card:0 8px 24px rgba(15,23,42,.06);
+  --shadow-cta:0 14px 28px rgba(27,60,116,.24);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--white);color:var(--slate);font-family:var(--font);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font);color:var(--navy);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p,figure,blockquote{margin:0}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
+.section{padding-block:84px}
+.tint{background:var(--tint)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.sec-head{display:grid;gap:12px;margin-bottom:44px;max-width:720px}
+.sec-head p.lead{font-size:18px;max-width:58ch}
+.center{margin-inline:auto;text-align:center;justify-items:center}
+.fb{display:none}
+.noimg img{display:none}
+.noimg .fb{display:inline-flex}
+@media (max-width:640px){.section{padding-block:60px}.sec-head{margin-bottom:32px}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px/1 var(--font);border:0;border-radius:var(--r);padding:16px 28px;cursor:pointer;text-decoration:none;min-height:48px;transition:background .2s,transform .2s;white-space:nowrap}
+.btn-primary{background:var(--blue);color:var(--white);box-shadow:var(--shadow-cta)}
+.btn-primary:hover{background:var(--navy);transform:translateY(-2px)}
+.btn-sm{padding:11px 18px;font-size:14px;min-height:42px;box-shadow:none}
+.btn-white{background:var(--white);color:var(--navy)}
+.btn-white:hover{background:var(--tint)}
+.btn-wa{background:var(--wa);color:var(--white)}
+.btn-wa:hover{background:var(--wa-dark)}
+.btn-ghost{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.wa-ico{width:18px;height:18px;flex:none}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.brand img{height:34px;width:auto}
+.brand .fb{font-weight:800;font-size:22px;color:var(--navy)}
+.top-right{display:flex;align-items:center;gap:14px}
+.top-wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy);font-weight:800;font-size:15px;line-height:1.2;white-space:nowrap}
+.top-wa small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.top-wa .wa-ico{width:26px;height:26px;color:var(--wa)}
+.show-xs{display:none}
+@media (max-width:760px){.top-wa{display:none}.brand img{height:28px}}
+@media (max-width:420px){.hide-xs{display:none}.show-xs{display:inline}}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0D1B3E 0%,#1B3C74 58%,#0F68EA 135%);color:#C9D7F0;padding-block:60px 64px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"copy form" "proof form";column-gap:64px;align-items:start}
+.hero-copy{grid-area:copy}.hero-proof{grid-area:proof}.form-card{grid-area:form}
+.hero .eyebrow{color:#8FB2F5;display:inline-flex;align-items:center;gap:8px}
+.flag{display:inline-flex;width:20px;height:13px;border-radius:2px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.flag i{flex:1}.flag i:nth-child(odd){background:#008751}.flag i:nth-child(2){background:#fff}
+.hero h1{color:var(--white);font-size:clamp(30px,4vw,48px);font-weight:800;margin-top:16px;letter-spacing:-.02em;line-height:1.1}
+.hero h1 span{color:#9CC0FF}
+.hero-sub{font-size:18px;color:#D3DEF3;margin-top:18px;max-width:52ch}
+.faces{display:flex;align-items:center;gap:14px;margin-top:36px}
+.faces .pile{display:flex}
+.faces .pile span{width:44px;height:44px;border-radius:50%;border:2px solid #1B3C74;overflow:hidden;background:#2a4a85;margin-left:-10px;flex:none;display:grid;place-items:center;color:var(--white);font-weight:800;font-size:13px}
+.faces .pile span:first-child{margin-left:0}
+.faces .pile img{width:100%;height:100%;object-fit:cover}
+.faces p{font-size:15px;line-height:1.45}
+.faces p b{color:var(--white)}
+.trust-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(175,195,232,.2)}
+.seals{display:flex;gap:10px}
+.seal{width:52px;height:52px;border-radius:12px;background:var(--white);display:grid;place-items:center;padding:5px;flex:none}
+.seal img{width:100%;height:100%;object-fit:contain}
+.seal .fb{font-size:10px;font-weight:800;color:var(--navy);text-align:center;line-height:1.1}
+.seal-text{font-size:14px;line-height:1.45;color:#D3DEF3}
+.seal-text b{color:var(--white)}
+.proof-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:18px;font-size:14px}
+.proof-row span{display:inline-flex;align-items:center;gap:6px}
+.proof-row b{color:var(--white);font-size:15px}
+.proof-row i{font-style:normal;color:#F0A93B;letter-spacing:1px;font-size:12px}
+.iso{display:inline-flex;align-items:center;gap:8px}
+.iso .seal{width:34px;height:34px;border-radius:8px;background:#fff;display:grid;place-items:center;padding:3px}
+.iso .seal img{width:100%;height:100%;object-fit:contain}
+.iso .seal .fb{font-size:8px;font-weight:800;color:var(--navy);text-align:center;line-height:1}
+@media (max-width:960px){
+  .hero{padding-block:32px 44px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "form" "proof";row-gap:26px}
+  .hero-sub{font-size:17px;margin-top:14px}
+  .faces{margin-top:0}
+}
+@media (max-width:480px){.faces{align-items:flex-start}.faces .pile span{width:36px;height:36px;margin-left:-9px}.faces p{font-size:14px}.proof-row i{display:none}.proof-row b::before{content:"\2605 ";color:#F0A93B}}
+
+/* Form */
+.form-card{color:var(--slate);background:var(--white);border-radius:var(--r-card);box-shadow:0 24px 60px rgba(4,12,36,.35);padding:28px;scroll-margin-top:84px}
+.form-card h2{font-size:24px;font-weight:800}
+.fc-sub{font-size:15px;margin-top:6px}
+.steps{display:flex;align-items:center;gap:10px;margin:18px 0 16px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.steps .bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.steps .bar i{display:block;height:100%;width:50%;background:var(--blue);transition:width .3s}
+.q{font-size:17px;font-weight:700;color:var(--ink-2);margin-bottom:12px;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.beds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bed{font:700 15px/1.2 var(--font);color:var(--navy);background:var(--wash);border:1.5px solid var(--line-blue);border-radius:var(--r);padding:14px 12px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px;min-height:52px;transition:border-color .15s,background .15s}
+.bed span{color:var(--muted);font-size:13px;font-weight:600}
+.bed::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--blue);border-top:2px solid var(--blue);transform:rotate(45deg);flex:none}
+.bed:hover,.bed[aria-pressed="true"]{border-color:var(--blue);background:var(--tint)}
+.bed.wide{grid-column:1/-1}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;font:700 14px var(--font);color:var(--blue);cursor:pointer;margin-bottom:14px}
+.field{display:grid;gap:6px;margin-bottom:14px;min-width:0}
+.field label{font-size:14px;font-weight:700;color:var(--ink-2)}
+.field label small{font-weight:600;color:var(--muted)}
+.field input{font:500 16px var(--font);color:var(--ink);border:1.5px solid var(--line-blue);border-radius:var(--r);padding:13px 14px;width:100%;min-height:50px;background:var(--white)}
+.field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,104,234,.15)}
+.field input[aria-invalid="true"]{border-color:var(--red-ink)}
+.phone-wrap{display:flex;border:1.5px solid var(--line-blue);border-radius:var(--r);overflow:hidden}
+.phone-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,104,234,.15)}
+.phone-wrap.bad{border-color:var(--red-ink)}
+.phone-wrap span{display:grid;place-items:center;padding-inline:12px;background:var(--wash);border-right:1px solid var(--line);font-weight:700;color:var(--navy)}
+.phone-wrap input{border:0;border-radius:0;box-shadow:none!important;min-width:0}
+.err{font-size:13px;color:var(--red-ink);font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.row2{grid-template-columns:1fr}.form-card{padding:22px 18px}}
+.form-card .btn{width:100%;font-size:17px}
+.fine{display:flex;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);line-height:1.5}
+.fine svg{flex:none;margin-top:2px}
+.done .tick{width:52px;height:52px;border-radius:50%;background:var(--green-pale);display:grid;place-items:center;margin-bottom:16px;color:var(--green-ink)}
+.done h3{font-size:22px;font-weight:800}
+.done p{margin-top:10px;font-size:15px}
+.done ol{margin:16px 0 0;padding-left:20px;font-size:15px;display:grid;gap:6px}
+.done .wa-now{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;display:grid;gap:10px}
+
+/* Logo strip */
+.logos{padding-block:30px;border-bottom:1px solid var(--line)}
+.logos p{font-size:13px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:18px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:logoscroll 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.logos ul{list-style:none;margin:0;padding:0 28px 0 0;display:flex;align-items:center;gap:56px;flex:none}
+.logos li{height:56px;display:flex;align-items:center;flex:none}
+.logos img{height:48px;width:auto;max-width:170px;object-fit:contain}
+.logos .fb{font-weight:800;color:var(--navy);font-size:15px;white-space:nowrap}
+.logo-txt{display:grid;line-height:1.15}
+.logo-txt b{font-size:18px;font-weight:800;color:var(--navy);white-space:nowrap;letter-spacing:-.01em}
+.logo-txt small{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+@keyframes logoscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:600px){.logos ul{gap:36px}.logos li{height:44px}.logos img{height:38px;max-width:130px}.marquee-track{animation-duration:26s}}
+@media (prefers-reduced-motion:reduce){.marquee{-webkit-mask-image:none;mask-image:none}.marquee-track{width:auto}.logos ul{flex-wrap:wrap;justify-content:center;gap:18px 36px;padding:0}.logos ul[aria-hidden]{display:none}}
+
+/* Money-leak journey */
+.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;counter-reset:stop}
+.journey::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--line-blue) 0 8px,transparent 8px 14px)}
+.journey{grid-template-rows:auto auto auto auto;row-gap:12px}
+.stop{position:relative;padding:0 8px;display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:12px;text-align:center}
+.stop .pin{width:56px;height:56px;border-radius:50%;background:var(--white);border:2px solid var(--line-blue);display:grid;place-items:center;margin-inline:auto;position:relative;z-index:1;box-shadow:0 6px 16px rgba(27,60,116,.08)}
+.stop h3{font-size:18px;font-weight:800}
+.leak,.fix{border-radius:12px;padding:12px 12px 13px;font-size:15px;line-height:1.45;text-align:left}
+.leak{background:var(--red-pale);color:#7A271A}
+.fix{background:var(--green-pale);color:#064E3B}
+.leak b,.fix b{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.leak b{color:var(--red-ink)}.fix b{color:var(--green-ink)}
+.journey-cta{display:flex;justify-content:center;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:44px;text-align:center}
+.journey-cta p{font-size:17px;color:var(--slate)}
+.journey-cta p b{color:var(--navy)}
+@media (max-width:1080px){
+  .journey{grid-template-columns:minmax(0,1fr);gap:0;max-width:640px;margin-inline:auto}
+  .journey::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--line-blue) 0 8px,transparent 8px 14px)}
+  .journey{grid-template-rows:none}
+  .stop{grid-row:auto;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto;column-gap:16px;row-gap:8px;text-align:left;padding:0 0 26px}
+  .stop .pin{grid-row:1/4;margin:0}
+  .stop h3{align-self:center}
+  .stop .leak,.stop .fix{grid-column:2}
+}
+
+/* App mock (HTML, demo data) */
+.app{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);background:#F6F8FD;border:1px solid var(--line-blue);border-radius:22px;overflow:visible;box-shadow:0 1px 2px rgba(27,60,116,.06),0 30px 60px -20px rgba(27,60,116,.3);font-size:13px;line-height:1.4;color:var(--ink-2)}
+.app-side{background:var(--white);border-right:1px solid var(--line);padding:18px 12px;display:grid;align-content:start;gap:4px;border-radius:22px 0 0 22px}
+.app-logo{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);font-size:16px;margin:0 6px 14px}
+.app-logo i{width:26px;height:26px;border-radius:7px;background:var(--blue);display:grid;place-items:center}
+.app-new{background:var(--blue);color:#fff;border-radius:9px;padding:9px 10px;font-weight:700;text-align:center;margin-bottom:10px}
+.app-nav{padding:8px 10px;border-radius:8px;color:var(--slate);font-weight:600;display:flex;align-items:center;gap:8px}
+.app-nav.on{background:var(--tint);color:var(--navy);font-weight:800}
+.app-nav em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;background:var(--amber-pale);color:var(--amber-ink);border-radius:10px;padding:1px 7px}
+.app-main{padding:20px 22px;min-width:0}
+.app-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.app-top h4{margin:0;font-size:20px;color:var(--navy);font-weight:800}
+.app-top small{display:block;color:var(--muted);font-size:12px}
+.app-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-weight:700;font-size:12px;color:var(--navy);white-space:nowrap}
+.chip .d{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{position:relative;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;color:var(--ink);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:11.5px;color:var(--slate)}
+.kpi.hl{border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,104,234,.12)}
+.app-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
+.panel{position:relative;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.panel.hl{border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,104,234,.12)}
+.panel h5{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;gap:8px}
+.panel h5 span{font-size:11px;color:var(--muted);font-weight:700}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:800;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px solid #F0F3F9;white-space:nowrap}
+.tbl td b{color:var(--ink);font-weight:800}
+.st{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800}
+.st.blue{background:#E6EFFE;color:var(--blue-dark)}
+.st.grey{background:#EEF1F6;color:var(--slate)}
+.st.navy{background:var(--navy);color:#fff}
+.st.amber{background:var(--amber-pale);color:var(--amber-ink)}
+.st.green{background:var(--green-pale);color:var(--green-ink)}
+.st.red{background:var(--red-pale);color:var(--red-ink)}
+.pay{font-size:11.5px;font-weight:700;color:var(--slate)}
+.mix{display:grid;gap:9px}
+.mix div{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px;font-weight:700}
+.mix i{display:block;height:8px;border-radius:6px;background:var(--blue)}
+.mix .track{background:#EDF2FB;border-radius:6px;overflow:hidden}
+.claims-mini{position:relative;display:grid;gap:8px;margin-top:14px;padding:12px;border:1px solid var(--blue);border-radius:12px;box-shadow:0 0 0 3px rgba(15,104,234,.12)}
+.claims-mini div{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.claims-mini b{font-variant-numeric:tabular-nums}
+.mark{position:absolute;top:-13px;right:-13px;z-index:2;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;box-shadow:0 0 0 5px rgba(15,104,234,.18)}
+.callouts{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.callouts li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start}
+.callouts .num{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.callouts b{display:block;color:var(--navy);font-size:17px;line-height:1.35}
+.callouts span:not(.num){display:block;font-size:15px;margin-top:4px}
+.inline-cta{display:flex;justify-content:center;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:36px;text-align:center}
+.inline-cta p{font-size:17px}
+.inline-cta p b{color:var(--navy)}
+.app-cap{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.app.v1{overflow:hidden}
+.app.v1 .kpi.hl{border-color:var(--line-blue);background:linear-gradient(180deg,#fff,#F3F7FF);box-shadow:none}
+.app.v1 .claims-mini{padding:12px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.demo-note{font-size:13px;color:var(--muted);margin-top:12px}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.app-side{display:none}.app-grid{grid-template-columns:minmax(0,1fr)}.callouts{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media (max-width:600px){.app-main{padding:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi b{font-size:20px}.app{border-radius:16px}.mark{top:-10px;right:-6px;width:24px;height:24px;font-size:12px}
+  .tbl .m-hide{display:none}.tbl td{white-space:normal;padding:7px 5px;font-size:12px}.tbl th{padding:6px 5px}.tbl td:last-child{white-space:nowrap}.st{padding:2px 7px;font-size:10.5px}}
+
+/* HMO section */
+.hmo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.check-list{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px}
+.check-list li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:16px;color:var(--slate)}
+.check-list li b{color:var(--navy)}
+.tick-ic{width:26px;height:26px;border-radius:50%;background:var(--green-pale);display:grid;place-items:center;color:var(--green-ink)}
+.claim-card{background:var(--white);border:1px solid var(--line-blue);border-radius:20px;box-shadow:0 30px 60px -24px rgba(27,60,116,.32);padding:18px;font-size:13px;color:var(--ink-2);min-width:0}
+.claim-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.claim-head h4{margin:0;font-size:17px;color:var(--navy);font-weight:800}
+.claim-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.claim-sum div{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.claim-sum small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.claim-sum b{display:block;font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.claim-note{display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:var(--amber-pale);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#7A3E06;font-weight:600}
+@media (max-width:900px){.hmo{grid-template-columns:minmax(0,1fr);gap:34px}}
+@media (max-width:480px){.claim-sum{gap:6px}.claim-sum div{padding:8px}.claim-sum b{font-size:15px}}
+
+/* Cloud band (dark) */
+.cloud{background:linear-gradient(180deg,#E4EDFF 0%,#D6E4FF 100%);color:var(--slate);padding-block:80px}
+.cloud .lead{font-size:18px}
+.cloud-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.cloud-grid div{background:var(--white);padding:28px;border-radius:var(--r-card);border:1px solid var(--line-blue);box-shadow:0 10px 30px -12px rgba(27,60,116,.18)}
+.cloud-grid .n{width:52px;height:52px;border-radius:14px;background:var(--tint);display:grid;place-items:center;color:var(--blue);font-weight:800;font-size:20px}
+.cloud-grid h3{font-size:18px;font-weight:800;margin:14px 0 8px}
+.cloud-grid p{font-size:16px}
+.cloud-note{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:20px 22px;background:rgba(255,255,255,.7);border:1px solid var(--line-blue);border-radius:var(--r-card);font-size:16px;max-width:860px;color:var(--ink-2)}
+.cloud-note b{color:var(--navy)}
+@media (max-width:860px){.cloud-grid{grid-template-columns:minmax(0,1fr)}.cloud{padding-block:60px}}
+
+/* Testimonials */
+.av{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;background:var(--tint);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--navy)}
+.av img{width:100%;height:100%;object-fit:cover}
+.quotes{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.q-main{background:var(--navy);color:#D3DEF3;border-radius:22px;padding:40px;display:grid;align-content:space-between;gap:28px}
+.q-main p{font-size:clamp(19px,2vw,23px);line-height:1.45;color:var(--white);font-weight:600}
+.q-main p::before{content:"\201C";display:block;font-size:72px;line-height:.5;color:var(--coral);font-weight:800;margin-bottom:18px}
+.q-main footer{display:flex;align-items:center;gap:16px}
+.q-main .av{width:64px;height:64px;border:3px solid rgba(255,255,255,.25)}
+.q-main footer b{display:block;color:var(--white);font-size:17px}
+.q-side{display:grid;gap:16px}
+.q-small{background:var(--white);border:1px solid var(--line);border-radius:var(--r-card);padding:22px;display:grid;gap:14px;margin:0}
+.q-small p{font-size:16px;color:var(--ink-2);line-height:1.55}
+.q-small footer{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.35}
+.q-small footer b{display:block;color:var(--navy);font-size:15px}
+.review-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin-top:32px}
+.review-bar span{display:flex;align-items:center;gap:8px;font-size:14px}
+.review-bar img{height:22px;width:auto}
+.review-bar .fb{font-weight:800;color:var(--navy)}
+.review-bar b{color:var(--ink);font-size:15px}
+@media (max-width:900px){.quotes{grid-template-columns:minmax(0,1fr)}.q-main{padding:28px}}
+
+/* Modules */
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.mod{background:var(--white);border:1px solid var(--line);border-radius:var(--r-card);padding:22px}
+.mod h3{font-size:18px;font-weight:800;margin-bottom:12px}
+.mod ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mod li{font-size:16px;color:var(--ink-2);line-height:1.4;padding-left:18px;position:relative}
+.mod li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--blue);opacity:.5}
+.it-line{margin-top:22px;font-size:14px;color:var(--muted)}
+@media (max-width:900px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.mods{grid-template-columns:minmax(0,1fr)}}
+
+/* Switch plan */
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.plan li{padding-right:24px}
+.plan .n{display:flex;align-items:center;margin-bottom:18px}
+.plan .n b{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-items:center;font-weight:800;flex:none}
+.plan .n::after{content:"";flex:1;height:2px;background:var(--line-blue);margin-left:10px}
+.plan li:last-child .n::after{display:none}
+.plan small{display:block;font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.plan h3{font-size:18px;font-weight:800;margin:6px 0 8px}
+.plan p{font-size:16px}
+@media (max-width:860px){
+  .plan{grid-template-columns:minmax(0,1fr)}
+  .plan li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;padding:0 0 26px}
+  .plan .n{grid-row:1/4;flex-direction:column;margin:0;align-self:stretch}
+  .plan .n::after{width:2px;height:auto;flex:1;margin:8px 0 0}
+}
+
+.certs{margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--wash)}
+.certs p{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:18px}
+.certs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.certs li{display:grid;justify-items:center;gap:8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.3}
+.certs .seal{width:68px;height:68px;border:1px solid var(--line)}
+.certs .seal.txt{font-size:13px;font-weight:800;color:var(--navy);line-height:1.1;text-align:center}
+@media (max-width:900px){.certs ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Online / cloud section (short version) */
+.cloud3{background:#E8F0FF;padding-block:72px}
+.cloud3 .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.cloud3 .h2{margin-top:10px}
+.cloud3 .intro p{font-size:17px;margin-top:14px;max-width:40ch}
+.cloud3 .intro .btn{margin-top:24px}
+.qa{list-style:none;margin:0;padding:6px 28px;background:var(--white);border:1px solid var(--line-blue);border-radius:var(--r-card)}
+.qa li{padding:18px 0;border-bottom:1px solid var(--line)}
+.qa li:last-child{border-bottom:0}
+.qa b{display:block;color:var(--navy);font-size:17px}
+.qa span{display:block;font-size:16px;margin-top:4px}
+@media (max-width:860px){.cloud3 .grid{grid-template-columns:minmax(0,1fr);gap:28px}.cloud3{padding-block:56px}.qa{padding:4px 20px}}
+/* Switch plan: closing line */
+.plan-cta{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.plan-cta p{font-size:16px;color:var(--ink-2)}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:48px;align-items:start}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 20px;font-weight:800;color:var(--navy);font-size:17px;position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:22px;top:24px;width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:28px}
+.faq details p{padding:0 20px 20px;font-size:16px;max-width:66ch}
+.ask{position:sticky;top:90px;background:var(--white);border:1px solid var(--line-blue);border-radius:var(--r-card);padding:26px;box-shadow:var(--shadow-card);display:grid;gap:12px}
+.ask h3{font-size:20px;font-weight:800}
+.ask p{font-size:15px}
+.ask .btn{width:100%}
+@media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.ask{position:static}}
+
+/* Final */
+.final{background:linear-gradient(135deg,#0D1B3E 0%,#1B3C74 60%,#0F68EA 140%);color:#C9D7F0;padding-block:68px}
+.final .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.final h2{color:var(--white);font-size:clamp(26px,3.2vw,36px);font-weight:800;max-width:20ch}
+.final p{margin-top:10px;font-size:17px;max-width:48ch}
+.final-actions{display:flex;gap:12px;flex-wrap:wrap}
+.foot{padding-block:24px 96px;font-size:13px;color:var(--muted)}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--muted)}
+@media (min-width:768px){.foot{padding-block:24px}}
+
+/* Mobile action bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,23,42,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:none;grid-template-columns:auto 1fr;gap:8px;transition:transform .25s}
+.mbar.solo{grid-template-columns:1fr}
+.mbar.away{transform:translateY(120%)}
+.mbar a{min-height:48px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--font);text-decoration:none}
+.mbar .wa{background:var(--wa);color:#fff;padding-inline:16px}
+.mbar .go{background:var(--blue);color:var(--white)}
+@media (max-width:767px){.mbar{display:grid}}
+</style>
+<?php wp_head(); ?>
+</head>
+<body <?php body_class( 'hr-ng-ppc' ); ?>>
+<?php if ( function_exists( 'wp_body_open' ) ) { wp_body_open(); } ?>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.2-.6-6-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.8 9.7 9.8 4.8 16 4.8s11.2 4.9 11.2 11c0 6-5 10.6-11.2 10.6zm6.1-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.4-.2-.7-.4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <?php // Logo is not linked on purpose: no exits from an ads page. ?>
+    <div class="brand"><img src="https://healthray.com/wp-content/uploads/2024/02/Healthray-Logo.svg" alt="Healthray"
+        width="150" height="34"><span class="fb">Healthray</span></div>
+    <div class="top-right">
+      <a class="btn btn-primary btn-sm hr-cta-btn" href="#demo">Book a free demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 1. HERO: one sharp promise, one plain line, the form, then proof -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><span id="kwEyebrow">Hospital management software for Nigeria</span></p>
+      <h1 id="kwH1">Hospital software that stops revenue leaks and gets HMO claims paid</h1>
+      <p class="hero-sub" id="kwSub">One simple system for your front desk, doctors, lab, pharmacy, billing and HMO claims. We host it online for you, so there's no server to buy. Most hospitals start using it in about two weeks.</p>
+    </div>
+
+    <div class="form-card" id="demo">
+      <div id="formArea">
+        <h2>Book a free demo</h2>
+        <p class="fc-sub">A free 30-minute demo, set up for your hospital's size and departments.</p>
+        <div class="steps" aria-hidden="true"><span id="stepLabel">Step 1 of 2</span><span class="bar"><i id="stepBar"></i></span></div>
+        <form id="leadForm" novalidate>
+          <input type="hidden" name="country" value="Nigeria">
+          <input type="hidden" name="hr_lead" value="1">
+          <input type="hidden" name="hr_ts" value="<?php echo esc_attr( time() ); ?>">
+          <input type="hidden" name="page_url" id="page_url">
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" name="hr_website" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="beds" id="beds">
+          <input type="hidden" name="kw_variant" id="kw_variant">
+          <input type="hidden" name="utm_source" id="utm_source">
+          <input type="hidden" name="utm_campaign" id="utm_campaign">
+          <input type="hidden" name="utm_term" id="utm_term">
+          <input type="hidden" name="gclid" id="gclid">
+          <fieldset id="step1">
+            <legend class="q">How big is your hospital?</legend>
+            <div class="beds">
+              <button type="button" class="bed wide" data-beds="Clinic / OPD only" aria-pressed="false">Clinic only <span>no beds</span></button>
+              <button type="button" class="bed" data-beds="1-20 beds" aria-pressed="false">1 – 20 <span>beds</span></button>
+              <button type="button" class="bed" data-beds="21-50 beds" aria-pressed="false">21 – 50 <span>beds</span></button>
+              <button type="button" class="bed" data-beds="51-150 beds" aria-pressed="false">51 – 150 <span>beds</span></button>
+              <button type="button" class="bed" data-beds="150+ beds / group" aria-pressed="false">150+ <span>or a group</span></button>
+              <button type="button" class="bed wide" data-beds="Diagnostic lab / imaging centre" aria-pressed="false">Lab or scan centre</button>
+            </div>
+          </fieldset>
+          <fieldset id="step2" hidden>
+            <legend style="position:absolute;left:-9999px">Your details</legend>
+            <button type="button" class="back" id="backBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="bedsChosen"></span> · change</button>
+            <div class="field">
+              <label for="f_name">Your name</label>
+              <input id="f_name" name="name" type="text" autocomplete="name" placeholder="Dr. Chinedu Okafor">
+              <span class="err" id="e_name" hidden>Please enter your name.</span>
+            </div>
+            <div class="field">
+              <label for="f_mobile">Phone number <small>(WhatsApp if possible)</small></label>
+              <div class="phone-wrap" id="phoneWrap"><span>+234</span><input id="f_mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="803 123 4567"></div>
+              <span class="err" id="e_mobile" hidden>Please enter a valid mobile number, like 0803 123 4567.</span>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="f_hospital">Hospital name</label>
+                <input id="f_hospital" name="hospital" type="text" autocomplete="organization" placeholder="Grace Hospital">
+                <span class="err" id="e_hospital" hidden>Please enter your hospital name.</span>
+              </div>
+              <div class="field">
+                <label for="f_city">City <small>(optional)</small></label>
+                <input id="f_city" name="city" type="text" list="cities" autocomplete="address-level2" placeholder="Your city">
+              </div>
+            </div>
+            <datalist id="cities"><option value="Lagos"></option><option value="Abuja"></option><option value="Port Harcourt"></option><option value="Ibadan"></option><option value="Abeokuta"></option><option value="Benin City"></option><option value="Enugu"></option><option value="Owerri"></option><option value="Onitsha"></option><option value="Awka"></option><option value="Asaba"></option><option value="Warri"></option><option value="Uyo"></option><option value="Calabar"></option><option value="Ilorin"></option><option value="Akure"></option><option value="Kaduna"></option><option value="Kano"></option><option value="Jos"></option></datalist>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Book my free demo</button>
+            <p class="err" id="e_submit" role="alert" hidden style="margin-top:10px"></p>
+            <p class="fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#6C8093" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#6C8093" stroke-width="2"/></svg>We'll message or call you once to fix a time. No spam. We never share your details.</p>
+          </fieldset>
+        </form>
+      </div>
+      <div id="doneArea" class="done" hidden aria-live="polite">
+        <div class="tick"><svg width="26" height="26"><use href="#i-check"/></svg></div>
+        <h3 id="doneTitle">Thank you. Your demo request is in.</h3>
+        <p id="doneText">Our team will contact you shortly.</p>
+        <ol>
+          <li>We ask a few questions about your hospital.</li>
+          <li>We agree a demo time that suits you.</li>
+          <li>You see Healthray set up for a hospital your size.</li>
+        </ol>
+        <div class="wa-now js-wa-wrap" hidden>
+          <span>Want a faster reply? Message us now.</span>
+          <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-proof">
+      <div class="faces">
+        <div class="pile">
+          <span><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/04/Dr.-Michael-Akinseli-100x100.webp" alt="Dr. Michael Akinseli" width="44" height="44" onerror="this.parentNode.textContent='MA'"></span>
+          <span><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2024/12/Dr.-Ibrahim-Yusuf.webp" alt="Dr. Ibrahim Yusuf" width="44" height="44" onerror="this.parentNode.textContent='IY'"></span>
+          <span><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2024/12/Dr.-Emeka-Okonkwo.webp" alt="Dr. Emeka Okonkwo" width="44" height="44" onerror="this.parentNode.textContent='EO'"></span>
+          <span><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2024/12/Dr.-Chinedu-Eze.webp" alt="Dr. Chinedu Eze" width="44" height="44" onerror="this.parentNode.textContent='CE'"></span>
+        </div>
+        <p><b>Used by hospitals in Lagos, Abuja, Port Harcourt and Kano</b>, and 2,500+ hospitals worldwide</p>
+      </div>
+      <div class="trust-row">
+        <div class="seals">
+          <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001" width="42" height="42" onerror="this.parentNode.classList.add('noimg')"><span class="fb">ISO 27001</span></span>
+          <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/hl7-healthray-150x150.webp" alt="HL7" width="42" height="42" onerror="this.parentNode.classList.add('noimg')"><span class="fb">HL7</span></span>
+          <span class="seal"><img src="https://healthray.com/wp-content/uploads/2025/07/FHIR.webp" alt="FHIR" width="42" height="42" onerror="this.parentNode.classList.add('noimg')"><span class="fb">FHIR</span></span>
+        </div>
+        <p class="seal-text"><b>ISO 27001 certified data security</b><br>Your patient data is kept safe and private</p>
+      </div>
+      <div class="proof-row" aria-label="Ratings">
+        <span><b>4.8</b><i aria-hidden="true">★★★★★</i>Google</span>
+        <span><b>4.8</b><i aria-hidden="true">★★★★★</i>Capterra</span>
+        <span><b>5.0</b><i aria-hidden="true">★★★★★</i>G2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CLIENT LOGOS -->
+<section class="logos" aria-label="Hospitals using Healthray">
+  <div class="wrap">
+    <p>Hospitals and clinics already using Healthray</p>
+    <div class="marquee">
+      <div class="marquee-track">
+    <ul>
+      <li><span class="logo-txt"><b>The Cardiac Clinic</b></span></li>
+      <li><span class="logo-txt"><b>Tender Love Medcare</b></span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/St.-Niklaus-Medical-Center.webp" alt="St. Niklaus Medical Center, Lagos" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">St. Niklaus Medical Center</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/Redbridge-Healthcare.webp" alt="Redbridge Healthcare, Lagos" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Redbridge Healthcare</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/Riverfront-Medical-Hub.webp" alt="Riverfront Medical Hub, Port Harcourt" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Riverfront Medical Hub</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/Havanacare-Specialist-Clinic.webp" alt="Havanacare Specialist Clinic, Kano" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Havanacare Specialist Clinic</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/04/Biosystems-Healthcare.webp" alt="Biosystems Healthcare" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Biosystems Healthcare</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/04/Royal-Hands-Healthcare.webp" alt="Royal Hands Healthcare" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Royal Hands Healthcare</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/EuroCure-MultiCare-Hospital.webp" alt="EuroCure MultiCare Hospital" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">EuroCure MultiCare Hospital</span></li>
+    </ul>
+    <ul aria-hidden="true">
+      <li><span class="logo-txt"><b>The Cardiac Clinic</b></span></li>
+      <li><span class="logo-txt"><b>Tender Love Medcare</b></span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/St.-Niklaus-Medical-Center.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">St. Niklaus Medical Center</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/Redbridge-Healthcare.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Redbridge Healthcare</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/Riverfront-Medical-Hub.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Riverfront Medical Hub</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/Havanacare-Specialist-Clinic.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Havanacare Specialist Clinic</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/04/Biosystems-Healthcare.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Biosystems Healthcare</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/04/Royal-Hands-Healthcare.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Royal Hands Healthcare</span></li>
+      <li><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/02/EuroCure-MultiCare-Hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">EuroCure MultiCare Hospital</span></li>
+    </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WHERE MONEY LEAKS: one patient's journey, the leak at each stop and the fix -->
+<section class="section" aria-labelledby="leakTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2 class="h2" id="leakTitle">Most hospitals lose money in the same six places</h2>
+      <p class="lead">Follow one patient through your hospital. See where money is lost, and how Healthray stops it.</p>
+    </div>
+    <ol class="journey">
+      <li class="stop">
+        <span class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="9" width="16" height="10" rx="2" stroke="#1B3C74" stroke-width="1.8"/><path d="M8 9V6h8v3" stroke="#0F68EA" stroke-width="1.8"/></svg></span>
+        <h3>Front desk</h3>
+        <p class="leak"><b>The problem</b>Patients see the doctor before paying, or without an HMO PA code.</p>
+        <p class="fix"><b>With Healthray</b>Payment or PA code is recorded before the patient sees the doctor.</p>
+      </li>
+      <li class="stop">
+        <span class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 4v6a5 5 0 0 0 10 0V4" stroke="#1B3C74" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="17" r="2.4" stroke="#0F68EA" stroke-width="1.8"/><path d="M12 15v1a4 4 0 0 0 4 4" stroke="#1B3C74" stroke-width="1.8"/></svg></span>
+        <h3>Doctor</h3>
+        <p class="leak"><b>The problem</b>Tests and drugs written on paper never reach the bill.</p>
+        <p class="fix"><b>With Healthray</b>Everything the doctor orders goes straight to the bill.</p>
+      </li>
+      <li class="stop">
+        <span class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 3v6l-5 9a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="#1B3C74" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 3h8M7 15h10" stroke="#0F68EA" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>Lab</h3>
+        <p class="leak"><b>The problem</b>Tests are done with no record of who ordered them or who paid.</p>
+        <p class="fix"><b>With Healthray</b>Every test is linked to a patient and a bill.</p>
+      </li>
+      <li class="stop">
+        <span class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)" stroke="#1B3C74" stroke-width="1.8"/><path d="m10 8.5 4 7" stroke="#0F68EA" stroke-width="1.8"/></svg></span>
+        <h3>Pharmacy</h3>
+        <p class="leak"><b>The problem</b>Drugs go out without a bill. Stock expires on the shelf.</p>
+        <p class="fix"><b>With Healthray</b>Every drug given is billed. You get a warning before stock expires.</p>
+      </li>
+      <li class="stop">
+        <span class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" stroke="#1B3C74" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" stroke="#0F68EA" stroke-width="1.8"/></svg></span>
+        <h3>Cash desk</h3>
+        <p class="leak"><b>The problem</b>At the end of the day, cash, POS and transfer totals don't match.</p>
+        <p class="fix"><b>With Healthray</b>See what each cashier collected: cash, POS and transfer.</p>
+      </li>
+      <li class="stop">
+        <span class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" stroke="#1B3C74" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#0F68EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>HMO claims</h3>
+        <p class="leak"><b>The problem</b>Claims are rejected, or forgotten for months.</p>
+        <p class="fix"><b>With Healthray</b>Claims come from the same record. You see what each HMO owes you.</p>
+      </li>
+    </ol>
+    <div class="journey-cta">
+      <p><b>Which of these costs your hospital the most?</b> We'll show you the fix on a demo.</p>
+      <a class="btn btn-primary js-to-form" href="#demo">Book a free demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SEE THE SOFTWARE: owner dashboard with Nigerian demo data (HTML, no image download) -->
+<section class="section tint" aria-labelledby="appTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">See the software</p>
+      <h2 class="h2" id="appTitle">Your whole hospital on one screen: patients, beds, collections and HMO claims</h2>
+      <p class="lead">This is what a hospital owner sees at 9 a.m. Every number updates live as reception, doctors, lab, pharmacy and billing work.</p>
+    </div>
+
+    <div class="app v1" role="img" aria-label="Healthray dashboard with demo data: 142 OPD visits, 18 admissions, 76% bed occupancy, ₦4.8 million collected today, ₦6.4 million in pending HMO claims">
+      <aside class="app-side" aria-hidden="true">
+        <div class="app-logo"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2-5 4 10 2-5h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Healthray</div>
+        <div class="app-new">+ New patient</div>
+        <div class="app-nav on">Dashboard</div>
+        <div class="app-nav">Registration</div>
+        <div class="app-nav">OPD &amp; EMR</div>
+        <div class="app-nav">IPD &amp; beds</div>
+        <div class="app-nav">Lab &amp; radiology</div>
+        <div class="app-nav">Pharmacy</div>
+        <div class="app-nav">Billing</div>
+        <div class="app-nav">HMO &amp; NHIA claims <em>12</em></div>
+        <div class="app-nav">Reports</div>
+      </aside>
+      <div class="app-main" aria-hidden="true">
+        <div class="app-top">
+          <div><h4>Good morning, Dr. Adebayo</h4><small>Today · 9:02 AM</small></div>
+          <div class="app-chips"><span class="chip">Main branch</span><span class="chip"><span class="d"></span>Saved online</span></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small>Patients seen today</small><b>142</b><span class="sub">12 more than last Tuesday</span></div>
+          <div class="kpi"><small>Admitted</small><b>18</b><span class="sub">4 going home today</span></div>
+          <div class="kpi"><small>Beds in use</small><b>76%</b><span class="sub">91 of 120 beds</span></div>
+          <div class="kpi hl"><small>Collected today</small><b>₦4.8M</b><span class="sub">Cash, POS and transfer</span></div>
+        </div>
+        <div class="app-grid">
+          <div class="panel">
+            <h5>Today's patients <span>OPD &amp; IPD · live</span></h5>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Patient</th><th class="m-hide">Department</th><th class="m-hide">Doctor</th><th>Pays by</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Adaeze Okafor</b></td><td class="m-hide">Obstetrics</td><td class="m-hide">Dr. Ifeoma Nnaji</td><td class="pay">HMO</td><td><span class="st blue">With doctor</span></td></tr>
+                  <tr><td><b>Tunde Bakare</b></td><td class="m-hide">Cardiology</td><td class="m-hide">Dr. Segun Adeyemi</td><td class="pay">Self</td><td><span class="st navy">Admitted</span></td></tr>
+                  <tr><td><b>Halima Sani</b></td><td class="m-hide">Paediatrics</td><td class="m-hide">Dr. Aisha Lawal</td><td class="pay">NHIA</td><td><span class="st grey">Waiting</span></td></tr>
+                  <tr><td><b>Emeka Nwosu</b></td><td class="m-hide">Orthopaedics</td><td class="m-hide">Dr. Chukwuma Obi</td><td class="pay">Company</td><td><span class="st amber">At billing</span></td></tr>
+                  <tr><td><b>Funke Adeyemi</b></td><td class="m-hide">General medicine</td><td class="m-hide">Dr. Bola Ogunleye</td><td class="pay">HMO</td><td><span class="st green">Result ready</span></td></tr>
+                  <tr><td><b>Musa Abdullahi</b></td><td class="m-hide">Surgery</td><td class="m-hide">Dr. Kunle Martins</td><td class="pay">Self</td><td><span class="st green">Gone home</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <h5>Money collected today <span>₦4.8M</span></h5>
+            <div class="mix">
+              <div><span>POS</span><span class="track"><i style="width:44%"></i></span><span>₦2.1M</span></div>
+              <div><span>Transfer</span><span class="track"><i style="width:31%;opacity:.75"></i></span><span>₦1.5M</span></div>
+              <div><span>Cash</span><span class="track"><i style="width:25%;opacity:.5"></i></span><span>₦1.2M</span></div>
+            </div>
+            <div class="claims-mini">
+              <div><span>HMOs owe you</span><b>₦6.4M</b></div>
+              <div><span>Waiting for PA code</span><b style="color:var(--amber-ink)">3</b></div>
+              <div><span>Claims rejected this month</span><b style="color:var(--red-ink)">2</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="app-cap">Demo data. Your dashboard shows your own departments, HMOs and branches.</p>
+
+    <div class="inline-cta">
+      <p><b>Want to see this with your hospital's departments?</b> We'll set it up live on the call.</p>
+      <a class="btn btn-primary js-to-form" href="#demo">Book a free demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. HMO CLAIMS -->
+<section class="section" aria-labelledby="hmoTitle">
+  <div class="wrap hmo">
+    <div>
+      <p class="eyebrow">HMO and NHIA patients</p>
+      <h2 class="h2" id="hmoTitle" style="margin-top:12px">Get paid by HMOs faster, with less paperwork</h2>
+      <p class="lead" style="margin-top:14px;font-size:18px">The claim is made from the same record your doctors, lab and pharmacy already use. Nothing is typed twice.</p>
+      <ul class="check-list">
+        <li><span class="tick-ic"><svg width="14" height="14"><use href="#i-check"/></svg></span><span><b>Prices set once.</b> Each HMO's prices are saved and used automatically.</span></li>
+        <li><span class="tick-ic"><svg width="14" height="14"><use href="#i-check"/></svg></span><span><b>PA code first.</b> The front desk adds the PA code before treatment, so claims are not rejected later.</span></li>
+        <li><span class="tick-ic"><svg width="14" height="14"><use href="#i-check"/></svg></span><span><b>Easy month-end checks.</b> Monthly HMO payments and per-visit bills are shown separately.</span></li>
+        <li><span class="tick-ic"><svg width="14" height="14"><use href="#i-check"/></svg></span><span><b>Know who owes you.</b> See what each HMO has paid, still owes, or rejected.</span></li>
+      </ul>
+    </div>
+    <div class="claim-card" role="img" aria-label="HMO claims screen with demo data: ₦6.4 million waiting, ₦3.9 million paid this month, 2 claims rejected">
+      <div aria-hidden="true">
+        <div class="claim-head"><h4>HMO &amp; NHIA claims · October</h4><span class="chip">All HMOs</span></div>
+        <div class="claim-sum">
+          <div><small>Waiting</small><b>₦6.4M</b></div>
+          <div><small>Paid this month</small><b>₦3.9M</b></div>
+          <div><small>Rejected</small><b style="color:var(--red-ink)">2</b></div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Patient</th><th class="m-hide">Plan</th><th>PA code</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>Adaeze Okafor</b></td><td class="m-hide">HMO</td><td>Added</td><td>₦185,000</td><td><span class="st blue">Sent</span></td></tr>
+              <tr><td><b>Halima Sani</b></td><td class="m-hide">NHIA</td><td>Added</td><td>₦42,500</td><td><span class="st green">Paid</span></td></tr>
+              <tr><td><b>Emeka Nwosu</b></td><td class="m-hide">Company</td><td>Not needed</td><td>₦96,000</td><td><span class="st amber">Ready to send</span></td></tr>
+              <tr><td><b>Funke Adeyemi</b></td><td class="m-hide">HMO</td><td>Added</td><td>₦18,200</td><td><span class="st blue">Sent</span></td></tr>
+              <tr><td><b>Ibrahim Danjuma</b></td><td class="m-hide">HMO</td><td>Missing</td><td>₦64,000</td><td><span class="st red">Needs PA code</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="claim-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:1px"><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>1 claim is on hold until its PA code is added.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ONLINE SOFTWARE (short version) -->
+<section class="cloud3" aria-labelledby="cloudTitle">
+  <div class="wrap grid">
+    <div class="intro">
+      <p class="eyebrow">Cloud software</p>
+      <h2 class="h2" id="cloudTitle">Your records are kept online. We look after the system.</h2>
+      <p>You don't need a server or an IT person in your hospital.</p>
+      <a class="btn btn-primary js-to-form" href="#demo">Book a free demo</a>
+    </div>
+    <ul class="qa">
+      <li><b>Who fixes problems?</b><span>Our team, by phone, WhatsApp or email.</span></li>
+      <li><b>Are our records safe?</b><span>Yes. They are protected to the ISO 27001 standard, and each staff member sees only their own work.</span></li>
+      <li><b>What if there is no light or network?</b><span>Laptops run on battery or inverter, and a MiFi keeps you online.</span></li>
+      <li><b>If we stop using Healthray?</b><span>Your records are yours. We give you a copy.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. TESTIMONIALS: one big, three small -->
+<section class="section" aria-labelledby="wallTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="wallTitle">What doctors say after switching</h2>
+    </div>
+    <div class="quotes">
+      <figure class="q-main">
+        <blockquote><p>Healthray EMR makes managing patient records effortless. With secure access to medical histories and prescriptions, it reduces paperwork and improves efficiency. A must-have for any healthcare facility!</p></blockquote>
+        <figcaption><footer><span class="av"><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2025/04/Dr.-Michael-Akinseli-100x100.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='MA'"></span><span><b>Dr. Michael Akinseli</b>Tender Love Medcare, Lagos</span></footer></figcaption>
+      </figure>
+      <div class="q-side">
+        <blockquote class="q-small">
+          <p>"With Healthray, our paper-based system is a thing of the past. It's efficient and helps avoid double bookings and missing charts."</p>
+          <footer><span class="av"><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2024/12/Dr.-Ibrahim-Yusuf.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='IY'"></span><span><b>Dr. Ibrahim Yusuf</b>Havannah Specialist Clinic, Kano</span></footer>
+        </blockquote>
+        <blockquote class="q-small">
+          <p>"Healthray keeps our surgery records organized and accessible for consultations and follow-ups."</p>
+          <footer><span class="av"><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2024/12/Dr.-Chinedu-Eze.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='CE'"></span><span><b>Dr. Chinedu Eze</b>Riverfront Medical Hub, Port Harcourt</span></footer>
+        </blockquote>
+        <blockquote class="q-small">
+          <p>"It's reliable and secure. I trust it completely in my daily rounds."</p>
+          <footer><span class="av"><img src="https://healthray.com/en-ng/wp-content/uploads/sites/2/2024/12/Dr.-Emeka-Okonkwo.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='EO'"></span><span><b>Dr. Emeka Okonkwo</b>St. Niklaus Medical Center</span></footer>
+        </blockquote>
+      </div>
+    </div>
+    <div class="review-bar" aria-label="Review ratings">
+      <span><b>4.8 / 5</b> on Google</span>
+      <span><img src="https://healthray.com/wp-content/uploads/2023/11/capterra-1.webp" alt="Capterra" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Capterra</span><b>4.8</b></span>
+      <span><img src="https://healthray.com/wp-content/uploads/2023/11/softwaresuggest-logo.webp" alt="SoftwareSuggest" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">SoftwareSuggest</span><b>4.8</b></span>
+      <span><img src="https://healthray.com/wp-content/uploads/2024/05/g2-logo.webp" alt="G2" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">G2</span><b>5.0</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 8. WHAT'S INCLUDED -->
+<section class="section tint" aria-labelledby="modTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Hospital management software and EMR</p>
+      <h2 class="h2" id="modTitle">Everything your hospital needs, in one system</h2>
+    </div>
+    <div class="mods">
+      <div class="mod"><h3>Front desk &amp; doctors</h3><ul><li>Patient registration and files</li><li>Appointments and reminders</li><li>Doctor's notes and prescriptions</li><li>Patient history on one screen</li></ul></div>
+      <div class="mod"><h3>Wards</h3><ul><li>Admissions and beds</li><li>Nursing notes</li><li>Surgery (theatre) bookings</li><li>Emergency and maternity</li></ul></div>
+      <div class="mod"><h3>Lab &amp; pharmacy</h3><ul><li>Lab tests and results</li><li>X-ray and scan reports</li><li>Pharmacy and stock</li><li>Store and purchases</li></ul></div>
+      <div class="mod"><h3>Money &amp; reports</h3><ul><li>Bills for every patient</li><li>HMO and NHIA claims</li><li>Daily cash report</li><li>Owner reports, staff and payroll</li></ul></div>
+    </div>
+    <p class="it-line">For your IT person: cloud-based, ISO 27001 certified, connects to lab machines (HL7) and supports more than one branch.</p>
+  </div>
+</section>
+
+<!-- 9. HOW WE GET YOU STARTED -->
+<section class="section" aria-labelledby="planTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How we get you started</p>
+      <h2 class="h2" id="planTitle">Start in about two weeks, while your hospital keeps working</h2>
+      <p class="lead">We set it up and move one department at a time, so patients are seen and bills are paid as normal.</p>
+    </div>
+    <ol class="plan">
+      <li><div class="n"><b>1</b></div><h3>We set it up for you</h3><p>We add your departments, prices and HMOs. We move your records from your old software and help you enter key records from paper files.</p></li>
+      <li><div class="n"><b>2</b></div><h3>We train your staff</h3><p>Each team learns the part they use: front desk, nurses, doctors, pharmacy and billing.</p></li>
+      <li><div class="n"><b>3</b></div><h3>You start one department at a time</h3><p>Usually the front desk first, then billing, pharmacy and lab. Our team is available to help in the first days.</p></li>
+      <li><div class="n"><b>4</b></div><h3>We keep supporting you</h3><p>Call, WhatsApp or email us when you need help. We also train new staff when they join.</p></li>
+    </ol>
+    <div class="plan-cta">
+      <p>Want to know how long it would take for your hospital? Ask us on the free demo.</p>
+      <a class="btn btn-primary js-to-form" href="#demo">Book a free demo</a>
+    </div>
+
+    <div class="certs">
+      <p>Security and standards</p>
+      <ul>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">ISO</span></span>ISO 27001 certified</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/Hipaa-healthray-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">HIPAA</span></span>HIPAA</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/hl7-healthray-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">HL7</span></span>HL7</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2025/07/FHIR.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">FHIR</span></span>FHIR</li>
+        <li><span class="seal txt">ICD-10</span>ICD-10 coding</li>
+        <li><span class="seal txt">NDPA<br>2023</span>Supports NDPA 2023</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10. QUESTIONS -->
+<section class="section tint" aria-labelledby="faqTitle">
+  <div class="wrap faq-grid">
+    <div class="faq">
+      <div class="sec-head" style="margin-bottom:28px">
+        <h2 class="h2" id="faqTitle">Questions hospital owners ask us</h2>
+      </div>
+      <details open><summary>How much does it cost?</summary><p>We have plans for every size, from small clinics to large hospitals and groups. The price depends on your size and the departments you need. After the demo, we send you a clear written quote for your hospital.</p></details>
+      <details><summary>What happens if our internet goes off?</summary><p>Healthray runs online, so it needs internet. A simple backup, like a second internet line or a MiFi, keeps work going. Your records are never lost, because they are saved online and not on one computer. We'll help you plan your setup on the demo.</p></details>
+      <details><summary>Can it handle HMO and NHIA patients?</summary><p>Yes. Each HMO's prices are saved in the system. The front desk adds the PA code before treatment, and you can see every claim: sent, paid, rejected or still waiting. Company patients work the same way.</p></details>
+      <details><summary>Will we lose our records when we switch?</summary><p>No. We bring over your patient, billing and stock records from your current software. We also help you enter key records from paper files.</p></details>
+      <details><summary>My staff are not good with computers. Will they manage?</summary><p>Yes. Each person only sees the screens for their own job, so it's easy to learn. We train every team before you start. When a staff member leaves, you remove their access in one click.</p></details>
+      <details><summary>Is our patient data safe?</summary><p>Yes. Healthray is ISO 27001 certified for data security. Each staff member sees only what they need, and every change is recorded with their name. This helps you follow Nigeria's data protection law (NDPA 2023). Your data belongs to you.</p></details>
+      <details><summary>Is it only for big hospitals?</summary><p>No. Clinics, small hospitals, specialist centres and hospital groups use Healthray. We set it up for your size and only turn on the departments you need.</p></details>
+      <details><summary>Do we need to buy new computers?</summary><p>In most cases, no. Healthray opens in a web browser, so your current computers, and even your phone, are usually enough. We'll check your setup with you on the demo.</p></details>
+      <details><summary>How long before we start using it?</summary><p>Most hospitals start in about two weeks. We set it up, bring over your records and train your staff, one department at a time, so your hospital keeps running.</p></details>
+      <details><summary>We have more than one branch. Can all of them use it?</summary><p>Yes. Each branch runs its own front desk, pharmacy and billing, and you see every branch on one screen.</p></details>
+      <details><summary>Who helps us after we start?</summary><p>Our team sets everything up, trains your staff and stays with you afterwards. You can reach us on WhatsApp, by phone or by email.</p></details>
+      <details><summary>What happens in the demo?</summary><p>It's a free online call. We show you registration to discharge, billing, HMO claims and owner reports, set up for a hospital your size, and answer your questions. It helps to bring your administrator or accountant.</p></details>
+    </div>
+    <aside class="ask">
+      <h3>Have another question?</h3>
+      <p>Ask us on the demo. We'll answer it for your hospital, using your own departments.</p>
+      <a class="btn btn-primary js-to-form" href="#demo">Book a free demo</a>
+      <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener" hidden><svg class="wa-ico"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+    </aside>
+  </div>
+</section>
+
+<!-- 11. FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <div>
+      <h2>Find out where your hospital is losing money</h2>
+      <p>Book a free demo. We'll show you Healthray set up for a hospital your size, with your departments and your HMOs.</p>
+    </div>
+    <div class="final-actions">
+      <a class="btn btn-white js-to-form" href="#demo">Book a free demo</a>
+      <a class="btn btn-ghost js-wa" href="#" target="_blank" rel="noopener" hidden><svg class="wa-ico"><use href="#i-wa"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <?php echo esc_html(wp_date('Y')); ?> Healthray Technologies Pvt. Ltd.<span class="foot-sep"> · </span><span
+        class="foot-loc">Surat, Gujarat · Since 2019</span></span>
+    <a href="https://healthray.com/privacy-policy/" rel="nofollow">Privacy policy</a>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions">
+  <a class="go hr-cta-btn" href="#demo">Book a free demo</a>
+</nav>
+
+<script>
+/* ============ SETTINGS ============ */
+/* Values come from the SETTINGS block at the top of this file. */
+var HR = <?php echo wp_json_encode( $hr_js ); ?>;
+var WA_NUMBER = HR.waNumber;
+var WA_TEXT = HR.waText;
+/* ================================== */
+
+(function(){
+  var q; try{ q=new URLSearchParams(location.search); }catch(e){ q=null; }
+
+  // URL params -> hidden fields (for CRM and Google Ads offline conversions)
+  if(q){ ['utm_source','utm_campaign','utm_term','gclid'].forEach(function(k){ var v=q.get(k); if(v) document.getElementById(k).value=v; }); }
+  document.getElementById('page_url').value=location.href;
+
+  // Ad match: the label and headline follow the ad group (?kw=hms|emr|clinic|billing, else guessed from utm_term)
+  var V={
+    hms:{e:'Hospital management software for Nigeria'},
+    emr:{e:'EMR software in Nigeria',h:'Patient records, billing and HMO claims, <span>all in one simple system.</span>',s:'Doctors see every patient’s history on one screen. Tests and drugs they order go straight to the bill and the HMO claim. It runs online, so there’s no server to buy.'},
+    clinic:{e:'Clinic management software in Nigeria',h:'Run your clinic from one screen. <span>Get your HMO claims paid.</span>',s:'Appointments, patient records, prescriptions, billing and HMO claims in one simple system. It runs online, so there’s no server to buy. Most clinics start in under two weeks.'},
+    billing:{e:'Hospital billing software in Nigeria',h:'Bill every service. <span>Get your HMO claims paid.</span>',s:'Everything the doctor orders goes on the bill. See what each cashier collected by cash, POS and transfer, and what each HMO still owes you.'}
+  };
+  var kw=(q&&q.get('kw')||'').toLowerCase(), term=(q&&q.get('utm_term')||'').toLowerCase();
+  if(!V[kw]){ kw = /emr|ehr|electronic|medical record|health record/.test(term)?'emr' : /clinic|practice/.test(term)?'clinic' : /billing|accounting|hmo|claim|nhia/.test(term)?'billing' : 'hms'; }
+  var v=V[kw]; document.getElementById('kwEyebrow').textContent=v.e; if(v.h) document.getElementById('kwH1').innerHTML=v.h; if(v.s) document.getElementById('kwSub').textContent=v.s;
+  document.getElementById('kw_variant').value=kw;
+
+  // WhatsApp buttons: only shown when a number is set
+  var waOn=/^234\d{10}$/.test(WA_NUMBER);
+  var waHref='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(WA_TEXT);
+  document.querySelectorAll('.js-wa').forEach(function(a){ if(waOn){ a.href=waHref; a.hidden=false; a.addEventListener('click',function(){ window.dataLayer=window.dataLayer||[]; dataLayer.push({event:'hr_whatsapp_click'}); if(HR.adsConversionWa && typeof gtag==='function'){ gtag('event','conversion',{send_to:HR.adsConversionWa}); } }); } });
+  document.querySelectorAll('.js-wa-num').forEach(function(s){ if(waOn) s.textContent='+234 '+WA_NUMBER.slice(3).replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3'); });
+  if(waOn){ document.querySelectorAll('.js-wa-wrap').forEach(function(w){ w.hidden=false; }); document.getElementById('mbar').classList.remove('solo'); }
+
+  // Two-step form
+  var s1=document.getElementById('step1'), s2=document.getElementById('step2'), bar=document.getElementById('stepBar'), lab=document.getElementById('stepLabel');
+  var bedBtns=document.querySelectorAll('.bed');
+  function go(n){ s1.hidden=n!==1; s2.hidden=n!==2; bar.style.width=n===1?'50%':'100%'; lab.textContent='Step '+n+' of 2'; if(n===2) setTimeout(function(){ document.getElementById('f_name').focus({preventScroll:true}); },30); }
+  bedBtns.forEach(function(b){ b.addEventListener('click',function(){ bedBtns.forEach(function(x){x.setAttribute('aria-pressed','false');}); b.setAttribute('aria-pressed','true'); document.getElementById('beds').value=b.dataset.beds; document.getElementById('bedsChosen').textContent=b.textContent.replace(/\s+/g,' ').trim(); go(2); window.dataLayer=window.dataLayer||[]; dataLayer.push({event:'hr_form_step1', hospital_size:b.dataset.beds}); }); });
+  document.getElementById('backBtn').addEventListener('click',function(){ go(1); });
+
+  // Mobile number: accepts 0803 123 4567, 803 123 4567 or 234803...; stored as +234 and 10 digits
+  function ngMobile(v){ var d=String(v).replace(/\D/g,''); if(d.indexOf('234')===0) d=d.slice(3); if(d.length===11 && d.charAt(0)==='0') d=d.slice(1); return /^[789][01]\d{8}$/.test(d)?d:null; }
+  var rules={ f_name:function(v){return v.trim().length>=2;}, f_mobile:function(v){return !!ngMobile(v);}, f_hospital:function(v){return v.trim().length>=2;} };
+  function check(id){ var el=document.getElementById(id), ok=rules[id](el.value); document.getElementById('e_'+id.slice(2)).hidden=ok; el.setAttribute('aria-invalid',ok?'false':'true'); if(id==='f_mobile') document.getElementById('phoneWrap').classList.toggle('bad',!ok); return ok; }
+  Object.keys(rules).forEach(function(id){ var el=document.getElementById(id); el.addEventListener('blur',function(){ if(el.value) check(id); }); el.addEventListener('input',function(){ if(el.getAttribute('aria-invalid')==='true') check(id); }); });
+  document.getElementById('f_mobile').addEventListener('input',function(e){ e.target.value=e.target.value.replace(/[^\d ]/g,'').slice(0,13); });
+
+  document.getElementById('leadForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=null; Object.keys(rules).forEach(function(id){ if(!check(id)&&!bad) bad=id; });
+    if(bad){ document.getElementById(bad).focus(); return; }
+    var form=e.target, btn=document.getElementById('submitBtn'), err=document.getElementById('e_submit');
+    var fd=new FormData(form); var mob=ngMobile(fd.get('mobile')); fd.set('mobile','+234'+mob);
+    var name=String(fd.get('name')||'').trim();
+    btn.disabled=true; btn.textContent='Sending...'; err.hidden=true;
+    fetch(HR.postUrl,{method:'POST',body:fd,credentials:'same-origin'})
+      .then(function(r){ return r.json().catch(function(){ return {success:false}; }); })
+      .then(function(res){
+        if(!res || !res.success){ throw new Error((res && res.data && res.data.message) || 'Could not send.'); }
+        window.dataLayer=window.dataLayer||[]; dataLayer.push({event:'hr_lead_submit', hospital_size:fd.get('beds'), kw_variant:fd.get('kw_variant')});
+        if(HR.adsConversion && typeof gtag==='function'){ gtag('event','conversion',{send_to:HR.adsConversion}); }
+        var pretty='+234 '+mob.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
+        document.getElementById('doneTitle').textContent='Thank you, '+name.split(' ').slice(0,2).join(' ')+'. Your demo request is in.';
+        document.getElementById('doneText').textContent='We will contact you on '+pretty+' (WhatsApp or call) to fix a demo time.';
+        document.getElementById('formArea').hidden=true; document.getElementById('doneArea').hidden=false;
+      })
+      .catch(function(ex){
+        err.textContent=(ex && ex.message ? ex.message+' ' : '')+'Please try again'+(WA_NUMBER?', or message us on WhatsApp.':'.');
+        err.hidden=false; btn.disabled=false; btn.textContent='Book my free demo';
+      });
+  });
+
+  // Every CTA goes to the form and starts it
+  document.querySelectorAll('.js-to-form').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); document.getElementById('demo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); var t=!s1.hidden?document.querySelector('.bed'):document.getElementById('f_name'); if(!document.getElementById('formArea').hidden) setTimeout(function(){ t.focus({preventScroll:true}); },450); }); });
+
+  // Hide the mobile bar while the form is on screen
+  var mbar=document.getElementById('mbar');
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ mbar.classList.toggle('away',en[0].isIntersecting); },{threshold:.25}).observe(document.getElementById('demo')); }
+})();
+</script>
+<?php wp_footer(); ?>

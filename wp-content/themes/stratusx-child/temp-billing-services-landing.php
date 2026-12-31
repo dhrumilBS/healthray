@@ -77,7 +77,7 @@ $hr_icon = static function ($paths) {
 			<h2 id="define-title">What medical billing services means with Healthray</h2>
 		</div>
 		<p>Medical billing services often means handing your billing to an outside agency. With Healthray it means the opposite: your own billing team does the work inside one software platform, keeping full control and a clear view of every bill, claim and payment.</p>
-		<p>The billing engine is our <a href="<?php echo esc_url(home_url('/medical-billing-software/')); ?>">medical billing software</a>, available on its own or as the <a href="<?php echo esc_url(home_url('/modules/hospital-billing/')); ?>">hospital billing module</a> inside the wider platform. Charges flow in from OPD, IPD, pharmacy and lab as care happens, so bills are built from the real record instead of being keyed in twice.</p>
+		<p>The billing engine is our <a href="<?php echo esc_url(home_url('/medical-billing-software/')); ?>">medical billing software</a>, available on its own or as the <a href="<?php echo esc_url(home_url('/medical-billing-software/')); ?>">hospital billing module</a> inside the wider platform. Charges flow in from OPD, IPD, pharmacy and lab as care happens, so bills are built from the real record instead of being keyed in twice.</p>
 		<p>Because billing sits on the same record as your clinical and front-desk work, your team applies rate lists and GST, files cashless TPA and Ayushman claims, and tracks collections, discounts and revenue leakage in real time. Nothing is entered twice, and nothing is left out.</p>
 	</div>
 </section>
@@ -164,7 +164,7 @@ $hr_icon = static function ($paths) {
 				<p>The billing engine on its own: charges, claims, payments and reports for your OPD and IPD.</p>
 				<span class="more">Explore billing software</span>
 			</a>
-			<a class="card reveal" href="<?php echo esc_url(home_url('/modules/hospital-billing/')); ?>">
+			<a class="card reveal" href="<?php echo esc_url(home_url('/medical-billing-software/')); ?>">
 				<h3>Hospital billing module</h3>
 				<p>The same billing built into the wider hospital platform, sharing one record with every department.</p>
 				<span class="more">See the billing module</span>

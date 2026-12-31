@@ -85,15 +85,15 @@ add_action('wp_enqueue_scripts', function () {
 	}
 
 	// Module pages (OPD, IPD, Modules hub, Hospital billing): one shared script (FAQ, GTM events, demo popup, reviews, video)
-	if (is_page_template(array('temp-ipd-landing.php', 'temp-opd-landing.php', 'temp-modules-landing.php')) || hr_is_modules_hub() || is_page_template('temp-hospital-billing.php')) {
+	if (is_page_template(array('temp-ipd-landing.php', 'temp-opd-landing.php', 'temp-modules-landing.php')) || hr_is_modules_hub() || is_page_template(array('temp-hospital-billing.php', 'temp-billing-software-landing.php'))) {
 		wp_enqueue_script('modules-common', get_stylesheet_directory_uri() . '/js/modules-common.js', array(), hr_asset_version('/js/modules-common.js'), true);
 	}
 	// OPD only: the speciality picker above the hero form
 	if (is_page_template('temp-opd-landing.php')) {
 		wp_enqueue_script('opd-software', get_stylesheet_directory_uri() . '/js/opd-software.js', array('modules-common'), hr_asset_version('/js/opd-software.js'), true);
 	}
-	// Hospital billing software (/modules/hospital-billing-software/): css/hospital-billing.css + js/hospital-billing.js, see temp-hospital-billing.php
-	if (is_page_template('temp-hospital-billing.php')) {
+	// Hospital billing (/modules/hospital-billing/) and Medical billing software (/medical-billing-software/, same content): css/hospital-billing.css + js/hospital-billing.js
+	if (is_page_template(array('temp-hospital-billing.php', 'temp-billing-software-landing.php'))) {
 		wp_enqueue_style('hr-billing', get_stylesheet_directory_uri() . '/css/hospital-billing.css', array('main_style'), hr_asset_version('/css/hospital-billing.css'));
 		wp_add_inline_style('hr-billing', '.hr-billing{--hr-sticky:127px}@media (max-width:1024px){.hr-billing{--hr-sticky:104px}}');
 		wp_enqueue_script('hr-billing', get_stylesheet_directory_uri() . '/js/hospital-billing.js', array(), hr_asset_version('/js/hospital-billing.js'), true);
@@ -161,7 +161,7 @@ function remove_from_homepage()
 	);
 
 	// Remove only on landing pages
-	if (is_page_template(array('temp-home-new.php', 'temp-emr-landing.php', 'temp-ehr-software.php', 'temp-clinic-landing.php', 'temp-lims-landing.php', 'temp-pharmacy-landing.php')) || is_page('sitemap') || is_page_template(array('temp-hims-landing.php', 'temp-ppc-hims-google.php', 'temp-contact.php', 'temp-abdm-landing.php', 'temp-abha-landing.php', 'temp-dhis-landing.php', 'temp-pmjay-landing.php', 'temp-our-story-landing.php', 'temp-awards-landing.php', 'temp-why-healthray-landing.php', 'temp-telehealth-landing.php', 'temp-patient-flow-landing.php')) || is_single() || is_page_template(array('templates/thank-you.php', 'temp-ipd-landing.php', 'temp-opd-landing.php')) || hr_is_modules_hub() || hr_is_login_portal_page() || is_page_template('temp-author-hub.php') || hr_is_home_hms_page() || is_page_template(array('temp-patient-engagement-landing.php', 'temp-medical-iot-landing.php', 'temp-inventory-landing.php', 'temp-epr-landing.php', 'temp-medical-college-landing.php', 'temp-doctor-app-landing.php', 'temp-patient-app-landing.php', 'temp-billing-software-landing.php', 'temp-billing-services-landing.php', 'temp-doctor-appointment-landing.php', 'temp-free-pathology-landing.php', 'temp-free-pharmacy-landing.php'))) {
+	if (is_page_template(array('temp-home-new.php', 'temp-emr-landing.php', 'temp-ehr-software.php', 'temp-clinic-landing.php', 'temp-lims-landing.php', 'temp-pharmacy-landing.php')) || is_page('sitemap') || is_page_template(array('temp-hims-landing.php', 'temp-ppc-hims-google.php', 'temp-contact.php', 'temp-abdm-landing.php', 'temp-abha-landing.php', 'temp-dhis-landing.php', 'temp-pmjay-landing.php', 'temp-our-story-landing.php', 'temp-awards-landing.php', 'temp-why-healthray-landing.php', 'temp-telehealth-landing.php', 'temp-patient-flow-landing.php')) || is_single() || is_page_template(array('templates/thank-you.php', 'temp-ipd-landing.php', 'temp-opd-landing.php')) || hr_is_modules_hub() || hr_is_login_portal_page() || is_page_template('temp-author-hub.php') || hr_is_home_hms_page() || is_page_template(array('temp-patient-engagement-landing.php', 'temp-medical-iot-landing.php', 'temp-inventory-landing.php', 'temp-epr-landing.php', 'temp-medical-college-landing.php', 'temp-doctor-app-landing.php', 'temp-patient-app-landing.php', 'temp-billing-services-landing.php', 'temp-doctor-appointment-landing.php', 'temp-free-pathology-landing.php', 'temp-free-pharmacy-landing.php'))) {
 		$styles = array_merge($styles, array('abha-card', 'common-theme', 'owl.carousal', 'my-elements'));
 		$scripts = array_merge($scripts, array('abha-card', 'common-theme', 'owl.carousal', 'toggle-tabs', 'my-element'));
 	}

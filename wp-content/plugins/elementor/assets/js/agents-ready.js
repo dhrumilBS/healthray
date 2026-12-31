@@ -1008,10 +1008,12 @@ var import_prop_types = /* @__PURE__ */ __toESM(require_prop_types());
 	var EVENT_FEATURE_TOGGLED = "agent_readiness_feature_toggled";
 	var EVENT_POST_TYPE_TOGGLED = "agent_readiness_post_type_toggled";
 	var EVENT_BOT_PERMISSION_CHANGED = "agent_readiness_bot_permission_changed";
+	var EVENT_CHECK_SITE_CLICKED = "agent_readiness_check_site_clicked";
 	var APP_TYPE_WP_ADMIN = "wpadmin";
 	var LOCATION_L1 = "agent_readiness";
 	var WINDOW_ONBOARDING = "agent_readiness_onboarding";
 	var WINDOW_SETTINGS = "agent_readiness_settings";
+	var WINDOW_SCANNER = "agent_readiness_scanner";
 	var FEATURE_MASTER = "master";
 	var FEATURE_LLMS_TXT = "llms_txt";
 	var FEATURE_MARKDOWN_CONTENT = "markdown_content";
@@ -1022,6 +1024,17 @@ var import_prop_types = /* @__PURE__ */ __toESM(require_prop_types());
 	var SCOPE_BULK = "bulk";
 	var TARGET_TYPE_CHECKBOX = "checkbox";
 	var TARGET_TYPE_BUTTON = "button";
+	var TARGET_NAME_CHECK_MY_SITE = "check_my_site_button";
+	var TARGET_NAME_RESCAN = "rescan_button";
+	var TARGET_LOCATION_HERO = "hero";
+	var TARGET_LOCATION_FLOATING_BAR = "floating_bar";
+	var TARGET_LOCATION_SCORE_ROW = "score_row";
+	var TARGET_LOCATION_ERROR_SUMMARY = "error_summary";
+	var TARGET_LOCATION_AGENT_ACCESS_OFF_BANNER = "agent_access_off_banner";
+	var TARGET_LOCATION_FIX_ROW = "fix_row";
+	var SOURCE_ONBOARDING = "onboarding";
+	var SOURCE_AGENT_ACCESS = "agent_access";
+	var SOURCE_DIRECT = "direct";
 
 //#endregion
 //#region modules/agents/assets/js/admin/analytics/track-agent-ready-event.js
@@ -1133,6 +1146,25 @@ var import_prop_types = /* @__PURE__ */ __toESM(require_prop_types());
 			target_location: "bot_access_table",
 			location_l2: "bot_access"
 		}));
+	};
+	var trackCheckSiteClicked = function trackCheckSiteClicked(_ref4) {
+		var targetName = _ref4.targetName;
+		var targetLocation = _ref4.targetLocation;
+		var isRescan = _ref4.isRescan;
+		var source = _ref4.source;
+		var flowVariant = _ref4.flowVariant;
+		return dispatch(EVENT_CHECK_SITE_CLICKED, {
+			window_name: WINDOW_SCANNER,
+			interaction_type: "click",
+			target_type: TARGET_TYPE_BUTTON,
+			target_name: targetName,
+			interaction_result: "scan_started",
+			target_location: targetLocation,
+			location_l2: "readiness_score",
+			is_rescan: !!isRescan,
+			source,
+			flow_variant: flowVariant
+		});
 	};
 
 //#endregion
@@ -15966,7 +15998,7 @@ arguments: record(string(), string()).optional() }).optional()
 		var siteDomain = _ref.siteDomain;
 		var reason = _ref.reason;
 		var retryAt = _ref.retryAt;
-		var onRescan = _ref.onRescan;
+		var _onRescan = _ref.onRescan;
 		var _ref$isActivated = _ref.isActivated;
 		var isActivated = _ref$isActivated === void 0 ? false : _ref$isActivated;
 		var _getFailureCopy = getFailureCopy(reason, siteDomain);
@@ -15998,7 +16030,12 @@ arguments: record(string(), string()).optional() }).optional()
 		}, description)), /*#__PURE__*/ react.default.createElement(_elementor_ui_Box.default, { flexShrink: 0 }, /*#__PURE__*/ react.default.createElement(RescanControl, {
 			layout: RESCAN_LAYOUT_ERROR_SUMMARY,
 			retryAt,
-			onRescan,
+			onRescan: function onRescan() {
+				return _onRescan({
+					targetName: TARGET_NAME_RESCAN,
+					targetLocation: TARGET_LOCATION_ERROR_SUMMARY
+				});
+			},
 			isActivated
 		}))), /*#__PURE__*/ react.default.createElement(_elementor_ui_Box.default, {
 			pt: 1,
@@ -16461,7 +16498,12 @@ arguments: record(string(), string()).optional() }).optional()
 			color: "inherit",
 			size: "small",
 			disabled: isSaving,
-			onClick: onRescan,
+			onClick: function onClick() {
+				return onRescan({
+					targetName: TARGET_NAME_RESCAN,
+					targetLocation: TARGET_LOCATION_FIX_ROW
+				});
+			},
 			sx: _objectSpread$9(_objectSpread$9({}, completedActionSx), {}, { color: "text.primary" })
 		}, (0, _wordpress_i18n.__)("Rescan", "elementor")));
 	};
@@ -17487,7 +17529,12 @@ arguments: record(string(), string()).optional() }).optional()
 			variant: "contained",
 			color: "primary",
 			size: "small",
-			onClick: onCheck,
+			onClick: function onClick() {
+				return onCheck({
+					targetName: TARGET_NAME_CHECK_MY_SITE,
+					targetLocation: TARGET_LOCATION_FLOATING_BAR
+				});
+			},
 			disabled: isCoolingDown
 		}, isCoolingDown ? nextScanLabel : (0, _wordpress_i18n.__)("Check my site", "elementor"))));
 	};
@@ -17766,7 +17813,12 @@ arguments: record(string(), string()).optional() }).optional()
 				variant: "outlined",
 				color: "secondary",
 				size: "small",
-				onClick: onRescan,
+				onClick: function onClick() {
+					return onRescan({
+						targetName: TARGET_NAME_RESCAN,
+						targetLocation: TARGET_LOCATION_AGENT_ACCESS_OFF_BANNER
+					});
+				},
 				disabled: isRescanDisabled,
 				startIcon: /*#__PURE__*/ react.default.createElement(_elementor_icons.ReloadIcon, null)
 			}, rescanLabel), /*#__PURE__*/ react.default.createElement(_elementor_ui_AlertAction.default, {
@@ -18014,7 +18066,7 @@ arguments: record(string(), string()).optional() }).optional()
 		var ranAt = _ref2.ranAt;
 		var agentAccessUrl = _ref2.agentAccessUrl;
 		var retryAt = _ref2.retryAt;
-		var onRescan = _ref2.onRescan;
+		var _onRescan = _ref2.onRescan;
 		var onTurnBackOn = _ref2.onTurnBackOn;
 		var _getScoreCopy = getScoreCopy(score);
 		var heading = _getScoreCopy.heading;
@@ -18065,7 +18117,7 @@ arguments: record(string(), string()).optional() }).optional()
 			retryAt,
 			isBusy,
 			isTurningOn,
-			onRescan,
+			onRescan: _onRescan,
 			onTurnBackOn
 		})), /*#__PURE__*/ react.default.createElement(_elementor_ui_Stack.default, {
 			direction: "row",
@@ -18074,7 +18126,12 @@ arguments: record(string(), string()).optional() }).optional()
 		}, /*#__PURE__*/ react.default.createElement(RescanControl, {
 			layout: RESCAN_LAYOUT_SCORE_ROW,
 			retryAt,
-			onRescan,
+			onRescan: function onRescan() {
+				return _onRescan({
+					targetName: TARGET_NAME_RESCAN,
+					targetLocation: TARGET_LOCATION_SCORE_ROW
+				});
+			},
 			isBusy,
 			isActivated
 		})));
@@ -18355,7 +18412,12 @@ arguments: record(string(), string()).optional() }).optional()
 		}, (0, _wordpress_i18n.__)("AI agents like those by ChatGPT and Claude now visit websites on behalf of people. Check how easily agents can find, read and take action on your site.", "elementor"))), /*#__PURE__*/ react.default.createElement(_elementor_ui_Button.default, {
 			variant: "contained",
 			size: "large",
-			onClick: onStart,
+			onClick: function onClick() {
+				return onStart({
+					targetName: TARGET_NAME_CHECK_MY_SITE,
+					targetLocation: TARGET_LOCATION_HERO
+				});
+			},
 			disabled: isCoolingDown
 		}, isCoolingDown ? nextScanLabel : (0, _wordpress_i18n.__)("Check my site", "elementor")), /*#__PURE__*/ react.default.createElement(_elementor_ui_Stack.default, {
 			direction: "row",
@@ -18945,6 +19007,31 @@ arguments: record(string(), string()).optional() }).optional()
 	};
 
 //#endregion
+//#region modules/agents/assets/js/admin/analytics/scanner-attribution.js
+	var AGENT_ACCESS_PAGE_QUERY = "page=elementor-agent-access";
+	var CHOOSE_PATH_FLOW_VARIANTS = ["choice_after_theme", "choice_after_connect"];
+	var getSource = function getSource(params, referrer) {
+		if ("onboarding" === params.get("source")) return SOURCE_ONBOARDING;
+		return referrer.includes(AGENT_ACCESS_PAGE_QUERY) ? SOURCE_AGENT_ACCESS : SOURCE_DIRECT;
+	};
+	var getFlowVariant = function getFlowVariant(params) {
+		var flowVariant = params.get("flow_variant");
+		return CHOOSE_PATH_FLOW_VARIANTS.includes(flowVariant) ? flowVariant : null;
+	};
+	var getScannerAttribution = function getScannerAttribution() {
+		var _ref = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
+		var _ref$search = _ref.search;
+		var search = _ref$search === void 0 ? window.location.search : _ref$search;
+		var _ref$referrer = _ref.referrer;
+		var referrer = _ref$referrer === void 0 ? document.referrer : _ref$referrer;
+		var params = new URLSearchParams(search);
+		return {
+			source: getSource(params, referrer !== null && referrer !== void 0 ? referrer : ""),
+			flowVariant: getFlowVariant(params)
+		};
+	};
+
+//#endregion
 //#region modules/agents/assets/js/admin/scanner/use-scanner-flow.js
 	function ownKeys(e, r) {
 		var t = Object.keys(e);
@@ -19118,6 +19205,7 @@ arguments: record(string(), string()).optional() }).optional()
 		var _useState34 = _slicedToArray((0, react.useState)(false), 2);
 		var isTurningAgentAccessOn = _useState34[0];
 		var setIsTurningAgentAccessOn = _useState34[1];
+		var attribution = _slicedToArray((0, react.useState)(getScannerAttribution), 1)[0];
 		var isAgentAccessOn = hasAnyAgentModuleEnabled(moduleEnabled);
 		(0, react.useEffect)(function() {
 			isMountedRef.current = true;
@@ -19279,9 +19367,24 @@ arguments: record(string(), string()).optional() }).optional()
 			showScanFailure,
 			scan
 		]);
-		var startScan = (0, react.useCallback)(function() {
-			return runScan();
-		}, [runScan]);
+		var startScan = (0, react.useCallback)(function(_ref6) {
+			var targetName = _ref6.targetName;
+			var targetLocation = _ref6.targetLocation;
+			if (isRetryAhead(retryAt)) return;
+			trackCheckSiteClicked({
+				targetName,
+				targetLocation,
+				isRescan: Boolean(scan),
+				source: attribution.source,
+				flowVariant: attribution.flowVariant
+			});
+			runScan();
+		}, [
+			attribution,
+			retryAt,
+			runScan,
+			scan
+		]);
 		var activate = (0, react.useCallback)(/*#__PURE__*/ _asyncToGenerator$1(/*#__PURE__*/ import_regenerator.default.mark(function _callee4() {
 			var previousView;
 			var activationMinMs;

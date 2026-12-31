@@ -1702,10 +1702,11 @@
 			*/
 			onInit() {
 				this.elements = this.getDefaultElements();
+				const { id } = this.elements.widgetWrapper.dataset;
+				if (!/^[A-Za-z0-9_-]+$/.test(id || "")) return;
 				this.fetchSVG().then(() => {
-					const sanitizedId = _dompurify.default.sanitize(this.elements.widgetWrapper.dataset.id);
-					this.pathId = `e-path-${sanitizedId}`;
-					this.textPathId = `e-text-path-${sanitizedId}`;
+					this.pathId = `e-path-${id}`;
+					this.textPathId = `e-text-path-${id}`;
 					if (!this.elements.svg) return;
 					this.initTextPath();
 				});
@@ -1778,12 +1779,14 @@
 				const { start_point: startPoint } = this.getElementSettings();
 				const text = (0, _utils.escapeHTML)(this.elements.pathContainer.dataset.text);
 				this.attachIdToPath();
-				this.elements.svg.innerHTML += `
-			<text>
-				<textPath id="${this.textPathId}" href="#${this.pathId}"></textPath>
-			</text>
-		`;
-				this.elements.textPath = this.elements.svg.querySelector(`#${this.textPathId}`);
+				const svgNamespace = "http://www.w3.org/2000/svg";
+				const textElement = document.createElementNS(svgNamespace, "text");
+				const textPath = document.createElementNS(svgNamespace, "textPath");
+				textPath.setAttribute("id", this.textPathId);
+				textPath.setAttribute("href", `#${this.pathId}`);
+				textElement.appendChild(textPath);
+				this.elements.svg.appendChild(textElement);
+				this.elements.textPath = textPath;
 				this.setOffset(startPoint.size);
 				this.setText(text);
 			}

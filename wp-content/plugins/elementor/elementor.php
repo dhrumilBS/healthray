@@ -3,7 +3,7 @@
  * Plugin Name: Elementor
  * Description: The Elementor Website Builder has it all: drag and drop page builder, Atomic Editor, pixel perfect design, global and reusable style systems, mobile responsive editing, and more. Get started now!
  * Plugin URI: https://elementor.com/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash
- * Version: 4.4.3
+ * Version: 4.4.6
  * Author: Elementor.com
  * Author URI: https://elementor.com/?utm_source=wp-plugins&utm_campaign=author-uri&utm_medium=wp-dash
  * Requires PHP: 7.4
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'ELEMENTOR_VERSION', '4.4.3' );
+define( 'ELEMENTOR_VERSION', '4.4.6' );
 define( 'ELEMENTOR_MINIMUM_WP_VERSION', '6.8' );
 
 define( 'ELEMENTOR__FILE__', __FILE__ );
@@ -49,6 +49,14 @@ define( 'ELEMENTOR_ASSETS_URL', ELEMENTOR_URL . 'assets/' );
 
 if ( ! defined( 'ELEMENTOR_EDITOR_EVENTS_MIXPANEL_TOKEN' ) ) {
 	define( 'ELEMENTOR_EDITOR_EVENTS_MIXPANEL_TOKEN', '150605b3b9f979922f2ac5a52e2dcfe9' );
+}
+
+if ( ! defined( 'ELEMENTOR_EDITOR_EVENTS_GA4_API_SECRET' ) ) {
+	define( 'ELEMENTOR_EDITOR_EVENTS_GA4_API_SECRET', '' );
+}
+
+if ( ! defined( 'ELEMENTOR_EDITOR_EVENTS_GA4_MEASUREMENT_ID' ) ) {
+	define( 'ELEMENTOR_EDITOR_EVENTS_GA4_MEASUREMENT_ID', '' );
 }
 
 if ( file_exists( ELEMENTOR_PATH . 'vendor/autoload_packages.php' ) ) {

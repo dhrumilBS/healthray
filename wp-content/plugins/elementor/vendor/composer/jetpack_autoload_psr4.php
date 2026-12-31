@@ -11,7 +11,7 @@ return array(
 		'path'    => array( $vendorDir . '/wordpress/php-mcp-schema/src' )
 	),
 	'WP\\MCP\\' => array(
-		'version' => '0.7.1.0',
+		'version' => '0.7.4.0',
 		'path'    => array( $vendorDir . '/wordpress/mcp-adapter/includes' )
 	),
 	'Elementor\\WPNotificationsPackage\\' => array(
@@ -19,7 +19,7 @@ return array(
 		'path'    => array( $vendorDir . '/elementor/wp-notifications-package/src' )
 	),
 	'Automattic\\Jetpack\\Autoloader\\' => array(
-		'version' => '6.0.1',
+		'version' => '6.0.5',
 		'path'    => array( $vendorDir . '/automattic/jetpack-autoloader/src' )
 	),
 );

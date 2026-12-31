@@ -793,8 +793,7 @@ class WPCF7R_Dashboard {
 			),
 		);
 
-		// Legacy users do not need to manage FireScript module.
-		if ( 'yes' === get_option( \Wpcf7_Redirect::LEGACY_FIRE_SCRIPT_OPTION_FLAG ) ) {
+		if ( ! $this->can_manage_firescript_license() ) {
 			unset( $plugins['wpcf7r-firescript'] );
 		}
 
@@ -844,6 +843,18 @@ class WPCF7R_Dashboard {
 		);
 
 		return $plugins_data;
+	}
+
+	/**
+	 * Check if the dashboard should list the FireScript license.
+	 *
+	 * Legacy users get the FireScript action without the add-on, so they have a license to manage only when the
+	 * add-on is loaded.
+	 *
+	 * @return bool
+	 */
+	private function can_manage_firescript_license(): bool {
+		return 'yes' !== get_option( \Wpcf7_Redirect::LEGACY_FIRE_SCRIPT_OPTION_FLAG ) || has_action( 'themeisle_sdk_license_process_wpcf7r-firescript' );
 	}
 
 	/**

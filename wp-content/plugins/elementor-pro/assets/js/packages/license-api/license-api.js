@@ -1,4 +1,4 @@
-/*! elementor-pro - v4.3.0 - 13-10-2026 */
+/*! elementor-pro - v4.4.0 - 08-12-2026 */
 this.elementorV2 = this.elementorV2 || {};
 (function(exports, _elementor_http_client, _elementor_query) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });

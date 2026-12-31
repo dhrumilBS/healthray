@@ -1711,6 +1711,10 @@ var import_module = /* @__PURE__ */ __toESM(require_module());
 					component.iframe.className = "elementor-app-iframe";
 					component.iframe.style.display = "none";
 					component.iframe.addEventListener("load", function() {
+						var _component$iframe;
+						(_component$iframe = component.iframe) === null || _component$iframe === void 0 || (_component$iframe = _component$iframe.contentDocument) === null || _component$iframe === void 0 || _component$iframe.addEventListener("keydown", function(event) {
+							if ("Escape" === event.key) $e.run("app/close");
+						});
 						if (component.iframe) component.iframe.classList.add("elementor-app-iframe--visible");
 						if (component.backdrop) component.backdrop.classList.add("elementor-app-backdrop--visible");
 					});

@@ -57,7 +57,7 @@ add_action('wp_head', function () {
 	}
 
 	// Shared landing CSS (not speciality). The Contact page has its own small CSS (css/contact.css), like Support.
-	if (is_page_template(array('temp-emr-landing.php', 'temp-home-new.php', 'temp-ehr-software.php', 'temp-clinic-landing.php', 'temp-lims-landing.php', 'temp-pharmacy-landing.php')) || is_page('sitemap') || is_page_template(array('temp-hims-landing.php', 'temp-login-landing.php', 'temp-emr-software-ppc.php', 'temp-hims-ppc.php', 'temp-abdm-landing.php', 'temp-abha-landing.php', 'temp-dhis-landing.php', 'temp-pmjay-landing.php', 'temp-our-story-landing.php', 'temp-awards-landing.php', 'temp-why-healthray-landing.php', 'temp-telehealth-landing.php', 'temp-patient-flow-landing.php', 'temp-patient-engagement-landing.php', 'temp-medical-iot-landing.php', 'temp-inventory-landing.php', 'temp-epr-landing.php', 'temp-medical-college-landing.php', 'temp-doctor-app-landing.php', 'temp-patient-app-landing.php', 'temp-billing-software-landing.php', 'temp-billing-services-landing.php', 'temp-doctor-appointment-landing.php'))) {
+	if (is_page_template(array('temp-emr-landing.php', 'temp-home-new.php', 'temp-ehr-software.php', 'temp-clinic-landing.php', 'temp-lims-landing.php', 'temp-pharmacy-landing.php')) || is_page('sitemap') || is_page_template(array('temp-hims-landing.php', 'temp-login-landing.php', 'temp-emr-software-ppc.php', 'temp-hims-ppc.php', 'temp-abdm-landing.php', 'temp-abha-landing.php', 'temp-dhis-landing.php', 'temp-pmjay-landing.php', 'temp-our-story-landing.php', 'temp-awards-landing.php', 'temp-why-healthray-landing.php', 'temp-telehealth-landing.php', 'temp-patient-flow-landing.php', 'temp-patient-engagement-landing.php', 'temp-medical-iot-landing.php', 'temp-inventory-landing.php', 'temp-epr-landing.php', 'temp-medical-college-landing.php', 'temp-doctor-app-landing.php', 'temp-patient-app-landing.php', 'temp-billing-services-landing.php', 'temp-doctor-appointment-landing.php'))) {
 		$common_css_path = get_stylesheet_directory() . '/css/common-landing.css';
 		if (file_exists($common_css_path)) {
 			echo '<style id="common-landing-css-inline">' . file_get_contents($common_css_path) . '</style>' . "\n";
@@ -516,8 +516,8 @@ add_action('wp_head', function () {
 		}
 	}
 
-	// Hospital billing: shared module CSS (FAQ component); its own css/hospital-billing.css is enqueued
-	if (is_page_template('temp-hospital-billing.php')) {
+	// Hospital billing and Medical billing software: shared module CSS (FAQ component); css/hospital-billing.css is enqueued
+	if (is_page_template(array('temp-hospital-billing.php', 'temp-billing-software-landing.php'))) {
 		hr_print_module_css();
 	}
 
@@ -917,6 +917,7 @@ function healthray_modules_registry()
 		array(
 			'id' => 82741,
 			'key' => 'billing',
+			'url' => home_url('/medical-billing-software/'),
 			'eyebrow' => 'For your billing counter',
 			'title' => 'Hospital Billing Software',
 			'summary' => 'Make every bill of your hospital in one software: OPD bill, IPD bill and cashless TPA bill. Lab, pharmacy and room charges are added to the bill by themselves.',
@@ -963,7 +964,7 @@ function healthray_module_cards($hub_id = 0)
 		if ('publish' !== get_post_status($module['id'])) {
 			continue;
 		}
-		$module['url'] = get_permalink($module['id']);
+		$module['url'] = !empty($module['url']) ? $module['url'] : get_permalink($module['id']);
 		$cards[] = $module;
 		$seen[$module['id']] = true;
 	}
@@ -1326,21 +1327,6 @@ function healthray_patient_app_faq_items()
 	);
 }
 
-// Medical Billing Software FAQs - page accordion (temp-billing-software-landing.php) and FAQPage schema
-function healthray_billing_software_faq_items()
-{
-	return array(
-		array('q' => 'What is medical billing software?', 'a' => 'Medical billing software is the system a hospital or clinic uses to make its bills - OPD, IPD, cashless TPA and package bills - with GST applied only where it is due. In India it means the same as hospital billing software, not US-style insurance-claim submission.',),
-		array('q' => 'Is medical billing software the same as hospital billing software?', 'a' => 'Yes. In India both terms mean the software that prepares a hospital\'s own bills - OPD, IPD, cashless TPA and Ayushman bills with GST. Healthray runs all of them in one system linked to the patient record.',),
-		array('q' => 'How does Healthray stop missed charges?', 'a' => 'Lab, pharmacy and room charges are added to the bill automatically, and a Revenue Leakage report lists medicines and tests that were given but not billed, so your staff can recover them before the patient is discharged.',),
-		array('q' => 'Can it keep different rates for TPAs, companies and wards?', 'a' => 'Yes. You can keep separate rate lists per payer - cash, each TPA and each company - and per ward such as General, Private and ICU, and import them from Excel, so the right rate is applied on every bill.',),
-		array('q' => 'Is Healthray integrated with NHCX?', 'a' => 'Yes. NHCX (National Health Claims Exchange) is the government\'s online system, under ABDM, for sending health claims to insurance companies, TPAs and PM-JAY. Healthray is integrated with NHCX, so cashless TPA, insurance and Ayushman claims are sent from the patient\'s bill.',),
-		array('q' => 'Does it handle GST and doctor shares?', 'a' => 'Yes. GST is applied only on the services that need it and comes with tax reports, and each doctor\'s share is calculated automatically from the services billed.',),
-		array('q' => 'What billing reports do I get?', 'a' => 'You get a collection report by mode - cash, UPI and card - a discount report that records the reason and the staff name, and the Revenue Leakage report, so you can see every amount collected and every charge missed.',),
-		array('q' => 'How long does it take to start, and what support is included?', 'a' => 'Most hospitals start in 1 to 3 weeks, with data migration and staff training included. You get 24x7 support in English, Hindi and Gujarati.',),
-	);
-}
-
 // Medical Billing Services FAQs - page accordion (temp-billing-services-landing.php) and FAQPage schema
 function healthray_billing_services_faq_items()
 {
@@ -1465,9 +1451,6 @@ add_filter('hr_head_faqs', function ($faqs) {
 	if (is_page_template('temp-patient-app-landing.php')) {
 		return healthray_patient_app_faq_items();
 	}
-	if (is_page_template('temp-billing-software-landing.php')) {
-		return healthray_billing_software_faq_items();
-	}
 	if (is_page_template('temp-billing-services-landing.php')) {
 		return healthray_billing_services_faq_items();
 	}
@@ -1483,7 +1466,7 @@ add_filter('hr_head_faqs', function ($faqs) {
 	if (hr_is_modules_hub()) {
 		return healthray_modules_faq_items();
 	}
-	if (is_page_template('temp-hospital-billing.php')) {
+	if (is_page_template(array('temp-hospital-billing.php', 'temp-billing-software-landing.php'))) {
 		return healthray_billing_faq_items();
 	}
 	if (is_page_template('temp-security.php')) {

@@ -5,15 +5,19 @@ function configureSurveyTabListener() {
 	/**
 	 * When the page is `page=wpcf7`, trigger the survey only the user is in our own tab `Actions`.
 	 */
-	if ( ! document.querySelector('#redirect-panel-tab') ) {
+	const actionsTab = document.querySelector( '#redirect-panel-tab' );
+	if ( ! actionsTab ) {
 		return;
 	}
-	
-	window.dispatchEvent(new CustomEvent('themeisle:survey:trigger:cancel'));
-	document
-		.querySelector( '#contact-form-editor-tabs li#redirect-panel-tab' )
-		.addEventListener( 'click', () => {
-			window.tsdk_formbricks?.init({});
-		} );
+
+	window.dispatchEvent(
+		new CustomEvent( 'themeisle:survey:trigger:cancel' )
+	);
+	actionsTab.addEventListener( 'click', () => {
+		window.tsdk_formbricks?.init( {} );
+	} );
 }
-window.addEventListener('themeisle:survey:loaded', configureSurveyTabListener);
+window.addEventListener(
+	'themeisle:survey:loaded',
+	configureSurveyTabListener
+);

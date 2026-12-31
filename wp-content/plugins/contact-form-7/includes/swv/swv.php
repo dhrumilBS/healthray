@@ -5,43 +5,25 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-use RockLobsterInc\Swv\{ AbstractRule, CompositeRule };
-use RockLobsterInc\Swv\{ InvalidityException as Invalidity };
-use RockLobsterInc\FormDataTree\{ FormDataTreeInterface as FormDataTree };
+use RockLobsterInc\Swv\{
+	AbstractRule,
+	CompositeRule,
+	InvalidityException as Invalidity,
+	Vocabulary,
+};
 
+use RockLobsterInc\FormDataTree\{
+	FormDataTreeInterface as FormDataTree,
+};
 
 /**
  * Returns an associative array of SWV rules.
  */
-function wpcf7_swv_available_rules() {
-	$rules = array(
-		'all' => '\RockLobsterInc\Swv\Rules\AllRule',
-		'any' => '\RockLobsterInc\Swv\Rules\AnyRule',
-		'date' => '\RockLobsterInc\Swv\Rules\DateRule',
-		'dayofweek' => '\RockLobsterInc\Swv\Rules\DayofweekRule',
-		'email' => '\RockLobsterInc\Swv\Rules\EmailRule',
-		'enum' => '\RockLobsterInc\Swv\Rules\EnumRule',
-		'file' => '\RockLobsterInc\Swv\Rules\FileRule',
-		'maxdate' => '\RockLobsterInc\Swv\Rules\MaxDateRule',
-		'maxfilesize' => '\RockLobsterInc\Swv\Rules\MaxFilesizeRule',
-		'maxitems' => '\RockLobsterInc\Swv\Rules\MaxItemsRule',
-		'maxlength' => '\RockLobsterInc\Swv\Rules\MaxLengthRule',
-		'maxnumber' => '\RockLobsterInc\Swv\Rules\MaxNumberRule',
-		'mindate' => '\RockLobsterInc\Swv\Rules\MinDateRule',
-		'minfilesize' => '\RockLobsterInc\Swv\Rules\MinFilesizeRule',
-		'minitems' => '\RockLobsterInc\Swv\Rules\MinItemsRule',
-		'minlength' => '\RockLobsterInc\Swv\Rules\MinLengthRule',
-		'minnumber' => '\RockLobsterInc\Swv\Rules\MinNumberRule',
-		'number' => '\RockLobsterInc\Swv\Rules\NumberRule',
-		'required' => '\RockLobsterInc\Swv\Rules\RequiredRule',
-		'requiredfile' => '\RockLobsterInc\Swv\Rules\RequiredFileRule',
-		'stepnumber' => '\RockLobsterInc\Swv\Rules\StepNumberRule',
-		'tel' => '\RockLobsterInc\Swv\Rules\TelRule',
-		'time' => '\RockLobsterInc\Swv\Rules\TimeRule',
-		'url' => '\RockLobsterInc\Swv\Rules\UrlRule',
+function wpcf7_swv_available_rules(): array {
+	return apply_filters(
+		'wpcf7_swv_available_rules',
+		Vocabulary::RULES
 	);
-
-	return apply_filters( 'wpcf7_swv_available_rules', $rules );
 }
 
 
@@ -66,56 +48,10 @@ function wpcf7_swv_create_rule( $rule_name, $properties = '' ) {
 /**
  * Returns an associative array of JSON Schema for Contact Form 7 SWV.
  */
-function wpcf7_swv_get_meta_schema() {
-	return array(
-		'$schema' => 'https://json-schema.org/draft/2020-12/schema',
-		'title' => 'Contact Form 7 SWV',
-		'description' => 'Contact Form 7 SWV meta-schema',
-		'type' => 'object',
-		'properties' => array(
-			'version' => array(
-				'type' => 'string',
-			),
-			'locale' => array(
-				'type' => 'string',
-			),
-			'rules' => array(
-				'type' => 'array',
-				'items' => array(
-					'type' => 'object',
-					'properties' => array(
-						'rule' => array(
-							'type' => 'string',
-							'enum' => array_keys( wpcf7_swv_available_rules() ),
-						),
-						'field' => array(
-							'type' => 'string',
-							'pattern' => '^[A-Za-z][-A-Za-z0-9_:]*$',
-						),
-						'error' => array(
-							'type' => 'string',
-						),
-						'accept' => array(
-							'type' => 'array',
-							'items' => array(
-								'type' => 'string',
-							),
-						),
-						'base' => array(
-							'type' => 'string',
-						),
-						'interval' => array(
-							'type' => 'number',
-							'minimum' => 0,
-						),
-						'threshold' => array(
-							'type' => 'string',
-						),
-					),
-					'required' => array( 'rule' ),
-				),
-			),
-		),
+function wpcf7_swv_get_meta_schema(): array {
+	return apply_filters(
+		'wpcf7_swv_get_meta_schema',
+		Vocabulary::getMetaSchema()
 	);
 }
 
@@ -128,7 +64,7 @@ final class WPCF7_SWV_Schema extends CompositeRule {
 	/**
 	 * The human-readable version of the schema.
 	 */
-	const version = 'SWV Core 2026-09-20';
+	const version = Vocabulary::VERSION;
 
 
 	/**
@@ -179,7 +115,8 @@ final class WPCF7_SWV_Schema extends CompositeRule {
 		}, $this->rules() );
 
 		return array(
-			'version' => self::version,
+			'$schema' => Vocabulary::IDENTIFIER,
+			'version' => sprintf( 'SWV Core %s', Vocabulary::VERSION ),
 			'locale' => $this->locale,
 			'rules' => $rules_arrays,
 		);

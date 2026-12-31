@@ -12,10 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Tool for the adapter default server that enables the Elementor abilities.
  *
- * It is registered only while the abilities are disabled and listed on the
+ * It is registered only while the abilities are disabled and an external MCP
+ * Adapter is already active (`WP_MCP_VERSION` is defined), and listed on the
  * default server only (see Server_Bootstrap::register_on_default_server()).
- * Enabling stores the same setting as the admin settings route, through
- * McpSettingsController::set_enabled().
+ * When Elementor MCP is disabled and no external adapter is active, nothing
+ * boots and this ability is not registered. Enabling stores the same setting
+ * as the admin settings route, through McpSettingsController::set_enabled().
  */
 class Enable_Ability {
 

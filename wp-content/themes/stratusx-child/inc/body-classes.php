@@ -29,7 +29,6 @@ add_filter('body_class', function ($classes) {
 		'temp-medical-college-landing.php' => 'medical-college-landing',
 		'temp-doctor-app-landing.php' => 'doctor-app-landing',
 		'temp-patient-app-landing.php' => 'patient-app-landing',
-		'temp-billing-software-landing.php' => 'billing-software-landing',
 		'temp-billing-services-landing.php' => 'billing-services-landing',
 		'temp-doctor-appointment-landing.php' => 'doctor-appointment-landing',
 		'sitemap' => '',

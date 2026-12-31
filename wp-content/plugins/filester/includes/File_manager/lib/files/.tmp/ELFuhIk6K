@@ -1,0 +1,2197 @@
+<?php
+
+/**
+ * Template Name: Pharmacy Billing Software
+ * Template Post Type: page
+ * Description: Standalone Healthray pharmacy landing page with original inline CSS and JavaScript.
+ *
+ * Install in the active child theme. This template supplies its own header/footer.
+ */
+defined('ABSPATH') || exit;
+
+// Put the source HTML's assets inside CHILD-THEME/assets/pharmacy-billing/.
+$hr_pharmacy_asset_base = trailingslashit(get_stylesheet_directory_uri()) . 'assets/pharmacy-billing/';
+
+// Render one CF7 instance, shared between the hero and popup to avoid duplicate field IDs.
+$hr_pharmacy_cf7 = '';
+if (shortcode_exists('contact-form-7')) {
+  if (function_exists('wpcf7_enqueue_styles')) {
+    wpcf7_enqueue_styles();
+  }
+  if (function_exists('wpcf7_enqueue_scripts')) {
+    wpcf7_enqueue_scripts();
+  }
+  $hr_pharmacy_cf7 = do_shortcode('[contact-form-7 id="63d0105" title="Pharmacy - PPC"]');
+}
+
+// Preserve the source HTML's noindex setting for this landing page only.
+// Remove this filter when the page is approved for search indexing.
+add_filter('wp_robots', static function ($robots) {
+  unset($robots['index']);
+  $robots['noindex'] = true;
+  return $robots;
+}, 99);
+// Yoast outputs its own robots tag when active.
+add_filter('wpseo_robots', static function ($robots) {
+  $robots = preg_replace('/(?<![a-z])(?:noindex|index)(?![a-z]),?\s*/i', '', $robots);
+  return 'noindex, ' . $robots;
+}, 99);
+?>
+<!doctype html>
+
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="<?php echo esc_url($hr_pharmacy_asset_base . 'product-tour-poster.jpg'); ?>">
+
+  <?php wp_head(); ?>
+</head>
+
+<body <?php body_class('hr-pharmacy-landing'); ?>>
+  <?php wp_body_open(); ?>
+  <style>
+    :root {
+      --navy: #1A5692;
+      --navy-dark: #123E6B;
+      --sky: #E3F2FD;
+      --sky-2: #F4F9FE;
+      --green: #2E7D32;
+      --red: #C62828;
+      --text: #3E3D3D;
+      --muted: #5F6670;
+      --line: #D9E3EE;
+      --cta: #C2410C;
+      --cta-hover: #9A3412;
+      --white: #fff;
+      --ph: #B45309;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(18, 62, 107, .12);
+      --section: 80px;
+      --gap: 56px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--text);
+      font: 400 16px/1.6 Mulish, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased
+    }
+
+    img,
+    svg,
+    video {
+      max-width: 100%
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--navy-dark);
+      line-height: 1.2;
+      margin: 0 0 .5em;
+      text-wrap: balance
+    }
+
+    .sec-head p,
+    .feature-copy p {
+      text-wrap: pretty
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -.01em
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -.005em
+    }
+
+    h3 {
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      font-weight: 800
+    }
+
+    p {
+      margin: 0 0 1em
+    }
+
+    a {
+      color: var(--navy)
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px
+    }
+
+    section {
+      padding: var(--section) 0
+    }
+
+    .center {
+      text-align: center
+    }
+
+    .sec-head {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      text-align: center
+    }
+
+    .sec-head h2 {
+      margin-bottom: .4em
+    }
+
+    .sec-head p {
+      margin: 0
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      color: var(--muted)
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: .6rem
+    }
+
+    :focus-visible {
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px
+    }
+
+    .ph {
+      outline: 2px dashed var(--ph);
+      outline-offset: 2px;
+      background: #FFFBEB;
+      color: var(--ph);
+      border-radius: 4px;
+      padding: 0 4px
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .15s, border-color .15s
+    }
+
+    .btn-cta {
+      background: var(--cta);
+      color: #fff
+    }
+
+    .btn-cta:hover {
+      background: var(--cta-hover)
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--navy)
+    }
+
+    .btn-outline:hover {
+      background: var(--sky-2)
+    }
+
+    .link-demo {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: underline;
+      cursor: pointer
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: #fff
+    }
+
+    .site-header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .logo img {
+      display: block;
+      height: 54px;
+      width: auto
+    }
+
+    @media (max-width:720px) {
+      .logo img {
+        height: 46px
+      }
+    }
+
+    .logo-sub {
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .header-actions .btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: .95rem
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--sky-2), #fff);
+      padding: 56px 0 48px
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: var(--gap);
+      align-items: start
+    }
+
+    .hero-grid>* {
+      min-width: 0
+    }
+
+    .hero .sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 36em;
+      margin-bottom: 1.25em
+    }
+
+    .free-line {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: var(--text);
+      max-width: 36em;
+      margin: 0
+    }
+
+    .free-line svg {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      fill: var(--green)
+    }
+
+    .trust {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      font-size: .95rem
+    }
+
+    .trust li {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .trust svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--green)
+    }
+
+    .watch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      text-decoration: none
+    }
+
+    .watch-link span {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .watch-link svg {
+      width: 14px;
+      height: 14px;
+      fill: #fff;
+      margin-left: 2px
+    }
+
+    .watch-link:hover {
+      text-decoration: underline
+    }
+
+    /* Form */
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 24px
+    }
+
+    .form-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 4px
+    }
+
+    .form-card .hint {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 16px
+    }
+
+    .field {
+      margin-bottom: 16px
+    }
+
+    .field label,
+    .field legend {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: .95rem;
+      color: var(--text)
+    }
+
+    .field input[type=text],
+    .field input[type=tel] {
+      width: 100%;
+      height: 48px;
+      border: 1.5px solid #B8C6D6;
+      border-radius: 8px;
+      padding: 0 12px;
+      font: inherit;
+      color: var(--text);
+      background: #fff
+    }
+
+    .field input:focus {
+      border-color: var(--navy);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(26, 86, 146, .18)
+    }
+
+    .tel-wrap {
+      display: flex
+    }
+
+    .tel-wrap span {
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      border: 1.5px solid #B8C6D6;
+      border-right: 0;
+      border-radius: 8px 0 0 8px;
+      background: var(--sky-2);
+      font-weight: 700
+    }
+
+    .tel-wrap input {
+      border-radius: 0 8px 8px 0 !important
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .chips input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .chips label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin: 0;
+      padding: 8px 14px;
+      border: 1.5px solid #B8C6D6;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff
+    }
+
+    .chips input:checked+label {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff
+    }
+
+    .chips input:focus-visible+label {
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px
+    }
+
+    .err {
+      display: none;
+      color: var(--red);
+      font-size: .88rem;
+      font-weight: 700;
+      margin-top: 4px
+    }
+
+    .field.invalid .err {
+      display: block
+    }
+
+    .field.invalid input[type=text],
+    .field.invalid input[type=tel] {
+      border-color: var(--red)
+    }
+
+    .form-card .btn {
+      width: 100%
+    }
+
+    .consent {
+      font-size: .8rem;
+      color: var(--muted);
+      margin: 12px 0 0
+    }
+
+    .optin {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: .85rem;
+      margin-top: 10px;
+      color: var(--text)
+    }
+
+    .optin input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex: none
+    }
+
+    /* Product tour video */
+    .tour {
+      padding: 16px 0 var(--section)
+    }
+
+    .tour-frame {
+      max-width: 1040px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0F2236;
+      box-shadow: 0 2px 0 rgba(18, 62, 107, .04), 0 24px 60px rgba(18, 62, 107, .18);
+      border: 1px solid rgba(18, 62, 107, .10)
+    }
+
+    .tour-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1280/682;
+      background: #0F2236
+    }
+
+    .tour-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 20px;
+      margin-top: 28px
+    }
+
+    .tour-cta p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    /* Proof strip */
+    .proof {
+      padding: 44px 0 36px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fff
+    }
+
+    .logos-title {
+      margin: 0 0 20px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--muted)
+    }
+
+    .logo-marquee {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)
+    }
+
+    .logo-track {
+      display: flex;
+      width: max-content;
+      animation: logo-scroll 28s linear infinite
+    }
+
+    .logo-marquee:hover .logo-track {
+      animation-play-state: paused
+    }
+
+    .logo-set {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      padding-right: 56px
+    }
+
+    .logo-set img {
+      display: block;
+      width: 80px;
+      height: 80px;
+      object-fit: contain
+    }
+
+    @keyframes logo-scroll {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .logo-marquee {
+        -webkit-mask-image: none;
+        mask-image: none
+      }
+
+      .logo-track {
+        animation: none;
+        width: auto;
+        justify-content: center
+      }
+
+      .logo-set {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px 40px;
+        padding: 0
+      }
+
+      .logo-set[aria-hidden] {
+        display: none
+      }
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid #EEF2F6
+    }
+
+    .proof-grid strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--navy-dark);
+      font-weight: 800;
+      line-height: 1.2
+    }
+
+    .proof-grid span {
+      font-size: .92rem;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    /* Problems */
+    .problems {
+      background: var(--sky-2)
+    }
+
+    .pain-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto;
+      max-width: 760px;
+      display: grid;
+      gap: 12px
+    }
+
+    .pain-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-weight: 600;
+      text-align: left
+    }
+
+    .pain-list svg {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      fill: var(--red);
+      margin-top: 1px
+    }
+
+    /* Feature blocks */
+    /* Zig-zag features: text and screenshot side by side (screenshot ~600px), switching sides each row. */
+    .features {
+      display: grid;
+      gap: 96px
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 56px;
+      align-items: center
+    }
+
+    .feature:nth-child(even) {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr)
+    }
+
+    .feature:nth-child(even) .feature-head {
+      order: 2
+    }
+
+    .feature-head {
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    .feature-copy h3 {
+      margin-bottom: .4em
+    }
+
+    .feature-copy p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0
+    }
+
+    .feature-points .ticks {
+      margin: 0
+    }
+
+    .feature-points .plan-note {
+      margin-top: 14px
+    }
+
+    .feature-visual img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    /* The screenshots carry no shadow of their own: this one follows the outline of each window and phone. */
+    .feature-visual img {
+      filter: drop-shadow(0 12px 22px rgba(18, 52, 90, .13)) drop-shadow(0 2px 4px rgba(18, 52, 90, .06))
+    }
+
+    .plan-note {
+      display: inline-block;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--sky);
+      border-radius: 6px;
+      padding: 3px 10px
+    }
+
+    .ticks {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.1em
+    }
+
+    .ticks li {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 8px;
+      font-weight: 600
+    }
+
+    .ticks li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z'/%3E%3C/svg%3E") center/14px no-repeat
+    }
+
+    .also-wrap {
+      margin-top: 88px;
+      padding-top: 48px;
+      border-top: 1px solid var(--line)
+    }
+
+    .also-wrap h3 {
+      text-align: center;
+      margin-bottom: 20px
+    }
+
+    .also {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px
+    }
+
+    .also div {
+      background: var(--sky-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 12px;
+      font-weight: 700;
+      font-size: .95rem;
+      text-align: center
+    }
+
+    /* Internet */
+    .internet {
+      background: var(--navy-dark);
+      color: #E8F1FB
+    }
+
+    .internet h2 {
+      color: #fff
+    }
+
+    .internet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+      align-items: center
+    }
+
+    .internet-grid>* {
+      min-width: 0
+    }
+
+    .internet-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px
+    }
+
+    .internet-points li {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 10px;
+      padding: 14px 16px
+    }
+
+    .internet-points strong {
+      color: #fff;
+      display: block
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      counter-reset: s
+    }
+
+    .step {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative
+    }
+
+    .step::before {
+      counter-increment: s;
+      content: counter(s);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 12px
+    }
+
+    .step h3 {
+      font-size: 1.15rem
+    }
+
+    .step p {
+      color: var(--muted);
+      margin: 0
+    }
+
+    /* Testimonials */
+    .testi {
+      background: var(--sky-2)
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px
+    }
+
+    .testi-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 0 rgba(18, 62, 107, .03)
+    }
+
+    .testi-card blockquote {
+      margin: 0 0 20px;
+      flex: 1;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: var(--text)
+    }
+
+    .testi-card blockquote::before {
+      content: "“";
+      display: block;
+      font-size: 2.6rem;
+      line-height: .8;
+      color: var(--navy);
+      opacity: .35;
+      margin-bottom: 6px
+    }
+
+    .testi-card .who {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid #EEF2F6
+    }
+
+    .testi-card .who b {
+      color: var(--navy-dark)
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: .95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none
+    }
+
+    .testi-card small {
+      display: block;
+      color: var(--muted)
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+      max-width: 980px;
+      margin: 0 auto
+    }
+
+    .yearly {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 6px 0 14px;
+      min-height: 2.9em
+    }
+
+    .ent {
+      max-width: 980px;
+      margin: 24px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 32px;
+      background: var(--sky-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 24px
+    }
+
+    .ent h3 {
+      font-size: 1.15rem;
+      margin: 0 0 4px
+    }
+
+    .ent p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 600px
+    }
+
+    .ent .btn {
+      flex: none
+    }
+
+    .plan {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      background: #fff
+    }
+
+    .plan.popular {
+      border: 2px solid var(--navy);
+      box-shadow: var(--shadow);
+      position: relative
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap
+    }
+
+    .plan h3 {
+      margin-bottom: 4px;
+      font-size: 1.2rem
+    }
+
+    .price {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.2
+    }
+
+    .price small {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--muted)
+    }
+
+    .plan ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      flex: 1
+    }
+
+    .plan li {
+      padding: 6px 0 6px 24px;
+      position: relative;
+      font-size: .94rem;
+      border-bottom: 1px solid #F0F4F8
+    }
+
+    .plan li::before {
+      content: "✓";
+      position: absolute;
+      left: 2px;
+      color: var(--green);
+      font-weight: 800
+    }
+
+    .plan .btn {
+      width: 100%;
+      font-size: 1rem
+    }
+
+    .pricing-foot {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    .pricing-foot p {
+      margin: 0 0 4px
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 820px;
+      margin: 0 auto
+    }
+
+    .faq details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #fff
+    }
+
+    .faq summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 16px 48px 16px 18px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      position: relative
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none
+    }
+
+    .faq summary::after {
+      content: "+";
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      font-size: 1.5rem;
+      color: var(--navy)
+    }
+
+    .faq details[open] summary::after {
+      content: "−"
+    }
+
+    .faq details p {
+      padding: 0 18px 16px;
+      margin: 0;
+      color: var(--muted)
+    }
+
+    /* Final CTA */
+    .final {
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+      color: #E8F1FB;
+      text-align: center
+    }
+
+    .final h2 {
+      color: #fff
+    }
+
+    .final .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 24px 0 14px
+    }
+
+    .final .link-demo {
+      color: #fff
+    }
+
+    .final .ph {
+      color: #FDE68A;
+      background: transparent;
+      outline-color: #FDE68A
+    }
+
+    footer {
+      padding: 24px 0;
+      font-size: .88rem;
+      color: var(--muted);
+      text-align: center
+    }
+
+    footer a {
+      color: var(--muted);
+      margin: 0 8px
+    }
+
+    /* Sticky mobile bar */
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: none;
+      gap: 8px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: #fff;
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, .08);
+      z-index: 20;
+      transform: translateY(110%);
+      transition: transform .2s
+    }
+
+    .sticky.show {
+      transform: none
+    }
+
+    .sticky .btn {
+      flex: 1;
+      min-height: 48px;
+      padding: 10px
+    }
+
+    @media (max-width:960px) {
+      :root {
+        --section: 64px;
+        --gap: 32px
+      }
+
+      .hero-grid,
+      .internet-grid {
+        grid-template-columns: 1fr
+      }
+
+      .feature,
+      .feature:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
+      .feature:nth-child(even) .feature-head {
+        order: 0
+      }
+
+      .feature-head {
+        max-width: 640px
+      }
+
+      .features {
+        gap: 72px
+      }
+
+      .pricing-grid {
+        gap: 14px
+      }
+
+      .proof-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .also {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media (max-width:720px) {
+      :root {
+        --section: 52px;
+        --gap: 24px
+      }
+
+      .hero {
+        padding: 28px 0 32px
+      }
+
+      .sec-head {
+        margin-bottom: 28px
+      }
+
+      .tour {
+        padding-top: 8px
+      }
+
+      .tour-frame {
+        border-radius: 12px
+      }
+
+      .features {
+        gap: 56px
+      }
+
+      .feature,
+      .feature:nth-child(even) {
+        gap: 20px
+      }
+
+      .also-wrap {
+        margin-top: 56px;
+        padding-top: 36px
+      }
+
+      .steps,
+      .testi-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr
+      }
+
+      .logo-set {
+        gap: 36px;
+        padding-right: 36px
+      }
+
+      .logo-set img {
+        width: 64px;
+        height: 64px
+      }
+
+      .logo-track {
+        animation-duration: 22s
+      }
+
+      .sticky {
+        display: flex
+      }
+
+      .pricing-grid .plan.popular {
+        margin-top: 8px
+      }
+
+      .ent {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .ent .btn {
+        width: 100%
+      }
+
+      .yearly {
+        min-height: 0
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      .sticky {
+        transition: none
+      }
+    }
+
+    /* CF7 hero and shared popup form. */
+    .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7 {
+      margin: 0
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-form>p {
+      margin: 0 0 16px
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 label {
+      font-family: inherit
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-form-control-wrap {
+      display: block
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 :is(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], select, textarea) {
+      width: 100%;
+      min-height: 48px;
+      border: 1.5px solid #B8C6D6;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--text);
+      background: #fff
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 textarea {
+      min-height: 100px;
+      resize: vertical
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 :is(input[type="submit"], button[type="submit"]) {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--cta);
+      color: #fff;
+      font: 800 1.05rem/1.2 Mulish, system-ui, sans-serif;
+      cursor: pointer
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 :is(input[type="submit"], button[type="submit"]):hover {
+      background: var(--cta-hover)
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-not-valid-tip {
+      font-size: .85rem
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-response-output {
+      margin: 16px 0 0;
+      padding: 10px;
+      font-size: .9rem
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-acceptance label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-cf7 .wpcf7-acceptance input {
+      flex: none;
+      margin-top: 5px
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-modal {
+      width: calc(100% - 32px);
+      max-width: 540px;
+      max-height: calc(100dvh - 48px);
+      margin: auto;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      overflow: auto;
+      overscroll-behavior: contain
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-modal::backdrop {
+      background: rgba(10, 30, 50, .65)
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-modal h2 {
+      padding-right: 36px;
+      font-size: 1.4rem
+    }
+
+    .hr-pharmacy-landing .hr-pharmacy-modal-close {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--sky-2);
+      color: var(--navy-dark);
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer
+    }
+
+    .hr-pharmacy-landing #hr-pharmacy-modal .hint {
+      font-size: .95rem;
+      color: var(--muted)
+    }
+
+    html.hr-pharmacy-modal-open,
+    html.hr-pharmacy-modal-open body {
+      overflow: hidden
+    }
+
+    @media(max-width:720px) {
+      .hr-pharmacy-landing #hr-pharmacy-modal {
+        padding: 24px 20px
+      }
+    }
+  </style>
+  <header class="site-header">
+    <div class="wrap">
+      <!-- Official Healthray logo from healthray.com. Not a link, so visitors stay on the page. -->
+      <div class="logo">
+        <img src="https://healthray.com/wp-content/uploads/2024/02/Healthray-Logo.svg" alt="Healthray" width="90" height="50">
+        <span class="logo-sub">Pharmacy</span>
+      </div>
+      <!-- The form is the only goal: no WhatsApp or phone links anywhere on this page. -->
+      <div class="header-actions">
+        <a class="btn btn-cta js-start" href="#start" data-cta="header_start">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">For medical stores &amp; chemists</span>
+          <h1 id="hero-title">Pharmacy Billing Software That Warns You Before Medicines Expire</h1>
+          <p class="sub" id="hero-sub">Make bills fast, keep your stock correct, and give your CA clean GST data. Works on computer, laptop or mobile.</p>
+          <p class="free-line">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z" />
+            </svg>
+            <span>Free forever: 10 bills a month, 1 user. No card needed. No auto payment.</span>
+          </p>
+          <ul class="trust">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z" />
+              </svg>Trusted by 2000+ pharmacies across India</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z" />
+              </svg>24×7 support</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z" />
+              </svg>Old data moved free</li>
+          </ul>
+          <a class="watch-link" href="#tour"><span><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg></span>Watch the 1-minute video</a>
+        </div>
+
+        <!-- ============ FORM ============ -->
+        <div class="form-card" id="start">
+          <h2 id="form-title">Start free today</h2>
+          <p class="hint" id="form-hint">Takes 30 seconds. We'll help you set up and move your old data free.</p>
+          <div id="hr-pharmacy-form-home">
+            <div id="hr-pharmacy-cf7">
+              <?php if ($hr_pharmacy_cf7) : ?>
+                <?php echo $hr_pharmacy_cf7; // Trusted output generated by the CF7 shortcode. 
+                ?>
+              <?php else : ?>
+                <p role="alert">Please activate Contact Form 7 to display the Pharmacy - PPC form.</p>
+              <?php endif; ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT TOUR VIDEO (right after the hero) ============ -->
+    <section class="tour" id="tour" aria-labelledby="tour-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">1-minute video</span>
+          <h2 id="tour-title">See how it works in 1 minute</h2>
+          <p class="lead">Watch a bill being made and sent on WhatsApp, a purchase being added, and the expiry list. This is the real software.</p>
+        </div>
+        <div class="tour-frame">
+          <!-- No audio track and no controls: plays by itself when scrolled into view, pauses when out of view. -->
+          <video id="tour-video" width="1280" height="682" muted playsinline loop disablepictureinpicture preload="metadata"
+            poster="<?php echo esc_url($hr_pharmacy_asset_base . 'product-tour-poster.jpg'); ?>" aria-label="One-minute product tour of Healthray Pharmacy">
+            <source src="<?php echo esc_url($hr_pharmacy_asset_base . 'product-tour.mp4'); ?>" type="video/mp4">
+          </video>
+        </div>
+        <div class="tour-cta">
+          <p>Want this for your medical store?</p>
+          <a class="btn btn-cta js-start" href="#start" data-cta="tour_start">Start free</a>
+          <button type="button" class="link-demo js-demo" data-cta="tour_demo">or book a free demo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROOF STRIP ============ -->
+    <div class="proof">
+      <div class="wrap">
+        <p class="logos-title">2,000+ pharmacies use Healthray</p>
+        <!-- Customer logos, served from healthray.com (same files as the free-pharmacy-software page) -->
+        <!-- Scrolls right to left in a loop; the second set is a copy so the loop has no gap. Pauses on hover. -->
+        <div class="logo-marquee">
+          <div class="logo-track">
+            <div class="logo-set">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Universal-Pharmacy-Healthray.webp" alt="Universal Pharmacy" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Beladiya-Pharmacy-Healthray.webp" alt="Beladiya Pharmacy" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Satva-Pharmacy-Healthray.webp" alt="Satva Pharmacy" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/shushrusha-Pharmacy-Healthray.webp" alt="Shushrusha Pharmacy" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Raaz-Pharmacy-Healthray.webp" alt="Raaz Pharmacy" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Om-Pharmacy-Healthray.webp" alt="Om Pharmacy" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Naritva-Pharmacy-Healthray.webp" alt="Naritva Pharmacy" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Radient-Pharmacy-Healthray.webp" alt="Radient Pharmacy" width="150" height="150" loading="lazy">
+            </div>
+            <div class="logo-set" aria-hidden="true">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Universal-Pharmacy-Healthray.webp" alt="" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Beladiya-Pharmacy-Healthray.webp" alt="" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Satva-Pharmacy-Healthray.webp" alt="" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/shushrusha-Pharmacy-Healthray.webp" alt="" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Raaz-Pharmacy-Healthray.webp" alt="" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Om-Pharmacy-Healthray.webp" alt="" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Naritva-Pharmacy-Healthray.webp" alt="" width="150" height="150" loading="lazy">
+              <img src="https://healthray.com/wp-content/uploads/2024/02/Radient-Pharmacy-Healthray.webp" alt="" width="150" height="150" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap proof-grid">
+        <div><strong>24×7</strong><span>support</span></div>
+        <div><strong>Free</strong><span>old data transfer</span></div>
+        <div><strong>144</strong><span>staff controls</span></div>
+        <div><strong>₹0</strong><span>to start</span></div>
+      </div>
+    </div>
+
+    <!-- ============ PROBLEMS ============ -->
+    <section class="problems">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Does this happen at your counter?</h2>
+        </div>
+        <ul class="pain-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z" />
+            </svg>Expired stock is found too late, and the company won't take it back.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z" />
+            </svg>The software hangs at 8 pm when 5 customers are waiting.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z" />
+            </svg>Hours go in purchase entry of distributor bills.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z" />
+            </svg>Your CA keeps asking for the same GST data again.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z" />
+            </svg>You don't know what discount and udhaar your staff are giving.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features">
+      <div class="wrap">
+        <div class="sec-head"><span class="eyebrow">What you get</span>
+          <h2>Everything your counter needs, in one place</h2>
+        </div>
+
+        <div class="features">
+          <!-- 1 Billing -->
+          <div class="feature">
+            <div class="feature-head">
+              <div class="feature-copy">
+                <span class="eyebrow">Billing</span>
+                <h3>Fast billing, even when the counter is full</h3>
+                <p>Find any medicine by name, salt or barcode. Sell a full strip or loose tablets, and the price is calculated for you.</p>
+              </div>
+              <div class="feature-points">
+                <ul class="ticks">
+                  <li>Prints on your A4, A5 or thermal printer</li>
+                  <li>Your logo, DL and GST numbers on every bill</li>
+                  <li>Bill sent to the customer on WhatsApp</li>
+                </ul>
+              </div>
+            </div>
+            <div class="feature-visual">
+              <img src="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-billing-650.webp'); ?>" srcset="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-billing-650.webp'); ?> 650w, <?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-billing-1300.webp'); ?> 1300w"
+                sizes="(max-width: 960px) calc(100vw - 32px), 600px" width="650" height="491" loading="lazy" decoding="async"
+                alt="Healthray Pharmacy sale screen with four items billed for ₹229, and the customer's WhatsApp showing the bill PDF with a thank-you message">
+            </div>
+          </div>
+
+          <!-- 2 Expiry & stock alerts -->
+          <div class="feature">
+            <div class="feature-head">
+              <div class="feature-copy">
+                <span class="eyebrow">Expiry &amp; stock alerts</span>
+                <h3>Catch near-expiry stock before it becomes a loss</h3>
+                <p>See near-expiry stock batch-wise with party name, so you can send it for expiry return on time. The list comes to your WhatsApp by itself.</p>
+              </div>
+              <div class="feature-points">
+                <ul class="ticks">
+                  <li>Alert when an expired batch is billed</li>
+                  <li>Near-expiry list with party name</li>
+                  <li>Shortage list daily, expiry list monthly, on WhatsApp</li>
+                </ul>
+              </div>
+            </div>
+            <div class="feature-visual">
+              <img src="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-expiry-650.webp'); ?>" srcset="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-expiry-650.webp'); ?> 650w, <?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-expiry-1300.webp'); ?> 1300w"
+                sizes="(max-width: 960px) calc(100vw - 32px), 600px" width="650" height="475" loading="lazy" decoding="async"
+                alt="Healthray dashboard with the Stock Expiry list, and a phone showing the Stock Expiry and Stock Alert reports received on WhatsApp">
+            </div>
+          </div>
+
+          <!-- 3 Purchase -->
+          <div class="feature">
+            <div class="feature-head">
+              <div class="feature-copy">
+                <span class="eyebrow">Purchase entry</span>
+                <h3>Upload the distributor bill. No typing.</h3>
+                <p>Take a photo of the bill, or upload the PDF or CSV. Batch, expiry, MRP, PTR and scheme (free qty) are filled in for you.</p>
+              </div>
+              <div class="feature-points">
+                <ul class="ticks">
+                  <li>PDF, photo or CSV from your distributor</li>
+                  <li>See if your margin went up ▲ or down ▼ from last time</li>
+                  <li>Bill total and GST calculated for you</li>
+                </ul>
+                <span class="plan-note">Photo/PDF upload on paid plans</span>
+              </div>
+            </div>
+            <div class="feature-visual">
+              <img src="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-purchase-650.webp'); ?>" srcset="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-purchase-650.webp'); ?> 650w, <?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-purchase-1300.webp'); ?> 1300w"
+                sizes="(max-width: 960px) calc(100vw - 32px), 600px" width="650" height="509" loading="lazy" decoding="async"
+                alt="Upload Purchase PDF/Image window showing a photo of a distributor's bill, over the purchase entry filled with the same five items and margin change arrows">
+            </div>
+          </div>
+
+          <!-- 4 GST -->
+          <div class="feature">
+            <div class="feature-head">
+              <div class="feature-copy">
+                <span class="eyebrow">GST &amp; accounts</span>
+                <h3>GST data for your CA in one click</h3>
+                <p>Every bill has the HSN code and GST. Click GSTR-1, GSTR-2B or GSTR-3B and send your CA an Excel file.</p>
+              </div>
+              <div class="feature-points">
+                <ul class="ticks">
+                  <li>HSN summary with CGST and SGST</li>
+                  <li>Tax report by bill or by date</li>
+                </ul>
+                <span class="plan-note">GST report in Basic plan and above</span>
+              </div>
+            </div>
+            <div class="feature-visual">
+              <img src="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-gst-650.webp'); ?>" srcset="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-gst-650.webp'); ?> 650w, <?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-gst-1300.webp'); ?> 1300w"
+                sizes="(max-width: 960px) calc(100vw - 32px), 600px" width="650" height="524" loading="lazy" decoding="async"
+                alt="Healthray GST Report with the cursor on the GSTR1 export button, and the exported file open in Excel on the HSN summary sheet">
+            </div>
+          </div>
+
+          <!-- 5 Staff + owner view -->
+          <div class="feature">
+            <div class="feature-head">
+              <div class="feature-copy">
+                <span class="eyebrow">Staff control</span>
+                <h3>Your staff, your rules</h3>
+                <p>Give each staff their own login and choose what they can see or change. Every bill and change is saved, and you get the day's collection on WhatsApp every night.</p>
+              </div>
+              <div class="feature-points">
+                <ul class="ticks">
+                  <li>Hide profit, stop discount changes, lock bill date</li>
+                  <li>See who did what, and when</li>
+                  <li>Cash, UPI, card and udhaar totals on WhatsApp</li>
+                </ul>
+              </div>
+            </div>
+            <div class="feature-visual">
+              <img src="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-staff-650.webp'); ?>" srcset="<?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-staff-650.webp'); ?> 650w, <?php echo esc_url($hr_pharmacy_asset_base . 'v5-feature-staff-1300.webp'); ?> 1300w"
+                sizes="(max-width: 960px) calc(100vw - 32px), 600px" width="650" height="480" loading="lazy" decoding="async"
+                alt="Role permissions for Counter Staff with View Profit and Edit Discount turned off, the activity log, and the owner's WhatsApp with the nightly collection report">
+            </div>
+          </div>
+        </div>
+
+        <div class="also-wrap">
+          <h3>Also included</h3>
+          <div class="also">
+            <div>Ready medicine list</div>
+            <div>H1 register</div>
+            <div>Barcode &amp; shelf labels</div>
+            <div>Dose stickers</div>
+            <div>Medicine refill reminders</div>
+            <div>Loyalty points</div>
+            <div>Online orders</div>
+            <div>Many stores in one account</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTERNET QUESTION ============ -->
+    <section class="internet" id="internet">
+      <div class="wrap internet-grid">
+        <div>
+          <span class="eyebrow" style="color:#9CC3EA">Every chemist asks this</span>
+          <h2>“What if the internet goes down?”</h2>
+          <p style="margin:0">Healthray Pharmacy works online, so you need internet. Here is why medical stores are fine with it:</p>
+        </div>
+        <ul class="internet-points">
+          <li><strong>Works on any device</strong>Use it on your counter computer, laptop or mobile. If Wi-Fi stops, use your phone's hotspot.</li>
+          <li><strong>Your data is safe</strong>Data is saved online, so a broken computer or a virus can't delete it.</li>
+          <li><strong>Help any time</strong>Our team is available 24×7.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO START ============ -->
+    <section style="background:var(--sky-2)">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Start in 3 easy steps</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>Start free</h3>
+            <p>Fill a short form. No card needed.</p>
+          </div>
+          <div class="step">
+            <h3>We move your old data free</h3>
+            <p>Medicines, stock, suppliers and customers from your old software or Excel.</p>
+          </div>
+          <div class="step">
+            <h3>Start billing</h3>
+            <p>Our team sets up your printer and bill format. Then start billing. Help is there 24×7.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS (placeholders: use only real customers' exact words, with permission) ============ -->
+    <section class="testi">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>What chemists say</h2>
+        </div>
+        <!-- DUMMY testimonials for layout review only. Replace with real customers' exact words (with permission) before launch. -->
+        <div class="testi-grid">
+          <figure class="testi-card" style="margin:0">
+            <blockquote>We moved from our old software in one evening. All medicines and party outstanding were shifted, and billing is fast even at 9 pm.</blockquote>
+            <figcaption class="who"><span class="avatar" aria-hidden="true">RP</span><span><b>Rakesh Patel</b><small>Shree Ram Medical Store, Ahmedabad</small></span></figcaption>
+          </figure>
+          <figure class="testi-card" style="margin:0">
+            <blockquote>We opened our medical store this year and started on the free plan. GST bills and the medicine list were ready from the first day.</blockquote>
+            <figcaption class="who"><span class="avatar" aria-hidden="true">NS</span><span><b>Neha Sharma</b><small>Sharma Medicos, Jaipur</small></span></figcaption>
+          </figure>
+          <figure class="testi-card" style="margin:0">
+            <blockquote>I run two stores and can't be at both counters. The 9:30 pm WhatsApp report tells me cash, UPI and udhaar for the day.</blockquote>
+            <figcaption class="who"><span class="avatar" aria-hidden="true">IS</span><span><b>Imran Shaikh</b><small>Care Plus Pharmacy, Pune</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="pricing">
+      <div class="wrap">
+        <div class="sec-head"><span class="eyebrow">Pricing</span>
+          <h2>Simple plans for every medical store</h2>
+          <p class="lead">Start free. Upgrade only when you need more bills or users.</p>
+        </div>
+        <!-- Monthly price is the yearly price ÷ 12 (as shown in the app's own pricing). The yearly amount and GST stay right under it. -->
+        <div class="pricing-grid">
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">₹0 <small>/month</small></div>
+            <div class="yearly">Free forever. No card needed.</div>
+            <ul>
+              <li>10 bills a month</li>
+              <li>1 user</li>
+              <li>Sales &amp; purchase</li>
+              <li>Basic reports</li>
+            </ul>
+            <a class="btn btn-cta js-start" href="#start" data-cta="pricing_free">Start free</a>
+          </div>
+          <div class="plan">
+            <h3>Basic</h3>
+            <div class="price">₹417 <small>/month</small></div>
+            <div class="yearly">Paid yearly: ₹4,999 + 18% GST<br>(₹5,899 a year)</div>
+            <ul>
+              <li>Unlimited bills</li>
+              <li>3 users</li>
+              <li>GST report &amp; vouchers</li>
+              <li>Label print &amp; CSV import</li>
+              <li>Staff roles</li>
+            </ul>
+            <a class="btn btn-outline js-start" href="#start" data-cta="pricing_basic">Start free &amp; upgrade</a>
+          </div>
+          <div class="plan popular">
+            <span class="badge">Popular</span>
+            <h3>Advance</h3>
+            <div class="price">₹833 <small>/month</small></div>
+            <div class="yearly">Paid yearly: ₹9,999 + 18% GST<br>(₹11,799 a year)</div>
+            <ul>
+              <li>Everything in Basic</li>
+              <li>10 users</li>
+              <li>Purchase orders &amp; reorder</li>
+              <li>Discount approval &amp; bill lock</li>
+              <li>Activity report</li>
+              <li>Expense tracking</li>
+            </ul>
+            <a class="btn btn-cta js-start" href="#start" data-cta="pricing_advance">Start free &amp; upgrade</a>
+          </div>
+        </div>
+
+        <!-- Enterprise is not a price card: big stores and chains book a demo instead. -->
+        <div class="ent">
+          <div>
+            <h3>Have more than one medical store?</h3>
+            <p>Ask about the Enterprise plan: unlimited users and bills, manage all your stores from one place, Tally export and faster support.</p>
+          </div>
+          <a class="btn btn-outline js-demo" href="#start" data-cta="pricing_enterprise">Book a free demo</a>
+        </div>
+
+        <div class="pricing-foot">
+          <p>We move your old data free, and help is there 24×7. 3-year and 5-year plans also available.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section style="background:var(--sky-2)" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Questions chemists ask us</h2>
+        </div>
+        <div class="faq">
+          <details name="hr-pharmacy-faq" open>
+            <summary>What if the internet goes down?</summary>
+            <p>Healthray Pharmacy works online, so you need internet. It works on any computer, laptop or mobile, so if Wi-Fi stops you can use your phone's hotspot. Your data stays safe online even if a computer breaks, and our team is available 24×7.</p>
+          </details>
+          <details name="hr-pharmacy-faq">
+            <summary>Is the free plan really free?</summary>
+            <p>Yes. 10 bills a month and 1 user, with no time limit. No card needed, no auto payment. Upgrade only if you want to.</p>
+          </details>
+          <details name="hr-pharmacy-faq">
+            <summary>Can you move my data from my current software?</summary>
+            <p>Yes, free. Our team moves your medicines, stock, suppliers and customers from your old software or Excel, so everything is ready from day one.</p>
+          </details>
+          <details name="hr-pharmacy-faq">
+            <summary>Is my data safe?</summary>
+            <p>Your data is saved online, not on one computer, so a broken computer or theft can't delete it. Each staff member sees only what you allow, and every change is saved.</p>
+          </details>
+          <details name="hr-pharmacy-faq">
+            <summary>Does it have a medicine list?</summary>
+            <p>Yes, a ready medicine list is included, so you can start billing straight away. You can add your own items any time.</p>
+          </details>
+          <details name="hr-pharmacy-faq">
+            <summary>Will it print on my printer?</summary>
+            <p>Yes. It prints A4, A5 and 80 mm thermal bills, with GST invoice layouts, your logo, and your DL and GST numbers.</p>
+          </details>
+          <details name="hr-pharmacy-faq">
+            <summary>How long will my staff take to learn it?</summary>
+            <p>It's easy: type a few letters, pick the medicine, press Enter. Search by name, salt or barcode. Our team is one call away while your staff learn.</p>
+          </details>
+          <details name="hr-pharmacy-faq">
+            <summary>What support do I get?</summary>
+            <p>24×7 help on phone, even in the evening and on Sunday.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final">
+      <div class="wrap">
+        <h2>Try it free in your medical store</h2>
+        <p style="margin:0">10 free bills a month, forever. No card. We'll move your old data free.</p>
+        <div class="btns">
+          <a class="btn btn-cta js-start" href="#start" data-cta="final_start">Start free</a>
+        </div>
+        <p style="margin:0">Want to talk first? <button type="button" class="link-demo js-demo" data-cta="final_demo">Book a free demo</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © <span id="yr">2026</span> Healthray Technologies Pvt. Ltd. ·
+      <a href="https://healthray.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://healthray.com/terms-and-conditions/" target="_blank" rel="noopener">Terms</a>
+      <a href="https://healthray.com/contact-us/" target="_blank" rel="noopener">Contact</a>
+    </div>
+  </footer>
+
+  <div class="sticky" id="sticky" aria-hidden="true">
+    <a class="btn btn-cta js-start" href="#start" data-cta="sticky_start" tabindex="-1">Start free</a>
+  </div>
+
+  <!-- A single live CF7 form moves here while the popup is open. -->
+  <dialog id="hr-pharmacy-modal" aria-labelledby="hr-pharmacy-modal-title" aria-describedby="hr-pharmacy-modal-hint">
+    <button type="button" class="hr-pharmacy-modal-close" aria-label="Close form">×</button>
+    <h2 id="hr-pharmacy-modal-title">Start free today</h2>
+    <p class="hint" id="hr-pharmacy-modal-hint">Fill in your details. Our team will help you get started.</p>
+    <div id="hr-pharmacy-modal-slot"></div>
+  </dialog>
+
+  <script>
+    (function() {
+      'use strict';
+      /* ===== Headline variants for message match (?v=a|b|c|d|hi) ===== */
+      var VARIANTS = {
+        a: {
+          h: 'Pharmacy Billing Software That Warns You Before Medicines Expire'
+        },
+        b: {
+          h: 'Medical Store Billing, Stock and GST in One Place'
+        },
+        c: {
+          h: 'Free Pharmacy Billing Software for Your Medical Store'
+        },
+        d: {
+          h: 'Switching Pharmacy Software? We Move Your Data Free',
+          s: 'We move your old data free. 24×7 help and a clear yearly price. Fast billing, expiry alerts and GST data for your CA.'
+        },
+        hi: {
+          h: 'Medical Store ki Billing, Stock aur Expiry, Ek Hi Software Mein',
+          s: 'Counter par fast billing, expiry se pehle alert, aur CA ke liye saaf GST data. Kisi bhi PC, laptop ya phone par chalta hai.'
+        }
+      };
+      var params = new URLSearchParams(location.search);
+      var v = (params.get('v') || 'a').toLowerCase();
+      if (!VARIANTS[v]) v = 'a';
+      document.getElementById('hero-title').textContent = VARIANTS[v].h;
+      if (VARIANTS[v].s) document.getElementById('hero-sub').textContent = VARIANTS[v].s;
+
+      window.dataLayer = window.dataLayer || [];
+
+      function track(event, data) {
+        dataLayer.push(Object.assign({
+          event: event,
+          segment: 'retail',
+          variant: v
+        }, data || {}));
+      }
+      var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ===== Contact Form 7 and shared form popup ===== */
+      var formHost = document.getElementById('hr-pharmacy-cf7');
+      var formHome = document.getElementById('hr-pharmacy-form-home');
+      var dialog = document.getElementById('hr-pharmacy-modal');
+      var modalSlot = document.getElementById('hr-pharmacy-modal-slot');
+      var previousFocus = null;
+
+      function setTracking(mode, loc) {
+        var values = {
+          variant: v,
+          cta_type: mode,
+          cta_location: loc || ''
+        };
+        ['gclid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function(k) {
+          var val = params.get(k);
+          if (val) values[k] = val.slice(0, 200);
+        });
+        // Populate existing CF7 hidden tags; mail tags remain controlled in CF7 admin.
+        formHost.querySelectorAll('input[type="hidden"]').forEach(function(input) {
+          var key = input.name.replace(/_cf7$/, '');
+          if (Object.prototype.hasOwnProperty.call(values, key)) input.value = values[key];
+        });
+      }
+      setTracking('start_free', 'hero');
+
+      function openForm(e, mode, loc) {
+        e.preventDefault();
+        previousFocus = e.currentTarget;
+        var demo = mode === 'demo';
+        document.getElementById('hr-pharmacy-modal-title').textContent = demo ? 'Book a free demo' : 'Start free today';
+        document.getElementById('hr-pharmacy-modal-hint').textContent = demo ? "Fill in your details. We'll call to arrange your free demo." : 'Fill in your details. Our team will help you get started.';
+        setTracking(mode, loc);
+        track('cta_click', {
+          cta_type: mode,
+          cta_location: loc
+        });
+        // Keep the initialized CF7 DOM intact, including validation and entered values.
+        if (typeof dialog.showModal !== 'function') {
+          document.getElementById('start').scrollIntoView({
+            behavior: reduceMotion ? 'auto' : 'smooth'
+          });
+          return;
+        }
+        modalSlot.appendChild(formHost);
+        dialog.showModal();
+        document.documentElement.classList.add('hr-pharmacy-modal-open');
+        var first = formHost.querySelector('input:not([type="hidden"]):not([type="submit"]):not([disabled]),select,textarea');
+        if (first) first.focus({
+          preventScroll: true
+        });
+      }
+      document.querySelectorAll('.js-start,.js-demo').forEach(function(el) {
+        el.setAttribute('aria-haspopup', 'dialog');
+        el.setAttribute('aria-controls', 'hr-pharmacy-modal');
+        el.addEventListener('click', function(e) {
+          openForm(e, el.classList.contains('js-demo') ? 'demo' : 'start_free', el.dataset.cta);
+        });
+      });
+      dialog.querySelector('.hr-pharmacy-modal-close').addEventListener('click', function() {
+        dialog.close();
+      });
+      dialog.addEventListener('click', function(e) {
+        if (e.target !== dialog) return;
+        var r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+      });
+      // Native dialog handles Escape and traps focus; restore the form and trigger on close.
+      dialog.addEventListener('close', function() {
+        formHome.appendChild(formHost);
+        setTracking('start_free', 'hero');
+        document.documentElement.classList.remove('hr-pharmacy-modal-open');
+        if (previousFocus) previousFocus.focus({
+          preventScroll: true
+        });
+      });
+      var started = false;
+      formHost.addEventListener('input', function() {
+        if (!started) {
+          started = true;
+          track('form_start');
+        }
+      });
+      formHost.addEventListener('wpcf7mailsent', function() {
+        track('form_success', {
+          form: 'pharmacy_ppc'
+        });
+      });
+      // CF7 owns submission, validation, mail delivery and response messages.
+
+      /* ===== FAQ accordion: first open, only one expanded at a time ===== */
+      var faqItems = document.querySelectorAll('.hr-pharmacy-landing #faq .faq details');
+      faqItems.forEach(function(item) {
+        // Fallback for browsers without exclusive details-name grouping.
+        item.addEventListener('toggle', function() {
+          if (!item.open) return;
+          faqItems.forEach(function(other) {
+            if (other !== item) other.open = false;
+          });
+        });
+      });
+
+      /* ===== Scroll-driven UI: sticky mobile bar + tour video ===== */
+      var sticky = document.getElementById('sticky');
+      var heroForm = document.getElementById('start');
+      var tour = document.getElementById('tour-video');
+      var stickyShown = false,
+        ticking = false,
+        tourStarted = false,
+        tourDone = false;
+
+      function inView(el, share) {
+        var r = el.getBoundingClientRect();
+        var visible = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+        return visible > r.height * share;
+      }
+
+      function onScroll() {
+        ticking = false;
+        var r = heroForm.getBoundingClientRect();
+        var show = r.bottom < 0 || r.top > innerHeight;
+        if (show !== stickyShown) {
+          stickyShown = show;
+          sticky.classList.toggle('show', show);
+          sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+          sticky.querySelectorAll('a').forEach(function(a) {
+            a.tabIndex = show ? 0 : -1;
+          });
+        }
+        // The tour has no sound and no controls: play it while at least a third of it is on screen.
+        if (inView(tour, .35)) {
+          if (tour.paused) tour.play().catch(function() {});
+        } else if (!tour.paused) {
+          tour.pause();
+        }
+      }
+      addEventListener('scroll', function() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      }, {
+        passive: true
+      });
+      addEventListener('resize', onScroll);
+      onScroll();
+
+      tour.addEventListener('play', function() {
+        if (!tourStarted) {
+          tourStarted = true;
+          track('video_start', {
+            video: 'product_tour'
+          });
+        }
+      });
+      tour.addEventListener('timeupdate', function() {
+        if (!tourDone && tour.duration && tour.currentTime > tour.duration - 1) {
+          tourDone = true;
+          track('video_complete', {
+            video: 'product_tour'
+          });
+        }
+      });
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    })();
+  </script>
+  <?php wp_footer(); ?>
+</body>

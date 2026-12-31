@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'codeinwp/redirection-for-contact-form-7',
-        'pretty_version' => 'v3.2.20',
-        'version' => '3.2.20.0',
-        'reference' => '37754077d56122e83a88c51c4105b81c81e49d62',
+        'pretty_version' => 'v3.2.21',
+        'version' => '3.2.21.0',
+        'reference' => '22dc0cca9aa17c6452243dd3e6d0d9ff577efae8',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'codeinwp/redirection-for-contact-form-7' => array(
-            'pretty_version' => 'v3.2.20',
-            'version' => '3.2.20.0',
-            'reference' => '37754077d56122e83a88c51c4105b81c81e49d62',
+            'pretty_version' => 'v3.2.21',
+            'version' => '3.2.21.0',
+            'reference' => '22dc0cca9aa17c6452243dd3e6d0d9ff577efae8',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

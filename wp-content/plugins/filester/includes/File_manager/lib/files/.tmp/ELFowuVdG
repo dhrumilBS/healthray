@@ -1,0 +1,1661 @@
+<?php
+
+/**
+ * Template Name: Healthray HMS - Meta Ads
+ * Template Post Type: page
+ *
+ * Meta / Instagram landing page for hospital management software.
+ * One goal: the free demo form. Every button says "Book free demo" and opens the same 2-step form.
+ * Setup steps are in README-developer.md.
+ */
+defined('ABSPATH') || exit;
+
+// 1. Contact Form 7 form "PPC Form".
+$hr_hms_cf7_id    = '11eec7d';
+$hr_hms_cf7_title = 'PPC Form';
+
+// 2. Phone and WhatsApp shown on the page. CONFIRM before launch.
+$hr_phone_display = '+91 97148 74435';
+$hr_phone_tel     = '+919714874435';
+$hr_whatsapp      = '919714874435';
+
+// 3. Hosted files (the same files the Google PPC page /ppc/hms-google/ uses)
+$hr_ppc         = 'https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/';
+$hr_walk_video  = 'https://healthray.com/wp-content/uploads/2026/10/healthray-walkthrough.mp4';
+
+$hr_hms_cf7 = '';
+if ($hr_hms_cf7_id && shortcode_exists('contact-form-7')) {
+  if (function_exists('wpcf7_enqueue_styles')) {
+    wpcf7_enqueue_styles();
+  }
+  if (function_exists('wpcf7_enqueue_scripts')) {
+    wpcf7_enqueue_scripts();
+  }
+  $hr_hms_cf7 = do_shortcode('[contact-form-7 id="' . esc_attr($hr_hms_cf7_id) . '" title="' . esc_attr($hr_hms_cf7_title) . '"]');
+}
+
+?>
+<!doctype html>
+<html <?php language_attributes(); ?>>
+
+<head>
+  <meta charset="<?php bloginfo('charset'); ?>">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <?php wp_head(); ?>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap">
+  <style id="hr-hms-meta-css">
+.hr-hms-meta{color-scheme: light; --midnight:#0D1B3E; --navy:#1B3C74; --deep:#132D7C; --blue:#0F68EA; --blue-dark:#0B57C8; --coral:#F96D64; --green:#10B981; --green-ink:#047857; --green-pale:#D1FAE5; --red-ink:#B42318; --ink:#0F172A; --ink-2:#1E293B; --slate:#475569; --muted:#6C8093; --line:#E2E8F0; --line-blue:#CFDCFA; --tint:#EFF4FF; --wash:#F8FAFF; --white:#FFFFFF; --hero-ink:#AFC3E8; --hero-accent:#8FB2F5; --font:"Mulish", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --r:12px; --r-card:18px; --shadow-card:0 8px 24px rgba(15,23,42,.06); --shadow-cta:0 14px 28px rgba(27,60,116,.24);}
+.hr-hms-meta *{box-sizing:border-box}
+.hr-hms-meta [hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.hr-hms-meta *{transition:none!important}
+}
+body.hr-hms-meta{margin:0;background:var(--white);color:var(--slate);font-family:var(--font);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.hr-hms-meta h1,.hr-hms-meta h2,.hr-hms-meta h3{font-family:var(--font);color:var(--navy);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.hr-hms-meta p,.hr-hms-meta figure,.hr-hms-meta blockquote{margin:0}
+.hr-hms-meta img{max-width:100%;display:block}
+.hr-hms-meta a{color:var(--blue)}
+.hr-hms-meta :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hr-hms-meta .wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
+.hr-hms-meta .section{padding-block:76px}
+.hr-hms-meta .tint{background:var(--tint)}
+.hr-hms-meta .eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.hr-hms-meta .h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+.hr-hms-meta .sec-head{display:grid;gap:12px;margin-bottom:40px;max-width:780px}
+.hr-hms-meta .sec-head p.lead{font-size:18px;max-width:62ch}
+.hr-hms-meta .fb{display:none}
+.hr-hms-meta .noimg img{display:none}
+.hr-hms-meta .noimg .fb{display:inline-flex}
+.hr-hms-meta .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px/1 var(--font);border:0;border-radius:var(--r);padding:16px 28px;cursor:pointer;text-decoration:none;min-height:48px;transition:background .2s,transform .2s}
+.hr-hms-meta .btn-primary{background:var(--blue);color:var(--white);box-shadow:var(--shadow-cta)}
+.hr-hms-meta .btn-primary:hover{background:var(--navy);transform:translateY(-2px)}
+.hr-hms-meta .btn-sm{padding:11px 18px;font-size:14px;min-height:42px;box-shadow:none}
+.hr-hms-meta .btn-white{background:var(--white);color:var(--navy)}
+.hr-hms-meta .btn-white:hover{background:var(--tint)}
+.hr-hms-meta .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.hr-hms-meta .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.hr-hms-meta .brand img{height:34px;width:auto}
+.hr-hms-meta .brand .fb{font-weight:800;font-size:22px;color:var(--navy)}
+.hr-hms-meta .top-right{display:flex;align-items:center;gap:20px}
+@media (max-width:640px){
+.hr-hms-meta .brand img{height:28px}
+}
+.hr-hms-meta .hero{background:linear-gradient(135deg,#0D1B3E 0%,#1B3C74 58%,#0F68EA 135%);color:var(--hero-ink);padding-block:52px 60px}
+.hr-hms-meta .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"copy form" "proof form";column-gap:56px;align-items:start}
+.hr-hms-meta .hero-copy{grid-area:copy}
+.hr-hms-meta .hero-proof{grid-area:proof}
+.hr-hms-meta .form-card{grid-area:form}
+.hr-hms-meta .hero .eyebrow{color:var(--hero-accent)}
+.hr-hms-meta .hero h1{color:var(--white);font-size:clamp(31px,4.4vw,50px);font-weight:800;margin-top:14px;letter-spacing:-.02em}
+.hr-hms-meta .hero-sub{font-size:19px;color:#D3DEF3;margin-top:18px;max-width:56ch}
+.hr-hms-meta .faces{display:flex;align-items:center;gap:14px;margin-top:28px}
+.hr-hms-meta .faces .pile{display:flex}
+.hr-hms-meta .faces .pile span{width:44px;height:44px;border-radius:50%;border:2px solid #1B3C74;overflow:hidden;background:#2a4a85;margin-left:-10px;flex:none;display:grid;place-items:center;color:var(--white);font-weight:800;font-size:13px}
+.hr-hms-meta .faces .pile span:first-child{margin-left:0}
+.hr-hms-meta .faces .pile img{width:100%;height:100%;object-fit:cover}
+.hr-hms-meta .faces p{font-size:15px;color:#D3DEF3;line-height:1.45}
+.hr-hms-meta .faces p b{color:var(--white)}
+.hr-hms-meta .trust-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px;padding-top:24px;border-top:1px solid rgba(175,195,232,.2)}
+.hr-hms-meta .seals{display:flex;gap:10px}
+.hr-hms-meta .seal{width:52px;height:52px;border-radius:12px;background:var(--white);display:grid;place-items:center;padding:5px;flex:none}
+.hr-hms-meta .seal img{width:100%;height:100%;object-fit:contain}
+.hr-hms-meta .seal .fb{font-size:10px;font-weight:800;color:var(--navy);text-align:center;line-height:1.1}
+.hr-hms-meta .seal-text{font-size:14px;line-height:1.45;color:#D3DEF3}
+.hr-hms-meta .seal-text b{color:var(--white)}
+.hr-hms-meta .ratings{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px}
+.hr-hms-meta .ratings span{display:flex;align-items:center;gap:6px}
+.hr-hms-meta .ratings b{color:var(--white);font-size:15px}
+.hr-hms-meta .ratings i{font-style:normal;color:#F0A93B;letter-spacing:1px;font-size:12px}
+@media (max-width:960px){
+.hr-hms-meta .hero{padding-block:32px 44px}
+.hr-hms-meta .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "form" "proof";row-gap:28px}
+.hr-hms-meta .hero-sub{font-size:17px}
+.hr-hms-meta .faces{margin-top:0}
+}
+@media (max-width:480px){
+.hr-hms-meta .faces{align-items:flex-start}
+.hr-hms-meta .faces .pile span{width:36px;height:36px;margin-left:-9px}
+.hr-hms-meta .faces p{font-size:14px}
+}
+.hr-hms-meta .form-card{color:var(--slate);background:var(--white);border-radius:var(--r-card);box-shadow:0 24px 60px rgba(4,12,36,.35);padding:28px;scroll-margin-top:84px}
+.hr-hms-meta .form-card h2{font-size:24px;font-weight:800}
+.hr-hms-meta .fc-sub{font-size:15px;margin-top:6px}
+.hr-hms-meta .steps{display:flex;align-items:center;gap:10px;margin:20px 0 16px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.hr-hms-meta .steps .bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.hr-hms-meta .steps .bar i{display:block;height:100%;width:50%;background:var(--blue);transition:width .3s}
+.hr-hms-meta .q{font-size:17px;font-weight:700;color:var(--ink-2);margin-bottom:12px;padding:0}
+.hr-hms-meta fieldset{border:0;margin:0;padding:0;min-width:0}
+.hr-hms-meta .beds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hr-hms-meta .bed{font:700 15px/1.2 var(--font);color:var(--navy);background:var(--wash);border:1.5px solid var(--line-blue);border-radius:var(--r);padding:14px 12px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px;min-height:52px;transition:border-color .15s,background .15s}
+.hr-hms-meta .bed span{color:var(--muted);font-size:13px;font-weight:600}
+.hr-hms-meta .bed::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--blue);border-top:2px solid var(--blue);transform:rotate(45deg);flex:none}
+.hr-hms-meta .bed:hover,.hr-hms-meta .bed[aria-pressed="true"]{border-color:var(--blue);background:var(--tint)}
+.hr-hms-meta .bed.wide{grid-column:1/-1}
+.hr-hms-meta .back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;font:700 14px var(--font);color:var(--blue);cursor:pointer;margin-bottom:14px}
+.hr-hms-meta .field{display:grid;gap:6px;margin-bottom:14px;min-width:0}
+.hr-hms-meta .field label{font-size:14px;font-weight:700;color:var(--ink-2)}
+.hr-hms-meta .field input{font:500 16px var(--font);color:var(--ink);border:1.5px solid var(--line-blue);border-radius:var(--r);padding:13px 14px;width:100%;min-height:50px;background:var(--white)}
+.hr-hms-meta .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,104,234,.15)}
+.hr-hms-meta .field input[aria-invalid="true"]{border-color:var(--red-ink)}
+.hr-hms-meta .phone-wrap{display:flex;border:1.5px solid var(--line-blue);border-radius:var(--r);overflow:hidden}
+.hr-hms-meta .phone-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,104,234,.15)}
+.hr-hms-meta .phone-wrap.bad{border-color:var(--red-ink)}
+.hr-hms-meta .phone-wrap span{display:grid;place-items:center;padding-inline:12px;background:var(--wash);border-right:1px solid var(--line);font-weight:700;color:var(--navy)}
+.hr-hms-meta .phone-wrap input{border:0;border-radius:0;box-shadow:none!important;min-width:0}
+.hr-hms-meta .err{font-size:13px;color:var(--red-ink);font-weight:600}
+.hr-hms-meta .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){
+.hr-hms-meta .row2{grid-template-columns:1fr}
+.hr-hms-meta .form-card{padding:22px 18px}
+}
+.hr-hms-meta .form-card .btn{width:100%;font-size:17px}
+.hr-hms-meta .fine{display:flex;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);line-height:1.5}
+.hr-hms-meta .fine svg{flex:none;margin-top:2px}
+.hr-hms-meta .done .tick{width:52px;height:52px;border-radius:50%;background:var(--green-pale);display:grid;place-items:center;margin-bottom:16px}
+.hr-hms-meta .done h3{font-size:22px;font-weight:800}
+.hr-hms-meta .done p{margin-top:10px;font-size:15px}
+.hr-hms-meta .done ol{margin:16px 0 0;padding-left:20px;font-size:15px;display:grid;gap:6px}
+.hr-hms-meta .done .call-now{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.hr-hms-meta .done .call-now b{display:block;color:var(--navy);font-size:17px}
+.hr-hms-meta .logos{padding-block:30px;border-bottom:1px solid var(--line)}
+.hr-hms-meta .logos p{font-size:13px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:18px}
+.hr-hms-meta .marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hr-hms-meta .marquee-track{display:flex;width:max-content;animation:hrmLogoScroll 38s linear infinite}
+.hr-hms-meta .marquee:hover .marquee-track{animation-play-state:paused}
+.hr-hms-meta .logos ul{list-style:none;margin:0;padding:0 28px 0 0;display:flex;align-items:center;gap:56px;flex:none}
+.hr-hms-meta .logos li{height:56px;display:flex;align-items:center;flex:none}
+.hr-hms-meta .logos img{height:48px;width:auto;max-width:170px;object-fit:contain}
+.hr-hms-meta .logos .fb{font-weight:800;color:var(--navy);font-size:15px;white-space:nowrap}
+@keyframes hrmLogoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:600px){
+.hr-hms-meta .logos ul{gap:36px}
+.hr-hms-meta .logos li{height:44px}
+.hr-hms-meta .logos img{height:38px;max-width:130px}
+.hr-hms-meta .marquee-track{animation-duration:28s}
+}
+@media (prefers-reduced-motion:reduce){
+.hr-hms-meta .marquee{-webkit-mask-image:none;mask-image:none}
+.hr-hms-meta .marquee-track{animation:none;width:auto}
+.hr-hms-meta .logos ul{flex-wrap:wrap;justify-content:center;gap:18px 36px;padding:0}
+.hr-hms-meta .logos ul[aria-hidden]{display:none}
+}
+.hr-hms-meta .fear{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:center}
+.hr-hms-meta .big-quote{font-size:clamp(20px,2.2vw,25px);line-height:1.5;color:var(--ink-2);font-weight:600}
+.hr-hms-meta .big-quote::before{content:"\201C";display:block;font-size:72px;line-height:.6;color:var(--coral);font-weight:800;margin-bottom:14px}
+.hr-hms-meta .q-by{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:14px}
+.hr-hms-meta .q-by b{display:block;color:var(--navy);font-size:15px}
+.hr-hms-meta .q-icon{width:44px;height:44px;border-radius:50%;background:var(--tint);display:grid;place-items:center;flex:none}
+.hr-hms-meta .verified{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--green-ink)}
+.hr-hms-meta .bbmh-note{margin-top:30px;padding:20px 22px;border-left:3px solid var(--navy);background:var(--wash);border-radius:0 var(--r) var(--r) 0}
+.hr-hms-meta .bbmh-note p{font-size:16px;color:var(--ink-2)}
+.hr-hms-meta .bbmh-note p+p{margin-top:10px;font-size:15px;color:var(--slate)}
+.hr-hms-meta .bbmh-note b{color:var(--navy)}
+.hr-hms-meta .reel-wrap{display:grid;gap:14px;justify-items:center}
+.hr-hms-meta .video{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:var(--midnight);box-shadow:0 30px 60px rgba(27,60,116,.25);outline:6px solid var(--white);outline-offset:-1px}
+.hr-hms-meta .video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.hr-hms-meta .video button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.hr-hms-meta .video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hr-hms-meta .video .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,62,.25) 0%,rgba(13,27,62,0) 22%,rgba(13,27,62,0) 50%,rgba(13,27,62,.92) 100%)}
+.hr-hms-meta .video .tag{position:absolute;right:16px;top:16px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--white);background:rgba(13,27,62,.7);border-radius:30px;padding:6px 12px}
+.hr-hms-meta .video .cap{position:absolute;left:20px;right:20px;bottom:20px;color:#DCE6F8;font-size:14px;line-height:1.4;display:grid;gap:4px}
+.hr-hms-meta .video .cap b{display:block;font-size:18px;color:var(--white)}
+.hr-hms-meta .video .watch{justify-self:start;display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--navy);font-size:14px;font-weight:800;border-radius:30px;padding:9px 16px 9px 10px;margin-bottom:10px;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .2s}
+.hr-hms-meta .video .watch i{width:26px;height:26px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.hr-hms-meta .video button:hover .watch{transform:translateY(-2px)}
+.hr-hms-meta .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hr-hms-meta .video-alt{font-size:14px;color:var(--slate);max-width:340px;text-align:center;font-style:italic}
+@media (max-width:900px){
+.hr-hms-meta .fear{grid-template-columns:minmax(0,1fr);gap:40px}
+.hr-hms-meta .video{max-width:300px}
+}
+.hr-hms-meta .case-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;background:var(--white);border:1px solid var(--line-blue);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow-card)}
+.hr-hms-meta .case-photo{position:relative;min-height:300px;background:var(--navy)}
+.hr-hms-meta .case-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hr-hms-meta .case-photo .fb{position:absolute;inset:0;align-items:flex-end;padding:22px;color:var(--white);font-weight:800;font-size:20px;background:linear-gradient(135deg,#0D1B3E,#1B3C74)}
+.hr-hms-meta .case-body{padding:32px}
+.hr-hms-meta .case-tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hr-hms-meta .case-body h3{font-size:24px;font-weight:800;margin-top:6px}
+.hr-hms-meta .case-body > p{font-size:16px;margin-top:10px}
+.hr-hms-meta .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.hr-hms-meta .nums b{display:block;font-size:30px;font-weight:800;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.hr-hms-meta .nums span{display:block;font-size:13px;font-weight:600;margin-top:6px;line-height:1.35}
+.hr-hms-meta .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.hr-hms-meta .case{background:var(--white);border:1px solid var(--line);border-radius:var(--r-card);padding:24px;display:grid;gap:10px;align-content:start}
+.hr-hms-meta .case .big{font-size:34px;font-weight:800;color:var(--green-ink);line-height:1;font-variant-numeric:tabular-nums}
+.hr-hms-meta .case h3{font-size:17px;font-weight:800}
+.hr-hms-meta .case p{font-size:15px}
+.hr-hms-meta .case .who{display:flex;align-items:center;gap:10px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.35}
+.hr-hms-meta .case .who b{display:block;color:var(--navy)}
+.hr-hms-meta .av{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;background:var(--tint);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--navy)}
+.hr-hms-meta .av img{width:100%;height:100%;object-fit:cover}
+.hr-hms-meta .case-src{font-size:13px;color:var(--muted);margin-top:16px}
+@media (max-width:900px){
+.hr-hms-meta .case-main{grid-template-columns:minmax(0,1fr)}
+.hr-hms-meta .case-photo{min-height:220px}
+.hr-hms-meta .cases{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+.hr-hms-meta .case-body{padding:22px}
+.hr-hms-meta .nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+.hr-hms-meta .prod{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:44px;align-items:center}
+.hr-hms-meta .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line-blue);box-shadow:0 30px 60px rgba(27,60,116,.16);background:var(--white)}
+.hr-hms-meta .chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--wash);border-bottom:1px solid var(--line)}
+.hr-hms-meta .chrome i{width:9px;height:9px;border-radius:50%;background:#D5DEEC}
+.hr-hms-meta .chrome em{margin-left:10px;font-style:normal;font-size:12px;color:var(--muted)}
+.hr-hms-meta .shot img{width:100%;height:auto}
+.hr-hms-meta .shot .fb{padding:60px 20px;justify-content:center;color:var(--muted);font-size:14px}
+.hr-hms-meta .prod-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.hr-hms-meta .prod-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.hr-hms-meta .prod-list li b{display:block;color:var(--navy);font-size:17px}
+.hr-hms-meta .prod-list li span{font-size:15px}
+.hr-hms-meta .dot{width:28px;height:28px;border-radius:8px;background:var(--tint);display:grid;place-items:center}
+.hr-hms-meta .doc-aside{margin-top:26px;display:flex;gap:12px;align-items:flex-start;font-size:15px;font-style:italic;color:var(--ink-2)}
+.hr-hms-meta .doc-aside small{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.hr-hms-meta .mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line-blue)}
+.hr-hms-meta .mod h3{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin-bottom:12px}
+.hr-hms-meta .mod ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hr-hms-meta .mod li{font-size:15.5px;font-weight:600;color:var(--ink-2);line-height:1.4}
+.hr-hms-meta .deploy{margin-top:32px;font-size:16px;max-width:80ch}
+.hr-hms-meta .deploy b{color:var(--navy)}
+@media (max-width:900px){
+.hr-hms-meta .prod{grid-template-columns:minmax(0,1fr)}
+.hr-hms-meta .mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+.hr-hms-meta .mods{grid-template-columns:minmax(0,1fr)}
+}
+.hr-hms-meta .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hr-hms-meta .card-q{background:var(--white);border:1px solid var(--line);border-radius:var(--r-card);padding:24px;display:grid;gap:18px;align-content:space-between}
+.hr-hms-meta .card-q p{font-size:16px;color:var(--ink-2);line-height:1.6}
+.hr-hms-meta .card-q footer{display:flex;align-items:center;gap:12px}
+.hr-hms-meta .card-q .av{width:52px;height:52px}
+.hr-hms-meta .card-q footer b{display:block;color:var(--navy);font-size:15px;line-height:1.3}
+.hr-hms-meta .card-q footer small{display:block;font-size:13px;line-height:1.35}
+.hr-hms-meta .topic{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.hr-hms-meta .review-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin-top:32px}
+.hr-hms-meta .review-bar span{display:flex;align-items:center;gap:8px;font-size:14px}
+.hr-hms-meta .review-bar img{height:22px;width:auto}
+.hr-hms-meta .review-bar .fb{font-weight:800;color:var(--navy)}
+.hr-hms-meta .review-bar b{color:var(--ink);font-size:15px}
+@media (max-width:960px){
+.hr-hms-meta .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+.hr-hms-meta .wall{grid-template-columns:minmax(0,1fr)}
+}
+.hr-hms-meta .plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hr-hms-meta .plan li{padding-right:24px}
+.hr-hms-meta .plan .n{display:flex;align-items:center;margin-bottom:18px}
+.hr-hms-meta .plan .n b{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-items:center;font-weight:800;flex:none}
+.hr-hms-meta .plan .n::after{content:"";flex:1;height:2px;background:var(--line-blue);margin-left:10px}
+.hr-hms-meta .plan li:last-child .n::after{display:none}
+.hr-hms-meta .plan small{display:block;font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.hr-hms-meta .plan h3{font-size:19px;font-weight:800;margin:6px 0 8px}
+.hr-hms-meta .plan p{font-size:15.5px}
+@media (max-width:860px){
+.hr-hms-meta .plan{grid-template-columns:minmax(0,1fr)}
+.hr-hms-meta .plan li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;padding:0 0 26px}
+.hr-hms-meta .plan .n{grid-row:1/4;flex-direction:column;margin:0;align-self:stretch}
+.hr-hms-meta .plan .n::after{width:2px;height:auto;flex:1;margin:8px 0 0}
+}
+.hr-hms-meta .certs{margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--wash)}
+.hr-hms-meta .certs p{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:18px}
+.hr-hms-meta .certs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
+.hr-hms-meta .certs li{display:grid;justify-items:center;gap:8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.3}
+.hr-hms-meta .certs .seal{width:68px;height:68px;border:1px solid var(--line)}
+@media (max-width:900px){
+.hr-hms-meta .certs ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.hr-hms-meta .faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:48px;align-items:start}
+.hr-hms-meta .faq details{background:var(--white);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px}
+.hr-hms-meta .faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 20px;font-weight:800;color:var(--navy);font-size:17px;position:relative;line-height:1.4}
+.hr-hms-meta .faq summary::-webkit-details-marker{display:none}
+.hr-hms-meta .faq summary::after{content:"";position:absolute;right:22px;top:24px;width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:transform .2s}
+.hr-hms-meta .faq details[open] summary::after{transform:rotate(-135deg);top:28px}
+.hr-hms-meta .faq details p{padding:0 20px 20px;font-size:16px;max-width:68ch}
+.hr-hms-meta .ask{position:sticky;top:90px;background:var(--white);border:1px solid var(--line-blue);border-radius:var(--r-card);padding:26px;box-shadow:var(--shadow-card)}
+.hr-hms-meta .ask h3{font-size:20px;font-weight:800}
+.hr-hms-meta .ask p{font-size:15px;margin:8px 0 16px}
+.hr-hms-meta .ask .btn{width:100%}
+@media (max-width:900px){
+.hr-hms-meta .faq-grid{grid-template-columns:minmax(0,1fr)}
+.hr-hms-meta .ask{position:static}
+}
+.hr-hms-meta .final{background:linear-gradient(135deg,#0D1B3E 0%,#1B3C74 60%,#0F68EA 140%);color:var(--hero-ink);padding-block:64px}
+.hr-hms-meta .final .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.hr-hms-meta .final h2{color:var(--white);font-size:clamp(26px,3.4vw,36px);font-weight:800;max-width:22ch}
+.hr-hms-meta .final p{margin-top:10px;font-size:17px;max-width:52ch}
+.hr-hms-meta .final-actions{display:grid;gap:12px;justify-items:start}
+.hr-hms-meta .final-actions small{font-size:14px}
+.hr-hms-meta .final-actions small b{color:var(--white)}
+.hr-hms-meta .foot{padding-block:24px 96px;font-size:13px;color:var(--muted)}
+.hr-hms-meta .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hr-hms-meta .foot a{color:var(--muted)}
+@media (min-width:768px){
+.hr-hms-meta .foot{padding-block:24px}
+}
+.hr-hms-meta .mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,23,42,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:none;grid-template-columns:1fr;gap:8px;transition:transform .25s}
+.hr-hms-meta .mbar.away{transform:translateY(120%)}
+.hr-hms-meta .mbar a{min-height:48px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font:700 15px var(--font);text-decoration:none}
+.hr-hms-meta .mbar .ic{width:52px;border:1.5px solid var(--line-blue)}
+.hr-hms-meta .mbar .go{background:var(--blue);color:var(--white)}
+@media (max-width:767px){
+.hr-hms-meta .mbar{display:grid}
+}
+.hr-hms-meta .walk .sec-head{margin-inline:auto;text-align:center;justify-items:center}
+.hr-hms-meta .player{position:relative;max-width:1180px;margin-inline:auto;padding:0;overflow:hidden;border-radius:28px;background:linear-gradient(160deg,#E6EEFC 0%,#D9E5FA 100%);box-shadow:0 1px 2px rgba(27,60,116,.06),0 24px 48px -16px rgba(27,60,116,.28)}
+.hr-hms-meta .player-screen{position:relative;aspect-ratio:16/9;border-radius:0;overflow:hidden;background:#F4F7FD}
+.hr-hms-meta .player-poster,.hr-hms-meta .player-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hr-hms-meta .player-screen video{opacity:0;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
+.hr-hms-meta .player.is-ready .player-screen video{opacity:1}
+.hr-hms-meta .player .vt{position:absolute;z-index:2;left:clamp(10px,1.6vw,18px);bottom:clamp(10px,1.6vw,18px);width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:rgba(13,27,62,.82);box-shadow:0 6px 16px rgba(13,27,62,.25);transition:background-color .2s,transform .2s}
+.hr-hms-meta .player .vt:hover{background:var(--navy)}
+.hr-hms-meta .player .vt:active{transform:scale(.94)}
+.hr-hms-meta .player .vt:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hr-hms-meta .player .vt svg{width:18px;height:18px;fill:currentColor}
+.hr-hms-meta .player .vt .i-play{margin-left:2px}
+.hr-hms-meta .player.is-playing .i-play,.hr-hms-meta .player:not(.is-playing) .i-pause{display:none}
+@media (max-width:720px){
+.hr-hms-meta .player{border-radius:20px}
+.hr-hms-meta .player .vt{width:40px;height:40px}
+.hr-hms-meta .player .vt svg{width:16px;height:16px}
+}
+.hr-hms-meta .walk-cta{display:flex;justify-content:center;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:34px;text-align:center}
+.hr-hms-meta .walk-cta p{font-size:17px}
+.hr-hms-meta .walk-cta p b{color:var(--navy)}
+@media (max-width:600px){
+.hr-hms-meta .player .pill{left:12px;bottom:12px;font-size:14px;gap:8px;padding:6px 14px 6px 6px}
+.hr-hms-meta .player .pill i{width:32px;height:32px}
+.hr-hms-meta .player .pill small{display:none}
+}
+.hr-hms-meta .video > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0D1B3E}
+.hr-hms-meta .video .story-cover{z-index:1}
+.hr-hms-meta .video.started .story-cover{display:none}
+.hr-hms-meta .video .vt{position:absolute;z-index:2;left:14px;bottom:14px;top:auto;right:auto;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:rgba(13,27,62,.82);transition:background-color .2s,transform .2s}
+.hr-hms-meta .video .vt:hover{background:var(--navy)}
+.hr-hms-meta .video .vt svg{width:17px;height:17px;fill:currentColor}
+.hr-hms-meta .video .vt .i-play{margin-left:2px}
+.hr-hms-meta .video.is-playing .vt .i-play,.hr-hms-meta .video:not(.is-playing) .vt .i-pause{display:none}
+.hr-hms-meta .video .cap{gap:6px}
+.hr-hms-meta .video .cap .watch{margin-bottom:8px}
+.hr-hms-meta .video:not(.started) .vt{display:none!important}
+.hr-hms-meta .video.started .vt{left:14px;bottom:14px}
+.hr-hms-meta .consult{margin:0;border-radius:22px;overflow:hidden;background:#F1F5FC;border:1px solid var(--line-blue);box-shadow:0 30px 60px -20px rgba(27,60,116,.28)}
+.hr-hms-meta .consult img{display:block;width:100%;height:auto}
+.hr-hms-meta .callouts{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.hr-hms-meta .callouts li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}
+.hr-hms-meta .callouts .num{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;box-shadow:0 0 0 6px rgba(15,104,234,.14)}
+.hr-hms-meta .callouts b{display:block;color:var(--navy);font-size:17px;line-height:1.35}
+.hr-hms-meta .callouts span:not(.num){display:block;font-size:15px;margin-top:4px}
+.hr-hms-meta .doc-wide{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);max-width:760px}
+@media (max-width:860px){
+.hr-hms-meta .callouts{grid-template-columns:minmax(0,1fr);gap:20px}
+.hr-hms-meta .consult{border-radius:18px}
+}
+@media (max-width:720px){
+.hr-hms-meta .consult{border:0;box-shadow:none;background:none;border-radius:0}
+}
+@media (max-width:480px){
+.hr-hms-meta .ratings{gap:6px 16px;font-size:13px}
+.hr-hms-meta .ratings b{font-size:14px}
+.hr-hms-meta .ratings i{display:none}
+.hr-hms-meta .ratings b::before{content:"\2605 ";color:#F0A93B}
+.hr-hms-meta .nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hr-hms-meta .nums b{font-size:24px}
+.hr-hms-meta .nums span{font-size:12px}
+.hr-hms-meta .video{max-width:250px;border-radius:22px}
+.hr-hms-meta .video .cap b{font-size:16px}
+.hr-hms-meta .video .cap{font-size:13px;left:16px;right:16px;bottom:16px}
+}
+.hr-hms-meta .kicker{font-size:17px;font-weight:700;color:var(--hero-accent);line-height:1.4;max-width:44ch}
+.hr-hms-meta .hero h1{margin-top:12px}
+.hr-hms-meta .ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.hr-hms-meta .ticks li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:#D3DEF3;line-height:1.45}
+.hr-hms-meta .ticks li svg{flex:none;margin-top:3px}
+.hr-hms-meta .ticks b{color:var(--white)}
+.hr-hms-meta .co{margin-top:16px;font-size:13px;color:#AFC3E8}
+.hr-hms-meta .co b{color:var(--white)}
+@media (max-width:600px){
+.hr-hms-meta .ticks{display:none}
+.hr-hms-meta .kicker{font-size:15px}
+.hr-hms-meta .hero h1{font-size:29px}
+.hr-hms-meta .hero-sub{font-size:16px;margin-top:12px}
+}
+.hr-hms-meta .fc-sub b{color:var(--navy)}
+.hr-hms-meta .chips{display:flex;flex-wrap:wrap;gap:8px}
+.hr-hms-meta .chip{font:700 13px/1 var(--font);color:var(--navy);background:var(--wash);border:1.5px solid var(--line-blue);border-radius:30px;padding:10px 14px;cursor:pointer;min-height:40px}
+.hr-hms-meta .chip[aria-pressed="true"]{background:var(--tint);border-color:var(--blue)}
+.hr-hms-meta .opt{font-weight:600;color:var(--muted)}
+.hr-hms-meta .alt-wa{margin-top:12px;text-align:center;font-size:14px}
+.hr-hms-meta .alt-wa a{font-weight:800;color:#128C4A;text-decoration:none}
+.hr-hms-meta .done .wa-done{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#128C4A;text-decoration:none;font-size:15px}
+.hr-hms-meta .sec-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:36px}
+.hr-hms-meta .sec-cta p{font-size:16px;color:var(--ink-2);font-weight:600;max-width:46ch}
+.hr-hms-meta .sec-cta small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:2px}
+@media (max-width:480px){
+.hr-hms-meta .sec-cta .btn{width:100%}
+}
+/* ---- 3. Problems (hrp-*): every property set explicitly so theme CSS cannot override ---- */
+.hr-hms-meta .hrp{display:block;margin:0;padding:76px 0;background:#EFF4FF;border:0;font-family:var(--font)}
+.hr-hms-meta .hrp *{box-sizing:border-box;font-family:var(--font);text-shadow:none}
+.hr-hms-meta .hrp-wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.hr-hms-meta .hrp-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:780px;margin:0 0 40px;padding:0;text-align:left}
+.hr-hms-meta .hrp-eyebrow{display:block;margin:0;padding:0;font-size:12px;font-weight:800;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:#0F68EA}
+.hr-hms-meta .hrp-title{display:block;margin:0;padding:0;font-size:clamp(26px,3.6vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.01em;text-transform:none;color:#1B3C74;text-align:left}
+.hr-hms-meta .hrp-lead{display:block;margin:0;padding:0;max-width:52ch;font-size:18px;font-weight:400;line-height:1.65;letter-spacing:normal;color:#475569}
+.hr-hms-meta .hrp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
+.hr-hms-meta .hrp-card{display:flex;flex-direction:column;gap:0;margin:0;padding:22px;list-style:none;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.06);float:none;width:auto;min-width:0}
+.hr-hms-meta .hrp-card::before,.hr-hms-meta .hrp-card::marker{content:none;display:none}
+.hr-hms-meta .hrp-no{display:flex;align-items:flex-start;gap:10px;margin:0;padding:0 0 12px;border-bottom:1px solid #E2E8F0}
+.hr-hms-meta .hrp-no-t{display:block;text-wrap:wrap;margin:0;padding:0;font-size:17px;font-weight:800;line-height:1.35;letter-spacing:normal;text-transform:none;color:#0F172A;text-align:left}
+.hr-hms-meta .hrp-yes{display:flex;align-items:flex-start;gap:10px;margin:0;padding:12px 0 0}
+.hr-hms-meta .hrp-yes-t{display:block;margin:0;padding:0;font-size:15.5px;font-weight:400;line-height:1.55;letter-spacing:normal;color:#475569}
+.hr-hms-meta .hrp-ic{flex:none;display:grid;place-items:center;width:24px;height:24px;margin:1px 0 0;padding:0;border-radius:50%;font-style:normal;line-height:1}
+.hr-hms-meta .hrp-ic svg{display:block;width:12px;height:12px}
+.hr-hms-meta .hrp-ic-no{background:#FEE4E2}
+.hr-hms-meta .hrp-ic-yes{background:#D1FAE5}
+.hr-hms-meta .hrp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:36px 0 0;padding:0}
+.hr-hms-meta .hrp-cta .btn{margin:0}
+.hr-hms-meta .hrp-cta-t{display:block;margin:0;padding:0;max-width:46ch;font-size:16px;font-weight:600;line-height:1.5;color:#1E293B}
+.hr-hms-meta .hrp-cta-t small{display:block;margin:2px 0 0;font-size:13px;font-weight:600;line-height:1.4;color:#6C8093}
+@media (max-width:900px){
+.hr-hms-meta .hrp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+.hr-hms-meta .hrp{padding:56px 0}
+.hr-hms-meta .hrp-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+.hr-hms-meta .hrp-card{padding:18px}
+.hr-hms-meta .hrp-lead{font-size:16.5px}
+}
+@media (max-width:480px){
+.hr-hms-meta .hrp-cta .btn{width:100%}
+}
+.hr-hms-meta .staff-list{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.hr-hms-meta .staff-list li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:16px;color:var(--ink-2);line-height:1.5}
+.hr-hms-meta .staff-list li svg{margin-top:3px}
+.hr-hms-meta .staff-list b{color:var(--navy)}
+.hr-hms-meta .cost-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hr-hms-meta .cost-col{background:var(--white);border:1px solid var(--line-blue);border-radius:var(--r-card);padding:24px}
+.hr-hms-meta .cost-col h3{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin-bottom:12px}
+.hr-hms-meta .cost-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hr-hms-meta .cost-col li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px;color:var(--ink-2);line-height:1.5}
+.hr-hms-meta .cost-col li svg{margin-top:3px}
+.hr-hms-meta .or-wa{font-size:14px}
+.hr-hms-meta .or-wa a{font-weight:800;color:#128C4A;text-decoration:none}
+@media (max-width:900px){
+.hr-hms-meta .cost-grid{grid-template-columns:minmax(0,1fr)}
+}
+.hr-hms-meta .owner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hr-hms-meta .tiles{display:grid;gap:12px}
+.hr-hms-meta .tile{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--white);border:1px solid var(--line-blue);border-radius:var(--r);padding:14px 16px}
+.hr-hms-meta .tile i{width:44px;height:44px;border-radius:10px;background:var(--tint);display:grid;place-items:center}
+.hr-hms-meta .tile b{display:block;color:var(--navy);font-size:16px}
+.hr-hms-meta .tile span{font-size:14px}
+@media (max-width:860px){
+.hr-hms-meta .owner{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+.hr-hms-meta .form-slot{grid-area:form;min-width:0}
+html.sheet-open,html.sheet-open body.hr-hms-meta{overflow:hidden}
+.hr-hms-meta .sheet{position:fixed;inset:0;z-index:70}
+.hr-hms-meta .sheet-bg{position:absolute;inset:0;background:rgba(13,27,62,.6);opacity:0;transition:opacity .2s}
+.hr-hms-meta .sheet-panel{position:absolute;left:0;right:0;bottom:0;max-height:94vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--white);border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(100%);transition:transform .22s ease-out}
+.hr-hms-meta .sheet.open .sheet-bg{opacity:1}
+.hr-hms-meta .sheet.open .sheet-panel{transform:none}
+.hr-hms-meta .sheet-panel .form-card{box-shadow:none;border-radius:0;padding-top:34px}
+.hr-hms-meta .sheet-grip{position:absolute;left:50%;top:10px;width:40px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.hr-hms-meta .sheet-x{position:absolute;right:10px;top:8px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:var(--wash);color:var(--navy);font:700 22px/1 var(--font);cursor:pointer;display:grid;place-items:center}
+@media (min-width:768px){
+.hr-hms-meta .sheet-panel{left:50%;right:auto;top:50%;bottom:auto;width:min(480px,92vw);border-radius:18px;transform:translate(-50%,-46%);opacity:0;transition:transform .2s,opacity .2s}
+.hr-hms-meta .sheet.open .sheet-panel{transform:translate(-50%,-50%);opacity:1}
+.hr-hms-meta .sheet-panel .form-card{border-radius:18px}
+.hr-hms-meta .sheet-grip{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+.hr-hms-meta .sheet-panel,.hr-hms-meta .sheet-bg{transition:none}
+}
+.hr-hms-meta .av-logo{width:64px;height:40px;border-radius:8px;background:var(--white);border:1px solid var(--line)}
+.hr-hms-meta .av-logo img{object-fit:contain;padding:3px}
+.hr-hms-meta .logos{padding-block:26px 24px;border-bottom:1px solid var(--line);background:var(--white)}
+.hr-hms-meta .logos .lg-label{font-size:13px;font-weight:700;color:var(--muted);text-align:center;margin:0 0 8px}
+.hr-hms-meta .marquee{overflow:hidden;padding-top:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.hr-hms-meta .marquee-track{display:flex;width:max-content;animation:hrmLogoScroll 70s linear infinite}
+.hr-hms-meta .marquee:hover .marquee-track{animation-play-state:running}
+@media (min-width:768px){
+.hr-hms-meta .marquee:hover .marquee-track{animation-play-state:paused}
+}
+.hr-hms-meta .logos ul{list-style:none;margin:0;padding:0 24px 0 0;display:flex;align-items:center;gap:24px;flex:none}
+.hr-hms-meta .logos li{position:relative;height:auto;display:block;flex:none}
+.hr-hms-meta .lg-tile{width:200px;height:94px;padding:0 12px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--white);display:grid;place-items:center;text-align:center;transition:border-color .2s,box-shadow .2s}
+@media (min-width:768px){
+.hr-hms-meta .logos li:hover .lg-tile{border-color:var(--line-blue);box-shadow:0 8px 20px rgba(27,60,116,.08)}
+}
+.hr-hms-meta .lg-tile img{width:168px;height:62px;max-width:none;object-fit:contain;display:block}
+.hr-hms-meta .lg-tile.lg-zoom img{transform:scale(1.3)}
+.hr-hms-meta .lg-name{display:none}
+.hr-hms-meta .lg-tile.noimg img{display:none}
+.hr-hms-meta .lg-tile.noimg .lg-name{display:block}
+.hr-hms-meta .lg-name b{display:block;font-size:13px;font-weight:800;color:var(--navy);line-height:1.25}
+.hr-hms-meta .lg-name small{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.hr-hms-meta .lg-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;background:rgba(239,244,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line-blue);color:var(--navy);font-size:11px;font-weight:700;border-radius:30px;padding:4px 9px 4px 7px;box-shadow:0 2px 6px rgba(27,60,116,.06);white-space:nowrap;line-height:1}
+.hr-hms-meta .lg-badge svg{width:13px;height:13px;color:var(--blue);opacity:.8;flex:none}
+.hr-hms-meta .lg-badge.mc{background:var(--blue);color:var(--white);font-size:11.5px;font-weight:800;border:0;box-shadow:0 0 0 3px var(--white);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hr-hms-meta .lg-badge.mc svg{color:var(--white);opacity:1}
+@media (max-width:767px){
+.hr-hms-meta .lg-badge,.hr-hms-meta .lg-badge.mc{font-size:12px}
+}
+@media (max-width:760px){
+.hr-hms-meta .logos{padding-block:22px 18px}
+.hr-hms-meta .logos .wrap{padding-inline:0}
+.hr-hms-meta .logos ul{gap:18px}
+.hr-hms-meta .lg-tile{width:176px;height:84px}
+.hr-hms-meta .lg-tile img{width:150px;height:54px}
+.hr-hms-meta .lg-name b{font-size:12px}
+.hr-hms-meta .marquee-track{animation-duration:52s}
+}
+@media (prefers-reduced-motion:reduce){
+.hr-hms-meta .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+.hr-hms-meta .marquee-track{animation:none;width:max-content}
+.hr-hms-meta .logos ul{flex-wrap:nowrap;justify-content:flex-start;gap:24px;padding:0 24px 0 0}
+.hr-hms-meta .logos ul[aria-hidden]{display:none}
+}
+.hr-hms-meta button{font-family:var(--font);text-transform:none;letter-spacing:normal;text-shadow:none;min-width:0}
+.hr-hms-meta .btn-primary:hover,.hr-hms-meta .btn-primary:focus{color:var(--white)}
+.hr-hms-meta .btn-white:hover,.hr-hms-meta .btn-white:focus{color:var(--navy)}
+.hr-hms-meta .mbar .go:hover,.hr-hms-meta .mbar .go:focus{color:var(--white)}
+.hr-hms-meta .hrm-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hr-hms-meta #hrm-cf7 .wpcf7{margin:0}
+.hr-hms-meta #hrm-cf7 .wpcf7-form p{display:contents;margin:0}
+.hr-hms-meta #hrm-cf7 br{display:none}
+.hr-hms-meta #hrm-cf7 [hidden]{display:none!important}
+.hr-hms-meta #hrm-cf7 .hrm-steps{display:flex;align-items:center;gap:10px;margin:20px 0 16px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.hr-hms-meta #hrm-cf7 .hrm-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.hr-hms-meta #hrm-cf7 .hrm-bar i{display:block;height:100%;width:50%;background:var(--blue);transition:width .3s}
+.hr-hms-meta #hrm-cf7 .hrm-q{font-size:17px;font-weight:700;color:var(--ink-2);margin-bottom:12px;line-height:1.4}
+.hr-hms-meta #hrm-cf7 .hrm-beds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hr-hms-meta #hrm-cf7 .hrm-bed{font:700 15px/1.2 var(--font);color:var(--navy);background:var(--wash);border:1.5px solid var(--line-blue);border-radius:var(--r);padding:14px 12px;margin:0;cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px;min-height:52px;width:100%;box-shadow:none;transition:border-color .15s,background .15s}
+.hr-hms-meta #hrm-cf7 .hrm-bed span{color:var(--muted);font-size:13px;font-weight:600}
+.hr-hms-meta #hrm-cf7 .hrm-bed::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--blue);border-top:2px solid var(--blue);transform:rotate(45deg);flex:none}
+.hr-hms-meta #hrm-cf7 .hrm-bed:hover,.hr-hms-meta #hrm-cf7 .hrm-bed[aria-pressed="true"]{border-color:var(--blue);background:var(--tint);color:var(--navy)}
+.hr-hms-meta #hrm-cf7 .hrm-bed.wide{grid-column:1/-1}
+.hr-hms-meta #hrm-cf7 .hrm-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;margin:0 0 14px;font:700 14px var(--font);color:var(--blue);cursor:pointer;box-shadow:none}
+.hr-hms-meta #hrm-cf7 .hrm-back::before{content:"";width:7px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:2px}
+.hr-hms-meta #hrm-cf7 .hrm-field{display:grid;gap:6px;margin-bottom:14px;min-width:0}
+.hr-hms-meta #hrm-cf7 .hrm-field label,.hr-hms-meta #hrm-cf7 .hrm-label{font-size:14px;font-weight:700;color:var(--ink-2);margin:0}
+.hr-hms-meta #hrm-cf7 .hrm-opt{font-weight:600;color:var(--muted)}
+.hr-hms-meta #hrm-cf7 .wpcf7-form-control-wrap{display:block;min-width:0}
+.hr-hms-meta #hrm-cf7 input.wpcf7-text,.hr-hms-meta #hrm-cf7 input.wpcf7-tel,.hr-hms-meta #hrm-cf7 input.wpcf7-email{display:block;width:100%;height:auto;min-height:50px;margin:0;padding:13px 14px;font:500 16px var(--font);color:var(--ink);background:var(--white);border:1.5px solid var(--line-blue);border-radius:var(--r);box-shadow:none;-webkit-appearance:none;appearance:none}
+.hr-hms-meta #hrm-cf7 input.wpcf7-text:focus,.hr-hms-meta #hrm-cf7 input.wpcf7-tel:focus,.hr-hms-meta #hrm-cf7 input.wpcf7-email:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,104,234,.15)}
+.hr-hms-meta #hrm-cf7 input[aria-invalid="true"],.hr-hms-meta #hrm-cf7 input.wpcf7-not-valid{border-color:var(--red-ink)}
+.hr-hms-meta #hrm-cf7 .hrm-tel{display:flex;border:1.5px solid var(--line-blue);border-radius:var(--r);overflow:hidden;background:var(--white)}
+.hr-hms-meta #hrm-cf7 .hrm-tel:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(15,104,234,.15)}
+.hr-hms-meta #hrm-cf7 .hrm-tel.bad{border-color:var(--red-ink)}
+.hr-hms-meta #hrm-cf7 .hrm-tel>span{display:grid;place-items:center;padding-inline:12px;background:var(--wash);border-right:1px solid var(--line);font-weight:700;color:var(--navy)}
+.hr-hms-meta #hrm-cf7 .hrm-tel .wpcf7-form-control-wrap{flex:1}
+.hr-hms-meta #hrm-cf7 .hrm-tel input.wpcf7-tel{border:0;border-radius:0;box-shadow:none!important;min-width:0}
+.hr-hms-meta #hrm-cf7 .hrm-tel .wpcf7-not-valid-tip{display:none}
+.hr-hms-meta #hrm-cf7 .hrm-err,.hr-hms-meta #hrm-cf7 .wpcf7-not-valid-tip{display:block;margin:2px 0 0;font-size:13px;font-weight:600;color:var(--red-ink);line-height:1.4}
+.hr-hms-meta #hrm-cf7 .hrm-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hr-hms-meta #hrm-cf7 .hrm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hr-hms-meta #hrm-cf7 .hrm-chip{font:700 13px/1 var(--font);color:var(--navy);background:var(--wash);border:1.5px solid var(--line-blue);border-radius:30px;padding:10px 14px;margin:0;cursor:pointer;min-height:40px;box-shadow:none}
+.hr-hms-meta #hrm-cf7 .hrm-chip[aria-pressed="true"]{background:var(--tint);border-color:var(--blue);color:var(--navy)}
+.hr-hms-meta #hrm-cf7 .hrm-hidden{display:none}
+.hr-hms-meta #hrm-cf7 .hrm-submit-wrap{position:relative}
+.hr-hms-meta #hrm-cf7 input.wpcf7-submit{display:block;width:100%;min-height:54px;margin:0;padding:16px 28px;border:0;border-radius:var(--r);background:var(--blue);color:var(--white);font:700 17px/1 var(--font);cursor:pointer;box-shadow:var(--shadow-cta);text-transform:none;letter-spacing:normal;-webkit-appearance:none;appearance:none;transition:background .2s}
+.hr-hms-meta #hrm-cf7 input.wpcf7-submit:hover{background:var(--navy)}
+.hr-hms-meta #hrm-cf7 input.wpcf7-submit:disabled{opacity:.65;cursor:wait}
+.hr-hms-meta #hrm-cf7 .wpcf7-spinner{position:absolute;right:12px;top:50%;margin:-12px 0 0}
+.hr-hms-meta #hrm-cf7 .hrm-fine{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.5}
+.hr-hms-meta #hrm-cf7 .hrm-alt-wa{margin-top:12px;text-align:center;font-size:14px}
+.hr-hms-meta #hrm-cf7 .hrm-alt-wa a{font-weight:800;color:#128C4A;text-decoration:none}
+.hr-hms-meta #hrm-cf7 .wpcf7-response-output{margin:14px 0 0;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.5}
+.hr-hms-meta #hrm-cf7 .wpcf7-response-output:empty,.hr-hms-meta #hrm-cf7 form.sent .wpcf7-response-output{display:none}
+@media (max-width:420px){
+.hr-hms-meta #hrm-cf7 .hrm-row2{grid-template-columns:minmax(0,1fr);gap:0}
+}
+  </style>
+</head>
+
+<body <?php body_class('hr-hms-meta'); ?>>
+  <?php wp_body_open(); ?>
+
+<header class="top">
+  <div class="wrap">
+    <?php /* Logo is not linked on purpose: no exits from an ads page */ ?>
+    <div class="brand"><img src="https://healthray.com/wp-content/uploads/2024/02/Healthray-Logo.svg" alt="Healthray" width="150" height="34" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Healthray</span></div>
+    <div class="top-right">
+      <a class="btn btn-primary btn-sm js-to-form" data-from="header" href="#demo">Book free demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<?php /* 1. HERO
+     In 3 seconds the reader must know: what this is, is it for my hospital, what do I do now.
+     Kicker = the pain from the ad, in their words. H1 = what it is. Sub = their 3 fears (data, staff, time).
+     Phone: the form starts right under the sub. The bed question is the first, easy tap. */ ?>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Still running your hospital on registers, Excel or 3 different software?</p>
+      <h1>One software for your full hospital: OPD, IPD, billing, pharmacy and lab</h1>
+      <p class="hero-sub">For hospitals and nursing homes from 10 to 300 beds. We shift your old data and train your staff. Most hospitals start using it in about 2 weeks.</p>
+      <ul class="ticks">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Free 30-minute live demo</b> for a hospital of your size</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Staff training included</b>, one department at a time</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>NABH certified, ABDM compliant</b>, NHA approved</span></li>
+      </ul>
+    </div>
+
+    <div class="form-slot" id="formSlot">
+    <div class="form-card" id="demo">
+      <div id="formArea">
+        <h2 id="formTitle">Book free demo</h2>
+        <p class="fc-sub"><b>Free 30-minute live demo.</b> Answer 2 quick questions and we will show you the software set up for a hospital like yours.</p>
+        <div id="hrm-cf7">
+          <?php if ($hr_hms_cf7) : ?>
+            <?php echo $hr_hms_cf7; // Contact Form 7 output ?>
+          <?php else : ?>
+            <p role="alert">Form not connected yet. Check that Contact Form 7 is active and the "PPC Form" (ID 11eec7d) exists.</p>
+          <?php endif; ?>
+        </div>
+      </div>
+      <div id="doneArea" class="done" hidden aria-live="polite">
+        <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3 id="doneTitle">Thank you. We have got your request.</h3>
+        <p id="doneText">Our team will call you once to fix a demo time.</p>
+        <ol>
+          <li>We ask a few questions about your hospital and what you use now.</li>
+          <li>We fix a demo time that suits you.</li>
+          <li>You see the software working for a hospital like yours, in about 30 minutes.</li>
+        </ol>
+        <a class="wa-done js-wa" href="https://wa.me/<?php echo esc_attr($hr_whatsapp); ?>?text=Hi%20Healthray%2C%20I%20just%20booked%20a%20demo%20on%20your%20website." target="_blank" rel="noopener">Want to talk sooner? WhatsApp us →</a>
+      </div>
+    </div>
+    </div>
+
+    <div class="hero-proof">
+      <div class="faces">
+        <div class="pile">
+          <span><img src="https://healthray.com/wp-content/uploads/2024/04/Dr.-Ketan-Rupala-150x150.webp" alt="Dr. Ketan Rupala" width="44" height="44" onerror="this.parentNode.textContent='KR'"></span>
+          <span><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Bhaumik-Rathore-150x150.webp" alt="Dr. Bhaumik Rathore" width="44" height="44" onerror="this.parentNode.textContent='BR'"></span>
+          <span><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Maharshi-Desai-150x150.webp" alt="Dr. Maharshi Desai" width="44" height="44" onerror="this.parentNode.textContent='MD'"></span>
+          <span><img src="https://healthray.com/wp-content/uploads/2024/04/Dr.-Vimal-Dhaduk-150x150.webp" alt="Dr. Vimal Dhaduk" width="44" height="44" onerror="this.parentNode.textContent='VD'"></span>
+          <span><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Arpit-gajjar-150x150.webp" alt="Dr. Arpit Gajjar" width="44" height="44" onerror="this.parentNode.textContent='AG'"></span>
+        </div>
+        <?php /* CONFIRM: one hospital count and one doctor count, same as in every ad */ ?>
+        <p><b>2,500+ hospitals and 5,000+ doctors</b> use Healthray across India</p>
+      </div>
+      <div class="trust-row">
+        <div class="seals">
+          <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp" alt="NABH certified" width="42" height="42" onerror="this.parentNode.classList.add('noimg')"><span class="fb">NABH</span></span>
+          <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/09/ABDM-Logo-Healthray.webp" alt="ABDM compliant" width="42" height="42" onerror="this.parentNode.classList.add('noimg')"><span class="fb">ABDM</span></span>
+          <span class="seal"><img src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt="NHA approved" width="42" height="42" onerror="this.parentNode.classList.add('noimg')"><span class="fb">NHA</span></span>
+          <span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="ISO 27001" width="42" height="42" onerror="this.parentNode.classList.add('noimg')"><span class="fb">ISO 27001</span></span>
+        </div>
+        <p class="seal-text"><b>NABH certified, ABDM compliant</b><br>NHA approved · ISO 27001 data security</p>
+      </div>
+      <div class="ratings" aria-label="Ratings">
+        <span><b>4.8</b><i aria-hidden="true">★★★★★</i>Google</span>
+        <span><b>4.8</b><i aria-hidden="true">★★★★★</i>Capterra</span>
+        <span><b>5.0</b><i aria-hidden="true">★★★★★</i>G2</span>
+      </div>
+      <p class="co"><b>Healthray Technologies Pvt. Ltd.</b>, Surat · Working with hospitals since 2019</p>
+    </div>
+  </div>
+</section>
+
+<?php /* 2. HOSPITALS + SIZE: "a hospital like mine uses this". Bed badge on each tile (confirmed numbers only). */ ?>
+  <section class="logos" aria-label="Hospitals using Healthray">
+    <div class="wrap">
+      <p class="lg-label">Hospitals that moved to Healthray</p>
+      <div class="marquee">
+        <div class="marquee-track">
+                              <ul>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/hzb-arogyam-multispeciality-hospital.webp" alt="HZB Arogyam Multispeciality Hospital, Hazaribagh, Jharkhand" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>HZB Arogyam Multispeciality Hospital</b><small>Hazaribagh, Jharkhand</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>150 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/vibrant-hospital.webp" alt="Vibrant Multispecialty Hospital, Vapi" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Vibrant Multispecialty Hospital</b><small>Vapi</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/uploads/2025/08/Shraddha-Arogya-Mandir.webp" alt="Shraddha Arogya Mandir, Vapi" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Shraddha Arogya Mandir</b><small>Vapi</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120+ beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/shri-manakula-vinayak-medical-college.webp" alt="Sri Manakula Vinayagar Medical College, Puducherry" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Sri Manakula Vinayagar Medical College</b><small>Puducherry</small></span>
+              </span>
+                                          <span class="lg-badge mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Medical college · 1,100 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/parivar-super-speciality-hospital.webp" alt="Parivar Super Speciality Hospital, Madhya Pradesh" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Parivar Super Speciality Hospital</b><small>Madhya Pradesh</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>140 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/jeevan-rekha-hospital.webp" alt="Jeevan Rekha Hospital, West Bengal" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Jeevan Rekha Hospital</b><small>West Bengal</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/mamta-medical-college-hospital.webp" alt="Mamta Medical College &amp; Hospital, Siwan, Bihar" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Mamta Medical College &amp; Hospital</b><small>Siwan, Bihar</small></span>
+              </span>
+                                          <span class="lg-badge mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Medical college · 670 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/budha-baba-multispeciality-hospital.webp" alt="Budha Baba Multispecialty Hospital, Cuttack, Odisha" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Budha Baba Multispecialty Hospital</b><small>Cuttack, Odisha</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>130 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/heritage-medical-college.webp" alt="Heritage Medical College, Varanasi" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Heritage Medical College</b><small>Varanasi</small></span>
+              </span>
+                                          <span class="lg-badge mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Medical college · 1,000 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/pims-multi-superspeciality-hospital.webp" alt="PIMS Multi-Superspeciality Hospital, Udaipur" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>PIMS Multi-Superspeciality Hospital</b><small>Udaipur</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/jj-plus-hospitals.webp" alt="JJ Plus Hospitals" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>JJ Plus Hospitals</b></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>135 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/jabalpur-hospital-research-center.webp" alt="Jabalpur Hospital &amp; Research Centre, Jabalpur, MP" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Jabalpur Hospital &amp; Research Centre</b><small>Jabalpur, MP</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>350 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/uploads/2025/08/Prabh-Aasra-Unified-Family.webp" alt="Prabh Aasra Charitable Hospital, Punjab" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Prabh Aasra Charitable Hospital</b><small>Punjab</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/heritage-hospital.webp" alt="Heritage Hospital, Noida" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Heritage Hospital</b><small>Noida</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>100 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/universal-hospital.webp" alt="Universal Hospital, Surat" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Universal Hospital</b><small>Surat</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>250 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/jupiter-hospital-group.webp" alt="Jupiter Hospital Group, Vadodara" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Jupiter Hospital Group</b><small>Vadodara</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>100 beds</span>
+                                        </li>
+                      </ul>
+                    <ul aria-hidden="true">
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/hzb-arogyam-multispeciality-hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>HZB Arogyam Multispeciality Hospital</b><small>Hazaribagh, Jharkhand</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>150 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/vibrant-hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Vibrant Multispecialty Hospital</b><small>Vapi</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/uploads/2025/08/Shraddha-Arogya-Mandir.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Shraddha Arogya Mandir</b><small>Vapi</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120+ beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/shri-manakula-vinayak-medical-college.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Sri Manakula Vinayagar Medical College</b><small>Puducherry</small></span>
+              </span>
+                                          <span class="lg-badge mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Medical college · 1,100 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/parivar-super-speciality-hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Parivar Super Speciality Hospital</b><small>Madhya Pradesh</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>140 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/jeevan-rekha-hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Jeevan Rekha Hospital</b><small>West Bengal</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/mamta-medical-college-hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Mamta Medical College &amp; Hospital</b><small>Siwan, Bihar</small></span>
+              </span>
+                                          <span class="lg-badge mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Medical college · 670 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/budha-baba-multispeciality-hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Budha Baba Multispecialty Hospital</b><small>Cuttack, Odisha</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>130 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/heritage-medical-college.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Heritage Medical College</b><small>Varanasi</small></span>
+              </span>
+                                          <span class="lg-badge mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Medical college · 1,000 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/pims-multi-superspeciality-hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>PIMS Multi-Superspeciality Hospital</b><small>Udaipur</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/jj-plus-hospitals.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>JJ Plus Hospitals</b></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>135 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/jabalpur-hospital-research-center.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Jabalpur Hospital &amp; Research Centre</b><small>Jabalpur, MP</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>350 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/uploads/2025/08/Prabh-Aasra-Unified-Family.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Prabh Aasra Charitable Hospital</b><small>Punjab</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>120 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/heritage-hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Heritage Hospital</b><small>Noida</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>100 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/universal-hospital.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Universal Hospital</b><small>Surat</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>250 beds</span>
+                                        </li>
+                        <li>
+              <span class="lg-tile">
+                                <img src="https://healthray.com/wp-content/themes/stratusx-child/assets/ppc-hims/jupiter-hospital-group.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+                                <span class="lg-name"><b>Jupiter Hospital Group</b><small>Vadodara</small></span>
+              </span>
+                                          <span class="lg-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg>100 beds</span>
+                                        </li>
+                      </ul>
+                  </div>
+      </div>
+    </div>
+  </section>
+
+<?php /* 3. PROBLEMS: the same list as the ad, so the reader knows they are in the right place.
+     Each card = the problem in their words, then what Healthray does, in plain words.
+     Uses its own hrp-* class names so theme / Bootstrap styles (.lead, p, i, article) cannot leak in. */ ?>
+<section class="hrp" id="problems" aria-labelledby="hrpTitle">
+  <div class="hrp-wrap">
+    <div class="hrp-head">
+      <span class="hrp-eyebrow">Common problems</span>
+      <h2 class="hrp-title" id="hrpTitle">Is this happening in your hospital?</h2>
+      <span class="hrp-lead">Most of these happen because every department works on its own register, Excel sheet or software.</span>
+    </div>
+    <ul class="hrp-grid">
+      <li class="hrp-card">
+        <div class="hrp-no"><span class="hrp-ic hrp-ic-no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#B42318" stroke-width="3" stroke-linecap="round"/></svg></span><h3 class="hrp-no-t">IPD patient details are on paper and files go missing</h3></div>
+        <div class="hrp-yes"><span class="hrp-ic hrp-ic-yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hrp-yes-t">Admission, bed, nursing notes and charges are saved in the software. Open any patient's file from any computer.</span></div>
+      </li>
+      <li class="hrp-card">
+        <div class="hrp-no"><span class="hrp-ic hrp-ic-no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#B42318" stroke-width="3" stroke-linecap="round"/></svg></span><h3 class="hrp-no-t">Lab reports come late or get lost</h3></div>
+        <div class="hrp-yes"><span class="hrp-ic hrp-ic-yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hrp-yes-t">The doctor orders the test in the software and the lab gets it at once. The report goes into the patient's file and the test is added to the bill.</span></div>
+      </li>
+      <li class="hrp-card">
+        <div class="hrp-no"><span class="hrp-ic hrp-ic-no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#B42318" stroke-width="3" stroke-linecap="round"/></svg></span><h3 class="hrp-no-t">Medicines run out, or expire in the store</h3></div>
+        <div class="hrp-yes"><span class="hrp-ic hrp-ic-yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hrp-yes-t">You get an alert before stock finishes or a medicine expires. Every sale reduces the stock on its own.</span></div>
+      </li>
+      <li class="hrp-card">
+        <div class="hrp-no"><span class="hrp-ic hrp-ic-no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#B42318" stroke-width="3" stroke-linecap="round"/></svg></span><h3 class="hrp-no-t">Charges get missed in the final bill</h3></div>
+        <div class="hrp-yes"><span class="hrp-ic hrp-ic-yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hrp-yes-t">Every test, medicine and room charge is added to the bill when it happens. The TPA claim is made from the same bill.</span></div>
+      </li>
+      <li class="hrp-card">
+        <div class="hrp-no"><span class="hrp-ic hrp-ic-no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#B42318" stroke-width="3" stroke-linecap="round"/></svg></span><h3 class="hrp-no-t">Staff attendance and salary are kept in registers</h3></div>
+        <div class="hrp-yes"><span class="hrp-ic hrp-ic-yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hrp-yes-t">Attendance, salary and NABH records are kept in the same software as billing.</span></div>
+      </li>
+      <li class="hrp-card">
+        <div class="hrp-no"><span class="hrp-ic hrp-ic-no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#B42318" stroke-width="3" stroke-linecap="round"/></svg></span><h3 class="hrp-no-t">You find out the day's collection only at night</h3></div>
+        <div class="hrp-yes"><span class="hrp-ic hrp-ic-yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hrp-yes-t">See today's collection, OPD count and admissions on your phone, any time of the day.</span></div>
+      </li>
+    </ul>
+    <div class="hrp-cta">
+      <a class="btn btn-primary js-to-form" data-from="problems" href="#demo">Book free demo</a>
+      <div class="hrp-cta-t">We will show you how this works in a hospital of your size.<small>Free, about 30 minutes</small></div>
+    </div>
+  </div>
+</section>
+
+<?php /* 4. VIDEO: "what does it look like, is it easy?" */ ?>
+<section class="section walk" id="walk" aria-labelledby="walkTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">1-minute video</p>
+      <h2 class="h2" id="walkTitle">Watch one patient go from registration to discharge</h2>
+      <p class="lead">This is the real software, shown with a demo patient: front desk, doctor, admission, billing, insurance and discharge.</p>
+    </div>
+    <div class="player" id="player">
+      <div class="player-screen">
+<img class="player-poster" src="<?php echo esc_url($hr_ppc . 'walkthrough-poster.jpg'); ?>" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        <video id="walkVideo" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="1600" height="900" aria-hidden="true">
+          <source src="<?php echo esc_url($hr_walk_video); ?>" type="video/mp4">
+        </video>
+      </div>
+      <button type="button" class="vt" id="walkBtn" aria-label="Play the video">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+    </div>
+    <div class="walk-cta">
+      <p><b>Want to see it set up for your own hospital?</b> We will show you on a live demo.</p>
+      <a class="btn btn-primary js-to-form" data-from="video" href="#demo">Book free demo</a>
+    </div>
+  </div>
+</section>
+
+<?php /* 5. THE BIGGEST WORRY: "will my staff use it?" Asked in the owner's own words, answered by a customer first */ ?>
+<section class="section tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The biggest worry</p>
+      <h2 class="h2">“Will my staff be able to use it?”</h2>
+      <p class="lead">Almost every hospital owner asks us this first. Here is what one hospital told us after they started.</p>
+    </div>
+    <div class="fear">
+      <div>
+        <blockquote>
+          <p class="big-quote">The biggest concern for me was not the software itself, it was whether our staff would actually use it properly. Once the workflows were set and the staff got used to it, the amount of coordination between departments reduced a lot.</p>
+        </blockquote>
+        <div class="q-by">
+          <span class="q-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3" stroke="#1B3C74" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span><b>Hospital Administrator, Multispeciality Hospital</b><span class="verified"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified Healthray customer</span></span>
+        </div>
+        <ul class="staff-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>We train each person on their own work.</b> Reception, nurses, pharmacy, billing and doctors practise before you start.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>We start one department at a time.</b> OPD first, then IPD billing, pharmacy and lab.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Doctors get ready templates</b> for their speciality, so a consultation does not take longer than writing on paper.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>If anyone gets stuck,</b> they can call us during OPD hours.</span></li>
+        </ul>
+        <div class="bbmh-note">
+          <p>"We battled constant operational issues, knew inefficiencies hurt us, but feared changing systems handling patient data, billing and inventory."<br><span style="font-size:14px;color:var(--muted)">Senior Administrator, BBMH Hospital, Cuttack</span></p>
+          <p><b>BBMH started in 2 weeks.</b> Their old data was shifted in 1 day and work did not stop.</p>
+        </div>
+      </div>
+      <div class="reel-wrap">
+        <div class="video" id="video">
+          <video id="storyVideo" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload" src="https://healthray.com/wp-content/uploads/2026/08/Universal-Hospital-Surat-Review_-How-Healthray-Streamlined-Our-Workflow.mp4#t=0.5"></video>
+          <button type="button" id="playBtn" class="story-cover" aria-label="Play video: Divyesh Gandhi, Head of Operations, Universal Hospital Surat">
+            <img src="https://i.ytimg.com/vi/VRHZ9ejnBWk/oardefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/VRHZ9ejnBWk/hqdefault.jpg';}else{this.style.display='none';}">
+            <span class="shade"></span>
+            <span class="tag">Customer story</span>
+            <span class="cap"><span class="watch"><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></i>Watch his story</span><b>Divyesh Gandhi</b>Head of Operations, Universal Hospital, Surat</span>
+          </button>
+          <button type="button" class="vt" id="storyBtn" aria-label="Pause the video" hidden>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+        </div>
+        <p class="video-alt">"With Healthray, these departments are connected on the same patient record."</p>
+      </div>
+    </div>
+    <div class="sec-cta">
+      <a class="btn btn-primary js-to-form" data-from="staff" href="#demo">Book free demo</a>
+      <p>Bring your administrator or billing head to the demo. They can ask their own questions.</p>
+    </div>
+  </div>
+</section>
+
+<?php /* 6. RESULTS from named hospitals */ ?>
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Results</p>
+      <h2 class="h2">What changed for these hospitals</h2>
+    </div>
+
+    <article class="case-main">
+      <div class="case-photo">
+        <img src="https://healthray.com/wp-content/uploads/2025/12/Budha-Baba-Multispecialty-Hospital-1.webp" alt="Budha Baba Multispecialty Hospital, Cuttack" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
+        <span class="fb">Budha Baba Multispecialty Hospital</span>
+      </div>
+      <div class="case-body">
+        <p class="case-tag">Multispeciality hospital · Cuttack, Odisha</p>
+        <h3>BBMH Hospital moved from paper and Excel to one software in 2 weeks</h3>
+        <p>Patient files, billing and stock were spread across paper, Excel and different software. Doctors and management could not see what was pending.</p>
+        <div class="nums">
+          <div><b>35%</b><span>less office work</span></div>
+          <div><b>30%</b><span>faster billing and discharge</span></div>
+          <div><b>40%</b><span>fewer mistakes</span></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="cases">
+      <article class="case">
+        <span class="big">₹25 lakh</span>
+        <h3>saved in a year at Vibrant Multispecialty Hospital</h3>
+        <p>They had different software for each department. After moving to one software, billing time came down by 30% and mistakes by 40%.</p>
+        <div class="who"><span class="av"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Bhaumik-Rathore-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='BR'"></span><span><b>Dr. Bhaumik Rathore</b>"There is less duplicate entry and it is easier to track what is pending between departments."</span></div>
+      </article>
+      <article class="case">
+        <span class="big">45%</span>
+        <h3>less waiting time in OPD at Universal Hospital</h3>
+        <p>OPD, lab and pharmacy now work on the same patient file. Patient satisfaction reached 92%.</p>
+        <div class="who"><span class="av"><img src="https://healthray.com/wp-content/uploads/2024/04/Dr.-Dipak-Viradia-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='DV'"></span><span><b>Dr. Dipak Viradia</b>Pulmonologist, Universal Hospital, Surat</span></div>
+      </article>
+      <article class="case">
+        <span class="big">40%</span>
+        <h3>faster test reports at Lilavati Hospital</h3>
+        <p>Running costs came down by 45%, and 70% of doctors moved to digital records.</p>
+        <div class="who"><span class="av av-logo"><img src="https://healthray.com/wp-content/uploads/2025/08/Lilavati-Hospital.webp" alt="Lilavati Hospital logo" loading="lazy" onerror="this.parentNode.textContent='LH'"></span><span><b>Lilavati Hospital</b>Ahmedabad, Gujarat</span></div>
+      </article>
+    </div>
+    <p class="case-src">Figures from Healthray case studies published on healthray.com.</p>
+    <div class="sec-cta">
+      <a class="btn btn-primary js-to-form" data-from="results" href="#demo">Book free demo</a>
+      <p>See what can change in your hospital.<small>Free, about 30 minutes</small></p>
+    </div>
+  </div>
+</section>
+
+<?php /* 7. COST: their exact question. No price list, but a clear answer and a reason to book.
+     CONFIRM: free trial, and that the written quote lists what is included and what is extra. */ ?>
+<section class="section tint" id="cost">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Price</p>
+      <h2 class="h2">How much does it cost?</h2>
+      <p class="lead">It depends on 3 things. After the demo, we send you a written quote that shows clearly what is included and what is extra.</p>
+    </div>
+    <div class="cost-grid">
+      <div class="cost-col">
+        <h3>Price depends on</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#0F68EA" stroke-width="2"/></svg>Number of beds</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#0F68EA" stroke-width="2"/></svg>Modules you need: OPD, IPD, pharmacy, lab, OT, HR, accounts</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#0F68EA" stroke-width="2"/></svg>Cloud, or a server inside your hospital</li>
+        </ul>
+      </div>
+      <div class="cost-col">
+        <h3>Included with setup</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Software set up as per your hospital: departments, rates, packages and bill format</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Old patient, billing and stock data shifted from your current software</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Training for every staff member</li>
+        </ul>
+      </div>
+      <div class="cost-col">
+        <h3>Before you pay</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Free demo for a hospital of your size</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Written quote for your hospital</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Free trial, so your staff can try it first</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sec-cta">
+      <a class="btn btn-primary js-to-form" data-from="cost" href="#demo">Book free demo and get price</a>
+      <p class="or-wa">Or <a class="js-wa" href="https://wa.me/<?php echo esc_attr($hr_whatsapp); ?>?text=Hi%20Healthray%2C%20I%20want%20to%20know%20the%20price%20for%20my%20hospital.%20Beds%3A%20___%20City%3A%20___" target="_blank" rel="noopener">ask the price on WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+
+<?php /* 8. THE SOFTWARE (real screen) + modules */ ?>
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The software</p>
+      <h2 class="h2">This is the screen your doctor works on</h2>
+    </div>
+    <figure class="consult">
+      <picture>
+<source media="(max-width: 720px)" srcset="<?php echo esc_url($hr_ppc . 'consult-mobile.webp'); ?>">
+        <img src="<?php echo esc_url($hr_ppc . 'consult-desktop.webp'); ?>" width="2880" height="1800" loading="lazy" decoding="async" alt="Healthray doctor consultation screen: today's prescription and lab orders on the left, previous visits with ECG and reports on the right, and a cardiology template at the top">
+      </picture>
+    </figure>
+    <ol class="callouts">
+      <li><span class="num" aria-hidden="true">1</span><div><b>Old visits, reports and images on one screen</b><span>The doctor does not have to ask staff to find the old file.</span></div></li>
+      <li><span class="num" aria-hidden="true">2</span><div><b>Prescription and lab tests from the same screen</b><span>The order goes straight to the pharmacy and lab, and is added to the bill.</span></div></li>
+      <li><span class="num" aria-hidden="true">3</span><div><b>Set up as per your speciality</b><span>Templates and forms are made for your departments.</span></div></li>
+    </ol>
+    <figure class="doc-aside doc-wide">
+      <span class="av" style="width:48px;height:48px"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Maharshi-Desai-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='MD'"></span>
+      <blockquote>"It's not about features for me, it just saves me from jumping between screens when the ICU is already busy."<small>Dr. Maharshi Desai, Critical Care, Akshara Apollo CBCC Cancer Centre</small></blockquote>
+    </figure>
+
+    <div class="mods">
+      <div class="mod"><h3>Front desk &amp; OPD</h3><ul><li>Registration with ABHA</li><li>Appointments and reminders</li><li>OPD queue</li><li>Digital prescription</li></ul></div>
+      <div class="mod"><h3>IPD</h3><ul><li>Admission, wards and beds</li><li>Nursing station</li><li>OT booking</li><li>Emergency</li></ul></div>
+      <div class="mod"><h3>Lab &amp; pharmacy</h3><ul><li>Lab (LIMS)</li><li>X-ray and scans (RIS / PACS)</li><li>Pharmacy and store</li><li>Purchase and stock</li></ul></div>
+      <div class="mod"><h3>Billing &amp; office</h3><ul><li>OPD and IPD billing</li><li>TPA and insurance claims</li><li>Reports (MIS)</li><li>HR, salary, NABH records</li></ul></div>
+    </div>
+    <p class="deploy"><b>Use it on cloud, on a server inside your hospital, or both.</b> It connects with lab machines, PACS, SMS, WhatsApp, payment and your accounting software. If you have more than one branch, you can see all of them in one place.</p>
+  </div>
+</section>
+
+<?php /* 9. FOR THE OWNER */ ?>
+<section class="section tint">
+  <div class="wrap">
+    <div class="owner">
+      <div>
+        <p class="eyebrow">For hospital owners</p>
+        <h2 class="h2" style="margin-top:12px">Check your hospital's numbers on your phone</h2>
+        <blockquote style="margin-top:22px">
+          <p class="big-quote" style="font-size:20px">I can see the hospital activity much more clearly now, and it is easier to identify where something is pending instead of finding out at the end of the day.</p>
+        </blockquote>
+        <div class="q-by"><span class="av" aria-hidden="true">HD</span><span><b>Hospital Director</b>Multispeciality Hospital, Gujarat · Verified customer</span></div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16M6 16V9M10 16V5M14 16v-6M18 16v-3" stroke="#1B3C74" stroke-width="2" stroke-linecap="round"/></svg></i><div><b>Today's collection</b><span>Department wise, any time of the day.</span></div></div>
+        <div class="tile"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#1B3C74" stroke-width="2"/><path d="M8 12h8M8 8h5M8 16h3" stroke="#1B3C74" stroke-width="2" stroke-linecap="round"/></svg></i><div><b>Pending discharges and bills</b><span>So no charge is missed at the counter.</span></div></div>
+        <div class="tile"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z" stroke="#1B3C74" stroke-width="2"/><path d="M12 8v5M12 16h.01" stroke="#1B3C74" stroke-width="2" stroke-linecap="round"/></svg></i><div><b>Low stock and expiry alerts</b><span>Know before a medicine runs out or expires.</span></div></div>
+        <div class="tile"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" stroke="#1B3C74" stroke-width="2"/><path d="M11 18h2" stroke="#1B3C74" stroke-width="2" stroke-linecap="round"/></svg></i><div><b>OPD count and admissions</b><span>Daily, weekly and monthly reports.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php /* 10. REVIEWS: each one answers one worry */ ?>
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Reviews</p>
+      <h2 class="h2">What doctors say after using Healthray</h2>
+    </div>
+    <div class="wall">
+      <blockquote class="card-q">
+        <div><p class="topic">Support</p><p style="margin-top:8px">"We've reached out a few times during OPD hours over call or email, and they respond properly and help us sort out the issue instead of just giving a generic reply."</p></div>
+        <footer><span class="av"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Arpit-gajjar-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='AG'"></span><span><b>Dr. Arpit Gajjar</b><small>Shubh Multispeciality Hospital</small></span></footer>
+      </blockquote>
+      <blockquote class="card-q">
+        <div><p class="topic">Made as per our process</p><p style="margin-top:8px">"No two specialties work exactly the same way. Healthray was customized based on our requirements, so it works according to our process."</p></div>
+        <footer><span class="av"><img src="https://healthray.com/wp-content/uploads/2024/04/Dr.-Ketan-Rupala-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='KR'"></span><span><b>Dr. Ketan Rupala</b><small>Rupala Kidney &amp; Prostate Hospital</small></span></footer>
+      </blockquote>
+      <blockquote class="card-q">
+        <div><p class="topic">No IT person needed</p><p style="margin-top:8px">"If I face any issue, I can call them and someone responds who understands the problem. That kind of support really matters because we don't have an IT person here all the time."</p></div>
+        <footer><span class="av"><img src="https://healthray.com/wp-content/uploads/2024/04/Dr.-Milan-Modi-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='MM'"></span><span><b>Dr. Milan Modi</b><small>Modi Allergy &amp; Chest Clinic</small></span></footer>
+      </blockquote>
+      <blockquote class="card-q">
+        <div><p class="topic">One software for all departments</p><p style="margin-top:8px">"We were using different software for different departments earlier. Now patient records, billing, pharmacy and inventory are all connected in one system."</p></div>
+        <footer><span class="av"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Bhaumik-Rathore-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='BR'"></span><span><b>Dr. Bhaumik Rathore</b><small>Vibrant Multispecialty Hospital</small></span></footer>
+      </blockquote>
+      <blockquote class="card-q">
+        <div><p class="topic">Front desk</p><p style="margin-top:8px">"The automated appointment reminders have been quite useful for our front desk."</p></div>
+        <footer><span class="av"><img src="https://healthray.com/wp-content/uploads/2025/10/Dr.-Gautam-Beladiya-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='GB'"></span><span><b>Dr. Gautam Beladiya</b><small>Beladiya Eye &amp; Dental Hospital</small></span></footer>
+      </blockquote>
+    </div>
+    <div class="review-bar" aria-label="Review ratings">
+      <span><b>4.8 / 5</b> on Google</span>
+      <span class="logo-r"><img src="https://healthray.com/wp-content/uploads/2023/11/capterra-1.webp" alt="Capterra" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">Capterra</span><b>4.8</b></span>
+      <span class="logo-r"><img src="https://healthray.com/wp-content/uploads/2023/11/softwaresuggest-logo.webp" alt="SoftwareSuggest" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">SoftwareSuggest</span><b>4.8</b></span>
+      <span class="logo-r"><img src="https://healthray.com/wp-content/uploads/2024/05/g2-logo.webp" alt="G2" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">G2</span><b>5.0</b></span>
+    </div>
+  </div>
+</section>
+
+<?php /* 11. HOW WE START + certificates */ ?>
+<section class="section tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How we start</p>
+      <h2 class="h2">Start in about 2 weeks, without stopping your billing counter</h2>
+      <p class="lead">We start one department at a time, so OPD and billing keep running while your staff learns.</p>
+    </div>
+    <ol class="plan">
+      <li><div class="n"><b>1</b></div><small>Setup</small><h3>We set up the software and shift your data</h3><p>Departments, rates, packages and bill format are set as per your hospital. Old patient and stock data is shifted, usually in 1 day.</p></li>
+      <li><div class="n"><b>2</b></div><small>Training</small><h3>We train every staff member</h3><p>Reception, nurses, pharmacy, billing and doctors practise on their own work before you start.</p></li>
+      <li><div class="n"><b>3</b></div><small>Start</small><h3>One department at a time</h3><p>OPD and registration first, then IPD billing, pharmacy and lab. If something goes wrong, it stays small and gets fixed quickly.</p></li>
+      <li><div class="n"><b>4</b></div><small>After you start</small><h3>Help when you need it</h3><p>Call or email us during OPD hours. You talk to someone who knows how a hospital works.</p></li>
+    </ol>
+    <div class="sec-cta">
+      <a class="btn btn-primary js-to-form" data-from="steps" href="#demo">Book free demo</a>
+      <p>The first step is a 30-minute demo. No payment, no commitment.</p>
+    </div>
+
+    <div class="certs">
+      <p>Certified and compliant</p>
+      <ul>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/07/NABH-ehr-certified-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">NABH</span></span>NABH certified</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/09/ABDM-Logo-Healthray.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">ABDM</span></span>ABDM compliant</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2025/07/NHA.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">NHA</span></span>NHA approved</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/abha-healthray-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">ABHA</span></span>ABHA integrated</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/iso-27001-healthray-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">ISO</span></span>ISO 27001</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/Hipaa-healthray-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">HIPAA</span></span>HIPAA</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2026/03/hl7-healthray-150x150.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">HL7</span></span>HL7</li>
+        <li><span class="seal"><img src="https://healthray.com/wp-content/uploads/2025/07/FHIR.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="fb">FHIR</span></span>FHIR</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<?php /* 12. QUESTIONS, in the order they stop people from filling the form */ ?>
+<section class="section">
+  <div class="wrap faq-grid">
+    <div class="faq">
+      <div class="sec-head" style="margin-bottom:28px">
+        <p class="eyebrow">Questions</p>
+        <h2 class="h2">Questions hospital owners ask us</h2>
+      </div>
+      <details open><summary>Will you keep calling me after I fill the form?</summary><p>No. We call you once to fix a demo time that suits you. Your number is not shared with anyone.</p></details>
+      <details><summary>How much will it cost?</summary><p>It depends on your number of beds, the modules you need, and cloud or a server in your hospital. Setup, shifting your old data and staff training are included. After the demo we send you a written quote. A free trial is also available. You can also <a class="js-wa" href="https://wa.me/<?php echo esc_attr($hr_whatsapp); ?>?text=Hi%20Healthray%2C%20I%20want%20to%20know%20the%20price%20for%20my%20hospital.%20Beds%3A%20___%20City%3A%20___" target="_blank" rel="noopener">ask the price on WhatsApp</a>.</p></details>
+      <details><summary>How long is the demo?</summary><p>About 30 minutes. We show you registration to discharge, billing, TPA claims and reports, set up for a hospital of your size. It helps if your administrator or billing head joins.</p></details>
+      <details><summary>My staff is not good with computers. Will they manage?</summary><p>Yes. We train each person on their own work before you start, and we start one department at a time. Doctors get ready templates for their speciality. If anyone gets stuck, they can call us during OPD hours.</p></details>
+      <details><summary>We already use another software. What happens to our old data?</summary><p>We shift your patient, billing and stock data from your current software during setup. At BBMH Hospital in Cuttack it took 1 day, and work did not stop. If you are on paper today, we start with registration and billing.</p></details>
+      <details><summary>What if the internet goes?</summary><p>Healthray can run on a server inside your hospital, or in a mix of cloud and server. Then OPD, billing and pharmacy keep working even when the internet is down.</p></details>
+      <details><summary>We tried a software before and it did not work out. Why will this be different?</summary><p>Usually a software fails when staff get one training session and nobody sets it up as per the hospital. We set it up for your departments first, train every person on their own work, start one department at a time, and stay on call during OPD hours after you start.</p></details>
+      <details><summary>Can you change it as per our hospital?</summary><p>Yes. Forms, bill formats, packages and templates are set as per your departments and speciality during setup.</p></details>
+      <details><summary>Is it ABDM compliant? Does it handle TPA and insurance bills?</summary><p>Yes. Healthray is ABDM compliant and NHA approved, with ABHA creation at registration, and NABH certified. Over 1 million ABHA IDs have been made through Healthray. TPA and insurance claims are made from the same patient file as the IPD bill.</p></details>
+      <details><summary>Do you have hospitals in my state?</summary><p>Healthray is used in hospitals in Gujarat, Maharashtra, Uttar Pradesh, Telangana, Odisha, Puducherry and other states. Tell us your city in the form and we can share hospitals near you.</p></details>
+      <details><summary>I sell software, or I am a student.</summary><p>If you sell software, see the <a href="https://healthray.com/become-a-partner/" rel="nofollow" target="_blank">Healthray partner programme</a>. This page is for hospitals, and we do not share source code or project files.</p></details>
+    </div>
+    <aside class="ask">
+      <h3>Still have a question?</h3>
+      <p>Book a free demo and ask us directly.</p>
+      <a class="btn btn-primary js-to-form" data-from="faq" href="#demo">Book free demo</a>
+    </aside>
+  </div>
+</section>
+
+<?php /* 13. LAST CTA */ ?>
+<section class="final">
+  <div class="wrap">
+    <div>
+      <h2>See Healthray working for a hospital like yours</h2>
+      <p>Free 30-minute live demo. We call you once to fix the time.</p>
+    </div>
+    <div class="final-actions">
+      <a class="btn btn-white js-to-form" data-from="final" href="#demo">Book free demo</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <?php echo esc_html(date_i18n('Y')); ?> Healthray Technologies Pvt. Ltd. · Surat, Gujarat · Since 2019</span>
+    <a href="https://healthray.com/privacy-policy/" rel="nofollow">Privacy policy</a>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Book a demo">
+  <a class="go js-to-form" data-from="sticky" href="#demo">Book free demo</a>
+</nav>
+
+<?php /* Bottom sheet: the same form card moves in here when a button is tapped away from the hero */ ?>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet-panel" id="sheetPanel">
+    <span class="sheet-grip" aria-hidden="true"></span>
+    <button type="button" class="sheet-x" id="sheetClose" aria-label="Close">×</button>
+  </div>
+</div>
+
+  <script>
+  (function () {
+    'use strict';
+    var params = new URLSearchParams(location.search);
+    window.dataLayer = window.dataLayer || [];
+    // GTM: fire Meta Pixel "Lead" and the GA4 lead event on the dataLayer event "form_success".
+    // Event names are plain business words, never health terms, so Meta's data filters do not block them.
+    function track(event, data) {
+      dataLayer.push(Object.assign({ event: event, segment: 'hms', channel: 'meta', page_type: 'hms_meta' }, data || {}));
+    }
+    var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var card = document.getElementById('demo');
+    var slot = document.getElementById('formSlot');
+    var formArea = document.getElementById('formArea');
+    var doneArea = document.getElementById('doneArea');
+    var host = document.getElementById('hrm-cf7');
+    var cf = host ? host.querySelector('form') : null;
+    var s1 = host ? host.querySelector('.hrm-step-1') : null;
+    var s2 = host ? host.querySelector('.hrm-step-2') : null;
+    var currentStep = 1, started = false, activeLoc = 'hero', lastSubmit = {};
+
+    // UTM, fbclid and button location into the form's hidden fields
+    function setTracking(loc) {
+      activeLoc = loc || 'hero';
+      if (!cf) return;
+      var vals = { cta_location: activeLoc };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) {
+        var v = params.get(k);
+        if (v) vals[k] = v.slice(0, 200);
+      });
+      cf.querySelectorAll('input[type="hidden"]').forEach(function (inp) {
+        if (Object.prototype.hasOwnProperty.call(vals, inp.name)) inp.value = vals[inp.name];
+      });
+    }
+    setTracking('hero');
+
+    function firstField() {
+      if (s1 && s2) return currentStep === 1 ? s1.querySelector('.hrm-bed') : s2.querySelector('input:not([type="hidden"]):not([type="submit"])');
+      return host ? host.querySelector('input:not([type="hidden"]):not([type="submit"]),button') : null;
+    }
+    function focusFirst() {
+      var f = firstField();
+      if (f && !formArea.hidden) f.focus({ preventScroll: true });
+    }
+
+    // ---- 2-step form on top of Contact Form 7
+    if (cf && s1 && s2) {
+      var bedInput = cf.querySelector('input[name="bed_size"]');
+      var timeInput = cf.querySelector('input[name="call_time"]');
+      var beds = s1.querySelectorAll('.hrm-bed');
+      var chips = s2.querySelectorAll('.hrm-chip');
+      var picked = s2.querySelector('.hrm-picked');
+      var back = s2.querySelector('.hrm-back');
+      var label = host.querySelector('.hrm-step-label');
+      var bar = host.querySelector('.hrm-bar i');
+      var status = document.createElement('span');
+      status.className = 'hrm-sr';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      host.appendChild(status);
+
+      var showStep = function (n, focus) {
+        currentStep = n;
+        host.dataset.step = String(n);
+        s1.hidden = n !== 1;
+        s2.hidden = n !== 2;
+        var t = 'Step ' + n + ' of 2';
+        if (label) label.textContent = t;
+        status.textContent = t;
+        if (bar) bar.style.width = n === 1 ? '50%' : '100%';
+        if (focus) focusFirst();
+      };
+      beds.forEach(function (b) {
+        b.addEventListener('click', function () {
+          beds.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          if (bedInput) bedInput.value = b.dataset.value;
+          if (picked) picked.textContent = b.textContent.replace(/\s+/g, ' ').trim();
+          if (!started) { started = true; track('form_start'); }
+          track('form_step', { step: 2, beds: b.dataset.value });
+          showStep(2, true);
+        });
+      });
+      if (back) back.addEventListener('click', function () { showStep(1, true); });
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          var on = c.getAttribute('aria-pressed') === 'true';
+          chips.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          if (!on) c.setAttribute('aria-pressed', 'true');
+          if (timeInput) timeInput.value = on ? '' : c.dataset.value;
+        });
+      });
+
+      var F = {
+        name: cf.querySelector('[name="your-name"]'),
+        mobile: cf.querySelector('[name="your-number"]'),
+        hospital: cf.querySelector('[name="hospital-name"]'),
+        city: cf.querySelector('[name="your-city"]'),
+        email: cf.querySelector('[name="your-email"]')
+      };
+      if (F.name) F.name.setAttribute('autocomplete', 'name');
+      if (F.hospital) F.hospital.setAttribute('autocomplete', 'organization');
+      if (F.city) F.city.setAttribute('autocomplete', 'address-level2');
+      if (F.email) F.email.setAttribute('autocomplete', 'email');
+      if (F.mobile) {
+        F.mobile.setAttribute('inputmode', 'numeric');
+        F.mobile.setAttribute('autocomplete', 'tel-national');
+        F.mobile.removeAttribute('maxlength');
+      }
+      var normalizeMobile = function (v) {
+        var d = String(v || '').replace(/\D/g, '');
+        if (d.length === 12 && d.slice(0, 2) === '91') return d.slice(2);
+        if (d.length === 11 && d.charAt(0) === '0') return d.slice(1);
+        return d.slice(0, 10);
+      };
+      var min2 = function (v) { return v.trim().length >= 2; };
+      var rules = [
+        [F.name, 'your-name', min2],
+        [F.mobile, 'your-number', function (v) { return /^[6-9]\d{9}$/.test(normalizeMobile(v)); }],
+        [F.hospital, 'hospital-name', min2],
+        [F.city, 'your-city', min2],
+        [F.email, 'your-email', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }]
+      ];
+      var errFor = function (name) { return s2.querySelector('.hrm-err[data-err="' + name + '"]'); };
+      var check = function (r, show) {
+        var el = r[0];
+        if (!el) return true;
+        var ok = r[2](el.value), e = errFor(r[1]);
+        if (e && (show || ok)) e.hidden = ok;
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        var tel = el.closest('.hrm-tel');
+        if (tel) tel.classList.toggle('bad', !ok && !!show);
+        if (ok) {
+          el.classList.remove('wpcf7-not-valid');
+          var w = el.closest('.wpcf7-form-control-wrap');
+          var tip = w && w.querySelector('.wpcf7-not-valid-tip');
+          if (tip) tip.remove();
+        }
+        return ok;
+      };
+      rules.forEach(function (r) {
+        var el = r[0];
+        if (!el) return;
+        var e = errFor(r[1]);
+        if (e) { e.id = 'hrm-err-' + r[1]; el.setAttribute('aria-describedby', e.id); }
+        el.addEventListener('blur', function () { if (el.value) check(r, true); });
+        el.addEventListener('input', function () {
+          if (el === F.mobile) el.value = normalizeMobile(el.value);
+          if (!started) { started = true; track('form_start'); }
+          if (el.getAttribute('aria-invalid') === 'true') check(r, true);
+        });
+      });
+
+      // Runs before Contact Form 7's own submit handler
+      cf.addEventListener('submit', function (e) {
+        if (currentStep === 1 || !(bedInput && bedInput.value)) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          showStep(1, true);
+          return;
+        }
+        var bad = null;
+        rules.forEach(function (r) { if (!check(r, true) && !bad) bad = r[0]; });
+        if (bad) { e.preventDefault(); e.stopImmediatePropagation(); bad.focus(); return; }
+        lastSubmit = {
+          name: F.name ? F.name.value.trim() : '',
+          mobile: F.mobile ? normalizeMobile(F.mobile.value) : '',
+          time: timeInput ? timeInput.value : '',
+          beds: bedInput ? bedInput.value : ''
+        };
+      }, true);
+      cf.addEventListener('formdata', function (ev) {
+        if (F.mobile) {
+          var d = normalizeMobile(F.mobile.value);
+          ev.formData.set('your-number', /^\d{10}$/.test(d) ? '+91 ' + d : '');
+        }
+        if (bedInput) ev.formData.set('bed_size', bedInput.value);
+        if (timeInput) ev.formData.set('call_time', timeInput.value);
+      });
+      host.addEventListener('wpcf7invalid', function (e) {
+        var inv = (e.detail && e.detail.apiResponse && e.detail.apiResponse.invalid_fields) || [];
+        showStep(inv.some(function (f) { return f.field === 'bed_size'; }) ? 1 : 2, true);
+      });
+      cf.addEventListener('reset', function () {
+        setTimeout(function () {
+          beds.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          chips.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          s2.querySelectorAll('.hrm-err').forEach(function (x) { x.hidden = true; });
+          showStep(1, false);
+          setTracking(activeLoc);
+        }, 0);
+      });
+      showStep(1, false);
+    }
+
+    // ---- Success: thank-you message in place of the form
+    // (If a redirect is set for this form in Contact Form 7, the redirect page shows instead.)
+    if (host) {
+      host.addEventListener('wpcf7mailsent', function () {
+        track('form_success', { form: 'hms_meta', beds: lastSubmit.beds || '', call_time: lastSubmit.time || '', cta_location: activeLoc });
+        var nm = (lastSubmit.name || '').split(' ').slice(0, 2).join(' ');
+        var t = document.getElementById('doneTitle'), x = document.getElementById('doneText');
+        if (t && nm) t.textContent = 'Thank you, ' + nm + '. We have got your request.';
+        var when = { 'Morning': ' in the morning', 'Afternoon': ' in the afternoon', 'Evening, after OPD': ' in the evening, after OPD' }[lastSubmit.time] || '';
+        if (x && /^\d{10}$/.test(lastSubmit.mobile || '')) x.textContent = 'Our team will call you once on +91 ' + lastSubmit.mobile.replace(/(\d{5})(\d{5})/, '$1 $2') + when + ' to fix a demo time.';
+        formArea.hidden = true;
+        doneArea.hidden = false;
+      });
+    }
+
+    // ---- Every "Book free demo" button opens the same form.
+    // Near the top: focus the hero form. Further down: open it as a bottom sheet so the reader keeps their place.
+    var sheet = document.getElementById('sheet'), panel = document.getElementById('sheetPanel'), lastFocus = null;
+    function heroFormVisible() {
+      if (card.parentNode !== slot) return false;
+      var r = card.getBoundingClientRect();
+      return r.top < innerHeight * 0.55 && r.bottom > innerHeight * 0.3;
+    }
+    function openForm(from) {
+      setTracking(from);
+      track('cta_click', { cta_type: 'demo', cta_location: from || 'button' });
+      if (heroFormVisible()) { focusFirst(); return; }
+      if (card.parentNode === slot) { slot.style.minHeight = slot.offsetHeight + 'px'; panel.appendChild(card); }
+      lastFocus = document.activeElement;
+      sheet.hidden = false;
+      document.documentElement.classList.add('sheet-open');
+      void sheet.offsetWidth;
+      sheet.classList.add('open');
+      setTimeout(function () { if (formArea.hidden) document.getElementById('sheetClose').focus({ preventScroll: true }); else focusFirst(); }, 80);
+    }
+    function closeForm() {
+      if (sheet.hidden) return;
+      sheet.classList.remove('open');
+      document.documentElement.classList.remove('sheet-open');
+      setTimeout(function () {
+        sheet.hidden = true;
+        // The slot keeps its height, so the page never jumps (works on iPhone too).
+        slot.appendChild(card);
+        setTracking('hero');
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      }, 220);
+    }
+    document.querySelectorAll('.js-to-form').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openForm(a.dataset.from); });
+    });
+    document.getElementById('sheetClose').addEventListener('click', closeForm);
+    document.getElementById('sheetBg').addEventListener('click', closeForm);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeForm(); });
+
+    // ---- WhatsApp and call clicks (also inside the form, so use delegation)
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      if (a.classList.contains('js-wa')) track('whatsapp_click');
+      else if ((a.getAttribute('href') || '').indexOf('tel:') === 0) track('call_click');
+    });
+
+    // ---- Customer story video: plays with sound on tap
+    var pb = document.getElementById('playBtn'), sv = document.getElementById('storyVideo'), sb = document.getElementById('storyBtn'), vcard = document.getElementById('video');
+    if (pb && sv) {
+      sv.addEventListener('loadedmetadata', function () { if (sv.videoWidth && sv.videoHeight) vcard.style.aspectRatio = sv.videoWidth + ' / ' + sv.videoHeight; });
+      var sSync = function () { vcard.classList.toggle('is-playing', !sv.paused); sb.setAttribute('aria-label', sv.paused ? 'Play the video' : 'Pause the video'); };
+      pb.addEventListener('click', function () {
+        vcard.classList.add('started'); sb.hidden = false;
+        if (sv.currentTime < 1) sv.currentTime = 0;
+        var p = sv.play(); if (p && p.catch) p.catch(function () {});
+        track('customer_story_play');
+      });
+      sb.addEventListener('click', function () { if (sv.paused) sv.play(); else sv.pause(); });
+      sv.addEventListener('play', sSync); sv.addEventListener('pause', sSync);
+      sv.addEventListener('ended', function () { vcard.classList.remove('started'); sb.hidden = true; sSync(); });
+      sv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
+
+    // ---- Walkthrough video: plays muted on loop while on screen, pauses when it scrolls away
+    var v = document.getElementById('walkVideo'), box = document.getElementById('player'), btn = document.getElementById('walkBtn');
+    if (v && box && btn) {
+      var userPaused = false;
+      var wSync = function () { var on = !v.paused; box.classList.toggle('is-playing', on); btn.setAttribute('aria-label', on ? 'Pause the video' : 'Play the video'); };
+      var wStart = function () { if (v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      v.addEventListener('playing', function () { box.classList.add('is-ready'); wSync(); });
+      v.addEventListener('pause', wSync); v.addEventListener('play', wSync);
+      v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      btn.addEventListener('click', function () { if (v.paused) { userPaused = false; wStart(); track('walkthrough_play'); } else { userPaused = true; v.pause(); } });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) {
+          var inView = en[0].isIntersecting;
+          if (inView && !userPaused && !reduceMotion) wStart();
+          else if (!inView && !v.paused) v.pause();
+        }, { threshold: .45 }).observe(box);
+      }
+    }
+
+    // ---- Hide the sticky button while the hero form is on screen
+    var mbar = document.getElementById('mbar');
+    if (mbar && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { mbar.classList.toggle('away', en[0].isIntersecting && card.parentNode === slot); }, { threshold: .25 }).observe(card);
+    }
+  })();
+  </script>
+
+  <?php wp_footer(); ?>
+</body>
+
+</html>

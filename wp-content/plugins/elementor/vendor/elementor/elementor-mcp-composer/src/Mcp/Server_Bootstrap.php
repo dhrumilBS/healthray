@@ -20,6 +20,13 @@ class Server_Bootstrap {
 	const MIN_NAMESPACED_RESOURCE_META_VERSION = '0.5.0';
 
 	/**
+	 * REST route of the WordPress MCP Adapter default server, without a leading slash.
+	 *
+	 * Auth\Mcp_Bearer_Authenticator accepts action tokens on this route only.
+	 */
+	const DEFAULT_SERVER_REST_ROUTE = 'mcp/mcp-adapter-default-server';
+
+	/**
 	 * Description for the dedicated (legacy) Elementor MCP server endpoint.
 	 *
 	 * Points models at the default adapter server (see get_default_server_rest_url()).
@@ -41,7 +48,14 @@ class Server_Bootstrap {
 			return;
 		}
 
-		if ( ! class_exists( McpAdapter::class ) || ! function_exists( 'wp_register_ability' ) ) {
+		$mcp_enabled             = McpSettingsController::is_enabled();
+		$external_adapter_active = defined( 'WP_MCP_VERSION' );
+
+		if ( ! $mcp_enabled && ! $external_adapter_active ) {
+			return;
+		}
+
+		if ( ! self::is_adapter_available() ) {
 			return;
 		}
 
@@ -54,7 +68,9 @@ class Server_Bootstrap {
 		add_filter( 'mcp_adapter_default_server_config', [ $this, 'register_on_default_server' ] );
 		add_action( 'mcp_adapter_init', [ $this, 'register_server' ] );
 
-		self::boot_adapter();
+		if ( $mcp_enabled ) {
+			self::boot_adapter();
+		}
 
 		// Added after the adapter hooks. The ability itself is registered on
 		// `wp_abilities_api_init`, which the adapter fires from
@@ -85,12 +101,34 @@ class Server_Bootstrap {
 	}
 
 	/**
+	 * Whether the MCP adapter and the WordPress Abilities API are available.
+	 *
+	 * @return bool
+	 */
+	public static function is_adapter_available(): bool {
+		return class_exists( McpAdapter::class ) && function_exists( 'wp_register_ability' );
+	}
+
+	/**
+	 * Whether the adapter default server will be created.
+	 *
+	 * @return bool
+	 */
+	public static function is_default_server_enabled(): bool {
+		if ( ! self::is_adapter_available() ) {
+			return false;
+		}
+
+		return ! function_exists( 'apply_filters' ) || (bool) apply_filters( 'mcp_adapter_create_default_server', true );
+	}
+
+	/**
 	 * REST URL for the WordPress MCP Adapter default server (recommended client endpoint).
 	 *
 	 * @return string
 	 */
 	public static function get_default_server_rest_url(): string {
-		return \rest_url( 'mcp/mcp-adapter-default-server' );
+		return \rest_url( self::DEFAULT_SERVER_REST_ROUTE );
 	}
 
 	/**
