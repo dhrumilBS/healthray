@@ -13,7 +13,7 @@
    == 6b  One-open <details name> .. FAQ fallback for old browsers
    == 6c  Shared FAQ lists ......... .hr-fq-list
    == 7   Tracking params .......... UTM / click IDs carried to internal links
-   == 7b  CF7 UTM fields ........... fill empty UTM fields, default utm_source
+   == 7b  CF7 tracking fields ...... empty UTMs, gclid, fbclid, fbp (Meta ads pages)
    == 8   "More categories" ........ blog category dropdown
    == 9   Boot
    ========================================================================== */
@@ -75,7 +75,6 @@ function initPopup() {
 		)).filter(function (el) { return el.offsetParent !== null; });
 	}
 
-	// Opens at half the page, only on pages at least twice the screen height
 	function computeTriggerPoint() {
 		var height = document.documentElement.scrollHeight;
 		triggerPoint = height > window.innerHeight * 2 ? height / 2 : Infinity;
@@ -136,7 +135,7 @@ function initPopup() {
 	document.querySelectorAll('.hr-cta-btn, a[href*="calendly.com/healthray"]').forEach(function (btn) {
 		btn.addEventListener('click', function (e) {
 			e.preventDefault();
-			document.dispatchEvent(new CustomEvent('hr:nav-close')); // closes the mobile menu (js/header.js)
+			document.dispatchEvent(new CustomEvent('hr:nav-close'));
 			openPopup();
 		});
 	});
@@ -466,7 +465,7 @@ function initTrackingParamPreserver() {
 			return;
 		}
 		if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-		if (normalizeHost(url.hostname) !== normalizeHost(window.location.hostname)) return; // internal only
+		if (normalizeHost(url.hostname) !== normalizeHost(window.location.hostname)) return;
 		if (FILE_EXTENSION.test(url.pathname)) return;
 
 		var changed = false;
@@ -481,13 +480,13 @@ function initTrackingParamPreserver() {
 	}, true);
 }
 
-/* == 7b CF7 UTM fields
-   HandL fills them from cookies only after CookieYes consent. Right before a CF7 form is sent, empty
-   fields are filled from the page address (HandL values are kept). Empty utm_source is sent as "Organic".
-   gclid (Google Ads) and fbclid (Facebook / Instagram) are added to every form; no form needs an input for them. */
+/* == 7b CF7 tracking fields, filled right before a form is sent
+   HandL fills the UTMs only after CookieYes consent, so empty ones come from the page address.
+   gclid and fbclid go with every form, fbp (_fbp cookie) only with Meta ads pages. */
 function initUtmFieldFallback() {
 	var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_device', 'utm_placement', 'utm_sitelink', 'matchtype'];
 	var CLICK_IDS = ['gclid', 'fbclid'];
+	var IS_META_PAGE = /(^|\s)page-template-temp-ppc-[\w-]*meta-php(\s|$)/.test(document.body.className);
 
 	// HandL keeps click IDs in cookies, like the UTMs, for visitors who move to another page before the form
 	function cookie(name) {
@@ -517,8 +516,8 @@ function initUtmFieldFallback() {
 			var value = param(key) || (newVisit ? '' : cookie(key));
 			if (value) fd.set(key, value);
 		});
+		if (IS_META_PAGE) fd.set('fbp', cookie('_fbp'));
 		if (fd.has('utm_source') && !String(fd.get('utm_source')).trim()) {
-			// Ad click IDs mean a paid visit even when the UTMs are missing
 			var medium = String(fd.get('utm_medium') || param('utm_medium')).toLowerCase();
 			var source = (fd.get('gclid') || param('gbraid') || param('wbraid') || param('gad_source')) ? 'GoogleAds'
 				: fd.get('fbclid') ? 'Meta'
@@ -528,7 +527,6 @@ function initUtmFieldFallback() {
 			fd.set('utm_source', source);
 		}
 
-		// handl_url_cf7 = full address, handl_url_base_cf7 = address without the query
 		form.querySelectorAll('input.wpcf7-handl_url_cf7, input.wpcf7-handl_url_base_cf7').forEach(function (input) {
 			if (!input.name || fd.get(input.name)) return;
 			fd.set(input.name, input.classList.contains('wpcf7-handl_url_cf7')
@@ -564,7 +562,6 @@ function initCategoryMoreDropdown() {
 		return !!button && button.getAttribute('aria-expanded') === 'true';
 	}
 
-	// Keep the panel on screen; open it upward when there is no room below
 	function place(group) {
 		var el = parts(group);
 		if (!el.button || !el.panel) return;
